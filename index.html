@@ -2434,6 +2434,99 @@
     .mn-pop-target { font-size: 21px; }
     .mn-spin-name { font-size: 23px; }
   }
+
+  /* ===== v21: 알림장 · 조용히 손들기 · 관찰·상담 메모 · 사진첩 · 쿠폰 상점 ===== */
+  .hand-banner {
+    margin: 10px 0 4px; padding: 10px 12px; border-radius: 16px;
+    border: 2px solid #f0b27a; background: linear-gradient(135deg, #fff7ec, #fff1da);
+    box-shadow: 0 2px 8px rgba(190, 120, 40, 0.12);
+  }
+  .hand-banner-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hand-banner-title { font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+  .hand-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .hand-list-card { flex-direction: column; align-items: stretch; margin-top: 8px; }
+  .hand-chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px;
+    border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface);
+    font-size: 12.5px; font-weight: 700;
+  }
+  .hand-chip.question { border-color: #e6a23c; background: #fff6e5; }
+  .hand-chip.done { border-color: #4caf7d; background: #eaf8ef; }
+  .hand-chip .pixel-avatar { width: 24px; height: 24px; border-radius: 6px; }
+  .hand-order { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; }
+  .hand-type { white-space: nowrap; }
+  .hand-ok { padding: 3px 8px !important; font-size: 11.5px !important; }
+  .hand-clear-all { margin-left: auto; }
+  .hand-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hand-btn {
+    flex: 1 1 150px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    min-height: 74px; padding: 10px 12px; border-radius: 16px; cursor: pointer;
+    border: 2px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-family: inherit; transition: transform .08s ease, box-shadow .15s ease;
+  }
+  .hand-btn:active { transform: scale(0.97); }
+  .hand-btn.question { border-color: #e6a23c; }
+  .hand-btn.question.on { background: #ffe9c4; box-shadow: 0 0 0 3px rgba(230, 162, 60, 0.28); }
+  .hand-btn.done { border-color: #4caf7d; }
+  .hand-btn.done.on { background: #d9f3e3; box-shadow: 0 0 0 3px rgba(76, 175, 125, 0.28); }
+  .hb-emoji { font-size: 24px; line-height: 1; }
+  .hb-label { font-size: 15px; font-weight: 800; }
+  .hb-state { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+
+  /* 🗒️ 교사 관찰·상담 메모 */
+  .tr-memo-form { padding: 10px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface-2); margin-bottom: 10px; }
+  .tr-memo-form-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+  .tr-memo-form textarea { width: 100%; min-height: 68px; resize: vertical; }
+  .tr-memo-item { padding: 10px 11px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface); margin-bottom: 8px; }
+  .tr-memo-item.editing { border-color: var(--accent); background: #fffaf0; }
+  .tr-memo-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 5px; }
+  .tr-memo-text { font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+  .tr-memo-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 6px; flex-wrap: wrap; }
+  .tr-memo-private { font-size: 11.5px; padding: 7px 9px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 9px; }
+
+  /* 📸 우리반 사진첩 */
+  .photo-upload-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .photo-upload-row input[type="text"] { flex: 1 1 200px; min-width: 0; }
+  .photo-upload-row input[type="file"] { flex: 1 1 200px; min-width: 0; font-size: 12.5px; }
+  .photo-upload-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 6px; }
+  .photo-allow-row { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; margin-top: 8px; }
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .photo-card { border: 1.5px solid var(--border); border-radius: 16px; background: var(--surface); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+  .photo-thumb-btn { display: block; padding: 0; border: none; background: #f3efe8; cursor: pointer; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
+  .photo-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-body { padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .photo-cap { font-size: 13.5px; font-weight: 700; line-height: 1.4; word-break: break-word; }
+  .photo-meta { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .photo-meta .pixel-avatar { width: 22px; height: 22px; border-radius: 6px; }
+  .photo-meta .btn { margin-left: auto; padding: 2px 6px !important; font-size: 11px !important; }
+  .photo-replies { display: flex; flex-direction: column; gap: 4px; border-top: 1px dashed var(--border); padding-top: 6px; }
+  .photo-reply { display: flex; gap: 5px; align-items: flex-start; font-size: 12px; line-height: 1.4; }
+  .photo-reply .pixel-avatar { width: 20px; height: 20px; border-radius: 5px; flex: 0 0 auto; }
+  .photo-reply-emoji { width: 20px; height: 20px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+  .photo-reply-body { flex: 1; min-width: 0; word-break: break-word; }
+  .photo-reply-name { font-weight: 800; margin-right: 4px; }
+  .photo-reply-time { color: var(--muted); font-size: 10.5px; margin-left: 4px; white-space: nowrap; }
+  .photo-reply-del { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 11px; padding: 0 2px; }
+  .photo-reply-add { display: flex; gap: 4px; margin-top: 2px; }
+  .photo-reply-add input { flex: 1 1 auto; min-width: 0; padding: 6px 8px; font-size: 12px; }
+  .photo-reply-add .btn { padding: 4px 8px !important; font-size: 11.5px !important; white-space: nowrap; }
+  .photo-empty { padding: 22px 10px; text-align: center; color: var(--muted); font-size: 13px; }
+  .photo-view-img { width: 100%; max-height: 62vh; object-fit: contain; border-radius: 14px; background: #f3efe8; display: block; }
+  .photo-view-cap { font-size: 15px; font-weight: 800; margin-top: 9px; }
+  .photo-view-replies { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; max-height: 200px; overflow-y: auto; }
+
+  /* 📝 알림장 */
+  .notice-textarea { width: 100%; min-height: 250px; resize: vertical; font-family: inherit; font-size: 13px; line-height: 1.6; }
+
+  /* 🏪 상점 쿠폰 예시 · 신청 승인 */
+  .shop-example-bar { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; margin-bottom: 9px; padding: 9px 10px; border-radius: 12px; border: 1.5px dashed var(--border); background: var(--surface-2); font-size: 12px; }
+  .shop-req-box { margin-top: 10px; padding: 10px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface-2); }
+  .shop-req-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 6px 8px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); margin-top: 5px; font-size: 12.5px; }
+  .shop-req-status { padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+  .shop-req-status.pending { background: #fff1cf; color: #a16500; }
+  .shop-req-status.approved { background: var(--green-soft); color: var(--green); }
+  .shop-req-status.rejected { background: #fde7ea; color: var(--danger); }
+  .shop-req-btn { padding: 3px 8px !important; font-size: 11.5px !important; }
 </style>
 </head>
 <body>
@@ -2497,6 +2590,9 @@
 
   <!-- 🎯 D-DAY 배너 (마음 온도·칭찬스티커 행 바로 아래 · 교사·학생 모두 보임) -->
   <section class="dday-row" id="ddayRow" hidden></section>
+
+  <!-- 🙋 조용히 손들기 배너 (v21 · 손든 친구가 있을 때만 보임) -->
+  <section class="hand-banner" id="handBanner" hidden></section>
 
   <!-- 메인 콘텐츠 -->
   <main id="mainView"></main>
@@ -2959,6 +3055,17 @@
   </div>
 </div>
 
+<!-- 21. 📸 사진첩 — 사진 크게 보기 + 댓글 (v21) -->
+<div class="modal-backdrop" id="photoViewModal">
+  <div class="modal" style="max-width:860px;">
+    <div class="section-head">
+      <h2 class="section-title font-title">📸 우리반 사진</h2>
+      <button class="btn btn-sm" data-close-modal="photoViewModal">닫기</button>
+    </div>
+    <div id="photoViewBody"></div>
+  </div>
+</div>
+
 <!-- 19. 🎁 마니또 공개 팝업 (학생이 로그인해 있으면 어느 탭·어느 화면에서든 자동으로 뜬다 · modal-backdrop 과 따로 관리) -->
 <div id="manittoPopup" class="manitto-popup" hidden aria-live="polite"></div>
 
@@ -3014,6 +3121,11 @@
     MANITTO: 'c21_manitto',
     MANITTO_CHOICES: 'c21_manitto_choices',
     MANITTO_HISTORY: 'c21_manitto_history',
+    HAND_ITEMS: 'c21_hand_items',
+    TEACHER_NOTES: 'c21_teacher_notes_items',
+    PHOTO_ITEMS: 'c21_photo_items',
+    PHOTO_REPLY_ITEMS: 'c21_photo_reply_items',
+    SHOP_REQUESTS: 'c21_shop_requests_items',
   };
 
   function hasStored(key) { return localStorage.getItem(key) !== null; }
@@ -3660,6 +3772,12 @@
       // 🎂 생일 칸·🎁 마니또 미션 선택 칸도 학생 칸마다 합친다(동시에 저장해도 서로 덮어쓰지 않게).
       if (mergeBirthdayCells(data[BIRTHDAYS_KEY])) changed = true;
       if (mergeManittoChoiceCells(data[MANITTO_CHOICES_KEY])) changed = true;
+      // v21: 🙋 손들기 · 🗒️ 교사 메모 · 📸 사진·댓글 · 🎟️ 쿠폰 신청 칸도 칸마다 합친다.
+      if (mergeHandItemCells(data[HAND_ITEMS_KEY])) changed = true;
+      if (mergeTeacherNoteCells(data[TEACHER_NOTES_KEY])) changed = true;
+      if (mergePhotoItemCells(data[PHOTO_ITEMS_KEY])) changed = true;
+      if (mergePhotoReplyCells(data[PHOTO_REPLY_ITEMS_KEY])) changed = true;
+      if (mergeShopRequestCells(data[SHOP_REQ_ITEMS_KEY])) changed = true;
       // 💬 한마디·답글: 한마디별 칸과 목록을 id로 합친다(동시에 쓴 글이 사라지지 않게).
       if (data[K.MESSAGES] || data[MSG_ITEMS_KEY]) {
         const merged = filterDeletedItems(K.MESSAGES, mergeMessageLists([
@@ -3686,6 +3804,7 @@
         if (k === POLL_ITEMS_KEY || k === POLL_VOTES_KEY || k === ROLE_ITEMS_KEY) return; // 위에서 칸별로 병합
         if (k === WANT_ITEMS_KEY || k === WANT_JOINS_KEY) return; // 위에서 칸별로 병합
         if (k === BIRTHDAYS_KEY || k === MANITTO_CHOICES_KEY) return; // 위에서 칸별로 병합
+        if (k === HAND_ITEMS_KEY || k === TEACHER_NOTES_KEY || k === PHOTO_ITEMS_KEY || k === PHOTO_REPLY_ITEMS_KEY || k === SHOP_REQ_ITEMS_KEY) return; // v21 칸별 병합
         if (k === K.MESSAGES || k === MSG_ITEMS_KEY || k === MSG_REPLIES_KEY || k === MSG_REPLY_ITEMS_KEY) return; // 위에서 병합
         if (k === K.ROLE_CHECKS) return; // 위에서 날짜별로 병합
         let val = v;
@@ -3733,6 +3852,7 @@
           if (k === POLL_ITEMS_KEY || k === POLL_VOTES_KEY || k === ROLE_ITEMS_KEY) return;
           if (k === WANT_ITEMS_KEY || k === WANT_JOINS_KEY) return;
           if (k === BIRTHDAYS_KEY || k === MANITTO_CHOICES_KEY) return;
+          if (k === HAND_ITEMS_KEY || k === TEACHER_NOTES_KEY || k === PHOTO_ITEMS_KEY || k === PHOTO_REPLY_ITEMS_KEY || k === SHOP_REQ_ITEMS_KEY) return;
           if (k === K.MESSAGES || k === MSG_ITEMS_KEY || k === MSG_REPLIES_KEY || k === MSG_REPLY_ITEMS_KEY) return;
           if (k === K.ROLE_CHECKS) return;
           const raw = localStorage.getItem(k);
@@ -5407,6 +5527,24 @@
               <input type="checkbox" id="cfgCloudOff" ${getCloudSyncUrl() ? '' : 'checked'}> 동기화 끄기 (이 기기에서만 쓰기)
             </label>
         </div>
+        <div class="card" style="padding:12px; margin-bottom:12px;" id="driveWebhookCard">
+          <div style="font-weight:700; margin-bottom:4px;">📸 사진첩 · Google 드라이브 연동 (선택)</div>
+          <div class="muted" style="font-size:12px; margin-bottom:6px;">
+            사진을 Firebase에 직접 넣지 않고 <b>Google 드라이브</b>에 보관하려면, 아래 <b>Apps Script 코드</b>를 복사해 Google 시트 → 확장 프로그램 → Apps Script에 붙여 넣고 <b>웹 앱으로 배포</b>(실행 권한: 나, 액세스: 모든 사용자)한 뒤 받은 <b>웹 앱 URL</b>을 여기에 붙여 넣고 <b>💾 드라이브 주소 저장</b>을 누르세요.
+            비워 두면 사진은 긴 변 640px JPEG로 줄여(약 100KB 이하) 이 기기·DB에 바로 저장돼요.
+          </div>
+          <input type="url" id="cfgDriveWebhook" value="${esc(getDriveWebhookUrl())}" placeholder="https://script.google.com/macros/s/AKfy.../exec" style="width:100%;" inputmode="url" autocapitalize="off" autocorrect="off" aria-label="Google Apps Script 웹 앱 URL">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveDriveWebhook">💾 드라이브 주소 저장</button>
+            <button type="button" class="btn btn-sm" id="btnToggleDriveScript" aria-expanded="false">📜 Apps Script 코드 보기</button>
+            <button type="button" class="btn btn-green btn-sm" id="btnCopyDriveScript">📋 코드 복사</button>
+          </div>
+          <div class="muted" id="driveWebhookStatus" style="font-size:11.5px; margin-top:5px; min-height:15px;">${getDriveWebhookUrl() ? '🔗 지금은 Google 드라이브에 사진을 저장해요.' : '지금은 압축 JPEG로 저장해요.'}</div>
+          <div id="driveScriptBox" class="hidden" style="margin-top:7px;">
+            <div class="muted" style="font-size:11.5px; margin-bottom:4px;">① 시트에서 <b>확장 프로그램 → Apps Script</b>를 열고 ② 아래 코드를 붙여 넣은 뒤 ③ <b>배포 → 새 배포 → 웹 앱</b>(실행: 나 · 액세스: 모든 사용자)으로 배포하세요. 사진은 드라이브 <b>우리반 사진첩/{날짜}</b> 폴더에 <b>사진1.jpg·사진2.jpg…</b>로 저장되고 <code>{ok, photoDriveUrl, driveFileUrl}</code>를 돌려줍니다.</div>
+            <textarea id="driveScriptCode" readonly rows="12" class="notice-textarea" style="min-height:150px; font-size:11.5px;" spellcheck="false" aria-label="Google Apps Script 코드">${esc(DRIVE_APPS_SCRIPT_CODE)}</textarea>
+          </div>
+        </div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
           <button class="btn" id="btnCancelCfg">닫기</button>
           <button class="btn btn-green" id="btnSaveClassSettings">💾 저장하기</button>
@@ -5414,6 +5552,27 @@
       `;
 
       body.querySelector('#btnCancelCfg').addEventListener('click', () => closeModal('classSettingsModal'));
+      // ---- 📸 사진첩 Google 드라이브 연동 (v21) ----
+      body.querySelector('#btnSaveDriveWebhook')?.addEventListener('click', () => {
+        const inp = body.querySelector('#cfgDriveWebhook');
+        const url = String((inp && inp.value) || '').trim();
+        setDriveWebhookUrl(url);
+        const st = body.querySelector('#driveWebhookStatus');
+        if (st) st.innerHTML = url ? '✅ Google 드라이브 주소를 저장했어요. 이제 사진은 드라이브에 보관하고 가벼운 주소만 남겨요.' : '✅ 주소를 비워 사진을 압축 JPEG로 저장하게 했어요.';
+      });
+      body.querySelector('#btnToggleDriveScript')?.addEventListener('click', () => {
+        const box = body.querySelector('#driveScriptBox');
+        if (!box) return;
+        const open = box.classList.toggle('hidden') === false;
+        const btn = body.querySelector('#btnToggleDriveScript');
+        if (btn) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.textContent = open ? '📜 Apps Script 코드 숨기기' : '📜 Apps Script 코드 보기'; }
+      });
+      body.querySelector('#btnCopyDriveScript')?.addEventListener('click', async () => {
+        const ta = body.querySelector('#driveScriptCode');
+        const okc = await copyNoticeText(DRIVE_APPS_SCRIPT_CODE, ta);
+        const st = body.querySelector('#driveWebhookStatus');
+        if (st) st.innerHTML = okc ? '📋 Apps Script 코드를 복사했어요. Apps Script 편집기에 붙여 넣으세요.' : '⚠️ 자동 복사가 막혀 있어요. 📜 코드 보기를 눌러 글상자의 코드를 전체 선택해 복사해 주세요.';
+      });
       const setBackupStatus = html => {
         const el = body.querySelector('#backupStatus');
         if (el) el.innerHTML = html;
@@ -5507,6 +5666,7 @@
     { id: 'economy', ico: '🏦', label: '경제', gone: '학생 대시보드의 ‘교실 경제’도 함께 사라져요.' },
     { id: 'playlist', ico: '🎵', label: '음악', gone: '학생 대시보드 ‘기타’의 노래 목록도 함께 사라져요.' },
     { id: 'messages', ico: '💬', label: '한마디', gone: '학생 대시보드 ‘기타’의 한마디 모음도 함께 사라져요.' },
+    { id: 'photos', ico: '📸', label: '사진첩', gone: '학생 화면에서도 사진첩 메뉴가 함께 사라져요.' },
   ];
   const REQUIRED_MENUS = ['calendar', 'class', 'checkboard'];
   const REQUIRED_MENU_LABELS = [
@@ -5912,6 +6072,7 @@
 
     container.innerHTML = `
       <div class="work-grid">
+        ${noticeCardHtml()}
         <div class="work-col">
           <section class="card work-card" id="workCalCard">
             <div class="wc-head">
@@ -6312,6 +6473,9 @@
       const st = document.getElementById('workTtStatus');
       if (st) st.innerHTML = '✅ 저장했어요 · 위쪽 오늘의 시간표에 반영!';
     });
+
+    // ---- 📝 오늘의 알림장 자동 생성 (v21) ----
+    bindNoticeCard(container);
   }
 
   // ===== 🙋 하고 싶은 사람 (쉬는 시간·점심 시간에 같이 하고 싶은 것) =====
@@ -7274,6 +7438,1094 @@
     });
   }
 
+  // ===== v21: 📝 오늘의 알림장 · 🙋 조용히 손들기 · 🗒️ 관찰·상담 메모 · 📸 사진첩(댓글·드라이브) · 🎟️ 쿠폰 상점 =====
+
+  // ---------- v21 공용: 클립보드 복사 (알림장·Apps Script 코드) ----------
+  async function copyNoticeText(text, taEl) {
+    const t = String(text == null ? '' : text);
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(t);
+        return true;
+      }
+    } catch (e) {}
+    let restoreHidden = null;
+    try {
+      if (taEl) {
+        const hiddenAnc = taEl.closest ? taEl.closest('.hidden') : null;
+        if (hiddenAnc) { hiddenAnc.classList.remove('hidden'); restoreHidden = hiddenAnc; }
+        if (typeof taEl.focus === 'function') taEl.focus();
+        if (typeof taEl.select === 'function') taEl.select();
+        try { if (typeof taEl.setSelectionRange === 'function') taEl.setSelectionRange(0, String(taEl.value || '').length); } catch (e2) {}
+        const ok = (typeof document.execCommand === 'function') ? !!document.execCommand('copy') : false;
+        if (restoreHidden) restoreHidden.classList.add('hidden');
+        return ok;
+      }
+    } catch (e) { if (restoreHidden) { try { restoreHidden.classList.add('hidden'); } catch (e3) {} } }
+    return false;
+  }
+
+  // ---------- 1) 📝 오늘의 알림장 자동 생성 ----------
+  let noticeDraft = (() => {
+    try {
+      const raw = sessionStorage.getItem('c21_notice_draft');
+      const d = raw ? JSON.parse(raw) : null;
+      return (d && typeof d === 'object') ? { key: String(d.key || ''), text: String(d.text || '') } : { key: '', text: '' };
+    } catch (e) { return { key: '', text: '' }; }
+  })();
+  function noticeDraftForToday() {
+    return (noticeDraft && noticeDraft.key === todayYmdStr()) ? String(noticeDraft.text || '') : '';
+  }
+  function saveNoticeDraft(d) {
+    noticeDraft = { key: String((d && d.key) || ''), text: String((d && d.text) || '') };
+    try { sessionStorage.setItem('c21_notice_draft', JSON.stringify(noticeDraft)); } catch (e) {}
+  }
+  function noticeDateLabel(ymd) {
+    const s = String(ymd || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return s || '';
+    const d = new Date(s + 'T00:00:00');
+    const dow = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()] || '';
+    return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${dow})`;
+  }
+  // 오늘 다음으로 등교하는 날(주말·공휴일·휴업일은 건너뛴다).
+  function nextSchoolDayYmd(fromYmd) {
+    let ymd = String(fromYmd || todayYmdStr()).slice(0, 10);
+    for (let i = 1; i <= 45; i++) {
+      ymd = ymdShift(ymd, 1);
+      if (isSchoolDayYmd(ymd)) return ymd;
+    }
+    return '';
+  }
+  // 오늘 마감인 제출·과제인지: 날짜가 오늘이거나, 글기한에 '오늘'이 들어 있으면 오늘 항목으로 본다.
+  function noticeItemIsToday(it, today) {
+    const due = String((it && it.due) || '').trim();
+    if (!due) return false;
+    if (due === today) return true;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(due)) return false;
+    return due.indexOf('오늘') >= 0;
+  }
+  function buildNoticeDraft() {
+    const today = todayYmdStr();
+    const nextYmd = nextSchoolDayYmd(today);
+    const lines = [];
+    lines.push(`📅 ${noticeDateLabel(today)} 알림장`);
+    lines.push('');
+    lines.push(`🗓️ 다음 등교일: ${nextYmd ? noticeDateLabel(nextYmd) : '없음'}`);
+    if (nextYmd) {
+      const dow = ['일', '월', '화', '수', '목', '금', '토'][new Date(nextYmd + 'T00:00:00').getDay()];
+      const slots = (getTimetable() || {})[dow] || [];
+      const supSlots = (getTimetableSupplies() || {})[dow] || [];
+      const subs = [];
+      slots.forEach((s, i) => {
+        const name = String(s || '').trim();
+        if (name && name !== '—' && name !== '-') subs.push(`${i + 1}교시 ${name}`);
+      });
+      if (subs.length) lines.push(`  • 시간표: ${subs.join(', ')}`);
+      const suits = [];
+      supSlots.forEach(s => {
+        const t = String(s || '').trim();
+        if (t && t !== '없음' && suits.indexOf(t) < 0) suits.push(t);
+      });
+      if (suits.length) lines.push(`  • 🎒 준비물: ${suits.join(', ')}`);
+      const morning = String(((getMorningActivities() || {})[dow]) || '').trim();
+      if (morning) lines.push(`  • 🌅 아침활동: ${morning}`);
+    }
+    lines.push('');
+    lines.push('📋 오늘의 제출·과제 (미제출)');
+    const subsAll = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' }));
+    const tasksAll = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' }));
+    const students = getStudents();
+    const todayItems = [...subsAll, ...tasksAll].filter(it => noticeItemIsToday(it, today));
+    const leftItems = todayItems.filter(it => getItemDoneCount(it, students) < students.length);
+    if (leftItems.length) {
+      leftItems.forEach(it => {
+        const left = Math.max(0, students.length - getItemDoneCount(it, students));
+        lines.push(`  • ${it.title} — 미제출 ${left}명`);
+      });
+    } else {
+      lines.push('  • 오늘 미제출 항목이 없어요 🎉');
+    }
+    lines.push('');
+    lines.push('📌 오늘 일정');
+    const evs = [...getClassEvents(), ...getWorkEvents()].filter(e => String((e && e.date) || '') === today);
+    if (evs.length) evs.forEach(e => lines.push(`  • ${String(e.title || '').trim()}`));
+    else lines.push('  • 오늘 따로 안내할 일정이 없어요.');
+    const memo = getWorkMemo();
+    const memoText = String((memo && memo.text) || '').trim();
+    if (memoText) {
+      lines.push('');
+      lines.push('📝 선생님 메모');
+      memoText.split(/\r?\n/).forEach(l => lines.push(`  ${l}`));
+    }
+    return lines.join('\n');
+  }
+  function noticeCardHtml() {
+    const draftTxt = noticeDraftForToday();
+    return `
+        <div class="work-full">
+          <section class="card work-card" id="workNoticeCard">
+            <div class="wc-head">
+              <div style="min-width:0;">
+                <h3>📝 오늘의 알림장 자동 생성</h3>
+                <div class="muted" style="font-size:11.5px;">다음 등교일 시간표·준비물, 오늘 제출·과제 미제출 항목, 오늘 일정, 메모를 한 번에 모아 알림장 초안을 만들어요.</div>
+              </div>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" id="btnNoticeGenerate">📝 오늘의 알림장 자동 생성</button>
+                <button type="button" class="btn btn-green btn-sm ${draftTxt ? '' : 'hidden'}" id="btnNoticeCopy">📋 복사</button>
+              </div>
+            </div>
+            <textarea id="noticeDraftText" class="notice-textarea" placeholder="'📝 오늘의 알림장 자동 생성'을 누르면 초안이 여기에 나와요. 나온 글은 고쳐서 복사해도 됩니다." aria-label="오늘의 알림장 초안">${esc(draftTxt)}</textarea>
+            <div class="muted" id="noticeDraftStatus" style="font-size:11.5px; min-height:15px;">${draftTxt ? '초안이 준비돼 있어요. 필요하면 고친 뒤 📋 복사를 누르세요.' : ''}</div>
+          </section>
+        </div>`;
+  }
+  function bindNoticeCard(container) {
+    const ta = container.querySelector('#noticeDraftText');
+    container.querySelector('#btnNoticeGenerate')?.addEventListener('click', () => {
+      const text = buildNoticeDraft();
+      saveNoticeDraft({ key: todayYmdStr(), text });
+      if (ta) ta.value = text;
+      container.querySelector('#btnNoticeCopy')?.classList.remove('hidden');
+      const st = container.querySelector('#noticeDraftStatus');
+      if (st) { st.textContent = '✅ 오늘의 알림장 초안을 만들었어요. 필요하면 고친 뒤 📋 복사하세요.'; st.style.color = 'var(--green)'; }
+    });
+    ta?.addEventListener('input', () => { saveNoticeDraft({ key: todayYmdStr(), text: ta.value }); });
+    container.querySelector('#btnNoticeCopy')?.addEventListener('click', async () => {
+      const text = ta ? ta.value : (noticeDraftForToday() || buildNoticeDraft());
+      const ok = await copyNoticeText(text, ta);
+      const st = container.querySelector('#noticeDraftStatus');
+      if (st) {
+        st.textContent = ok ? '📋 알림장을 복사했어요. 카톡·종이 알림장에 붙여 넣으세요.' : '⚠️ 자동 복사가 막혀 있어요. 글상자를 눌러 전체 선택(Ctrl+A) 후 복사해 주세요.';
+        st.style.color = ok ? 'var(--green)' : 'var(--danger)';
+      }
+    });
+  }
+
+  // ---------- 2) 🙋 조용히 손들기 (질문 있어요 / 다 했어요) ----------
+  //  · 학생 한 명 = 한 칸 c21_hand_items/{학생id} → PUT. 취소·확인 완료는 active:false 칸으로 남긴다(t 최신이 이김).
+  const HAND_ITEMS_KEY = 'c21_hand_items';
+  const HAND_TYPES = [
+    { key: 'question', emoji: '🙋', label: '질문 있어요' },
+    { key: 'done', emoji: '✅', label: '다 했어요' },
+  ];
+  function handTypeDef(type) {
+    const k = String(type || '');
+    return HAND_TYPES.find(x => x.key === k) || HAND_TYPES[0];
+  }
+  function getHandCells() { return readCells(HAND_ITEMS_KEY); }
+  function getHands(dayOpt) {
+    const day = dayOpt || todayYmdStr();
+    const cells = getHandCells();
+    const out = [];
+    Object.keys(cells).forEach(k => {
+      const c = cells[k];
+      if (!c || typeof c !== 'object' || !c.active) return;
+      if (String(c.day || '') !== day) return;
+      const stu = findStudent(String(c.stuId || k));
+      if (!stu) return;
+      out.push({ stuId: stu.id, num: stu.num, name: stu.name, type: handTypeDef(c.type).key, t: Number(c.t) || 0, day });
+    });
+    return out.sort((a, b) => (a.t - b.t) || ((a.num || 0) - (b.num || 0)));
+  }
+  function myHand(stuId) {
+    if (!stuId) return null;
+    const c = getHandCells()[String(stuId)];
+    if (!c || typeof c !== 'object' || !c.active) return null;
+    if (String(c.day || '') !== todayYmdStr()) return null;
+    return handTypeDef(c.type).key;
+  }
+  function raiseHand(stu, type) {
+    if (!stu) return '';
+    const key = String(stu.id);
+    const cur = getHandCells()[key];
+    const curActive = !!(cur && cur.active && String(cur.day || '') === todayYmdStr());
+    const want = handTypeDef(type).key;
+    // 같은 버튼을 다시 누르면 취소, 다른 버튼을 누르면 그 손으로 바꾼다.
+    const nextActive = !(curActive && cur.type === want);
+    const cell = {
+      stuId: key, num: Number(stu.num) || 0, name: String(stu.name || ''), type: want,
+      active: nextActive, day: todayYmdStr(), t: Math.max(Date.now(), Number((cur || {}).t || 0) + 1),
+    };
+    const cells = getHandCells();
+    cells[key] = cell;
+    writeCells(HAND_ITEMS_KEY, cells);
+    pushCellToCloud(HAND_ITEMS_KEY, key, cell);
+    return nextActive ? want : '';
+  }
+  function clearHand(stuId) {
+    const key = String(stuId || '');
+    if (!key) return;
+    const cells = getHandCells();
+    const cur = cells[key];
+    if (!cur || typeof cur !== 'object' || !cur.active) return;
+    const cell = { ...cur, active: false, t: Math.max(Date.now(), Number(cur.t || 0) + 1) };
+    cells[key] = cell;
+    writeCells(HAND_ITEMS_KEY, cells);
+    pushCellToCloud(HAND_ITEMS_KEY, key, cell);
+  }
+  function clearAllHands() {
+    const day = todayYmdStr();
+    const cells = getHandCells();
+    let any = false;
+    Object.keys(cells).forEach(k => {
+      const c = cells[k];
+      if (!c || !c.active || String(c.day || '') !== day) return;
+      const cell = { ...c, active: false, t: Math.max(Date.now(), Number(c.t || 0) + 1) };
+      cells[k] = cell;
+      pushCellToCloud(HAND_ITEMS_KEY, k, cell);
+      any = true;
+    });
+    if (any) writeCells(HAND_ITEMS_KEY, cells);
+  }
+  function mergeHandItemCells(cloudCells) {
+    if (!cloudCells || typeof cloudCells !== 'object' || Array.isArray(cloudCells)) return false;
+    const local = readCells(HAND_ITEMS_KEY);
+    let changed = false;
+    Object.keys(cloudCells).forEach(k => {
+      const cell = cloudCells[k];
+      if (!cell || typeof cell !== 'object') return;
+      let ck = k;
+      try { ck = decodeURIComponent(k); } catch (e) { ck = k; }
+      const cur = local[ck];
+      if (cur && Number(cur.t || 0) >= Number(cell.t || 0)) return;
+      local[ck] = {
+        stuId: String(cell.stuId || ck), num: Number(cell.num) || 0, name: String(cell.name || ''),
+        type: handTypeDef(cell.type).key, active: !!cell.active, day: String(cell.day || ''), t: Number(cell.t) || 0,
+      };
+      changed = true;
+    });
+    if (changed) writeCells(HAND_ITEMS_KEY, local);
+    return changed;
+  }
+  function handBannerHtml(admin) {
+    const hands = getHands();
+    if (!hands.length) return '';
+    return `<div class="hand-banner-inner">
+      <div class="hand-banner-title">🙋 손든 친구 <span class="pill-tag">${hands.length}명</span></div>
+      <div class="hand-list">${hands.map((h, i) => {
+        const stu = findStudent(h.stuId);
+        const td = handTypeDef(h.type);
+        return `<div class="hand-chip ${h.type}" data-hand-chip="${esc(h.stuId)}">
+          <span class="hand-order">${i + 1}</span>
+          ${stu ? `<img class="pixel-avatar xs" src="${avatarSrc(stu)}" alt="">` : ''}
+          <span class="hand-name">${esc(h.num)}번 ${esc(h.name)}</span>
+          <span class="hand-type">${td.emoji} ${td.label}</span>
+          ${admin ? `<button type="button" class="btn btn-sm hand-ok" data-hand-ok="${esc(h.stuId)}">확인 완료</button>` : ''}
+        </div>`;
+      }).join('')}</div>
+      ${admin ? `<button type="button" class="btn btn-sm hand-clear-all" data-hand-clear-all="1">전체 비우기</button>` : ''}
+    </div>`;
+  }
+  function renderHandBanner() {
+    const el = document.getElementById('handBanner');
+    if (!el) return;
+    const html = handBannerHtml(isAdmin());
+    if (el.innerHTML !== html) el.innerHTML = html;
+    el.hidden = !html;
+    if (html) {
+      el.querySelectorAll('[data-hand-ok]').forEach(b => b.addEventListener('click', () => { clearHand(b.dataset.handOk); render(); }));
+      el.querySelector('[data-hand-clear-all]')?.addEventListener('click', () => { clearAllHands(); render(); });
+    }
+  }
+  function handClassSectionHtml(admin, me) {
+    const hands = getHands();
+    const mine = me ? myHand(me.id) : '';
+    return `<section class="card hand-card" id="handSection" style="padding:13px; margin-bottom:14px;">
+        <div class="section-head" style="margin-bottom:10px; align-items:flex-start;">
+          <div style="min-width:0; flex:1 1 auto;">
+            <h2 class="section-title font-title">🙋 조용히 손들기</h2>
+            <div class="muted" style="font-size:12px;">${me ? '말하지 않고 버튼을 눌러요. 다시 누르면 취소돼요.' : (admin ? '학생이 누른 손이 누른 순서대로 여기에 보여요.' : '학생으로 로그인하면 질문·다 했어요 손을 들 수 있어요.')}</div>
+          </div>
+          <span class="pill-tag" style="flex:0 0 auto;">${hands.length}명</span>
+        </div>
+        ${me ? `<div class="hand-btns">${HAND_TYPES.map(t => `<button type="button" class="hand-btn ${t.key} ${mine === t.key ? 'on' : ''}" data-hand-raise="${t.key}" aria-pressed="${mine === t.key ? 'true' : 'false'}">
+            <span class="hb-emoji">${t.emoji}</span><span class="hb-label">${t.label}</span>
+            <span class="hb-state">${mine === t.key ? '눌렀어요 ✓ (다시 누르면 취소)' : '누르기'}</span>
+          </button>`).join('')}</div>` : ''}
+        ${hands.length ? `<div class="hand-list hand-list-card">${hands.map((h, i) => {
+          const stu = findStudent(h.stuId);
+          const td = handTypeDef(h.type);
+          return `<div class="hand-chip ${h.type}" data-hand-chip="${esc(h.stuId)}" style="border-radius:14px; padding:6px 9px;">
+            <span class="hand-order">${i + 1}</span>
+            ${stu ? `<img class="pixel-avatar xs" src="${avatarSrc(stu)}" alt="">` : ''}
+            <span class="hand-name">${esc(h.num)}번 ${esc(h.name)}</span>
+            <span class="hand-type">${td.emoji} ${td.label}</span>
+            ${admin ? `<button type="button" class="btn btn-sm hand-ok" data-hand-ok="${esc(h.stuId)}" style="margin-left:auto;">확인 완료</button>` : ''}
+          </div>`;
+        }).join('')}</div>` : `<div class="muted" style="font-size:12.5px;">지금 손든 친구가 없어요.</div>`}
+        ${admin && hands.length ? `<div style="display:flex; justify-content:flex-end; margin-top:8px;"><button type="button" class="btn btn-sm" id="btnHandClearAll">🧹 전체 비우기</button></div>` : ''}
+      </section>`;
+  }
+  function bindHandSection(container) {
+    container.querySelectorAll('[data-hand-raise]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const who = currentStudent();
+        if (!who) return;
+        raiseHand(who, btn.dataset.handRaise);
+        render();
+      });
+    });
+    container.querySelectorAll('[data-hand-ok]').forEach(btn => btn.addEventListener('click', () => { clearHand(btn.dataset.handOk); render(); }));
+    container.querySelector('#btnHandClearAll')?.addEventListener('click', () => { clearAllHands(); render(); });
+  }
+
+  // ---------- 3) 🗒️ 교사 전용 학생 관찰·상담 메모 ----------
+  //  · 메모 하나 = 한 칸 c21_teacher_notes_items/{메모id} → PUT.
+  //  · 학생 리포트(교사 전용) 안에만 있고, 학생 화면·학생 리포트에는 절대 나오지 않는다.
+  const TEACHER_NOTES_KEY = 'c21_teacher_notes_items';
+  let trNoteEditId = '';
+  let trNoteDeleteId = '';
+  function getTeacherNotes(stuIdOpt) {
+    const cells = readCells(TEACHER_NOTES_KEY);
+    const marks = deletedMarkMap(TEACHER_NOTES_KEY);
+    const out = [];
+    Object.keys(cells).forEach(k => {
+      const c = cells[k];
+      if (!c || typeof c !== 'object') return;
+      const id = String(c.id || k);
+      if (marks[id]) return;
+      if (stuIdOpt && String(c.stuId) !== String(stuIdOpt)) return;
+      const text = String(c.text || '').trim();
+      if (!text) return;
+      out.push({
+        id, stuId: String(c.stuId || ''), date: String(c.date || ''), text,
+        createdAt: Number(c.createdAt) || 0, updatedAt: Number(c.updatedAt) || 0, t: Number(c.t) || 0,
+      });
+    });
+    return out.sort((a, b) => String(b.date).localeCompare(String(a.date)) || (b.t - a.t));
+  }
+  function upsertTeacherNote(stuId, noteId, date, text) {
+    const clean = String(text || '').trim();
+    if (!stuId || !clean) return null;
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(String(date || '')) ? String(date) : todayYmdStr();
+    const cells = readCells(TEACHER_NOTES_KEY);
+    const id = String(noteId || uid('note'));
+    const prev = (cells[id] && typeof cells[id] === 'object') ? cells[id] : null;
+    const now = Date.now();
+    const cell = {
+      id, stuId: String(stuId), date: d, text: clean,
+      createdAt: prev ? (Number(prev.createdAt) || now) : now, updatedAt: now,
+      t: Math.max(now, Number((prev || {}).t || 0) + 1),
+    };
+    cells[id] = cell;
+    writeCells(TEACHER_NOTES_KEY, cells);
+    pushCellToCloud(TEACHER_NOTES_KEY, id, cell);
+    return cell;
+  }
+  function deleteTeacherNote(noteId) {
+    const id = String(noteId || '');
+    if (!id) return;
+    const cells = readCells(TEACHER_NOTES_KEY);
+    if (cells[id]) { delete cells[id]; writeCells(TEACHER_NOTES_KEY, cells); }
+    recordDeletedMark(TEACHER_NOTES_KEY, id);
+    pushCellToCloud(TEACHER_NOTES_KEY, id, null);
+  }
+  function mergeTeacherNoteCells(cloudCells) {
+    if (!cloudCells || typeof cloudCells !== 'object' || Array.isArray(cloudCells)) return false;
+    const local = readCells(TEACHER_NOTES_KEY);
+    const marks = deletedMarkMap(TEACHER_NOTES_KEY);
+    let changed = false;
+    Object.keys(cloudCells).forEach(k => {
+      const cell = cloudCells[k];
+      if (!cell || typeof cell !== 'object') return;
+      let ck = k;
+      try { ck = decodeURIComponent(k); } catch (e) { ck = k; }
+      const id = String(cell.id || ck);
+      if (marks[id]) return;
+      const cur = local[ck];
+      if (cur && Number(cur.t || 0) >= Number(cell.t || 0)) return;
+      local[ck] = {
+        id, stuId: String(cell.stuId || ''), date: String(cell.date || ''), text: String(cell.text || ''),
+        createdAt: Number(cell.createdAt) || 0, updatedAt: Number(cell.updatedAt) || 0, t: Number(cell.t) || 0,
+      };
+      changed = true;
+    });
+    if (changed) writeCells(TEACHER_NOTES_KEY, local);
+    return changed;
+  }
+  function trMemoTabHtml(stu) {
+    const notes = getTeacherNotes(stu.id);
+    const today = todayYmdStr();
+    return `
+      <div class="tr-memo-private">🔒 교사만 보는 관찰·상담 메모예요. 학생 화면과 학생 리포트에는 보이지 않아요.</div>
+      <div class="tr-memo-form">
+        <div class="tr-memo-form-row">
+          <label class="muted" style="font-size:12px; font-weight:800;">날짜</label>
+          <input type="date" id="trMemoDate" value="${esc(today)}" aria-label="메모 날짜">
+          <span class="muted" style="font-size:11.5px;">관찰·상담 내용을 짧게 남겨 주세요.</span>
+        </div>
+        <textarea id="trMemoInput" placeholder="예: 쉬는 시간에 친구와 규칙을 정해 놀았음. 칭찬해 주었더니 기뻐함." aria-label="관찰·상담 메모"></textarea>
+        <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+          <button type="button" class="btn btn-green btn-sm" id="btnTrMemoAdd">➕ 메모 추가</button>
+        </div>
+      </div>
+      ${notes.length ? notes.map(n => {
+        const editing = trNoteEditId === n.id;
+        const delArmed = trNoteDeleteId === n.id;
+        return `<div class="tr-memo-item ${editing ? 'editing' : ''}" data-tr-note="${esc(n.id)}">
+          <div class="tr-memo-meta">
+            <span class="pill-tag">📅 ${esc(n.date || '')} (${esc(xlsxDayLabel(n.date))})</span>
+            <span class="muted" style="font-size:11px;">작성 ${esc(photoTimeLabel(n.createdAt))}${n.updatedAt > n.createdAt ? ' · 수정됨' : ''}</span>
+          </div>
+          ${editing ? `<textarea id="trMemoEditInput" aria-label="메모 고치기">${esc(n.text)}</textarea>
+          <div class="tr-memo-actions">
+            <button type="button" class="btn btn-green btn-sm" data-note-save="${esc(n.id)}">💾 저장</button>
+            <button type="button" class="btn btn-sm" data-note-cancel="1">취소</button>
+          </div>`
+          : `<div class="tr-memo-text">${esc(n.text)}</div>
+          <div class="tr-memo-actions">
+            ${delArmed ? `<span style="font-size:12px; font-weight:800; color:var(--danger); align-self:center;">지울까요?</span>
+              <button type="button" class="btn btn-sm" style="background:var(--danger); border-color:var(--danger); color:#fff;" data-note-del-confirm="${esc(n.id)}">삭제</button>
+              <button type="button" class="btn btn-sm" data-note-del-cancel="1">취소</button>`
+            : `<button type="button" class="btn btn-sm" data-note-edit="${esc(n.id)}">✏️ 수정</button>
+              <button type="button" class="btn btn-sm" data-note-del="${esc(n.id)}">🗑️ 삭제</button>`}
+          </div>`}
+        </div>`;
+      }).join('') : `<div class="muted" style="font-size:13px; padding:6px 2px;">아직 이 학생에 대한 관찰·상담 메모가 없어요.</div>`}
+    `;
+  }
+  function bindTrMemoTab(body, stu) {
+    if (!stu) return;
+    body.querySelector('#btnTrMemoAdd')?.addEventListener('click', () => {
+      if (!isAdmin()) return;
+      const dateEl = body.querySelector('#trMemoDate');
+      const ta = body.querySelector('#trMemoInput');
+      const text = (ta && ta.value || '').trim();
+      if (!text) { if (ta) ta.focus(); return; }
+      upsertTeacherNote(stu.id, '', dateEl ? dateEl.value : todayYmdStr(), text);
+      trNoteEditId = '';
+      trNoteDeleteId = '';
+      renderTeacherReport();
+    });
+    body.querySelectorAll('[data-note-edit]').forEach(b => b.addEventListener('click', () => { trNoteEditId = b.dataset.noteEdit; trNoteDeleteId = ''; renderTeacherReport(); }));
+    body.querySelectorAll('[data-note-cancel]').forEach(b => b.addEventListener('click', () => { trNoteEditId = ''; renderTeacherReport(); }));
+    body.querySelectorAll('[data-note-save]').forEach(b => b.addEventListener('click', () => {
+      const ta = body.querySelector('#trMemoEditInput');
+      const text = (ta && ta.value || '').trim();
+      if (!text) { if (ta) ta.focus(); return; }
+      const id = b.dataset.noteSave;
+      const cur = getTeacherNotes(stu.id).find(n => n.id === id);
+      if (cur) upsertTeacherNote(stu.id, id, cur.date, text);
+      trNoteEditId = '';
+      renderTeacherReport();
+    }));
+    body.querySelectorAll('[data-note-del]').forEach(b => b.addEventListener('click', () => { trNoteDeleteId = b.dataset.noteDel; trNoteEditId = ''; renderTeacherReport(); }));
+    body.querySelectorAll('[data-note-del-cancel]').forEach(b => b.addEventListener('click', () => { trNoteDeleteId = ''; renderTeacherReport(); }));
+    body.querySelectorAll('[data-note-del-confirm]').forEach(b => b.addEventListener('click', () => { deleteTeacherNote(b.dataset.noteDelConfirm); trNoteDeleteId = ''; renderTeacherReport(); }));
+  }
+
+  // ---------- 4) 📸 우리반 사진첩 / 추억 보드 (+ 댓글 · Google 드라이브 연동) ----------
+  //  · 사진 하나 = 한 칸 c21_photo_items/{사진id} → PUT.
+  //  · 댓글 하나 = 한 칸 c21_photo_reply_items/{댓글id} → PUT (한마디처럼 작성자 이름·캐릭터·시각 표시, 교사는 댓글 삭제 가능).
+  //  · 사진은 긴 변 640px JPEG(약 100KB 이하)로 줄여 올린다. c21_drive_webhook_url 이 있으면 Google 드라이브에 저장하고
+  //    Firebase 에는 가벼운 드라이브 썸네일 주소(photoDriveUrl)만 남긴다.
+  const PHOTO_ITEMS_KEY = 'c21_photo_items';
+  const PHOTO_REPLY_ITEMS_KEY = 'c21_photo_reply_items';
+  const PHOTO_SETTINGS_KEY = 'c21_photo_settings';
+  const DRIVE_WEBHOOK_KEY = 'c21_drive_webhook_url';
+  const PHOTO_MAX_SIDE = 640;
+  const PHOTO_MAX_BYTES = 100 * 1024;
+  let photoDeleteArmId = '';
+  let photoViewId = '';
+
+  const DRIVE_APPS_SCRIPT_CODE = [
+    "function doPost(e) {",
+    "  try {",
+    "    var data = JSON.parse((e && e.postData && e.postData.contents) || '{}');",
+    "    var rootName = '우리반 사진첩';",
+    "    var album = String(data.album || '').trim() || Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');",
+    "    var root = getOrCreateFolder_(DriveApp.getRootFolder(), rootName);",
+    "    var folder = getOrCreateFolder_(root, album);",
+    "    var mime = String(data.mimeType || 'image/jpeg');",
+    "    var ext = mime.indexOf('png') >= 0 ? '.png' : '.jpg';",
+    "    var it = folder.getFiles();",
+    "    var n = 0;",
+    "    while (it.hasNext()) { it.next(); n++; }",
+    "    var fileName = String(data.fileName || '').trim();",
+    "    if (!fileName) fileName = '사진' + (n + 1) + ext;",
+    "    if (fileName.indexOf('.') < 0) fileName += ext;",
+    "    fileName = fileName.replace(/[\\\\/:*?\"<>|]/g, '_');",
+    "    var b64 = String(data.base64 || '');",
+    "    if (b64.indexOf(',') >= 0) b64 = b64.slice(b64.indexOf(',') + 1);",
+    "    var blob = Utilities.newBlob(Utilities.base64Decode(b64), mime, fileName);",
+    "    var file = folder.createFile(blob);",
+    "    try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (shareErr) {}",
+    "    var out = {",
+    "      ok: true,",
+    "      fileId: file.getId(),",
+    "      photoDriveUrl: 'https://drive.google.com/thumbnail?id=' + file.getId() + '&sz=w640',",
+    "      driveFileUrl: file.getUrl()",
+    "    };",
+    "    return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);",
+    "  } catch (err) {",
+    "    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) })).setMimeType(ContentService.MimeType.JSON);",
+    "  }",
+    "}",
+    "",
+    "function getOrCreateFolder_(parent, name) {",
+    "  var it = parent.getFoldersByName(name);",
+    "  if (it.hasNext()) return it.next();",
+    "  return parent.createFolder(name);",
+    "}",
+  ].join('\n');
+
+  function getDriveWebhookUrl() {
+    try {
+      const raw = localStorage.getItem(DRIVE_WEBHOOK_KEY);
+      if (!raw) return '';
+      try { const v = JSON.parse(raw); return typeof v === 'string' ? v.trim() : ''; } catch (e) { return String(raw).trim(); }
+    } catch (e) { return ''; }
+  }
+  function setDriveWebhookUrl(url) {
+    const v = String(url || '').trim();
+    try { localStorage.setItem(DRIVE_WEBHOOK_KEY, v); } catch (e) {}
+    if (typeof pushKeyToCloud === 'function') { try { pushKeyToCloud(DRIVE_WEBHOOK_KEY, v); } catch (e) {} }
+  }
+  function getPhotoSettings() {
+    const raw = hasStored(PHOTO_SETTINGS_KEY) ? readKey(PHOTO_SETTINGS_KEY, null) : null;
+    return { allowStudents: !!(raw && typeof raw === 'object' && raw.allowStudents) };
+  }
+  function savePhotoSettings(next) {
+    writeKey(PHOTO_SETTINGS_KEY, { allowStudents: !!(next && next.allowStudents) });
+  }
+  function photoTargetSize(w, h) {
+    const W = Number(w) || 0, H = Number(h) || 0;
+    const m = Math.max(W, H);
+    if (!m) return { w: 0, h: 0 };
+    if (m <= PHOTO_MAX_SIDE) return { w: Math.max(1, Math.round(W)), h: Math.max(1, Math.round(H)) };
+    const s = PHOTO_MAX_SIDE / m;
+    return { w: Math.max(1, Math.round(W * s)), h: Math.max(1, Math.round(H * s)) };
+  }
+  function photoDataBytes(dataUrl) {
+    const s = String(dataUrl || '');
+    const i = s.indexOf(',');
+    const b64 = i >= 0 ? s.slice(i + 1) : s;
+    if (!b64) return 0;
+    let pad = 0;
+    if (b64.charAt(b64.length - 1) === '=') pad++;
+    if (b64.charAt(b64.length - 2) === '=') pad++;
+    return Math.max(0, Math.floor((b64.length * 3) / 4) - pad);
+  }
+  // 사진 파일 → 긴 변 640px JPEG. 100KB를 넘으면 화질을 낮춰 다시 저장한다.
+  function compressPhotoFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) { reject(new Error('사진을 고르지 않았어요.')); return; }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('사진 파일을 읽지 못했어요.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('사진을 열지 못했어요. JPG·PNG 사진을 골라 주세요.'));
+        img.onload = () => {
+          try {
+            const target = photoTargetSize(img.naturalWidth || img.width, img.naturalHeight || img.height);
+            const cv = document.createElement('canvas');
+            cv.width = target.w; cv.height = target.h;
+            const ctx = cv.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, target.w, target.h);
+            ctx.drawImage(img, 0, 0, target.w, target.h);
+            let dataUrl = cv.toDataURL('image/jpeg', 0.72);
+            const qualities = [0.6, 0.5, 0.4];
+            for (let qi = 0; qi < qualities.length && photoDataBytes(dataUrl) > PHOTO_MAX_BYTES; qi++) {
+              dataUrl = cv.toDataURL('image/jpeg', qualities[qi]);
+            }
+            resolve({ dataUrl, width: target.w, height: target.h, bytes: photoDataBytes(dataUrl) });
+          } catch (e) { reject(new Error('사진을 줄이지 못했어요.')); }
+        };
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  // Google Apps Script 웹 앱으로 사진을 보낸다 → { ok, photoDriveUrl, driveFileUrl }
+  async function uploadPhotoToDrive(dataUrl, meta) {
+    const url = getDriveWebhookUrl();
+    if (!url) return { ok: false, error: '드라이브 연동 주소가 없어요.' };
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          fileName: String((meta && meta.fileName) || ''),
+          mimeType: 'image/jpeg',
+          base64: String(dataUrl || '').split(',')[1] || '',
+          album: String((meta && meta.album) || todayYmdStr()),
+          caption: String((meta && meta.caption) || ''),
+          width: Number((meta && meta.width) || 0),
+          height: Number((meta && meta.height) || 0),
+        }),
+      });
+      if (!res || !res.ok) return { ok: false, error: `드라이브 저장 응답 오류 (${res ? res.status : '?'})` };
+      const txt = await res.text();
+      let data = {};
+      try { data = JSON.parse(txt); } catch (e) { return { ok: false, error: '드라이브 응답을 읽지 못했어요.' }; }
+      if (!data || !data.ok || !data.photoDriveUrl) return { ok: false, error: (data && data.error) || '드라이브 저장 실패' };
+      return { ok: true, photoDriveUrl: String(data.photoDriveUrl), driveFileUrl: String(data.driveFileUrl || ''), fileId: String(data.fileId || '') };
+    } catch (e) { return { ok: false, error: String(e && e.message ? e.message : e) }; }
+  }
+  function getPhotos() {
+    const cells = readCells(PHOTO_ITEMS_KEY);
+    const marks = deletedMarkMap(PHOTO_ITEMS_KEY);
+    const out = [];
+    Object.keys(cells).forEach(k => {
+      const c = cells[k];
+      if (!c || typeof c !== 'object') return;
+      const id = String(c.id || k);
+      if (marks[id]) return;
+      if (!c.data && !c.photoDriveUrl) return;
+      out.push({
+        id, caption: String(c.caption || ''), by: String(c.by || ''), byName: String(c.byName || ''),
+        day: String(c.day || ''), album: String(c.album || ''), src: String(c.src || 'data'),
+        data: String(c.data || ''), photoDriveUrl: String(c.photoDriveUrl || ''), driveFileUrl: String(c.driveFileUrl || ''),
+        createdAt: Number(c.createdAt) || 0, t: Number(c.t) || 0,
+      });
+    });
+    return out.sort((a, b) => (b.t - a.t) || (b.createdAt - a.createdAt));
+  }
+  function photoUrlOf(p) {
+    if (!p) return '';
+    if (p.photoDriveUrl) return p.photoDriveUrl;
+    return p.data || '';
+  }
+  function addPhotoItem(fields) {
+    const now = Date.now();
+    const id = uid('pho');
+    const cell = {
+      id, caption: String((fields && fields.caption) || '').slice(0, 80),
+      by: String((fields && fields.by) || ''), byName: String((fields && fields.byName) || ''),
+      day: todayYmdStr(), album: String((fields && fields.album) || todayYmdStr()),
+      src: (fields && fields.src) === 'drive' ? 'drive' : 'data',
+      data: String((fields && fields.data) || ''),
+      photoDriveUrl: String((fields && fields.photoDriveUrl) || ''),
+      driveFileUrl: String((fields && fields.driveFileUrl) || ''),
+      createdAt: now, t: now,
+    };
+    const cells = readCells(PHOTO_ITEMS_KEY);
+    cells[id] = cell;
+    writeCells(PHOTO_ITEMS_KEY, cells);
+    pushCellToCloud(PHOTO_ITEMS_KEY, id, cell);
+    return cell;
+  }
+  function deletePhotoItem(photoId) {
+    const id = String(photoId || '');
+    if (!id) return;
+    const cells = readCells(PHOTO_ITEMS_KEY);
+    if (cells[id]) { delete cells[id]; writeCells(PHOTO_ITEMS_KEY, cells); }
+    recordDeletedMark(PHOTO_ITEMS_KEY, id);
+    pushCellToCloud(PHOTO_ITEMS_KEY, id, null);
+    // 이 사진에 달린 댓글도 함께 지운다.
+    const rcells = readCells(PHOTO_REPLY_ITEMS_KEY);
+    let rchanged = false;
+    Object.keys(rcells).forEach(k => {
+      const c = rcells[k];
+      if (c && String(c.photoId) === id) {
+        delete rcells[k];
+        recordDeletedMark(PHOTO_REPLY_ITEMS_KEY, String(c.id || k));
+        pushCellToCloud(PHOTO_REPLY_ITEMS_KEY, k, null);
+        rchanged = true;
+      }
+    });
+    if (rchanged) writeCells(PHOTO_REPLY_ITEMS_KEY, rcells);
+  }
+  function mergePhotoItemCells(cloudCells) {
+    if (!cloudCells || typeof cloudCells !== 'object' || Array.isArray(cloudCells)) return false;
+    const local = readCells(PHOTO_ITEMS_KEY);
+    const marks = deletedMarkMap(PHOTO_ITEMS_KEY);
+    let changed = false;
+    Object.keys(cloudCells).forEach(k => {
+      const cell = cloudCells[k];
+      if (!cell || typeof cell !== 'object') return;
+      let ck = k;
+      try { ck = decodeURIComponent(k); } catch (e) { ck = k; }
+      const id = String(cell.id || ck);
+      if (marks[id]) return;
+      const cur = local[ck];
+      if (cur && Number(cur.t || 0) >= Number(cell.t || 0)) return;
+      local[ck] = {
+        id, caption: String(cell.caption || ''), by: String(cell.by || ''), byName: String(cell.byName || ''),
+        day: String(cell.day || ''), album: String(cell.album || ''), src: String(cell.src || 'data'),
+        data: String(cell.data || ''), photoDriveUrl: String(cell.photoDriveUrl || ''), driveFileUrl: String(cell.driveFileUrl || ''),
+        createdAt: Number(cell.createdAt) || 0, t: Number(cell.t) || 0,
+      };
+      changed = true;
+    });
+    if (changed) writeCells(PHOTO_ITEMS_KEY, local);
+    return changed;
+  }
+  function getPhotoReplies(photoId) {
+    const cells = readCells(PHOTO_REPLY_ITEMS_KEY);
+    const marks = deletedMarkMap(PHOTO_REPLY_ITEMS_KEY);
+    const out = [];
+    Object.keys(cells).forEach(k => {
+      const c = cells[k];
+      if (!c || typeof c !== 'object') return;
+      const id = String(c.id || k);
+      if (marks[id]) return;
+      if (String(c.photoId || '') !== String(photoId || '')) return;
+      const text = String(c.text || '').trim();
+      if (!text) return;
+      out.push({
+        id, photoId: String(c.photoId), by: String(c.by || ''), byName: String(c.byName || ''),
+        text: text.slice(0, 200), createdAt: Number(c.createdAt) || 0, t: Number(c.t) || 0,
+      });
+    });
+    return out.sort((a, b) => (a.t - b.t) || (a.createdAt - b.createdAt));
+  }
+  function addPhotoReply(photoId, by, byName, text) {
+    const clean = String(text || '').trim().slice(0, 200);
+    if (!photoId || !clean) return null;
+    const id = uid('prp');
+    const now = Date.now();
+    const cell = { id, photoId: String(photoId), by: String(by || ''), byName: String(byName || ''), text: clean, createdAt: now, t: now };
+    const cells = readCells(PHOTO_REPLY_ITEMS_KEY);
+    cells[id] = cell;
+    writeCells(PHOTO_REPLY_ITEMS_KEY, cells);
+    pushCellToCloud(PHOTO_REPLY_ITEMS_KEY, id, cell);
+    return cell;
+  }
+  function deletePhotoReply(replyId) {
+    const id = String(replyId || '');
+    if (!id) return;
+    const cells = readCells(PHOTO_REPLY_ITEMS_KEY);
+    if (cells[id]) { delete cells[id]; writeCells(PHOTO_REPLY_ITEMS_KEY, cells); }
+    recordDeletedMark(PHOTO_REPLY_ITEMS_KEY, id);
+    pushCellToCloud(PHOTO_REPLY_ITEMS_KEY, id, null);
+  }
+  function mergePhotoReplyCells(cloudCells) {
+    if (!cloudCells || typeof cloudCells !== 'object' || Array.isArray(cloudCells)) return false;
+    const local = readCells(PHOTO_REPLY_ITEMS_KEY);
+    const marks = deletedMarkMap(PHOTO_REPLY_ITEMS_KEY);
+    let changed = false;
+    Object.keys(cloudCells).forEach(k => {
+      const cell = cloudCells[k];
+      if (!cell || typeof cell !== 'object') return;
+      let ck = k;
+      try { ck = decodeURIComponent(k); } catch (e) { ck = k; }
+      const id = String(cell.id || ck);
+      if (marks[id]) return;
+      const cur = local[ck];
+      if (cur && Number(cur.t || 0) >= Number(cell.t || 0)) return;
+      local[ck] = {
+        id, photoId: String(cell.photoId || ''), by: String(cell.by || ''), byName: String(cell.byName || ''),
+        text: String(cell.text || '').slice(0, 200), createdAt: Number(cell.createdAt) || 0, t: Number(cell.t) || 0,
+      };
+      changed = true;
+    });
+    if (changed) writeCells(PHOTO_REPLY_ITEMS_KEY, local);
+    return changed;
+  }
+  function photoCurrentAuthor() {
+    const me = currentStudent();
+    if (me) return { by: me.id, byName: `${me.num}번 ${me.name}` };
+    if (isAdmin()) return { by: 'teacher', byName: '선생님' };
+    return null;
+  }
+  function photoReplyName(by) {
+    if (String(by) === 'teacher') return '선생님';
+    const s = findStudent(String(by));
+    return s ? `${s.num}번 ${s.name}` : String(by || '친구');
+  }
+  function photoTimeLabel(ms) {
+    const t = Number(ms) || 0;
+    if (!t) return '';
+    const d = new Date(t);
+    const p = v => String(v).padStart(2, '0');
+    return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }
+  function photoAuthorAvatar(by) {
+    const stu = (by && String(by) !== 'teacher') ? findStudent(String(by)) : null;
+    if (stu) return `<img class="pixel-avatar xs" src="${avatarSrc(stu)}" alt="">`;
+    return `<span class="photo-reply-emoji" aria-hidden="true">👩‍🏫</span>`;
+  }
+  function photoReplyRowsHtml(photoId, admin, me) {
+    const list = getPhotoReplies(photoId);
+    if (!list.length) return `<div class="muted photo-no-reply" style="font-size:11.5px;">아직 댓글이 없어요. 첫 댓글을 남겨 보세요.</div>`;
+    return list.map(r => {
+      const canDel = !!admin || (!!me && String(r.by) === String(me.id));
+      return `<div class="photo-reply" data-photo-reply-row="${esc(r.id)}">
+        ${photoAuthorAvatar(r.by)}
+        <span class="photo-reply-body"><span class="photo-reply-name">${esc(r.byName || photoReplyName(r.by))}</span><span class="photo-reply-text">${esc(r.text)}</span><span class="photo-reply-time">${esc(photoTimeLabel(r.createdAt))}</span></span>
+        ${canDel ? `<button type="button" class="photo-reply-del" data-photo-reply-del="${esc(r.id)}" title="댓글 지우기" aria-label="댓글 지우기">🗑️</button>` : ''}
+      </div>`;
+    }).join('');
+  }
+  function submitPhotoReply(photoId, text) {
+    const who = photoCurrentAuthor();
+    if (!who) return { ok: false, error: '학생으로 로그인하거나 교사 모드일 때 댓글을 달 수 있어요.' };
+    const t = String(text || '').trim();
+    if (!t) return { ok: false, error: '댓글을 입력해 주세요.' };
+    const cell = addPhotoReply(photoId, who.by, who.byName, t);
+    return cell ? { ok: true, cell } : { ok: false, error: '댓글을 저장하지 못했어요.' };
+  }
+  function photoCardHtml(p, admin, me) {
+    const url = photoUrlOf(p);
+    const capHtml = p.caption ? esc(p.caption) : '<span class="muted">(캡션 없음)</span>';
+    const canReply = !!(admin || me);
+    const canDelPhoto = !!admin || (!!me && String(p.by) === String(me.id));
+    const delArmed = photoDeleteArmId === p.id;
+    return `<div class="photo-card" data-photo-card="${esc(p.id)}">
+      <button type="button" class="photo-thumb-btn" data-photo-open="${esc(p.id)}" aria-label="${esc(p.caption || '우리반 사진')} 크게 보기">
+        <img src="${esc(url)}" alt="${esc(p.caption || '우리반 사진')}" loading="lazy">
+      </button>
+      <div class="photo-body">
+        <div class="photo-cap">${capHtml}</div>
+        <div class="photo-meta">
+          ${photoAuthorAvatar(p.by)}
+          <span>${esc(p.byName || photoReplyName(p.by))}</span>
+          <span>· ${esc(p.day || '')}</span>
+          ${canDelPhoto ? (delArmed
+            ? `<span class="muted" style="font-size:11px; margin-left:auto;">지울까요?</span><button type="button" class="btn btn-sm" style="background:var(--danger); border-color:var(--danger); color:#fff;" data-photo-del-confirm="${esc(p.id)}">삭제</button><button type="button" class="btn btn-sm" data-photo-del-cancel="1">취소</button>`
+            : `<button type="button" class="btn btn-sm" data-photo-del="${esc(p.id)}" title="사진 지우기">🗑️</button>`) : ''}
+        </div>
+        <div class="photo-replies" data-photo-replies="${esc(p.id)}">${photoReplyRowsHtml(p.id, admin, me)}</div>
+        ${canReply ? `<div class="photo-reply-add">
+          <input type="text" maxlength="200" data-photo-reply-input="${esc(p.id)}" placeholder="댓글 한마디 (최대 200자)" aria-label="댓글 입력">
+          <button type="button" class="btn btn-primary" data-photo-reply-send="${esc(p.id)}">등록</button>
+        </div>` : `<div class="muted" style="font-size:11px;">학생으로 로그인하거나 교사 모드일 때 댓글을 달 수 있어요.</div>`}
+      </div>
+    </div>`;
+  }
+  function renderPhotosTab(container) {
+    if (!container) return;
+    const admin = isAdmin();
+    const me = currentStudent();
+    const pset = getPhotoSettings();
+    const photos = getPhotos();
+    const canUpload = !!admin || (!!me && pset.allowStudents);
+    const webhook = getDriveWebhookUrl();
+    container.innerHTML = `
+      <section class="card" id="photoUploadCard" style="padding:13px; margin-bottom:14px;">
+        <div class="section-head" style="margin-bottom:6px; align-items:flex-start;">
+          <div style="min-width:0; flex:1 1 auto;">
+            <h2 class="section-title font-title">📸 우리반 사진첩</h2>
+            <div class="muted" style="font-size:12px;">우리반 한 주의 추억을 사진과 한 줄 캡션으로 남겨요. 사진을 누르면 크게 보고 댓글을 달 수 있어요.</div>
+          </div>
+          <span class="pill-tag" style="flex:0 0 auto;">${photos.length}장</span>
+        </div>
+        ${canUpload ? `
+          <div class="photo-upload-row">
+            <input type="file" id="photoFileInput" accept="image/*" aria-label="사진 고르기">
+            <input type="text" id="photoCaptionInput" maxlength="80" placeholder="한 줄 캡션 (예: 가을 운동회 한 컷!)" aria-label="사진 캡션">
+            <button type="button" class="btn btn-primary btn-sm" id="btnPhotoUpload">⬆️ 사진 올리기</button>
+          </div>
+          <div class="photo-upload-note">📷 사진은 긴 변 <b>640px JPEG</b>로 자동으로 줄여(약 100KB 이하) 올라가 패드와 Firebase 용량을 아껴요.${webhook ? ' 🔗 Google 드라이브 연동이 켜져 있어 사진은 드라이브에 저장하고 Firebase에는 가벼운 주소만 남겨요.' : ' ⚙️ 학급 설정에서 Google 드라이브 연동 주소를 넣으면 사진을 드라이브에 보관할 수 있어요.'}</div>
+          <div class="muted" id="photoUploadStatus" style="font-size:12px; min-height:17px; margin-top:5px;"></div>
+        ` : `<div class="muted" style="font-size:12.5px; margin-top:6px;">${pset.allowStudents ? '학생으로 로그인하면 사진과 한 줄 캡션을 올리고 댓글을 달 수 있어요.' : '사진 올리기는 선생님이 해요. 댓글은 학생 로그인 후 달 수 있어요.'}</div>`}
+        ${admin ? `<label class="photo-allow-row"><input type="checkbox" id="photoAllowStudents" ${pset.allowStudents ? 'checked' : ''}> 🎒 학생도 사진을 올리게 허용</label>` : ''}
+      </section>
+      ${photos.length
+        ? `<div class="photo-grid" id="photoGrid">${photos.map(p => photoCardHtml(p, admin, me)).join('')}</div>`
+        : `<section class="card photo-empty" id="photoEmpty">아직 올린 사진이 없어요. 첫 사진으로 우리반의 한 컷을 남겨 보세요! 📷</section>`}
+    `;
+    // 사진 고르기 → 미리보기 없이 올리기 버튼에서 압축·저장한다.
+    container.querySelector('#btnPhotoUpload')?.addEventListener('click', () => { handlePhotoUploadSubmit(container); });
+    container.querySelector('#photoAllowStudents')?.addEventListener('change', e => {
+      if (!isAdmin()) return;
+      savePhotoSettings({ allowStudents: !!e.target.checked });
+      render();
+    });
+    container.querySelectorAll('[data-photo-open]').forEach(btn => btn.addEventListener('click', () => openPhotoView(btn.dataset.photoOpen)));
+    container.querySelectorAll('[data-photo-del]').forEach(btn => btn.addEventListener('click', () => { photoDeleteArmId = btn.dataset.photoDel; render(); }));
+    container.querySelectorAll('[data-photo-del-cancel]').forEach(btn => btn.addEventListener('click', () => { photoDeleteArmId = ''; render(); }));
+    container.querySelectorAll('[data-photo-del-confirm]').forEach(btn => btn.addEventListener('click', () => { deletePhotoItem(btn.dataset.photoDelConfirm); photoDeleteArmId = ''; render(); }));
+    container.querySelectorAll('[data-photo-reply-send]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.photoReplySend;
+        const inp = container.querySelector(`[data-photo-reply-input="${pid}"]`);
+        const res = submitPhotoReply(pid, inp ? inp.value : '');
+        if (res.ok) render();
+        else if (inp) { inp.placeholder = res.error || '댓글을 입력해 주세요.'; inp.focus(); }
+      });
+    });
+    container.querySelectorAll('[data-photo-reply-input]').forEach(inp => {
+      inp.addEventListener('keydown', e => {
+        if (e && e.key === 'Enter') { const b = container.querySelector(`[data-photo-reply-send="${inp.dataset.photoReplyInput}"]`); if (b) b.click(); }
+      });
+    });
+    container.querySelectorAll('[data-photo-reply-del]').forEach(btn => {
+      btn.addEventListener('click', () => { deletePhotoReply(btn.dataset.photoReplyDel); render(); });
+    });
+  }
+  async function handlePhotoUploadSubmit(container) {
+    const stEl = container.querySelector('#photoUploadStatus');
+    const setSt = (html, ok) => { if (stEl) { stEl.innerHTML = html; stEl.style.color = ok ? 'var(--green)' : 'var(--danger)'; } };
+    const who = photoCurrentAuthor();
+    if (!who) { setSt('학생으로 로그인하거나 교사 모드일 때 사진을 올릴 수 있어요.', false); return; }
+    if (!isAdmin() && !getPhotoSettings().allowStudents) { setSt('지금은 선생님만 사진을 올릴 수 있어요.', false); return; }
+    const fileEl = container.querySelector('#photoFileInput');
+    const capEl = container.querySelector('#photoCaptionInput');
+    const file = fileEl && fileEl.files && fileEl.files[0];
+    if (!file) { setSt('올릴 사진을 먼저 골라 주세요.', false); return; }
+    const caption = String((capEl && capEl.value) || '').trim().slice(0, 80);
+    setSt('🫧 사진을 줄이는 중…', true);
+    let compressed;
+    try { compressed = await compressPhotoFile(file); }
+    catch (err) { setSt('⚠️ ' + esc(err && err.message ? err.message : String(err)), false); return; }
+    const webhook = getDriveWebhookUrl();
+    let fields = { caption, by: who.by, byName: who.byName, src: 'data', data: compressed.dataUrl };
+    let note = '';
+    if (webhook) {
+      setSt('☁️ Google 드라이브에 저장하는 중…', true);
+      const up = await uploadPhotoToDrive(compressed.dataUrl, { album: todayYmdStr(), caption, width: compressed.width, height: compressed.height });
+      if (up.ok) {
+        fields = { caption, by: who.by, byName: who.byName, src: 'drive', photoDriveUrl: up.photoDriveUrl, driveFileUrl: up.driveFileUrl };
+        note = ' ☁️ Google 드라이브에 저장했어요.';
+      } else {
+        note = ` (드라이브 저장 실패로 압축 사진으로 저장했어요: ${esc(up.error || '')})`;
+      }
+    }
+    addPhotoItem(fields);
+    photoDeleteArmId = '';
+    render();
+    const st2 = document.getElementById('photoUploadStatus');
+    if (st2) { st2.innerHTML = `✅ 사진을 올렸어요. (${Math.round(compressed.bytes / 1024)}KB · ${compressed.width}×${compressed.height})${note}`; st2.style.color = 'var(--green)'; }
+  }
+  function openPhotoView(id) {
+    photoViewId = String(id || '');
+    renderPhotoViewModal();
+    openModal('photoViewModal');
+  }
+  function renderPhotoViewModal() {
+    const body = document.getElementById('photoViewBody');
+    if (!body) return;
+    const p = getPhotos().find(x => x.id === photoViewId);
+    if (!p) { body.innerHTML = `<div class="muted" style="padding:8px 2px;">사진을 찾지 못했어요. (지워졌을 수 있어요)</div>`; return; }
+    const admin = isAdmin();
+    const me = currentStudent();
+    const canReply = !!(admin || me);
+    body.innerHTML = `
+      <img class="photo-view-img" src="${esc(photoUrlOf(p))}" alt="${esc(p.caption || '우리반 사진')}">
+      <div class="photo-view-cap">${esc(p.caption || '')}</div>
+      <div class="photo-meta" style="margin-top:4px;">${photoAuthorAvatar(p.by)}<span>${esc(p.byName || photoReplyName(p.by))}</span><span>· ${esc(p.day || '')}</span></div>
+      <div class="photo-replies photo-view-replies" id="photoViewReplies">${photoReplyRowsHtml(p.id, admin, me)}</div>
+      ${canReply ? `<div class="photo-reply-add" style="margin-top:8px;">
+        <input type="text" id="photoViewReplyInput" maxlength="200" placeholder="댓글 한마디 (최대 200자)" aria-label="댓글 입력">
+        <button type="button" class="btn btn-primary btn-sm" id="btnPhotoViewReplySend">등록</button>
+      </div>` : `<div class="muted" style="font-size:12px;">학생으로 로그인하거나 교사 모드일 때 댓글을 달 수 있어요.</div>`}
+    `;
+    body.querySelector('#btnPhotoViewReplySend')?.addEventListener('click', () => {
+      const inp = body.querySelector('#photoViewReplyInput');
+      const res = submitPhotoReply(p.id, inp ? inp.value : '');
+      if (res.ok) { render(); renderPhotoViewModal(); }
+      else if (inp) { inp.placeholder = res.error || '댓글을 입력해 주세요.'; inp.focus(); }
+    });
+    body.querySelector('#photoViewReplyInput')?.addEventListener('keydown', e => {
+      if (e && e.key === 'Enter') { body.querySelector('#btnPhotoViewReplySend')?.click(); }
+    });
+    body.querySelectorAll('[data-photo-reply-del]').forEach(btn => {
+      btn.addEventListener('click', () => { deletePhotoReply(btn.dataset.photoReplyDel); render(); renderPhotoViewModal(); });
+    });
+  }
+
+  // ---------- 5) 🏪 교실 경제 상점: 추천 쿠폰 예시 + 쿠폰 신청·사용 승인 ----------
+  //  · 쿠폰 신청 하나 = 한 칸 c21_shop_requests_items/{신청id} → PUT (status: pending → approved/rejected).
+  //  · 신청할 때 돈을 먼저 내고(잔액 차감), 교사가 '사용 승인'하거나 '반려(환불)'한다.
+  const SHOP_REQ_ITEMS_KEY = 'c21_shop_requests_items';
+  const SHOP_COUPON_EXAMPLES = [
+    { name: '🪑 하루 자리 바꾸기권', category: '쿠폰', price: 1500 },
+    { name: '📝 숙제 1회 면제권', category: '쿠폰', price: 2000 },
+    { name: '🎵 희망 음악 1곡 우선 신청권', category: '쿠폰', price: 1200 },
+    { name: '👑 일일 선생님 도우미권', category: '쿠폰', price: 1500 },
+  ];
+  function shopCouponExamplesMissing() {
+    const names = new Set(getShopItems().map(x => String((x && x.name) || '').trim()));
+    return SHOP_COUPON_EXAMPLES.filter(e => !names.has(e.name));
+  }
+  function addShopCouponExamples() {
+    const cur = getShopItems().slice();
+    const have = new Set(cur.map(x => String((x && x.name) || '').trim()));
+    let added = 0;
+    SHOP_COUPON_EXAMPLES.forEach(e => { if (!have.has(e.name)) { cur.push({ id: uid('shp'), name: e.name, category: e.category, price: e.price }); added++; } });
+    if (added) writeKey(K.SHOP, cur);
+    return added;
+  }
+  function getShopRequests() {
+    const cells = readCells(SHOP_REQ_ITEMS_KEY);
+    const out = [];
+    Object.keys(cells).forEach(k => {
+      const c = cells[k];
+      if (!c || typeof c !== 'object') return;
+      out.push({
+        id: String(c.id || k), stuId: String(c.stuId || ''), stuName: String(c.stuName || ''), itemId: String(c.itemId || ''),
+        itemName: String(c.itemName || ''), price: Number(c.price) || 0, status: String(c.status || 'pending'),
+        requestedAt: Number(c.requestedAt) || 0, decidedAt: Number(c.decidedAt) || 0, t: Number(c.t) || 0,
+      });
+    });
+    return out.sort((a, b) => (b.t - a.t) || (b.requestedAt - a.requestedAt));
+  }
+  function setShopRequestCell(cell) {
+    const cells = readCells(SHOP_REQ_ITEMS_KEY);
+    cells[cell.id] = cell;
+    writeCells(SHOP_REQ_ITEMS_KEY, cells);
+    pushCellToCloud(SHOP_REQ_ITEMS_KEY, cell.id, cell);
+  }
+  function buyCouponRequest(stuId, itemId) {
+    const students = getStudents();
+    const me = students.find(s => s.id === stuId);
+    const sp = getShopItems().find(x => x.id === itemId);
+    if (!me || !sp) return { ok: false, error: '상품을 찾지 못했어요.' };
+    if ((Number(me.balance) || 0) < Number(sp.price)) return { ok: false, error: '잔액이 부족해요.' };
+    const stocks = getStocks();
+    const now = Date.now();
+    const cell = {
+      id: uid('req'), stuId: me.id, stuName: `${me.num}번 ${me.name}`, itemId: sp.id, itemName: sp.name,
+      price: Number(sp.price) || 0, status: 'pending', requestedAt: now, decidedAt: 0, t: now,
+    };
+    const list = students.map(s => {
+      if (s.id !== me.id) return s;
+      const upd = { ...s, balance: (s.balance || 0) - sp.price, txs: [{ time: fmtDateShort(), label: `쿠폰 신청 (${sp.name})`, amount: -sp.price }, ...(s.txs || [])].slice(0, 40) };
+      return { ...upd, assetHistory: appendAssetPoint(upd, stocks) };
+    });
+    writeKey(K.STUDENTS, list);
+    setShopRequestCell(cell);
+    return { ok: true, cell };
+  }
+  function decideShopRequest(reqId, approve) {
+    const req = getShopRequests().find(r => r.id === reqId);
+    if (!req || req.status !== 'pending') return { ok: false, error: '이미 처리했거나 없는 신청이에요.' };
+    const now = Date.now();
+    const cell = { ...req, status: approve ? 'approved' : 'rejected', decidedAt: now, t: Math.max(now, req.t + 1) };
+    if (!approve) {
+      // 반려 → 낸 돈을 그대로 환불한다.
+      const students = getStudents();
+      const stocks = getStocks();
+      const list = students.map(s => {
+        if (s.id !== req.stuId) return s;
+        const upd = { ...s, balance: (s.balance || 0) + req.price, txs: [{ time: fmtDateShort(), label: `쿠폰 신청 반려·환불 (${req.itemName})`, amount: req.price }, ...(s.txs || [])].slice(0, 40) };
+        return { ...upd, assetHistory: appendAssetPoint(upd, stocks) };
+      });
+      writeKey(K.STUDENTS, list);
+    }
+    setShopRequestCell(cell);
+    return { ok: true, cell };
+  }
+  function mergeShopRequestCells(cloudCells) {
+    if (!cloudCells || typeof cloudCells !== 'object' || Array.isArray(cloudCells)) return false;
+    const local = readCells(SHOP_REQ_ITEMS_KEY);
+    let changed = false;
+    Object.keys(cloudCells).forEach(k => {
+      const cell = cloudCells[k];
+      if (!cell || typeof cell !== 'object') return;
+      let ck = k;
+      try { ck = decodeURIComponent(k); } catch (e) { ck = k; }
+      const cur = local[ck];
+      if (cur && Number(cur.t || 0) >= Number(cell.t || 0)) return;
+      local[ck] = {
+        id: String(cell.id || ck), stuId: String(cell.stuId || ''), stuName: String(cell.stuName || ''), itemId: String(cell.itemId || ''),
+        itemName: String(cell.itemName || ''), price: Number(cell.price) || 0, status: String(cell.status || 'pending'),
+        requestedAt: Number(cell.requestedAt) || 0, decidedAt: Number(cell.decidedAt) || 0, t: Number(cell.t) || 0,
+      };
+      changed = true;
+    });
+    if (changed) writeCells(SHOP_REQ_ITEMS_KEY, local);
+    return changed;
+  }
+  function shopReqStatusLabel(status) {
+    if (status === 'approved') return '✅ 사용 승인';
+    if (status === 'rejected') return '↩️ 반려·환불';
+    return '⏳ 선생님 확인 기다리는 중';
+  }
+
   // ===== 헤더 액션 렌더링 =====
   function renderHeaderActions() {
     const box = document.getElementById('headerActions');
@@ -7284,12 +8536,15 @@
     if (stu) {
       const roleDone = isRoleChecked(stu.id);
       const roleLabel = getRoleName(stu);
+      const mineHand = myHand(stu.id);
       html += `
         <button type="button" class="session-pill" id="hdrBtnMyDash" data-open-my-dash="1" style="cursor:pointer; border:none;" title="내 캐릭터 대시보드 열기">
           <img class="pixel-avatar xs" src="${avatarSrc(stu)}" alt="" style="pointer-events:none;">
           ${esc(stu.num)}번 ${esc(stu.name)} (${fmtMoney(stu.balance)})
         </button>
         <button type="button" class="board-btn ${roleDone ? 'student-on' : 'primary'}" id="hdrBtnRoleCheck" title="오늘의 1인 1역 완료 체크">${roleDone ? '✅ 1인 1역 완료' : `☐ 1인 1역: ${esc(roleLabel)}`}</button>
+        <button type="button" class="board-btn ${mineHand === 'question' ? 'student-on' : ''}" id="hdrBtnHandQuestion" title="조용히 질문 있어요 손들기">🙋 질문 있어요</button>
+        <button type="button" class="board-btn ${mineHand === 'done' ? 'student-on' : ''}" id="hdrBtnHandDone" title="조용히 다 했어요 손들기">✅ 다 했어요</button>
         <button class="board-btn" id="hdrBtnLogout">로그아웃</button>
       `;
     } else if (!admin) {
@@ -7337,6 +8592,16 @@
     box.querySelector('#hdrBtnRoleCheck')?.addEventListener('click', () => {
       if (!stu) return;
       toggleRoleCheck(stu.id);
+      render();
+    });
+    box.querySelector('#hdrBtnHandQuestion')?.addEventListener('click', () => {
+      if (!stu) return;
+      raiseHand(stu, 'question');
+      render();
+    });
+    box.querySelector('#hdrBtnHandDone')?.addEventListener('click', () => {
+      if (!stu) return;
+      raiseHand(stu, 'done');
       render();
     });
     box.querySelector('#hdrBtnLogout')?.addEventListener('click', () => {
@@ -7439,6 +8704,7 @@
     const stocks = getStocks();
     const evs = getClassEvents();
     const admin = isAdmin();
+    const photos = getPhotos();
 
     let tabs = [
       { id: 'calendar', ico: '📅', label: '일정', count: evs.length },
@@ -7448,6 +8714,7 @@
       { id: 'economy', ico: '🏦', label: '경제', count: stocks.length },
       { id: 'playlist', ico: '🎵', label: '음악', count: pl.length },
       { id: 'messages', ico: '💬', label: '한마디', count: msgs.length },
+      { id: 'photos', ico: '📸', label: '사진첩', count: photos.length },
     ];
     // 교사가 끈 기능은 하단 메뉴에서 사라진다(필수 3개는 늘 남는다).
     tabs = tabs.filter(t => isMenuOn(t.id));
@@ -9590,6 +10857,7 @@
     { key: 'song', label: '🎵 노래' },
     { key: 'chat', label: '💬 친구 대화' },
     { key: 'asset', label: '🏦 자산' },
+    { key: 'memo', label: '🗒️ 관찰·상담 메모' },
   ];
 
   function trWorkItems() {
@@ -10410,6 +11678,7 @@
       econRows.push(['거래', tx.time || '', tx.label || '', Number(tx.amount) || 0]);
     });
     const manittoRows = trManittoRows(stu.id, false);
+    const memoRows = getTeacherNotes(stu.id).map(n => [n.date || '', xlsxDayLabel(n.date), n.text, photoTimeLabel(n.createdAt)]);
     return [
       { name: '기본정보', rows: [
         ['항목', '내용'], ['번호', stu.num], ['이름', stu.name], ['성별', stu.gender || ''],
@@ -10424,13 +11693,14 @@
       { name: '독서 기록', rows: [['날짜', '제목', '지은이', '출처', '한 줄 글'], ...bookRows] },
       { name: '교실 경제', rows: [['구분', '일시', '내용', '금액'], ...econRows] },
       { name: '마니또', rows: [['회차', '시작일', '종료일', '내가 챙긴 마니또', '나를 챙긴 친구', '선택한 미션', '미션 완료', '공개 상태'], ...manittoRows] },
+      { name: '교사 메모', rows: [['날짜', '요일', '메모', '작성 시각'], ...memoRows] },
     ];
   }
   function buildClassReportSheets() {
     const students = getStudents();
     const stocks = getStocks();
     const summary = [['번호', '이름', '성별', '1인 1역', '현금', '저축', '주식 평가', '총 자산', '이번 주 긍정', '보통', '부정', '과제 완료', '과제 전체', '독서 권수', '배지 수', '마니또 완료', '마니또 선택']];
-    const moodRows = [], roleRows = [], workRows = [], bookRows = [], econRows = [], manittoRows = [];
+    const moodRows = [], roleRows = [], workRows = [], bookRows = [], econRows = [], manittoRows = [], memoRows = [];
     students.forEach(s => {
       const sum = trStudentSummary(s);
       const info = getStudentRolePayInfo(s);
@@ -10452,6 +11722,7 @@
       econRows.push([s.num, s.name, '총 자산', '', '현재', sum.totalAsset]);
       (Array.isArray(s.txs) ? s.txs : []).forEach(tx => econRows.push([s.num, s.name, '거래', tx.time || '', tx.label || '', Number(tx.amount) || 0]));
       trManittoRows(s.id, true).forEach(r => manittoRows.push(r));
+      getTeacherNotes(s.id).forEach(n => memoRows.push([s.num, s.name, n.date || '', xlsxDayLabel(n.date), n.text, photoTimeLabel(n.createdAt)]));
     });
     return [
       { name: '종합 요약', rows: summary },
@@ -10461,6 +11732,7 @@
       { name: '독서 상세', rows: [['번호', '이름', '날짜', '제목', '지은이', '출처', '한 줄 글'], ...bookRows] },
       { name: '경제 상세', rows: [['번호', '이름', '구분', '일시', '내용', '금액'], ...econRows] },
       { name: '마니또 상세', rows: [['번호', '이름', '회차', '시작일', '종료일', '내가 챙긴 마니또', '나를 챙긴 친구', '선택한 미션', '미션 완료', '공개 상태'], ...manittoRows] },
+      { name: '교사 메모 상세', rows: [['번호', '이름', '날짜', '요일', '메모', '작성 시각'], ...memoRows] },
     ];
   }
   function exportStudentReportExcel(stuOrId) {
@@ -10508,6 +11780,7 @@
       else if (trTab === 'books') tabHtml = trBooksTabHtml(stu);
       else if (trTab === 'work') tabHtml = trWorkTabHtml(stu);
       else if (trTab === 'manitto') tabHtml = trManittoTabHtml(stu);
+      else if (trTab === 'memo') tabHtml = trMemoTabHtml(stu);
       else if (trTab === 'badge') tabHtml = trBadgeTabHtml(stu);
       else if (trTab === 'note') tabHtml = trNoteTabHtml(stu);
       else if (trTab === 'song') tabHtml = trSongTabHtml(stu);
@@ -10558,7 +11831,7 @@
             </div>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-            <div class="muted" style="font-size:12px;">학생 카드를 누르면 그 학생의 자세한 리포트(10개 탭)로 바로 이동해요.</div>
+            <div class="muted" style="font-size:12px;">학생 카드를 누르면 그 학생의 자세한 리포트(11개 탭)로 바로 이동해요.</div>
             <button type="button" class="btn btn-sm btn-green" id="btnExportClassExcel" data-export-class-excel="1">📥 우리반 전체 리포트 엑셀</button>
           </div>
           <div class="tr-stu-list">
@@ -10659,6 +11932,7 @@
     body.querySelector('#btnExportClassExcel')?.addEventListener('click', () => {
       exportClassReportExcel();
     });
+    if (trSel !== 'ALL' && trTab === 'memo') bindTrMemoTab(body, students.find(s => s.id === trSel) || null);
   }
 
   function dashInfoTabHtml(stu, editable) {
@@ -11357,9 +12631,13 @@
     const students = getStudents();
     const stocks = getStocks();
     const shopItems = getShopItems();
+    const shopReqs = getShopRequests();
+    const shopPending = shopReqs.filter(r => r.status === 'pending');
+    const shopExamplesMissing = shopCouponExamplesMissing();
     const autoMetrics = getAutoStockMetrics();
     const admin = isAdmin();
     const me = currentStudent();
+    const myShopReqs = me ? shopReqs.filter(r => String(r.stuId) === String(me.id)) : [];
 
     const totalCash = students.reduce((a, s) => a + (s.balance || 0), 0);
     const totalSavings = students.reduce((a, s) => a + (s.savings || 0), 0);
@@ -11466,6 +12744,11 @@
               </div>
             </div>
           ` : ''}
+          ${admin ? `<div class="shop-example-bar" id="shopExampleBar">
+            <span>💡 <b>추천 쿠폰 예시</b>: 🪑 하루 자리 바꾸기권 · 📝 숙제 1회 면제권 · 🎵 희망 음악 1곡 우선 신청권 · 👑 일일 선생님 도우미권</span>
+            ${shopExamplesMissing.length ? `<button type="button" class="btn btn-primary btn-sm" id="btnAddShopExamples">➕ 추천 쿠폰 예시 ${shopExamplesMissing.length}개 넣기</button>` : `<span class="pill-tag">✅ 추천 쿠폰 예시가 모두 있어요</span>`}
+          </div>` : ''}
+          ${shopItems.length ? '' : '<div class="muted" style="font-size:12.5px; padding:4px 2px 8px;">아직 등록된 상품이 없어요. 선생님은 위 <b>➕ 추천 쿠폰 예시</b> 버튼으로 바로 채울 수 있어요!</div>'}
           <div class="shop-tile-grid">
             ${shopItems.map(sp => {
               const iconMatch = String(sp.name || '').match(/^(\p{Extended_Pictographic}|\p{Emoji_Presentation})/u);
@@ -11477,11 +12760,29 @@
                   <div class="shop-tile-icon">${esc(icon)}</div>
                   <div style="font-weight:700; font-size:12.5px; line-height:1.25; word-break:keep-all;">${esc(cleanName)}</div>
                   <div style="font-weight:800; font-size:13.5px; color:var(--accent);">${fmtMoney(sp.price)}</div>
-                  ${me ? `<button class="btn btn-green btn-sm" style="width:100%; padding:4px 6px; font-size:12px;" data-buy-shop="${esc(sp.id)}" ${me.balance < sp.price ? 'disabled' : ''}>사기</button>` : ''}
+                  ${me ? (sp.category === '쿠폰'
+                    ? `<button class="btn btn-primary btn-sm" style="width:100%; padding:4px 6px; font-size:12px;" data-req-shop="${esc(sp.id)}" ${me.balance < sp.price ? 'disabled' : ''}>🎟️ 신청</button>`
+                    : `<button class="btn btn-green btn-sm" style="width:100%; padding:4px 6px; font-size:12px;" data-buy-shop="${esc(sp.id)}" ${me.balance < sp.price ? 'disabled' : ''}>사기</button>`) : ''}
                 </div>
               `;
             }).join('')}
           </div>
+          ${me && myShopReqs.length ? `<div class="shop-req-box" id="myShopReqBox">
+            <div style="font-weight:800; font-size:12.5px;">🎟️ 내 쿠폰 신청 내역</div>
+            ${myShopReqs.slice(0, 10).map(r => `<div class="shop-req-row"><span>${esc(r.itemName)}</span><span class="muted">${fmtMoney(r.price)}</span><span class="shop-req-status ${esc(r.status)}">${shopReqStatusLabel(r.status)}</span></div>`).join('')}
+          </div>` : ''}
+          ${admin ? `<div class="shop-req-box" id="shopReqBox">
+            <div style="font-weight:800; font-size:12.5px;">🎟️ 쿠폰 신청 승인 <span class="pill-tag">${shopPending.length}건 대기</span></div>
+            ${shopPending.length ? shopPending.map(r => `<div class="shop-req-row" data-shop-req-row="${esc(r.id)}">
+              <span style="font-weight:800;">${esc(r.stuName)}</span>
+              <span>${esc(r.itemName)}</span>
+              <span class="muted">${fmtMoney(r.price)}</span>
+              <span class="shop-req-status pending">⏳ 대기</span>
+              <button type="button" class="btn btn-green shop-req-btn" data-shop-req-ok="${esc(r.id)}">✅ 사용 승인</button>
+              <button type="button" class="btn shop-req-btn" data-shop-req-no="${esc(r.id)}">↩️ 반려 (환불)</button>
+            </div>`).join('') : `<div class="muted" style="font-size:12px; margin-top:4px;">지금 승인을 기다리는 쿠폰 신청이 없어요.</div>`}
+            ${shopReqs.filter(r => r.status !== 'pending').length ? `<div class="muted" style="font-size:11.5px; margin-top:6px;">최근 처리: ${shopReqs.filter(r => r.status !== 'pending').slice(0, 5).map(r => `${esc(r.stuName)} ${esc(r.itemName)} ${r.status === 'approved' ? '✅ 승인' : '↩️ 반려'}`).join(' · ')}</div>` : ''}
+          </div>` : ''}
         </div>
       </section>
 
@@ -11725,6 +13026,16 @@
       });
     });
 
+    // v21: 🎟️ 쿠폰 신청 — 돈을 먼저 내고 신청하면 선생님이 사용 승인/반려(환불)한다.
+    container.querySelectorAll('[data-req-shop]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!me) return;
+        const res = buyCouponRequest(me.id, btn.dataset.reqShop);
+        if (res && res.ok) sessionStorage.setItem('c21_shop_open', '1');
+        render();
+      });
+    });
+
     // 학생 주식 매수/매도
     container.querySelectorAll('[data-buy-stock]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -11880,6 +13191,21 @@
           render();
         });
       });
+      container.querySelector('#btnAddShopExamples')?.addEventListener('click', () => {
+        addShopCouponExamples();
+        sessionStorage.setItem('c21_shop_open', '1');
+        render();
+      });
+      container.querySelectorAll('[data-shop-req-ok]').forEach(btn => btn.addEventListener('click', () => {
+        decideShopRequest(btn.dataset.shopReqOk, true);
+        sessionStorage.setItem('c21_shop_open', '1');
+        render();
+      }));
+      container.querySelectorAll('[data-shop-req-no]').forEach(btn => btn.addEventListener('click', () => {
+        decideShopRequest(btn.dataset.shopReqNo, false);
+        sessionStorage.setItem('c21_shop_open', '1');
+        render();
+      }));
 
       container.querySelector('#btnToggleAddStock')?.addEventListener('click', () => {
         container.querySelector('#stocksListWrap').classList.remove('hidden');
@@ -16222,6 +17548,8 @@
         </div>
       </section>
 
+      ${handClassSectionHtml(admin, me)}
+
       ${manittoSectionHtml(admin, me)}
 
       <section class="card" style="padding:13px; margin-bottom:14px;" id="wantSection">
@@ -16369,6 +17697,7 @@
     container.querySelectorAll('[data-want-del]').forEach(btn => {
       btn.addEventListener('click', () => { deleteWantItem(btn.dataset.wantDel); render(); });
     });
+    bindHandSection(container);
     bindManittoSection(container);
   }
   function syncLessonSubjectCustom() {
@@ -16739,6 +18068,7 @@
     renderDDayBanner();
     renderMoodQuick();
     renderHdrSummary();
+    renderHandBanner();
     const main = document.getElementById('mainView');
     if (activeTab === 'calendar') renderCalendar(main);
     else if (activeTab === 'class') renderClassTab(main);
@@ -16747,6 +18077,7 @@
     else if (activeTab === 'economy') renderEconomy(main);
     else if (activeTab === 'playlist') renderSpeechTab(main, 'playlist');
     else if (activeTab === 'messages') renderSpeechTab(main, 'messages');
+    else if (activeTab === 'photos') renderPhotosTab(main);
     else if (activeTab === 'work') renderWorkTab(main);
     // 교사가 지운 자료가 캐릭터 대시보드에도 바로 반영되게
     refreshOpenStudentDash();
@@ -16822,6 +18153,7 @@
       else if (id === 'pollsModal') renderPollsModal();
       else if (id === 'seatingModal') renderSeatingModal();
       else if (id === 'manittoAdminModal') renderManittoAdminModal();
+      else if (id === 'photoViewModal') renderPhotoViewModal();
     } catch (e) {}
   }
   function applyDataToScreen() {
@@ -16834,7 +18166,7 @@
       const dirty = modalHasDirtyForm(openEl);
       if (!dirty && !isTypingNow()) refreshOpenDataModal(openEl.id);
       // 창이 열려 있어도 뒤쪽의 온도 배너·기분 버튼·D-DAY는 새 자료로 바로 맞춘다.
-      try { renderClassTempBanner(); renderPraiseCard(); renderMoodQuick(); renderDDayBanner(); renderHdrSummary(); } catch (e) {}
+      try { renderClassTempBanner(); renderPraiseCard(); renderMoodQuick(); renderDDayBanner(); renderHdrSummary(); renderHandBanner(); } catch (e) {}
       if (!dirty) restoreFormValues(snap);
       pendingSyncRender = true; // 창을 닫을 때 본문도 한 번 맞춘다
       try { renderManittoPopup(); } catch (e) {}
