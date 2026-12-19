@@ -2188,10 +2188,6 @@
   .work-list-row .wl-src { font-size: 10px; font-weight: 800; color: var(--blue); white-space: nowrap; }
   .work-dday-row { display: flex; align-items: center; gap: 7px; padding: 6px 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; }
   .work-dday-badge { font-size: 11px; font-weight: 800; color: #fff; background: var(--board); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
-  .work-ics { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
-  .work-ics input[type="url"] { width: 100%; }
-  .work-ics .ics-row { display: flex; gap: 5px; flex-wrap: wrap; }
-  .work-ics .ics-row input[type="url"] { flex: 1 1 150px; min-width: 0; }
   .work-tt-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .work-tt-day { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 7px; min-width: 0; }
   .work-tt-day .wtd-head { font-size: 12px; font-weight: 800; margin-bottom: 4px; }
@@ -3088,6 +3084,81 @@
   html[data-theme="neobrutalism"] .theme-card.active .theme-check { background: #FFE14D; border-color: #111111; color: #111111; }
   html[data-theme="neobrutalism"] .up { color: var(--danger); }
   html[data-theme="neobrutalism"] .down { color: var(--blue); }
+  /* ================================================================
+     v24: 💼 업무 탭 팝업 정리(학사일정 가져오기·시간표 설정) · 주간 시간표 표
+          🔐 통합 로그인 · 📺 TV 메모/학습자상 배지
+     ================================================================ */
+  /* 업무 탭 → 주간 시간표 표 (가로: 월~금 · 세로: 아침·1~4교시·점심시간·5·6교시) */
+  .work-tt-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .work-tt-table { width: 100%; min-width: 520px; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+  .work-tt-table th, .work-tt-table td { border-radius: 9px; padding: 5px 4px; text-align: center; vertical-align: middle; font-size: 12px; line-height: 1.25; }
+  .work-tt-table thead th { background: var(--surface-2); color: var(--text); border: 1.5px solid var(--border); font-weight: 800; font-size: 12.5px; }
+  .work-tt-table thead th.wtt-corner { width: 66px; background: var(--accent-soft); color: var(--accent); }
+  .work-tt-table tbody th { width: 66px; background: var(--surface-2); color: var(--text); border: 1.5px solid var(--border); font-weight: 800; font-size: 11.5px; white-space: nowrap; }
+  .work-tt-table td.wtt-td { background: var(--surface); border: 1.5px solid var(--border); color: var(--text); }
+  .work-tt-table td.wtt-empty { color: var(--muted); }
+  .work-tt-table .wtt-subj { display: block; font-weight: 800; font-size: 12.5px; word-break: keep-all; }
+  .work-tt-table .wtt-sup { display: inline-block; margin-top: 2px; font-size: 10.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 0 6px; word-break: keep-all; }
+  .work-tt-table .wtt-ib-tag { display: inline-block; margin-top: 2px; font-size: 10px; font-weight: 800; color: var(--blue); }
+  .work-tt-table td.wtt-ib { background: var(--blue-soft); }
+  .work-tt-table tr.wtt-lunch-row th { background: var(--gold-soft); color: var(--gold); border-color: var(--gold); }
+  .work-tt-table td.wtt-lunch { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+  .work-tt-table .wtt-lunch-pl { display: block; font-weight: 800; font-size: 12px; }
+  .work-tt-table td.wtt-morning { font-size: 11px; color: var(--text); font-weight: 700; }
+  .work-tt-table .wtt-today { box-shadow: inset 0 0 0 2px var(--accent); }
+  /* 업무 탭 팝업(학사일정 가져오기 · 시간표 설정) */
+  .work-ics-help { font-size: 12px; line-height: 1.55; color: var(--muted); margin-bottom: 8px; }
+  .work-ics-modal-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .work-ics-modal-row + .work-ics-modal-row { margin-top: 7px; }
+  .work-ics-modal-row input[type="url"] { flex: 1 1 220px; min-width: 0; }
+  .work-tt-modal-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  /* 학급 설정 → 교사 로그인 정보 */
+  .teacher-login-note { font-size: 11.5px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+  /* 📺 TV 모드: 과제 아래 오늘의 메모 */
+  .tv-memo-box { border-top: 1.5px dashed var(--border); padding-top: clamp(3px, 0.4vw, 6px); display: flex; flex-direction: column; gap: 3px; }
+  .tv-memo-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .tv-memo-input {
+    flex: 1 1 200px; min-width: 0; font-size: clamp(12px, 1vw, 16px); font-weight: 700;
+    padding: 3px 10px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--surface-2); color: var(--text); min-height: 32px;
+  }
+  .tv-memo-save {
+    border: 1.5px solid var(--green); background: var(--green); color: #ffffff; font-weight: 800;
+    font-size: clamp(11px, 0.95vw, 15px); padding: 3px 12px; border-radius: 10px; cursor: pointer; min-height: 32px;
+  }
+  .tv-memo-status { font-size: clamp(9.5px, 0.76vw, 12px); color: var(--muted); font-weight: 700; line-height: 1.25; }
+  .tv-memo-text { font-size: clamp(12px, 1vw, 16px); font-weight: 700; color: var(--text); }
+  /* 📺 TV 모드: 타이머 아래 학습자상 배지 */
+  .tv-badge-block { border-top: 1.5px dashed var(--border); padding-top: clamp(3px, 0.4vw, 6px); display: flex; flex-direction: column; gap: 3px; }
+  .tv-badge-block .tv-card-title, .tv-memo-box .tv-card-title { font-size: clamp(13px, 1.05vw, 19px); }
+  #tvCardFun .tv-card-title { font-size: clamp(14px, 1.25vw, 21px); }
+  /* 1600×900 교실 TV 한 화면에 카드 4개가 다 들어오도록 배지를 이름이 다 보이는 칸(6열)으로 */
+  .tv-badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(92px, 7.4vw, 126px), 1fr)); gap: 3px; }
+  .tv-badge-chip {
+    display: flex; align-items: center; gap: 2px; min-width: 0; overflow: hidden;
+    border: 1.5px solid var(--border); background: var(--surface-2); border-radius: 999px;
+    padding: 0 3px 0 2px; font-size: clamp(9.5px, 0.72vw, 11.5px); font-weight: 800; line-height: 1.25; color: var(--text);
+  }
+  .tv-badge-chip img { width: clamp(13px, 0.95vw, 16px); height: clamp(13px, 0.95vw, 16px); border-radius: 50%; flex: 0 0 auto; object-fit: cover; background: var(--surface); }
+  .tv-badge-chip .tv-badge-n { padding: 0 3px; font-size: 0.9em; }
+  /* TV 카드 안 간격을 조금 줄여 메모·배지가 들어가도 한 화면에 맞춘다 */
+  .tv-card { gap: clamp(3px, 0.4vw, 6px); }
+  .tv-badge-chip .tv-badge-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tv-badge-chip .tv-badge-n { flex: 0 0 auto; white-space: nowrap; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 0 5px; font-weight: 800; }
+  /* ===== v24: 📚 수업중 / ☕ 쉬는시간 모드 (자동·수동) + 학생 탭 잠금 ===== */
+  html[data-theme] .board-btn.phase-on, .board-btn.phase-on { background: #1f7a4d; border-color: #1f7a4d; color: #ffffff; }
+  .phase-switch { display: inline-flex; gap: 3px; align-items: center; }
+  .phase-switch .board-btn { padding-left: 8px; padding-right: 8px; }
+  .class-phase-bar { margin: 0 auto 10px; max-width: 1180px; }
+  .class-phase-notice {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    background: var(--green-soft); border: 1.5px solid var(--green); color: var(--green);
+    border-radius: 12px; padding: 8px 11px; font-size: 12.5px; font-weight: 700;
+  }
+  .class-phase-notice .cpl-msg { font-weight: 800; }
+  .bnav-btn.locked .bnav-ico { filter: grayscale(1); }
+  .bnav-btn.locked .bnav-lbl { color: var(--muted); }
+  .bnav-btn.locked .bnav-badge { background: var(--surface-2); color: var(--muted); }
 </style>
 </head>
 <body>
@@ -3155,6 +3226,9 @@
   <!-- 🙋 조용히 손들기 배너 (v21 · 손든 친구가 있을 때만 보임) -->
   <section class="hand-banner" id="handBanner" hidden></section>
 
+  <!-- v24: 📚 수업중일 때 학생 화면 위에 뜨는 안내 막대 -->
+  <section class="class-phase-bar" id="classPhaseBar" hidden></section>
+
   <!-- 메인 콘텐츠 -->
   <main id="mainView"></main>
 </div>
@@ -3175,21 +3249,22 @@
   <div class="tv-grid" id="tvGrid"></div>
 </div>
 
-<!-- 1. 학생 로그인 모달 -->
+<!-- 1. 🔐 통합 로그인 모달 (v24: 학생 아이디 또는 교사 아이디 하나로 자동 로그인) -->
 <div class="modal-backdrop" id="studentLoginModal">
   <div class="modal sm">
     <div class="section-head">
-      <h2 class="section-title font-title">🎒 학생 로그인</h2>
+      <h2 class="section-title font-title">🔐 로그인</h2>
       <button class="btn btn-sm" data-close-modal="studentLoginModal">닫기</button>
     </div>
     <div id="studentLoginAlert" class="muted" style="color:var(--danger); margin-bottom:8px;"></div>
     <div style="display:flex; flex-direction:column; gap:8px;">
-      <input type="text" id="stuLoginId" placeholder="아이디 (예: s01)">
-      <input type="password" id="stuLoginPw" placeholder="비밀번호 (처음엔 선생님이 알려준 번호)">
-      <button class="btn btn-green" id="btnDoStudentLogin">로그인하기</button>
+      <input type="text" id="stuLoginId" placeholder="아이디 (예: s01)" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <input type="password" id="stuLoginPw" placeholder="비밀번호" autocomplete="current-password">
+      <button class="btn btn-green" id="btnDoStudentLogin">로그인</button>
     </div>
     <p class="muted" style="margin:10px 0 0; font-size:12px;">
-      💡 비밀번호를 잊어버렸다면 선생님께 말씀드려 새로 설정해 달라고 해요!
+      💡 아이디·비밀번호는 선생님이 알려 준 것이에요. (학생 아이디 예: s01)
+      비밀번호를 잊어버렸다면 선생님께 말씀드려 새로 설정해 달라고 해요!
     </p>
   </div>
 </div>
@@ -3207,34 +3282,6 @@
       <input type="password" id="stuNewPw" placeholder="새 비밀번호">
       <input type="password" id="stuNewPw2" placeholder="새 비밀번호 한 번 더">
       <button class="btn btn-primary" id="btnSaveStuPw">비밀번호 변경하기</button>
-    </div>
-  </div>
-</div>
-
-<!-- 3. 교사 관리자 로그인 / 비번 변경 모달 -->
-<div class="modal-backdrop" id="adminLoginModal">
-  <div class="modal sm">
-    <div class="section-head">
-      <h2 class="section-title font-title" id="adminModalTitle">🔐 교사 관리자 로그인</h2>
-      <button class="btn btn-sm" data-close-modal="adminLoginModal">닫기</button>
-    </div>
-    <div id="adminLoginBody">
-      <div id="adminLoginAlert" class="muted" style="color:var(--danger); margin-bottom:8px;"></div>
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <input type="password" id="adminPwInput" placeholder="관리자 비밀번호 입력">
-        <button class="btn btn-primary" id="btnDoAdminLogin">교사 모드 켜기</button>
-      </div>
-      <p class="muted" style="margin:10px 0 0; font-size:12px;">
-        처음 초기 비밀번호는 <b>1234</b>예요. 로그인 후 언제든 바꿀 수 있어요.
-      </p>
-    </div>
-    <div id="adminChangePwBody" class="hidden">
-      <div id="adminChPwAlert" class="muted" style="color:var(--danger); margin-bottom:8px;"></div>
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <input type="password" id="adminOldPw" placeholder="현재 관리자 비밀번호">
-        <input type="password" id="adminNewPw" placeholder="새 관리자 비밀번호">
-        <button class="btn btn-primary" id="btnSaveAdminPw">관리자 비밀번호 변경</button>
-      </div>
     </div>
   </div>
 </div>
@@ -3654,6 +3701,53 @@
       <button class="btn btn-sm" data-close-modal="manittoAdminModal">닫기</button>
     </div>
     <div id="manittoAdminBody"></div>
+  </div>
+</div>
+
+<!-- 22. 💼 업무 · 학사일정 가져오기 설정 팝업 (v24) -->
+<div class="modal-backdrop" id="workIcsModal">
+  <div class="modal sm">
+    <div class="section-head">
+      <div style="min-width:0;">
+        <h2 class="section-title font-title">⚙️ 학사일정 가져오기 설정</h2>
+        <div class="muted" style="font-size:12px;">구글 캘린더(.ics)의 학교 전체 학사일정을 업무 달력으로 가져와요.</div>
+      </div>
+      <button class="btn btn-sm" data-close-modal="workIcsModal">닫기</button>
+    </div>
+    <div class="work-ics-help">
+      구글 캘린더의 <b>비공개 주소(.ics)</b>를 넣고 <b>💾 저장하고 가져오기</b>를 누르면 <b>학교 전체 학사일정</b>이 업무 달력과 오른쪽 학사일정 목록에 채워지고 모든 패드에 함께 저장돼요. (학생 화면의 <b>일정</b> 달력에는 들어가지 않아요)
+      주소를 못 읽는 화면에서는 캘린더에서 내려받은 <b>.ics 파일</b>을 골라 주세요. 학급 설정의 <b>Google Apps Script 주소</b>를 넣어 두면 구글 캘린더를 거쳐 주소에서 바로 가져옵니다.
+    </div>
+    <div class="work-ics-modal-row">
+      <input type="url" id="workIcsUrl" value="" placeholder="https://calendar.google.com/calendar/ical/.../basic.ics" inputmode="url" autocapitalize="off" autocorrect="off" aria-label="구글 캘린더 .ics 주소">
+    </div>
+    <div class="work-ics-modal-row">
+      <button type="button" class="btn btn-primary" id="btnWorkIcsFetch">💾 저장하고 가져오기</button>
+      <input type="file" id="workIcsFile" accept=".ics,text/calendar" style="display:none;">
+      <button type="button" class="btn btn-sm" id="btnWorkIcsFilePick">📄 .ics 파일에서 불러오기</button>
+    </div>
+    <div class="muted" id="workIcsStatus" style="font-size:12px; min-height:18px; margin-top:8px;"></div>
+  </div>
+</div>
+
+<!-- 23. 💼 업무 · 시간표 설정 팝업 (v24) -->
+<div class="modal-backdrop" id="workTtModal">
+  <div class="modal">
+    <div class="section-head">
+      <div style="min-width:0;">
+        <h2 class="section-title font-title">⚙️ 시간표 설정</h2>
+        <div class="muted" style="font-size:12px;">요일별 교시·과목·준비물·점심시간·아침활동을 고치고 저장하면 업무 탭 표와 위쪽 <b>오늘의 시간표</b>에 바로 반영돼요.</div>
+      </div>
+      <button class="btn btn-sm" data-close-modal="workTtModal">닫기</button>
+    </div>
+    <div id="workTtModalBody"></div>
+    <div class="work-tt-modal-foot">
+      <span class="muted" id="workTtStatus" style="font-size:12px; min-height:16px;"></span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn" data-close-modal="workTtModal">닫기</button>
+        <button type="button" class="btn btn-green" id="btnWorkSaveTimetable">💾 저장</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -5043,8 +5137,80 @@
     const label = `${dNow.getMonth()+1}/${dNow.getDate()}`;
     return [...(stu.assetHistory || []), { date: label, total }].slice(-120);
   }
+  // ===== v24: 🔐 통합 로그인 — 교사 아이디(기본 jjbs) · 교사 비밀번호(기본 1234, 기존 저장값 우선) =====
+  // · 교사 아이디 기본값: jjbs (학급 설정에서 바꿀 수 있다 → c21_admin_id)
+  // · 교사 비밀번호: 지금까지 쓰던 키(c21_admin_pw)나 다른 이름으로 저장된 교사 비밀번호 키(c21_teacher_pin 등)에
+  //   값이 있으면 그 값을 그대로 인정한다. 1234 는 아직 한 번도 설정하지 않은 새 학급·배포용일 때만 쓰는 기본값.
+  const DEFAULT_TEACHER_ID = 'jjbs';
+  const DEFAULT_TEACHER_PW = '1234';
+  const TEACHER_ID_KEY = 'c21_admin_id';
+  const TEACHER_PW_KEYS = [K.ADMIN_PW, 'c21_teacher_pin', 'c21_teacher_pw', 'c21_admin_pin', 'c21_admin_password', 'c21_teacher_password', 'c21_pw'];
+  function getAdminId() {
+    try { return String(localStorage.getItem(TEACHER_ID_KEY) || '').trim() || DEFAULT_TEACHER_ID; } catch (e) { return DEFAULT_TEACHER_ID; }
+  }
+  function setAdminId(id) {
+    const v = String(id || '').trim().slice(0, 30) || DEFAULT_TEACHER_ID;
+    try { localStorage.setItem(TEACHER_ID_KEY, v); } catch (e) {}
+    return v;
+  }
+  // 저장값이 JSON 문자열("...")이거나 {pin:...} 같은 객체여도 안의 비밀번호 값을 꺼낸다.
+  function teacherPwSecretsFromRaw(raw) {
+    const out = [];
+    const s = String(raw == null ? '' : raw).trim();
+    if (!s) return out;
+    if (/^["{]/.test(s)) {
+      try {
+        const v = JSON.parse(s);
+        if (typeof v === 'string' && v.trim()) out.push(v.trim());
+        else if (v && typeof v === 'object') {
+          ['pin', 'pw', 'password', 'hash', 'value', 'code'].forEach(k => {
+            if (typeof v[k] === 'string' && v[k].trim()) out.push(v[k].trim());
+          });
+        } else out.push(s);
+      } catch (e) { out.push(s); }
+    } else out.push(s);
+    return out;
+  }
+  function getStoredTeacherPws() {
+    const out = [];
+    TEACHER_PW_KEYS.forEach(k => {
+      let raw = null;
+      try { raw = localStorage.getItem(k); } catch (e) { raw = null; }
+      teacherPwSecretsFromRaw(raw).forEach(v => { if (out.indexOf(v) < 0) out.push(v); });
+    });
+    return out;
+  }
+  function hasStoredTeacherPw() { return getStoredTeacherPws().length > 0; }
   function getAdminPw() {
-    return localStorage.getItem(K.ADMIN_PW) || '1234';
+    const stored = getStoredTeacherPws();
+    return stored.length ? stored[0] : DEFAULT_TEACHER_PW;
+  }
+  async function secretMatches(input, stored) {
+    const s = String(input == null ? '' : input);
+    if (typeof verifySecret === 'function') {
+      try { return await verifySecret(s, stored); } catch (e) {}
+    }
+    return s === String(stored);
+  }
+  // 교사 비밀번호 확인: 저장된 값이 하나라도 있으면 그 값(들)과 비교하고, 하나도 없을 때만 1234.
+  async function adminPwMatches(pw) {
+    const stored = getStoredTeacherPws();
+    if (!stored.length) return String(pw) === DEFAULT_TEACHER_PW;
+    for (let i = 0; i < stored.length; i++) {
+      if (await secretMatches(pw, stored[i])) return true;
+    }
+    return false;
+  }
+  async function studentPwMatches(pw, stu) {
+    if (!stu) return false;
+    return await secretMatches(pw, stu.password);
+  }
+  async function hashTeacherPwIfNeeded(pw) {
+    const raw = String(pw || '');
+    if (typeof hashSecret === 'function') {
+      try { return await hashSecret(raw); } catch (e) {}
+    }
+    return raw;
   }
 
   // ===== 세션 상태 (기기별 sessionStorage) =====
@@ -6158,6 +6324,32 @@
           </div>
         </div>
 
+        <div class="card" style="padding:12px; margin-bottom:12px;" id="teacherLoginCard">
+          <div style="font-weight:700; margin-bottom:4px;">🔐 교사 로그인 정보</div>
+          <div class="muted" style="font-size:12px; margin-bottom:8px;">
+            통합 로그인 창에서 <b>아이디</b>와 <b>비밀번호</b>를 넣으면 교사 모드로 들어와요. 지금까지 쓰던 교사 비밀번호가 저장돼 있으면 그대로 이어서 로그인할 수 있어요.
+            아이디는 그대로 두고 <b>비밀번호를 바꿀 때만</b> 새 비밀번호를 넣어 주세요.
+          </div>
+          <div class="form-row">
+            <div>
+              <label class="muted">교사 아이디</label>
+              <input type="text" id="cfgTeacherId" value="${esc(getAdminId())}" placeholder="교사 아이디" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+            </div>
+            <div>
+              <label class="muted">새 비밀번호 (바꿀 때만)</label>
+              <input type="password" id="cfgTeacherPw" value="" placeholder="비우면 지금 비밀번호 그대로" autocomplete="new-password">
+            </div>
+            <div>
+              <label class="muted">새 비밀번호 한 번 더</label>
+              <input type="password" id="cfgTeacherPw2" value="" placeholder="한 번 더 입력" autocomplete="new-password">
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:6px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveTeacherLogin">💾 교사 로그인 정보 저장</button>
+            <span class="muted" id="teacherLoginStatus" style="font-size:11.5px; min-height:15px;">저장된 비밀번호: ${hasStoredTeacherPw() ? '🔒 있음 (그대로 이어서 로그인)' : '아직 없음 (기본값)'}</span>
+          </div>
+        </div>
+
         <div class="card" style="padding:12px; margin-bottom:12px;" id="themePickerCard">
           <div style="font-weight:700; margin-bottom:4px;">🎨 우리반 디자인 테마</div>
           <div class="muted" style="font-size:12px; margin-bottom:8px;">
@@ -6250,6 +6442,35 @@
       `;
 
       body.querySelector('#btnCancelCfg').addEventListener('click', () => closeModal('classSettingsModal'));
+      // ---- 🔐 교사 로그인 정보 (v24) — 아이디·비밀번호 변경 ----
+      body.querySelector('#btnSaveTeacherLogin')?.addEventListener('click', async () => {
+        const st = body.querySelector('#teacherLoginStatus');
+        const idVal = String(body.querySelector('#cfgTeacherId')?.value || '').trim() || DEFAULT_TEACHER_ID;
+        const pw1 = String(body.querySelector('#cfgTeacherPw')?.value || '').trim();
+        const pw2 = String(body.querySelector('#cfgTeacherPw2')?.value || '').trim();
+        if (pw1 && pw1.length < 2) { if (st) st.innerHTML = '<span style="color:var(--danger);">비밀번호는 2글자 이상으로 정해 주세요.</span>'; return; }
+        if (pw1 !== pw2) { if (st) st.innerHTML = '<span style="color:var(--danger);">새 비밀번호 두 개가 서로 달라요.</span>'; return; }
+        setAdminId(idVal);
+        if (typeof pushKeyToCloud === 'function') { try { pushKeyToCloud(TEACHER_ID_KEY, idVal); } catch (e) {} }
+        if (pw1) {
+          const hashed = await hashTeacherPwIfNeeded(pw1);
+          try { localStorage.setItem(K.ADMIN_PW, hashed); } catch (e) {}
+          if (typeof pushKeyToCloud === 'function') { try { pushKeyToCloud(K.ADMIN_PW, hashed); } catch (e) {} }
+          // 예전·다른 이름으로 저장돼 있던 교사 비밀번호 키(c21_teacher_pin 등)도 새 비밀번호로 맞춰 둔다(옛 비번으로 열리지 않게).
+          TEACHER_PW_KEYS.forEach(k => {
+            if (k === K.ADMIN_PW) return;
+            let raw = null;
+            try { raw = localStorage.getItem(k); } catch (e) { raw = null; }
+            if (raw == null) return;
+            try { localStorage.setItem(k, hashed); } catch (e) {}
+            if (typeof pushKeyToCloud === 'function') { try { pushKeyToCloud(k, hashed); } catch (e) {} }
+          });
+        }
+        const idEl2 = body.querySelector('#cfgTeacherId'); if (idEl2) idEl2.value = getAdminId();
+        const pwEl1 = body.querySelector('#cfgTeacherPw'); if (pwEl1) pwEl1.value = '';
+        const pwEl2 = body.querySelector('#cfgTeacherPw2'); if (pwEl2) pwEl2.value = '';
+        if (st) st.innerHTML = `✅ 저장했어요. 이제 아이디 <b>${esc(getAdminId())}</b> · ${pw1 ? '새 비밀번호' : '지금 비밀번호'}로 로그인해요.`;
+      });
       // ---- 🎨 우리반 디자인 테마 (v23) — 누르는 즉시 적용·저장 ----
       body.querySelectorAll('[data-theme-pick]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -6803,6 +7024,227 @@
     throw new Error('구글 캘린더가 웹 브라우저 직접 연결을 막고 있어요. 학급 설정에 구글 Apps Script 주소를 넣어 두시면 바로 가져오며, 또는 .ics 파일을 내려받아 파일 선택으로 바로 올릴 수 있어요.');
   }
 
+  // ===== v24: 💼 업무 탭 — ⚙️ 학사일정 가져오기 설정 팝업 =====
+  // (예전에는 업무 달력 아래에 입력칸이 늘 펼쳐져 있었다 → 달력 위쪽 ⚙️ 버튼으로 여는 팝업으로 옮겼다)
+  function getWorkIcsUrl() { try { return localStorage.getItem(WORK_ICS_URL_KEY) || ''; } catch (e) { return ''; } }
+  function setWorkIcsStatus(html) { const el = document.getElementById('workIcsStatus'); if (el) el.innerHTML = html; }
+  function applyIcsTextToWork(text) {
+    const list = parseIcsEvents(text);
+    if (!list.length) { setWorkIcsStatus('<span style="color:var(--danger);">캘린더에서 읽을 수 있는 일정을 찾지 못했어요.</span>'); return; }
+    const info = {};
+    const added = importIcsEvents(list, info);
+    // 화면을 먼저 다시 그린 뒤(달력·학사일정 카드가 새로 만들어짐) 안내 문구를 팝업에 쓴다.
+    render();
+    setWorkIcsStatus(`✅ 일정 <b>${list.length}개</b>를 읽었어요. 새로 <b>${added}개</b>를 업무 달력·학사일정에 넣었어요. (학생 일정에는 들어가지 않아요)`
+      + (info.skippedOld ? ` (한 달보다 지난 일정 <b>${info.skippedOld}개</b>는 넣지 않았어요)` : ''));
+  }
+  async function runWorkIcsFetch() {
+    const inp = document.getElementById('workIcsUrl');
+    const url = String((inp && inp.value) || '').trim();
+    if (!url) { setWorkIcsStatus('<span style="color:var(--danger);">구글 캘린더 주소를 먼저 넣어 주세요.</span>'); return; }
+    try { localStorage.setItem(WORK_ICS_URL_KEY, url); } catch (e) {}
+    setWorkIcsStatus('캘린더를 불러오는 중…');
+    try {
+      const text = await fetchIcsText(url);
+      applyIcsTextToWork(text);
+    } catch (err) {
+      setWorkIcsStatus(`<span style="color:var(--danger);">${esc(err && err.message ? err.message : String(err))}</span>`);
+    }
+  }
+  async function handleWorkIcsFile(e) {
+    const input = e.target;
+    const file = input.files && input.files[0];
+    if (!file) return;
+    try {
+      const text = typeof file.text === 'function' ? await file.text() : await new Promise((res, rej) => {
+        const fr = new FileReader();
+        fr.onload = () => res(String(fr.result || ''));
+        fr.onerror = () => rej(new Error('파일을 읽지 못했어요.'));
+        fr.readAsText(file);
+      });
+      applyIcsTextToWork(text);
+    } catch (err) {
+      setWorkIcsStatus(`<span style="color:var(--danger);">${esc(err && err.message ? err.message : String(err))}</span>`);
+    } finally {
+      try { input.value = ''; } catch (e2) {}
+    }
+  }
+  function openWorkIcsModal() {
+    const urlEl = document.getElementById('workIcsUrl');
+    if (urlEl) urlEl.value = getWorkIcsUrl();
+    setWorkIcsStatus('');
+    openModal('workIcsModal');
+  }
+
+  // ===== v24: 💼 업무 탭 — 주간 시간표 표 + ⚙️ 시간표 설정 팝업 =====
+  // 표: 가로 월~금 · 세로 아침활동 → 1~4교시 → 점심시간 → 5~6교시, 칸마다 교과목·준비물.
+  function workTimetableTableHtml() {
+    const tt = getTimetable();
+    const ttSup = getTimetableSupplies();
+    const mAct = getMorningActivities();
+    const lunchMap = getLunchPlaces();
+    const days = ['월', '화', '수', '목', '금'];
+    const dayNames = { 월: '월요일', 화: '화요일', 수: '수요일', 목: '목요일', 금: '금요일' };
+    const todayDy = ['일', '월', '화', '수', '목', '금', '토'][new Date().getDay()] || '';
+    const cellHtml = (dy, p) => {
+      const s = String(tt[dy] && tt[dy][p] || '').trim();
+      const sup = String(ttSup[dy] && ttSup[dy][p] || '').trim();
+      const empty = !s || s === '—' || s === '-' || s === '–';
+      const isIB = /^ib$/i.test(s);
+      return `<td class="wtt-td${empty ? ' wtt-empty' : ''}${isIB ? ' wtt-ib' : ''}${dy === todayDy ? ' wtt-today' : ''}" data-wtt-cell="${dy}-${p}">
+        <span class="wtt-subj">${esc(empty ? '—' : s)}</span>
+        ${isIB ? '<span class="wtt-ib-tag">🌐 IB</span>' : ''}
+        ${(!empty && sup && sup !== '없음') ? `<span class="wtt-sup">🎒 ${esc(sup)}</span>` : ''}
+      </td>`;
+    };
+    const lunchTd = dy => `<td class="wtt-td wtt-lunch${dy === todayDy ? ' wtt-today' : ''}" data-wtt-lunch="${dy}"><span class="wtt-lunch-pl">🍽️ ${esc(lunchMap[dy] || LUNCH_DEFAULT_PLACE)}</span></td>`;
+    const periodRow = p => `<tr>
+        <th scope="row">${p + 1}교시</th>
+        ${days.map(dy => cellHtml(dy, p)).join('')}
+      </tr>`;
+    return `
+      <div class="work-tt-table-wrap">
+        <table class="work-tt-table" id="workTtTable" aria-label="주간 시간표">
+          <thead>
+            <tr>
+              <th class="wtt-corner" scope="col">교시</th>
+              ${days.map(dy => `<th scope="col" class="${dy === todayDy ? 'wtt-today' : ''}">${dayNames[dy]}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="wtt-morning-row">
+              <th scope="row">🌅 아침</th>
+              ${days.map(dy => `<td class="wtt-td wtt-morning${dy === todayDy ? ' wtt-today' : ''}" data-wtt-morning="${dy}">${esc(mAct[dy] || '—')}</td>`).join('')}
+            </tr>
+            ${[0, 1, 2, 3].map(periodRow).join('')}
+            <tr class="wtt-lunch-row">
+              <th scope="row">🍽️ 점심시간</th>
+              ${days.map(dy => lunchTd(dy)).join('')}
+            </tr>
+            ${[4, 5].map(periodRow).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  }
+  function renderWorkTimetableForm() {
+    const body = document.getElementById('workTtModalBody');
+    if (!body) return;
+    const cfg = getClassSettings();
+    const tt = getTimetable();
+    const ttSup = getTimetableSupplies();
+    const mAct = getMorningActivities();
+    const lunchMap = getLunchPlaces();
+    const subjs = getSubjectsForGrade(cfg.grade);
+    const supplies = getSupplyOptions();
+    const days = ['월', '화', '수', '목', '금'];
+    body.innerHTML = `
+      <div class="work-add" style="margin:0 0 8px;">
+        <input type="text" id="workNewSupplyInput" placeholder="새 준비물 (예: 컴퍼스)">
+        <button type="button" class="btn btn-primary btn-sm" id="btnWorkAddSupply">+ 준비물 추가</button>
+        <span id="workSupplyTags" style="display:flex; gap:4px; flex-wrap:wrap;">${supplies.filter(x => x !== '없음').map(sp => `<span class="pill-tag">🎒 ${esc(sp)}</span>`).join('')}</span>
+      </div>
+      <div class="work-tt-grid">
+        ${days.map((dy, di) => `
+          <div class="work-tt-day">
+            <div class="wtd-head">${dy}요일</div>
+            <input type="text" id="wmorning-${di}" data-wmorning-day="${dy}" value="${esc(mAct[dy] || '')}" placeholder="아침활동 (예: 아침 독서)">
+            <div class="wtd-slots">
+              ${[0, 1, 2, 3, 4, 5].map(p => {
+                const cur = (tt[dy] && tt[dy][p]) || '—';
+                const curSup = (ttSup[dy] && ttSup[dy][p]) || '없음';
+                return `
+                  <select id="wtt-${di}-${p}" data-wtt-day="${dy}" data-wtt-p="${p}" aria-label="${dy}요일 ${p + 1}교시">
+                    ${subjs.map(sj => `<option value="${esc(sj)}" ${cur === sj ? 'selected' : ''}>${p + 1}교시: ${esc(sj)}</option>`).join('')}
+                  </select>
+                  <select id="wsup-${di}-${p}" data-wsup-day="${dy}" data-wsup-p="${p}" aria-label="${dy}요일 ${p + 1}교시 준비물" style="color:var(--accent);">
+                    ${supplies.map(sp => `<option value="${esc(sp)}" ${curSup === sp ? 'selected' : ''}>🎒 ${esc(sp)}</option>`).join('')}
+                  </select>`;
+              }).join('')}
+              <div style="display:flex; gap:3px; align-items:center; margin-top:2px;">
+                <span style="font-size:10.5px; font-weight:800; color:var(--gold); white-space:nowrap;">🍽️ 점심</span>
+                <select id="wlunch-${di}" data-wlunch-day="${dy}" aria-label="${dy}요일 점심시간 장소" style="flex:1 1 auto;">
+                  ${LUNCH_PLACES.map(pl => `<option value="${esc(pl)}" ${lunchMap[dy] === pl ? 'selected' : ''}>${esc(pl)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+          </div>`).join('')}
+      </div>`;
+    body.querySelector('#btnWorkAddSupply')?.addEventListener('click', () => {
+      const inp = body.querySelector('#workNewSupplyInput');
+      const val = (inp && inp.value || '').trim();
+      if (!val) return;
+      const list = getSupplyOptions();
+      if (list.indexOf(val) < 0) {
+        list.push(val);
+        writeKey('c21_supplies', list);
+        body.querySelectorAll('[data-wsup-day]').forEach(sel => {
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = `🎒 ${val}`;
+          sel.appendChild(opt);
+        });
+        const tagBox = body.querySelector('#workSupplyTags');
+        if (tagBox) {
+          const sp = document.createElement('span');
+          sp.className = 'pill-tag';
+          sp.textContent = `🎒 ${val}`;
+          tagBox.appendChild(sp);
+        }
+      }
+      if (inp) inp.value = '';
+    });
+  }
+  function openWorkTimetableModal() {
+    renderWorkTimetableForm();
+    const st = document.getElementById('workTtStatus');
+    if (st) st.textContent = '';
+    openModal('workTtModal');
+  }
+  function saveWorkTimetableFromModal() {
+    const days = ['월', '화', '수', '목', '금'];
+    const nextTt = {}, nextSup = {}, nextMorning = {}, nextLunch = {};
+    let missing = false;
+    days.forEach((dy, di) => {
+      nextTt[dy] = [0, 1, 2, 3, 4, 5].map(p => {
+        const el = document.getElementById(`wtt-${di}-${p}`);
+        if (!el) missing = true;
+        return el ? el.value : '—';
+      });
+      nextSup[dy] = [0, 1, 2, 3, 4, 5].map(p => {
+        const el = document.getElementById(`wsup-${di}-${p}`);
+        return el ? el.value : '없음';
+      });
+      const mEl = document.getElementById(`wmorning-${di}`);
+      nextMorning[dy] = mEl ? String(mEl.value || '').trim() : '';
+      const lEl = document.getElementById(`wlunch-${di}`);
+      nextLunch[dy] = normLunchPlace(lEl ? lEl.value : '');
+    });
+    const st = document.getElementById('workTtStatus');
+    if (missing) {
+      if (st) st.innerHTML = '<span style="color:var(--danger);">시간표 칸을 찾지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요.</span>';
+      return;
+    }
+    writeKey('c21_tt_supplies', nextSup);
+    writeKey(K.LUNCH, nextLunch);
+    writeKey(K.TIMETABLE, nextTt);
+    writeKey(K.MORNING, nextMorning);
+    render();
+    if (st) st.innerHTML = '✅ 저장했어요 · 주간 시간표 표와 위쪽 오늘의 시간표에 반영!';
+    closeModal('workTtModal');
+  }
+  // 팝업 안 버튼들은 페이지에 한 번만 붙인다(정적 HTML).
+  function initWorkModals() {
+    document.getElementById('btnWorkIcsFetch')?.addEventListener('click', runWorkIcsFetch);
+    document.getElementById('btnWorkIcsFilePick')?.addEventListener('click', () => {
+      const f = document.getElementById('workIcsFile');
+      if (f) f.click();
+    });
+    document.getElementById('workIcsFile')?.addEventListener('change', handleWorkIcsFile);
+    document.getElementById('workIcsUrl')?.addEventListener('keydown', e => {
+      if (e && e.key === 'Enter') { e.preventDefault(); runWorkIcsFetch(); }
+    });
+    document.getElementById('btnWorkSaveTimetable')?.addEventListener('click', saveWorkTimetableFromModal);
+  }
   function renderWorkTab(container) {
     if (!container) return;
     if (!isAdmin()) {
@@ -6837,7 +7279,6 @@
     const subjs = getSubjectsForGrade(cfg.grade);
     const supplies = getSupplyOptions();
     const days = ['월', '화', '수', '목', '금'];
-    const icsUrl = (() => { try { return localStorage.getItem(WORK_ICS_URL_KEY) || ''; } catch (e) { return ''; } })();
 
     container.innerHTML = `
       <div class="work-grid">
@@ -6850,6 +7291,7 @@
                 <button type="button" class="btn btn-sm" id="btnWorkCalPrev" aria-label="이전 달">◀</button>
                 <button type="button" class="btn btn-sm" id="btnWorkCalToday">오늘</button>
                 <button type="button" class="btn btn-sm" id="btnWorkCalNext" aria-label="다음 달">▶</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnOpenWorkIcs">⚙️ 학사일정 가져오기</button>
               </div>
             </div>
             <div class="work-cal">
@@ -6887,23 +7329,11 @@
                   <button type="button" class="btn btn-primary btn-sm" id="btnWorkDayEventAdd">+ 추가</button>
                 </div>
               </div>` : '<div class="muted" style="font-size:11.5px; margin-top:7px;">날짜를 누르면 그 날 일정을 보고 바로 추가할 수 있어요.</div>'}
-            <div class="work-ics">
-              <div style="font-weight:800; font-size:12.5px;">🗓️ 구글 캘린더 학사일정 가져오기</div>
-              <div class="muted" style="font-size:11.5px; line-height:1.5;">
-                구글 캘린더의 <b>비공개 주소(.ics)</b>를 넣고 <b>주소에서 가져오기</b>를 누르면 <b>학교 전체 학사일정</b>이 이 업무 달력과 오른쪽 학사일정 목록에 채워져요. (학생 화면의 <b>일정</b> 달력에는 들어가지 않아요)
-                주소를 못 읽는 화면에서는 캘린더에서 내려받은 <b>.ics 파일</b>을 골라 주세요. 학급 설정의 <b>Google Apps Script 주소</b>를 넣어 두면 구글 캘린더를 거쳐 주소에서 바로 가져옵니다.
-              </div>
-              <div class="ics-row">
-                <input type="url" id="workIcsUrl" value="${esc(icsUrl)}" placeholder="https://calendar.google.com/calendar/ical/.../basic.ics" inputmode="url" autocapitalize="off" autocorrect="off">
-                <button type="button" class="btn btn-primary btn-sm" id="btnWorkIcsFetch">🔗 주소에서 가져오기</button>
-              </div>
-              <div class="ics-row">
-                <input type="file" id="workIcsFile" accept=".ics,text/calendar" style="display:none;">
-                <button type="button" class="btn btn-sm" id="btnWorkIcsFilePick">📄 .ics 파일에서 불러오기</button>
-              </div>
-              <div class="muted" id="workIcsStatus" style="font-size:11.5px; min-height:15px;"></div>
-            </div>
           </section>
+        </div>
+
+        <div class="work-col">
+          <section class="card work-card" id="workTodoCard">          </section>
         </div>
 
         <div class="work-col">
@@ -6983,44 +7413,15 @@
             <div class="wc-head">
               <div style="min-width:0;">
                 <h3>🗓️ 주간 시간표</h3>
-                <div class="muted" style="font-size:11.5px;">여기서 고치고 저장하면 위쪽 <b>오늘의 시간표</b>에 바로 반영돼요. ${Number(cfg.grade) ? `(${cfg.grade}학년 교과)` : '(학년을 고르면 그 학년 교과가 나와요)'}</div>
+                <div class="muted" style="font-size:11.5px;">가로 월~금 · 세로 1~6교시(점심시간 포함)를 한눈에 봐요. <b>⚙️ 시간표 설정</b>에서 고치고 저장하면 이 표와 위쪽 <b>오늘의 시간표</b>에 바로 반영돼요. ${Number(cfg.grade) ? `(${cfg.grade}학년 교과)` : '(학년을 고르면 그 학년 교과가 나와요)'}</div>
               </div>
               <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
-                <span class="muted" id="workTtStatus" style="font-size:11.5px; min-height:15px;"></span>
-                <button type="button" class="btn btn-green btn-sm" id="btnWorkSaveTimetable">💾 시간표 저장</button>
+                <span class="muted" id="workTtCardStatus" style="font-size:11.5px; min-height:15px;"></span>
+                <button type="button" class="btn btn-primary btn-sm" id="btnOpenWorkTt">⚙️ 시간표 설정</button>
               </div>
             </div>
-            <div class="work-add" style="margin:0 0 8px;">
-              <input type="text" id="workNewSupplyInput" placeholder="새 준비물 (예: 컴퍼스)">
-              <button type="button" class="btn btn-primary btn-sm" id="btnWorkAddSupply">+ 준비물 추가</button>
-              <span id="workSupplyTags" style="display:flex; gap:4px; flex-wrap:wrap;">${supplies.filter(x => x !== '없음').map(sp => `<span class="pill-tag">🎒 ${esc(sp)}</span>`).join('')}</span>
-            </div>
-            <div class="work-tt-grid">
-              ${days.map((dy, di) => `
-                <div class="work-tt-day">
-                  <div class="wtd-head">${dy}요일</div>
-                  <input type="text" id="wmorning-${di}" data-wmorning-day="${dy}" value="${esc(mAct[dy] || '')}" placeholder="아침활동 (예: 아침 독서)">
-                  <div class="wtd-slots">
-                    ${[0, 1, 2, 3, 4, 5].map(p => {
-                      const cur = tt[dy]?.[p] || '—';
-                      const curSup = ttSup[dy]?.[p] || '없음';
-                      return `
-                        <select id="wtt-${di}-${p}" data-wtt-day="${dy}" data-wtt-p="${p}" aria-label="${dy}요일 ${p + 1}교시">
-                          ${subjs.map(sj => `<option value="${esc(sj)}" ${cur === sj ? 'selected' : ''}>${p + 1}교시: ${esc(sj)}</option>`).join('')}
-                        </select>
-                        <select id="wsup-${di}-${p}" data-wsup-day="${dy}" data-wsup-p="${p}" aria-label="${dy}요일 ${p + 1}교시 준비물" style="color:var(--accent);">
-                          ${supplies.map(sp => `<option value="${esc(sp)}" ${curSup === sp ? 'selected' : ''}>🎒 ${esc(sp)}</option>`).join('')}
-                        </select>`;
-                    }).join('')}
-                    <div style="display:flex; gap:3px; align-items:center; margin-top:2px;">
-                      <span style="font-size:10.5px; font-weight:800; color:var(--gold); white-space:nowrap;">🍽️ 점심</span>
-                      <select id="wlunch-${di}" data-wlunch-day="${dy}" aria-label="${dy}요일 점심시간 장소" style="flex:1 1 auto;">
-                        ${LUNCH_PLACES.map(pl => `<option value="${esc(pl)}" ${lunchMap[dy] === pl ? 'selected' : ''}>${esc(pl)}</option>`).join('')}
-                      </select>
-                    </div>
-                  </div>
-                </div>`).join('')}
-            </div>
+            ${workTimetableTableHtml()}
+          </section>
           </section>
         </div>
       </div>
@@ -7084,56 +7485,12 @@
       render();
     });
 
-    // ---- 구글 캘린더(.ics) ----
-    const setIcsStatus = (html) => {
-      const el = document.getElementById('workIcsStatus');
-      if (el) el.innerHTML = html;
-    };
-    const applyIcs = (text) => {
-      const list = parseIcsEvents(text);
-      if (!list.length) { setIcsStatus('<span style="color:var(--danger);">캘린더에서 읽을 수 있는 일정을 찾지 못했어요.</span>'); return; }
-      const info = {};
-      const added = importIcsEvents(list, info);
-      // 화면을 먼저 다시 그린 뒤(카드가 새로 만들어짐) 안내 문구를 새 카드에 쓴다.
-      render();
-      setIcsStatus(`✅ 일정 <b>${list.length}개</b>를 읽었어요. 새로 <b>${added}개</b>를 업무 달력·학사일정에 넣었어요. (학생 일정에는 들어가지 않아요)`
-        + (info.skippedOld ? ` (한 달보다 지난 일정 <b>${info.skippedOld}개</b>는 넣지 않았어요)` : ''));
-    };
-    container.querySelector('#btnWorkIcsFetch')?.addEventListener('click', async () => {
-      const inp = container.querySelector('#workIcsUrl');
-      const url = (inp && inp.value || '').trim();
-      if (!url) { setIcsStatus('<span style="color:var(--danger);">구글 캘린더 주소를 먼저 넣어 주세요.</span>'); return; }
-      try { localStorage.setItem(WORK_ICS_URL_KEY, url); } catch (e) {}
-      setIcsStatus('캘린더를 불러오는 중…');
-      try {
-        const text = await fetchIcsText(url);
-        applyIcs(text);
-      } catch (err) {
-        setIcsStatus(`<span style="color:var(--danger);">${esc(err && err.message ? err.message : String(err))}</span>`);
-      }
-    });
-    container.querySelector('#btnWorkIcsFilePick')?.addEventListener('click', () => {
-      const f = container.querySelector('#workIcsFile');
-      if (f) f.click();
-    });
-    container.querySelector('#workIcsFile')?.addEventListener('change', async e => {
-      const input = e.target;
-      const file = input.files && input.files[0];
-      if (!file) return;
-      try {
-        const text = typeof file.text === 'function' ? await file.text() : await new Promise((res, rej) => {
-          const fr = new FileReader();
-          fr.onload = () => res(String(fr.result || ''));
-          fr.onerror = () => rej(new Error('파일을 읽지 못했어요.'));
-          fr.readAsText(file);
-        });
-        applyIcs(text);
-      } catch (err) {
-        setIcsStatus(`<span style="color:var(--danger);">${esc(err && err.message ? err.message : String(err))}</span>`);
-      } finally {
-        try { input.value = ''; } catch (e) {}
-      }
-    });
+    // ---- v24: ⚙️ 학사일정 가져오기 · ⚙️ 시간표 설정 팝업 열기 ----
+    container.querySelector('#btnOpenWorkIcs')?.addEventListener('click', openWorkIcsModal);
+    container.querySelector('#btnOpenWorkTt')?.addEventListener('click', openWorkTimetableModal);
+    // 설정 팝업이 닫혀 있을 때는 팝업 안의 입력칸도 최신 저장값으로 채워 둔다(다음에 열 때 그대로 보이게).
+    const ttModalEl = document.getElementById('workTtModal');
+    if (!ttModalEl || !ttModalEl.classList.contains('open')) renderWorkTimetableForm();
 
     // ---- 할 일 ----
     container.querySelectorAll('[data-wtodo-toggle]').forEach(cb => {
@@ -7184,63 +7541,6 @@
         saveDDaySelection(getDDaySelection().filter(x => String(x) !== id));
         render();
       });
-    });
-
-    // ---- 주간 시간표 ----
-    container.querySelector('#btnWorkAddSupply')?.addEventListener('click', () => {
-      const inp = container.querySelector('#workNewSupplyInput');
-      const val = (inp && inp.value || '').trim();
-      if (!val) return;
-      const list = getSupplyOptions();
-      if (list.indexOf(val) < 0) {
-        list.push(val);
-        writeKey('c21_supplies', list);
-        container.querySelectorAll('[data-wsup-day]').forEach(sel => {
-          const opt = document.createElement('option');
-          opt.value = val;
-          opt.textContent = `🎒 ${val}`;
-          sel.appendChild(opt);
-        });
-        const tagBox = container.querySelector('#workSupplyTags');
-        if (tagBox) {
-          const sp = document.createElement('span');
-          sp.className = 'pill-tag';
-          sp.textContent = `🎒 ${val}`;
-          tagBox.appendChild(sp);
-        }
-      }
-      if (inp) inp.value = '';
-    });
-    container.querySelector('#btnWorkSaveTimetable')?.addEventListener('click', () => {
-      const nextTt = {}, nextSup = {}, nextMorning = {}, nextLunch = {};
-      let missing = false;
-      days.forEach(dy => {
-        nextTt[dy] = [0, 1, 2, 3, 4, 5].map(p => {
-          const el = container.querySelector(`[data-wtt-day="${dy}"][data-wtt-p="${p}"]`);
-          if (!el) missing = true;
-          return el ? el.value : '—';
-        });
-        nextSup[dy] = [0, 1, 2, 3, 4, 5].map(p => {
-          const el = container.querySelector(`[data-wsup-day="${dy}"][data-wsup-p="${p}"]`);
-          return el ? el.value : '없음';
-        });
-        const mEl = container.querySelector(`[data-wmorning-day="${dy}"]`);
-        nextMorning[dy] = mEl ? String(mEl.value || '').trim() : '';
-        const lEl = container.querySelector(`[data-wlunch-day="${dy}"]`);
-        nextLunch[dy] = normLunchPlace(lEl ? lEl.value : '');
-      });
-      if (missing) {
-        const st = document.getElementById('workTtStatus');
-        if (st) st.innerHTML = '<span style="color:var(--danger);">시간표 칸을 찾지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요.</span>';
-        return;
-      }
-      writeKey('c21_tt_supplies', nextSup);
-      writeKey(K.LUNCH, nextLunch);
-      writeKey(K.TIMETABLE, nextTt);
-      writeKey(K.MORNING, nextMorning);
-      render();
-      const st = document.getElementById('workTtStatus');
-      if (st) st.innerHTML = '✅ 저장했어요 · 위쪽 오늘의 시간표에 반영!';
     });
 
     // ---- 📝 오늘의 알림장 자동 생성 (v21) ----
@@ -7977,16 +8277,13 @@
     const publicHtml = mn.revealed ? manittoPublicListHtml(mn) : '';
     return `<section class="card manitto-card" id="manittSection" style="padding:13px; margin-bottom:14px;">
       <div class="section-head" style="margin-bottom:6px;"><h2 class="section-title font-title">🎁 마니또</h2><span class="pill-tag">${esc(mn.round || '우리반 마니또')}</span></div>
-      <div class="muted" style="font-size:12.5px;">학생으로 로그인하면 <b>🎁 내 마니또 확인하기</b> 버튼으로 비밀을 확인할 수 있어요.</div>
+      <div class="muted" style="font-size:12.5px;">학생으로 로그인하면 <b>🎁 내 마니또 확인하기</b> 버튼으로 내 마니또를 확인할 수 있어요.</div>
       ${publicHtml}
     </section>`;
   }
 
   function bindManittoSection(container) {
     if (!container) return;
-    container.querySelector('#btnSubjManitto')?.addEventListener('click', () => {
-      try { const sec = document.getElementById('manittSection'); if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
-    });
     container.querySelector('#btnOpenManittoCheck')?.addEventListener('click', openManittoCheckPopup);
     container.querySelector('#btnManittoOpenAdmin')?.addEventListener('click', openManittoAdminModal);
   }
@@ -9961,6 +10258,7 @@
     return `<section class="tv-card tv-card-check" id="tvCardCheck">
       <h2 class="tv-card-title">📋 오늘 제출·과제 미제출자 <span class="tv-pill ${items.length ? 'gold' : ''}">${items.length}개 항목</span></h2>
       ${rows || '<div class="tv-empty">오늘 마감인 제출·과제가 없어요. 🎉</div>'}
+      ${tvMemoBoxHtml()}
     </section>`;
   }
   function tvFunCardHtml() {
@@ -9997,7 +10295,66 @@
         <button type="button" class="tv-timer-btn primary" id="btnTvTimerToggle" ${timerState.total <= 0 ? 'disabled' : ''}>${timerState.running ? '⏸️ 일시정지' : (timerState.done ? '🔁 다시 시작' : '▶️ 시작')}</button>
         <button type="button" class="tv-timer-btn" id="btnTvTimerReset">↺ 초기화</button>
       </div>
+      ${tvBadgeBlockHtml()}
     </section>`;
+  }
+  // ===== v24: 📺 TV 모드 — 과제 아래 오늘의 메모(하루 1건 덮어쓰기) · 타이머 아래 학습자상 배지 =====
+  const TV_MEMO_KEY = 'c21_tv_memo';
+  function getTvMemo() {
+    const raw = hasStored(TV_MEMO_KEY) ? readKey(TV_MEMO_KEY, null) : null;
+    if (typeof raw === 'string') return { date: '', text: raw, updatedAt: 0 };
+    if (raw && typeof raw === 'object') {
+      return { date: String(raw.date || ''), text: String(raw.text || ''), updatedAt: Number(raw.updatedAt) || 0 };
+    }
+    return { date: '', text: '', updatedAt: 0 };
+  }
+  function saveTvMemo(text) {
+    // 하루치 최신 1건만 유지한다 — 늘 같은 키(c21_tv_memo)를 덮어쓴다(오늘 쓰고 내일 고치면 내일 것만 남는다).
+    const rec = { date: todayYmdStr(), text: String(text || '').trim().slice(0, 200), updatedAt: Date.now() };
+    writeKey(TV_MEMO_KEY, rec);
+    return rec;
+  }
+  function tvMemoTimeTxt(ts) {
+    if (!Number(ts)) return '';
+    const d = new Date(Number(ts));
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  }
+  function tvMemoBoxHtml() {
+    const m = getTvMemo();
+    const today = todayYmdStr();
+    const isToday = !!m.date && m.date === today;
+    const admin = isAdmin();
+    const timeTxt = tvMemoTimeTxt(m.updatedAt);
+    const dateShort = m.date ? m.date.slice(5).replace('-', '/') : '';
+    const pill = m.text ? (isToday ? `오늘 저장${timeTxt ? ' · ' + timeTxt : ''}` : `${dateShort || ''} 저장`) : '아직 없음';
+    return `<div class="tv-memo-box" id="tvMemoBox">
+      <h2 class="tv-card-title">📝 오늘의 메모 <span class="tv-pill ${m.text ? 'gold' : ''}" id="tvMemoPill">${esc(pill)}</span></h2>
+      ${admin ? `<div class="tv-memo-row">
+        <input type="text" class="tv-memo-input" id="tvMemoInput" maxlength="120" value="${esc(m.text)}" placeholder="오늘 준비물·안내 등 아이들에게 보여 줄 메모 (저장하면 오늘 1건으로 덮어써요)" aria-label="TV 오늘의 메모">
+        <button type="button" class="tv-memo-save" id="btnTvMemoSave">💾 저장</button>
+      </div>
+      <div class="tv-memo-status" id="tvMemoStatus">${m.text
+        ? (isToday ? '오늘 메모가 저장돼 있어요. 고치고 저장하면 이 메모 하나로 덮어써요.' : `${esc(m.date)}에 저장한 메모예요. 고치고 저장하면 오늘 메모로 바뀌어요.`)
+        : '저장하면 오늘 메모 1건으로 남고, 모든 패드의 TV 화면에 함께 보여요.'}</div>`
+      : `<div class="tv-memo-text">${m.text ? esc(m.text) : '<span class="tv-empty">아직 적어 둔 메모가 없어요.</span>'}</div>`}
+    </div>`;
+  }
+  function tvBadgeBlockHtml() {
+    const students = getStudents().slice().sort((a, b) => (Number(a.num) || 0) - (Number(b.num) || 0));
+    const counts = {};
+    let total = 0;
+    try {
+      getBadgeStore().awards.forEach(a => {
+        if (a && a.stuId) { counts[a.stuId] = (counts[a.stuId] || 0) + 1; total++; }
+      });
+    } catch (e) {}
+    return `<div class="tv-badge-block" id="tvBadgeBlock">
+      <h2 class="tv-card-title">🏅 학습자상 배지 <span class="tv-pill gold">우리반 모두 ${total}개</span></h2>
+      <div class="tv-badge-grid" id="tvBadgeGrid">
+        ${students.length ? students.map(s => `<span class="tv-badge-chip" data-tv-badge-stu="${esc(s.id)}" title="${esc(s.num)}번 ${esc(s.name)} · 칭찬 배지 ${counts[s.id] || 0}개"><img src="${avatarSrc(s)}" alt=""><span class="tv-badge-name">${esc(s.num)} ${esc(s.name)}</span><span class="tv-badge-n">🏅 ${counts[s.id] || 0}개</span></span>`).join('')
+          : '<span class="tv-empty">등록된 학생이 없어요.</span>'}
+      </div>
+    </div>`;
   }
   function bindTvModeGrid(grid) {
     grid.querySelectorAll('[data-tv-timer-preset]').forEach(btn => {
@@ -10015,6 +10372,19 @@
       timerState.remain = timerState.total;
       renderTimerDisplay();
       renderTvMode();
+    });
+    grid.querySelector('#btnTvMemoSave')?.addEventListener('click', () => {
+      if (!isAdmin()) return;   // 학생 패드에서는 고칠 수 없어요(교사·TV에서만 작성·저장)
+      const inp = grid.querySelector('#tvMemoInput');
+      const rec = saveTvMemo(inp ? inp.value : '');
+      renderTvMode();
+      const st = document.getElementById('tvMemoStatus');
+      if (st) st.textContent = rec.text
+        ? `✅ 저장했어요 · ${tvMemoTimeTxt(rec.updatedAt)} · 오늘 메모 1건으로 덮어썼어요.`
+        : '메모를 비우고 저장했어요.';
+    });
+    grid.querySelector('#tvMemoInput')?.addEventListener('keydown', e => {
+      if (e && e.key === 'Enter') { e.preventDefault(); grid.querySelector('#btnTvMemoSave')?.click(); }
     });
   }
   function renderTvMode() {
@@ -10036,8 +10406,16 @@
     }
     const grid = document.getElementById('tvGrid');
     if (grid) {
+      // 안 쓰고 있던 메모 입력 글(포커스·커서 위치 포함)은 다시 그려도 그대로 둔다.
+      const draftEl = document.getElementById('tvMemoInput');
+      const draft = draftEl ? { v: draftEl.value, f: document.activeElement === draftEl, a: draftEl.selectionStart, b: draftEl.selectionEnd } : null;
       grid.innerHTML = tvTimetableCardHtml() + tvRoleCardHtml() + tvCheckCardHtml() + tvFunCardHtml();
       bindTvModeGrid(grid);
+      const memo2 = document.getElementById('tvMemoInput');
+      if (memo2 && draft && (draft.v !== memo2.value || draft.f)) {
+        memo2.value = draft.v;
+        if (draft.f) { try { memo2.focus(); memo2.setSelectionRange(draft.a, draft.b); } catch (e) {} }
+      }
     }
   }
   function enterTvMode() {
@@ -10060,6 +10438,8 @@
     const box = document.getElementById('headerActions');
     const admin = isAdmin();
     const stu = currentStudent();
+    const classNow = (typeof isClassTimeNow === 'function') ? isClassTimeNow() : false;
+    const modeSt = (typeof getClassModeState === 'function') ? getClassModeState() : { mode: 'auto', manual: 'break' };
 
     let html = '';
     if (stu) {
@@ -10074,27 +10454,25 @@
         <button type="button" class="board-btn ${roleDone ? 'student-on' : 'primary'}" id="hdrBtnRoleCheck" title="오늘의 1인 1역 완료 체크">${roleDone ? '✅ 1인 1역 완료' : `☐ 1인 1역: ${esc(roleLabel)}`}</button>
         <button type="button" class="board-btn ${mineHand === 'question' ? 'student-on' : ''}" id="hdrBtnHandQuestion" title="조용히 질문 있어요 손들기">🙋 질문 있어요</button>
         <button type="button" class="board-btn ${mineHand === 'done' ? 'student-on' : ''}" id="hdrBtnHandDone" title="조용히 다 했어요 손들기">✅ 다 했어요</button>
+        <span class="board-btn${classNow ? ' student-on' : ''}" id="hdrPhaseBadge" title="${modeSt.mode === 'auto' ? '시각에 맞춰 자동으로 바뀌어요' : '선생님이 정한 모드예요'}">${classNow ? '📚 수업중' : '☕ 쉬는시간'}</span>
         <button class="board-btn" id="hdrBtnLogout">로그아웃</button>
       `;
     } else if (!admin) {
-      html += `<button class="board-btn student-on" id="hdrBtnStuLogin">🎒 학생 로그인</button>`;
+      html += `<button class="board-btn student-on" id="hdrBtnStuLogin">🔐 로그인</button>`;
     }
 
     if (admin) {
       html += `
         <button class="board-btn primary" id="hdrBtnTvMode">📺 TV 모드</button>
+        <button class="board-btn${modeSt.mode === 'auto' ? ' primary' : ''}" id="hdrBtnClassMode" title="수업중/쉬는시간을 자동(시간표 시각)과 수동(선생님 직접)으로 바꿔요">${modeSt.mode === 'auto' ? '🕘 모드:자동' : '✋ 모드:수동'}</button>
+        ${modeSt.mode === 'manual'
+          ? `<span class="phase-switch" id="hdrPhaseSwitch" role="group" aria-label="수업 / 쉬는시간"><button type="button" class="board-btn${classNow ? ' phase-on' : ''}" id="hdrBtnPhaseClass" data-phase-set="class" aria-pressed="${classNow ? 'true' : 'false'}">📚 수업</button><button type="button" class="board-btn${!classNow ? ' phase-on' : ''}" id="hdrBtnPhaseBreak" data-phase-set="break" aria-pressed="${!classNow ? 'true' : 'false'}">☕ 쉬는시간</button></span>`
+          : `<span class="board-btn" id="hdrPhaseAuto" title="지금 시각과 시간표로 정해요">${classNow ? '📚 수업중' : '☕ 쉬는시간'}</span>`}
         <button class="board-btn primary" id="hdrBtnClassCfg">⚙️ 학급 설정</button>
         <button class="board-btn primary" id="hdrBtnRoster">👥 명단·계정 (${getStudents().length}명)</button>
-        <button class="board-btn" id="hdrBtnAdminPw">🔑 교사 비번</button>
         <button class="board-btn primary" id="hdrBtnBadges">🏅 칭찬 배지</button>
         <button class="board-btn primary" id="hdrBtnTeacherReport">👩‍🏫 학생 리포트</button>
         <button class="board-btn admin-on" id="hdrBtnAdminOff">👩‍🏫 교사 모드 끄기</button>
-      `;
-    } else {
-      html += `
-        <div style="flex-basis:100%; display:flex; justify-content:flex-end; margin-top:2px;">
-          <button class="board-btn" id="hdrBtnAdminLogin" style="font-size:11px; padding:4px 9px; opacity:0.78;">🔐 교사 모드</button>
-        </div>
       `;
     }
     box.innerHTML = html;
@@ -10138,23 +10516,6 @@
       setSession(null);
       render();
     });
-    box.querySelector('#hdrBtnAdminLogin')?.addEventListener('click', () => {
-      document.getElementById('adminModalTitle').textContent = '🔐 교사 관리자 로그인';
-      document.getElementById('adminLoginBody').classList.remove('hidden');
-      document.getElementById('adminChangePwBody').classList.add('hidden');
-      document.getElementById('adminLoginAlert').textContent = '';
-      document.getElementById('adminPwInput').value = '';
-      openModal('adminLoginModal');
-    });
-    box.querySelector('#hdrBtnAdminPw')?.addEventListener('click', () => {
-      document.getElementById('adminModalTitle').textContent = '🔑 교사 비밀번호 변경';
-      document.getElementById('adminLoginBody').classList.add('hidden');
-      document.getElementById('adminChangePwBody').classList.remove('hidden');
-      document.getElementById('adminChPwAlert').textContent = '';
-      document.getElementById('adminOldPw').value = '';
-      document.getElementById('adminNewPw').value = '';
-      openModal('adminLoginModal');
-    });
     box.querySelector('#hdrBtnAdminOff')?.addEventListener('click', () => {
       setSession(null);
       render();
@@ -10164,27 +10525,69 @@
       openModal('rosterModal');
     });
     box.querySelector('#hdrBtnTvMode')?.addEventListener('click', enterTvMode);
+    box.querySelector('#hdrBtnClassMode')?.addEventListener('click', () => {
+      const cur = getClassModeState();
+      if (cur.mode === 'auto') {
+        // 자동 → 수동: 지금 자동으로 정해진 상태를 그대로 이어받는다
+        saveClassModeState({ mode: 'manual', manual: isClassTimeNow() ? 'class' : 'break' });
+      } else {
+        saveClassModeState({ mode: 'auto' });
+      }
+      render();
+    });
+    box.querySelectorAll('[data-phase-set]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        saveClassModeState({ mode: 'manual', manual: btn.dataset.phaseSet === 'class' ? 'class' : 'break' });
+        render();
+      });
+    });
     box.querySelector('#hdrBtnClassCfg')?.addEventListener('click', openClassSettingsModal);
     box.querySelector('#hdrBtnBadges')?.addEventListener('click', openBadgeModal);
     box.querySelector('#hdrBtnTeacherReport')?.addEventListener('click', openTeacherReportModal);
   }
 
   // 로그인/비번 이벤트
-  document.getElementById('btnDoStudentLogin').addEventListener('click', async () => {
-    const id = document.getElementById('stuLoginId').value.trim();
-    const pw = document.getElementById('stuLoginPw').value.trim();
-    const stu = getStudents().find(s => s.username === id);
-    if (!stu || !(await verifySecret(pw, stu.password))) {
-      document.getElementById('studentLoginAlert').textContent = '아이디 또는 비밀번호가 맞지 않아요.';
+  // 로그인/비번 이벤트 (v24: 🔐 통합 로그인 — 아이디 하나로 교사·학생을 자동 구분)
+  async function doUnifiedLogin() {
+    const idEl = document.getElementById('stuLoginId');
+    const pwEl = document.getElementById('stuLoginPw');
+    const alertEl = document.getElementById('studentLoginAlert');
+    const id = String(idEl && idEl.value || '').trim();
+    const pw = String(pwEl && pwEl.value || '').trim();
+    if (alertEl) alertEl.textContent = '';
+    if (!id || !pw) { if (alertEl) alertEl.textContent = '아이디와 비밀번호를 모두 입력해 주세요.'; return; }
+    // 1) 교사 계정(기본 아이디 jjbs) → 교사 모드
+    if (id === getAdminId()) {
+      if (await adminPwMatches(pw)) {
+        setSession({ role: 'admin' });
+        closeModal('studentLoginModal');
+        render();
+        return;
+      }
+      if (alertEl) alertEl.textContent = '아이디 또는 비밀번호가 맞지 않아요.';
       return;
     }
-    if (!String(stu.password).startsWith('sha256:')) {
-      const hashed = await hashSecret(pw);
-      writeKey(K.STUDENTS, getStudents().map(s => s.id === stu.id ? { ...s, password: hashed } : s));
+    // 2) 학생 계정(학생 ID) → 학생 모드
+    const stu = getStudents().find(s => s.username === id);
+    if (stu && (await studentPwMatches(pw, stu))) {
+      // 웹용: 예전에 평문으로 저장된 학생 비밀번호는 처음 로그인할 때 해시로 바꿔 둔다.
+      if (typeof hashSecret === 'function' && stu.password && !/^(sha256|fnv):/.test(String(stu.password))) {
+        try {
+          const hashed = await hashSecret(pw);
+          writeKey(K.STUDENTS, getStudents().map(s => s.id === stu.id ? { ...s, password: hashed } : s));
+        } catch (e) {}
+      }
+      setSession({ role: 'student', studentId: stu.id });
+      closeModal('studentLoginModal');
+      render();
+      return;
     }
-    setSession({ role: 'student', studentId: stu.id });
-    closeModal('studentLoginModal');
-    render();
+    if (alertEl) alertEl.textContent = '아이디 또는 비밀번호가 맞지 않아요.';
+  }
+  document.getElementById('btnDoStudentLogin').addEventListener('click', doUnifiedLogin);
+  document.getElementById('stuLoginPw').addEventListener('keydown', e => { if (e && e.key === 'Enter') { e.preventDefault(); doUnifiedLogin(); } });
+  document.getElementById('stuLoginId').addEventListener('keydown', e => {
+    if (e && e.key === 'Enter') { e.preventDefault(); const p = document.getElementById('stuLoginPw'); if (p) p.focus(); }
   });
 
   document.getElementById('btnSaveStuPw').addEventListener('click', async () => {
@@ -10202,27 +10605,6 @@
     writeKey(K.STUDENTS, list);
     closeModal('studentPwModal');
     render();
-  });
-
-  document.getElementById('btnDoAdminLogin').addEventListener('click', async () => {
-    const pw = document.getElementById('adminPwInput').value.trim();
-    if (!(await verifySecret(pw, getAdminPw()))) {
-      document.getElementById('adminLoginAlert').textContent = '관리자 비밀번호가 맞지 않아요.';
-      return;
-    }
-    setSession({ role: 'admin' });
-    closeModal('adminLoginModal');
-    render();
-  });
-
-  document.getElementById('btnSaveAdminPw').addEventListener('click', async () => {
-    const oldPw = document.getElementById('adminOldPw').value.trim();
-    const newPw = document.getElementById('adminNewPw').value.trim();
-    const alertEl = document.getElementById('adminChPwAlert');
-    if (!(await verifySecret(oldPw, getAdminPw()))) { alertEl.textContent = '현재 비밀번호가 맞지 않아요.'; return; }
-    if (!newPw || newPw.length < 2) { alertEl.textContent = '새 비밀번호를 2글자 이상 입력해 주세요.'; return; }
-    localStorage.setItem(K.ADMIN_PW, await hashSecret(newPw));
-    closeModal('adminLoginModal');
   });
 
   // ===== 탭 바 (필수 메뉴 + 선생님이 켠 기능 + 교사 전용 업무) =====
@@ -10262,15 +10644,24 @@
     const bar = document.getElementById('tabBar');
     if (!bar) return;
     try { bar.style.setProperty('--nav-cols', String(tabs.length)); bar.setAttribute('data-nav-cols', String(tabs.length)); } catch (e) {}
-    bar.innerHTML = tabs.map(t => `
-      <button class="bnav-btn ${activeTab === t.id ? 'active' : ''}" data-tab="${t.id}">
-        <span class="bnav-badge">${t.count}</span>
+    const stuLocked = (typeof studentClassLocked === 'function') ? studentClassLocked() : false;
+    bar.innerHTML = tabs.map(t => {
+      // v24: 수업중인 학생은 수업·제출·과제 탭만 열려 있고 나머지는 🔒 잠금
+      const locked = stuLocked && STUDENT_CLASS_TABS.indexOf(t.id) < 0;
+      return `
+      <button class="bnav-btn ${activeTab === t.id ? 'active' : ''}${locked ? ' locked' : ''}" data-tab="${t.id}" data-locked="${locked ? '1' : '0'}"${locked ? ' aria-disabled="true" title="지금은 수업 시간이라 잠겨 있어요"' : ''}>
+        <span class="bnav-badge">${locked ? '🔒' : t.count}</span>
         <span class="bnav-ico">${t.ico}</span>
         <span class="bnav-lbl">${t.label}</span>
-      </button>
-    `).join('');
+      </button>`;
+    }).join('');
     bar.querySelectorAll('.bnav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (btn.dataset.locked === '1') {
+          classLockMsg = '잠긴 메뉴예요. 수업이 끝난 뒤에 열려요.';
+          render();
+          return;
+        }
         activeTab = btn.dataset.tab;
         sessionStorage.setItem('c21_tab', activeTab);
         render();
@@ -15212,6 +15603,8 @@
     })();
 
     container.innerHTML = `
+      <!-- v24: 🙋 하고 싶은 사람 · 🎁 마니또는 한마디 탭 맨 위에 (음악 탭에는 없음) -->
+      ${!isSong ? wantSectionHtml(admin, me) + manittoSectionHtml(admin, me) : ''}
       ${!isSong ? `
         <!-- 맨 위 칠판 공지사항 -->
         <section style="background:linear-gradient(135deg, #1e4d32, #296543); color:#f4f7f2; border:6px solid #8a5a32; border-radius:18px; padding:14px 16px; margin-bottom:14px; box-shadow:0 4px 12px rgba(0,0,0,0.16);">
@@ -15894,6 +16287,11 @@
         render();
       });
     });
+    // v24: 한마디 탭 맨 위의 🙋 하고 싶은 사람 · 🎁 마니또 바인딩
+    if (!isSong) {
+      try { bindWantSection(container); } catch (e) {}
+      try { bindManittoSection(container); } catch (e) {}
+    }
   }
 
   // ===== 학생용 블록 캐릭터 스튜디오 (48×48 고해상도 3등신 · 머리·윗옷·아래옷 각 1/3) =====
@@ -19020,84 +19418,125 @@
       </div>
     `;
   }
-  function renderClassTab(container) {
-    if (!container) return;
-    const admin = isAdmin();
-    const me = currentStudent();
-    const openPolls = getPolls().filter(p => p.status === 'open');
-    const myVoted = me ? openPolls.filter(p => (p.votes || {})[me.id]).length : 0;
-    const links = getLessonLinks();
+  // ===== v24: 🕘 지금 교시 판정 (수업 → '오늘의 수업'에 빈 6교시가 뜨던 버그 수정) =====
+  // 예전에는 시계만 보고 `hour < 9 ? 1 : Math.min(6, hour - 8)` 로 교시를 정해서
+  //  · 14시가 지나면(방과 후·저녁·밤) 언제나 6교시가 됐고,
+  //  · 토·일요일에도(그날 시간표가 없는데) 6교시 · — 가 떴고,
+  //  · 시간표에 6교시가 '—'(비어 있음)여도 6교시가 강제로 표시됐다.
+  // 이제는 KST 요일의 시간표에서 '실제 수업이 있는 교시'만 고르고, 교시 시작·끝 시각으로 지금(또는 다음) 교시를 찾는다.
+  const CLASS_PERIOD_TIMES = [
+    { p: 1, start: '09:00', end: '09:40' },
+    { p: 2, start: '09:50', end: '10:30' },
+    { p: 3, start: '10:40', end: '11:20' },
+    { p: 4, start: '11:30', end: '12:10' },
+    { p: 5, start: '13:00', end: '13:50' },
+    { p: 6, start: '14:00', end: '14:40' },
+  ];
+  const CLASS_LUNCH_START = '12:10';
+  const CLASS_LUNCH_END = '13:00';
+  function classPeriodHasClass(slots, p) {
+    const s = String((slots || [])[p - 1] || '').trim();
+    return !!s && s !== '—' && s !== '-' && s !== '–';
+  }
+  function currentClassPeriodInfo(nowOpt) {
+    const k = lessonKstNow(nowOpt);
+    const dow = ['일', '월', '화', '수', '목', '금', '토'][k.wd];
+    const isSchoolDay = ['월', '화', '수', '목', '금'].indexOf(dow) >= 0;
+    if (!isSchoolDay) {
+      return { period: 0, subj: '', label: `${dow}요일 · 오늘은 수업 없음`, kind: 'off', day: dow };
+    }
+    const slots = getTimetable()[dow] || [];
+    const list = CLASS_PERIOD_TIMES.filter(x => classPeriodHasClass(slots, x.p));
+    if (!list.length) return { period: 0, subj: '', label: `${dow}요일 · 오늘은 수업 없음`, kind: 'off', day: dow };
+    const subjOf = p => String(slots[p - 1] || '').trim();
+    const inNow = list.find(x => k.hm >= x.start && k.hm < x.end);
+    if (inNow) return { period: inNow.p, subj: subjOf(inNow.p), label: `${inNow.p}교시 · ${subjOf(inNow.p)}`, kind: 'now', day: dow };
+    const next = list.find(x => k.hm < x.start);
+    if (next) {
+      if (k.hm >= CLASS_LUNCH_START && k.hm < CLASS_LUNCH_END) {
+        return { period: next.p, subj: subjOf(next.p), label: `점심시간 · 다음 ${next.p}교시 ${subjOf(next.p)}`, kind: 'lunch', day: dow };
+      }
+      return { period: next.p, subj: subjOf(next.p), label: `${next.p}교시 · ${subjOf(next.p)}`, kind: 'next', day: dow };
+    }
+    const last = list[list.length - 1];
+    return { period: 0, subj: '', label: `오늘 수업 끝 (${last.p}교시까지)`, kind: 'done', day: dow };
+  }
+  // ===== v24: 📚 수업중 / ☕ 쉬는시간 모드 (자동·수동) =====
+  //  · c21_class_mode = { mode:'auto'|'manual', manual:'class'|'break', updatedAt }  (클라우드 동기화 → 학생 패드에 즉시 반영)
+  //  · 자동: 지금 KST 시각이 그 요일 시간표의 실제 수업 교시(1~6교시) 안이면 수업중, 아니면(쉬는 시간·점심시간·방과 후·주말) 쉬는시간
+  //  · 수동: 선생님이 상단 바 스위치(📚 수업 / ☕ 쉬는시간)로 직접 바꾼다
+  //  · 수업중이면(자동/수동 모두) 학생 화면은 수업 탭으로 자동 이동하고, 학생 모드에서는 수업·제출·과제 탭만 열린다(나머지는 🔒).
+  const CLASS_MODE_KEY = 'c21_class_mode';
+  const STUDENT_CLASS_TABS = ['class', 'checkboard'];
+  let lastClassPhase = '';
+  let classLockMsg = '';
+  function getClassModeState() {
+    const raw = hasStored(CLASS_MODE_KEY) ? readKey(CLASS_MODE_KEY, null) : null;
+    const src = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+    return {
+      mode: src.mode === 'manual' ? 'manual' : 'auto',
+      manual: src.manual === 'class' ? 'class' : 'break',
+      updatedAt: Number(src.updatedAt) || 0,
+    };
+  }
+  function saveClassModeState(patch) {
+    const cur = getClassModeState();
+    const next = {
+      mode: (patch && patch.mode) || cur.mode,
+      manual: (patch && patch.manual) || cur.manual,
+      updatedAt: Date.now(),
+    };
+    writeKey(CLASS_MODE_KEY, next);
+    return next;
+  }
+  // 자동 판정: KST 요일의 시간표에서 실제 수업이 있는 교시만 보고, 그 교시 시작~끝 시각 안이면 'class'.
+  function autoClassPhase(nowOpt) {
+    const k = lessonKstNow(nowOpt);
+    const dow = ['일', '월', '화', '수', '목', '금', '토'][k.wd];
+    if (['월', '화', '수', '목', '금'].indexOf(dow) < 0) return 'break';
+    const slots = getTimetable()[dow] || [];
+    for (let i = 0; i < CLASS_PERIOD_TIMES.length; i++) {
+      const pt = CLASS_PERIOD_TIMES[i];
+      if (!classPeriodHasClass(slots, pt.p)) continue;
+      if (k.hm >= pt.start && k.hm < pt.end) return 'class';
+    }
+    return 'break';
+  }
+  function isClassTimeNow(nowOpt) {
+    const st = getClassModeState();
+    if (st.mode === 'manual') return st.manual === 'class';
+    return autoClassPhase(nowOpt) === 'class';
+  }
+  function studentClassLocked() { return !!currentStudent() && isClassTimeNow(); }
+  // 수업중이면 학생 화면을 수업 탭으로 자동 이동하고, 허용되지 않은 탭(잠긴 탭)이면 수업 탭으로 돌린다.
+  function normalizeClassPhaseTab() {
+    const stu = currentStudent();
+    const phase = isClassTimeNow() ? 'class' : 'break';
+    if (stu && phase === 'class') {
+      const enteredNow = lastClassPhase !== 'class';
+      if (enteredNow || STUDENT_CLASS_TABS.indexOf(activeTab) < 0) {
+        activeTab = 'class';
+        try { sessionStorage.setItem('c21_tab', activeTab); } catch (e) {}
+      }
+    }
+    lastClassPhase = phase;
+  }
+  function renderClassPhaseBar() {
+    const pb = document.getElementById('classPhaseBar');
+    if (!pb) return;
+    const locked = studentClassLocked();
+    pb.hidden = !locked;
+    if (locked) {
+      pb.innerHTML = `<div class="class-phase-notice" id="classPhaseNotice">📚 지금은 <b>수업 시간</b>이에요. 학생은 <b>수업</b>·<b>제출·과제</b> 메뉴만 사용할 수 있어요.${classLockMsg ? ` <span class="cpl-msg">${esc(classLockMsg)}</span>` : ''}</div>`;
+      classLockMsg = '';
+    } else {
+      pb.innerHTML = '';
+    }
+  }
+  // ===== v24: 🙋 하고 싶은 사람 — 💬 한마디 탭 맨 위로 이동(수업 탭에는 두지 않는다) =====
+  function wantSectionHtml(admin, me) {
     const wantItems = getWantItems();
-    const mnNow = getManittoState();
-    const mnAssignedNow = manittoIsDerangement(mnNow.assignments, getStudents().map(s => s.id));
-    const mnChoicesNow = readCells(MANITTO_CHOICES_KEY);
-    const mnChosenNow = mnNow.roundId ? getStudents().filter(s => !!manittoChoiceOf(mnNow.roundId, s.id, mnChoicesNow)).length : 0;
-    const myManittoNow = me ? manittoStudentInfo(mnNow, me) : null;
-    const now = new Date();
-    // v19: 학생 화면에는 지금 보여야 하는 링크만(📌 공지 + 오늘 그 교시 링크 · 내일도 남긴 링크).
-    //      교사 화면의 링크 목록에는 오늘·예정·공지가 보이고, 지난 링크는 아래 📚 월별·교과별 보관함에 남는다.
-    const visibleLinks = admin
-      ? lessonSortLinks(links.filter(l => lessonVisibility(l, now).state !== 'expired'), now)
-      : lessonSortLinks(links.filter(l => lessonLinkIsLive(l, now)), now);
-    lessonLiveSig = lessonLiveSignature(now);
-    const pendingLinks = admin ? links.filter(l => {
-      const st = lessonVisibility(l, now).state;
-      return st === 'waiting' || st === 'upcoming';
-    }).length : 0;
-    const slots = getTimetable()[WEEK_KO[now.getDay()]] || [];
-    const hour = now.getHours();
-    const period = hour < 9 ? 1 : Math.min(6, hour - 8);
-    const subj = String(slots[period - 1] || '—');
-    const pollBadge = openPolls.length
-      ? (me ? (myVoted >= openPolls.length ? '✓' : String(openPolls.length - myVoted)) : String(openPolls.length))
-      : '';
-    container.innerHTML = `
-      <section class="card" style="padding:13px; margin-bottom:14px;">
-        <div class="section-head" style="margin-bottom:10px;">
-          <h2 class="section-title font-title">🧑‍🏫 오늘의 수업</h2>
-          <span class="pill-tag">${period}교시 · ${esc(subj)}</span>
-        </div>
-        <div class="subj-hero-grid">
-          <button type="button" class="subj-tool" id="btnSubjTools" data-tool-focus="picker">
-            <span class="st-ico">🎲</span>
-            <span class="st-txt"><b class="st-title">랜덤 발표</b><span class="st-sub">발표자 뽑기</span></span>
-          </button>
-          <button type="button" class="subj-tool" id="btnSubjTimer" data-tool-focus="timer">
-            <span class="st-ico">⏱️</span>
-            <span class="st-txt"><b class="st-title">타이머</b><span class="st-sub">큰 화면 타이머</span></span>
-          </button>
-          <button type="button" class="subj-tool" id="btnSubjDice" data-tool-focus="dice">
-            <span class="st-ico">🎲</span>
-            <span class="st-txt"><b class="st-title">주사위</b><span class="st-sub">1~6 눈금 주사위</span></span>
-          </button>
-          <button type="button" class="subj-tool" id="btnSubjScoreboard" data-tool-focus="scoreboard">
-            <span class="st-ico">🏆</span>
-            <span class="st-txt"><b class="st-title">점수판</b><span class="st-sub">최대 5명 점수 세기</span></span>
-          </button>
-          <button type="button" class="subj-tool" id="btnSubjSeating">
-            <span class="st-ico">🪑</span>
-            <span class="st-txt"><b class="st-title">자리 배치</b><span class="st-sub">${admin ? '바꾸고 저장하기' : '우리반 자리표 보기'}</span></span>
-          </button>
-          <button type="button" class="subj-tool" id="btnSubjPolls">
-            <span class="st-ico">🗳️</span>
-            <span class="st-txt"><b class="st-title">우리반 투표</b><span class="st-sub">${openPolls.length ? `${openPolls.length}개 진행 중${me ? ` · ${myVoted}/${openPolls.length} 참여` : ''}` : '진행 중인 투표 없음'}</span></span>
-            ${pollBadge ? `<span class="st-badge">${pollBadge}</span>` : ''}
-          </button>
-          <button type="button" class="subj-tool" id="btnSubjManitto">
-            <span class="st-ico">🎁</span>
-            <span class="st-txt"><b class="st-title">마니또</b><span class="st-sub">${admin
-              ? (mnNow.announced ? `공개됨 · 미션 ${mnChosenNow}/${getStudents().length}명` : (mnAssignedNow ? '배정 완료 · 공개 전' : '룰렛으로 배정·공개'))
-              : (myManittoNow ? '내 마니또 · 미션 고르기' : '선생님이 공개하면 떠요')}</span></span>
-            ${admin && mnNow.announced ? `<span class="st-badge">${mnChosenNow}</span>` : ''}
-          </button>
-        </div>
-      </section>
-
-      ${handClassSectionHtml(admin, me)}
-
-      ${manittoSectionHtml(admin, me)}
-
-      <section class="card" style="padding:13px; margin-bottom:14px;" id="wantSection">
+    return `      <section class="card" style="padding:13px; margin-bottom:14px;" id="wantSection">
         <div class="section-head" style="margin-bottom:10px; align-items:flex-start;">
           <div style="min-width:0; flex:1 1 auto;">
             <h2 class="section-title font-title">🙋 하고 싶은 사람</h2>
@@ -19129,7 +19568,95 @@
             </div>
           </div>`;
         }).join('')}</div>` : `<div class="muted" style="font-size:12.5px;">아직 올라온 놀이가 없어요. 쉬는 시간에 같이 하고 싶은 것을 올려 보세요!</div>`}
+      </section>`;
+  }
+  function bindWantSection(container) {
+    container.querySelector('#btnAddWant')?.addEventListener('click', () => {
+      const t = container.querySelector('#wantTitleInput');
+      const s = container.querySelector('#wantSlotSelect');
+      const title = (t && t.value || '').trim();
+      if (!title) { if (t) t.focus(); return; }
+      const who = currentStudent();
+      addWantItem(title, s ? s.value : '', who ? who.id : 'teacher', who ? `${who.num}번 ${who.name}` : '선생님');
+      render();
+    });
+    container.querySelectorAll('[data-want-join]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const who = currentStudent();
+        const stuId = who ? who.id : 'teacher';
+        const name = who ? `${who.num}번 ${who.name}` : '선생님';
+        toggleWantJoin(btn.dataset.wantJoin, stuId, name);
+        render();
+      });
+    });
+    container.querySelectorAll('[data-want-del]').forEach(btn => {
+      btn.addEventListener('click', () => { deleteWantItem(btn.dataset.wantDel); render(); });
+    });
+  }
+  function renderClassTab(container) {
+    if (!container) return;
+    const admin = isAdmin();
+    const me = currentStudent();
+    const openPolls = getPolls().filter(p => p.status === 'open');
+    const myVoted = me ? openPolls.filter(p => (p.votes || {})[me.id]).length : 0;
+    const links = getLessonLinks();
+    const wantItems = getWantItems();
+    const mnNow = getManittoState();
+    const mnAssignedNow = manittoIsDerangement(mnNow.assignments, getStudents().map(s => s.id));
+    const mnChoicesNow = readCells(MANITTO_CHOICES_KEY);
+    const mnChosenNow = mnNow.roundId ? getStudents().filter(s => !!manittoChoiceOf(mnNow.roundId, s.id, mnChoicesNow)).length : 0;
+    const myManittoNow = me ? manittoStudentInfo(mnNow, me) : null;
+    const now = new Date();
+    // v19: 학생 화면에는 지금 보여야 하는 링크만(📌 공지 + 오늘 그 교시 링크 · 내일도 남긴 링크).
+    //      교사 화면의 링크 목록에는 오늘·예정·공지가 보이고, 지난 링크는 아래 📚 월별·교과별 보관함에 남는다.
+    const visibleLinks = admin
+      ? lessonSortLinks(links.filter(l => lessonVisibility(l, now).state !== 'expired'), now)
+      : lessonSortLinks(links.filter(l => lessonLinkIsLive(l, now)), now);
+    lessonLiveSig = lessonLiveSignature(now);
+    const pendingLinks = admin ? links.filter(l => {
+      const st = lessonVisibility(l, now).state;
+      return st === 'waiting' || st === 'upcoming';
+    }).length : 0;
+    const nowInfo = currentClassPeriodInfo(now);
+    const pollBadge = openPolls.length
+      ? (me ? (myVoted >= openPolls.length ? '✓' : String(openPolls.length - myVoted)) : String(openPolls.length))
+      : '';
+    container.innerHTML = `
+      <section class="card" style="padding:13px; margin-bottom:14px;">
+        <div class="section-head" style="margin-bottom:10px;">
+          <h2 class="section-title font-title">🧑‍🏫 오늘의 수업</h2>
+          <span class="pill-tag" id="classNowPeriodPill" data-period="${nowInfo.period}" data-kind="${esc(nowInfo.kind)}">${esc(nowInfo.label)}</span>
+        </div>
+        <div class="subj-hero-grid">
+          <button type="button" class="subj-tool" id="btnSubjTools" data-tool-focus="picker">
+            <span class="st-ico">🎲</span>
+            <span class="st-txt"><b class="st-title">랜덤 발표</b><span class="st-sub">발표자 뽑기</span></span>
+          </button>
+          <button type="button" class="subj-tool" id="btnSubjTimer" data-tool-focus="timer">
+            <span class="st-ico">⏱️</span>
+            <span class="st-txt"><b class="st-title">타이머</b><span class="st-sub">큰 화면 타이머</span></span>
+          </button>
+          <button type="button" class="subj-tool" id="btnSubjDice" data-tool-focus="dice">
+            <span class="st-ico">🎲</span>
+            <span class="st-txt"><b class="st-title">주사위</b><span class="st-sub">1~6 눈금 주사위</span></span>
+          </button>
+          <button type="button" class="subj-tool" id="btnSubjScoreboard" data-tool-focus="scoreboard">
+            <span class="st-ico">🏆</span>
+            <span class="st-txt"><b class="st-title">점수판</b><span class="st-sub">최대 5명 점수 세기</span></span>
+          </button>
+          <button type="button" class="subj-tool" id="btnSubjSeating">
+            <span class="st-ico">🪑</span>
+            <span class="st-txt"><b class="st-title">자리 배치</b><span class="st-sub">${admin ? '바꾸고 저장하기' : '우리반 자리표 보기'}</span></span>
+          </button>
+          <button type="button" class="subj-tool" id="btnSubjPolls">
+            <span class="st-ico">🗳️</span>
+            <span class="st-txt"><b class="st-title">우리반 투표</b><span class="st-sub">${openPolls.length ? `${openPolls.length}개 진행 중${me ? ` · ${myVoted}/${openPolls.length} 참여` : ''}` : '진행 중인 투표 없음'}</span></span>
+            ${pollBadge ? `<span class="st-badge">${pollBadge}</span>` : ''}
+          </button>
+        </div>
       </section>
+
+      ${handClassSectionHtml(admin, me)}
 
       <section class="card" style="padding:13px; margin-bottom:14px;" id="lessonLinkSection">
         <div class="section-head" style="margin-bottom:10px; align-items:flex-start;">
@@ -19221,29 +19748,7 @@
         render();
       });
     });
-    container.querySelector('#btnAddWant')?.addEventListener('click', () => {
-      const t = container.querySelector('#wantTitleInput');
-      const s = container.querySelector('#wantSlotSelect');
-      const title = (t && t.value || '').trim();
-      if (!title) { if (t) t.focus(); return; }
-      const who = currentStudent();
-      addWantItem(title, s ? s.value : '', who ? who.id : 'teacher', who ? `${who.num}번 ${who.name}` : '선생님');
-      render();
-    });
-    container.querySelectorAll('[data-want-join]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const who = currentStudent();
-        const stuId = who ? who.id : 'teacher';
-        const name = who ? `${who.num}번 ${who.name}` : '선생님';
-        toggleWantJoin(btn.dataset.wantJoin, stuId, name);
-        render();
-      });
-    });
-    container.querySelectorAll('[data-want-del]').forEach(btn => {
-      btn.addEventListener('click', () => { deleteWantItem(btn.dataset.wantDel); render(); });
-    });
     bindHandSection(container);
-    bindManittoSection(container);
   }
   function syncLessonSubjectCustom() {
     const sel = document.getElementById('lessonLinkSubject');
@@ -19505,10 +20010,7 @@
     const days = ['일', '월', '화', '수', '목', '금', '토'];
     const todayName = days[now.getDay()];
     const showDay = ['월', '화', '수', '목', '금'].includes(todayName) ? todayName : '월';
-    const slots = getTimetable()[showDay] || [];
-    const hour = now.getHours();
-    const period = hour < 9 ? 1 : Math.min(6, hour - 8);
-    const subj = String(slots[period - 1] || '—');
+    const nowInfo = currentClassPeriodInfo(now);
     const tm = mealState && mealState.today_meal;
     const dishes = (tm && Array.isArray(tm.dishes))
       ? tm.dishes.map(d => String(d).replace(/\s*\([0-9.]*\)\s*$/g, '').trim()).filter(Boolean)
@@ -19518,7 +20020,7 @@
     bar.innerHTML = `
       <div class="hdr-sum-row">
         <div class="hdr-sum-chips">
-          <span class="hdr-sum-chip">🕘 ${period}교시 ${esc(subj)}</span>
+          <span class="hdr-sum-chip" id="hdrSumPeriodChip">🕘 ${esc(nowInfo.label)}</span>
           <span class="hdr-sum-chip">🍱 ${esc(mealTxt)}</span>
           <span class="hdr-sum-chip">🌡️ ${t.temp.toFixed(1)}℃</span>
         </div>
@@ -19598,11 +20100,13 @@
     renderDDayBanner();
     renderPickerStage();
     renderTimerDisplay();
+    try { initWorkModals(); } catch (e) {}
   }
 
   function render() {
     applyTheme(getThemeId());   // v23: 🎨 우리반 디자인 테마 적용
     normalizeActiveTab();
+    try { normalizeClassPhaseTab(); } catch (e) {}   // v24: 수업중이면 학생 화면을 수업 탭으로 자동 이동
     if (activeTab !== 'economy') { rolePayArmKey = ''; rolePayArmAt = 0; }
     syncAutoStocks();
     renderClassAndTimetable();
@@ -19633,6 +20137,8 @@
     try { renderManittoPopup(); } catch (e) {}
     // v22: 📺 TV 모드 화면
     try { renderTvMode(); } catch (e) {}
+    // v24: 📚 수업중 안내 막대(학생 화면)
+    try { renderClassPhaseBar(); } catch (e) {}
   }
 
   // ===== 입력 보존 렌더 (5초 동기화가 쓰던 글을 지우지 않게) =====
@@ -19857,6 +20363,7 @@
         const prev = document.getElementById('bookEditPhotoPreview');
         if (prev && bookEditPhoto) { prev.src = bookEditPhoto; prev.classList.remove('hidden'); }
       } else {
+        if (d.id === 'workTtModal') { try { renderWorkTimetableForm(); } catch (e) {} }
         openModal(d.id);
       }
       (d.fields || []).forEach(f => {
@@ -20103,6 +20610,16 @@
   try { setupFreshnessGuard(); } catch (e) {}
   initClassFeatures();
   try { bindTvModeStatic(); } catch (e) {}
+  // v24: 시각이 지나 수업중/쉬는시간이 자동으로 바뀌면 다시 그린다(학생 화면 수업 탭 자동 이동 포함).
+  setInterval(() => {
+    try {
+      const phase = isClassTimeNow() ? 'class' : 'break';
+      if (phase !== lastClassPhase) {
+        if (anyModalOpen() || isTypingNow()) { pendingSyncRender = true; return; }
+        render();
+      }
+    } catch (e) {}
+  }, 10000);
   render();
   refreshMealIfNeeded(false);
   try { restoreOpenModalAfterReload(); } catch (e) {}
