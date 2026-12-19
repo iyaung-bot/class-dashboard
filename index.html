@@ -2527,6 +2527,98 @@
   .shop-req-status.approved { background: var(--green-soft); color: var(--green); }
   .shop-req-status.rejected { background: #fde7ea; color: var(--danger); }
   .shop-req-btn { padding: 3px 8px !important; font-size: 11.5px !important; }
+
+  /* ===== v22: 📺 교실 TV 전용 화면 ===== */
+  body.tv-mode-on { padding-bottom: 0; overflow: hidden; }
+  body.tv-mode-on > .wrap,
+  body.tv-mode-on > .bottom-nav { display: none !important; }
+  #tvModeView[hidden] { display: none !important; }
+  .tv-mode {
+    position: fixed; inset: 0; z-index: 800; overflow: auto;
+    background: var(--bg); color: var(--text);
+    padding: clamp(8px, 1.2vw, 18px);
+    display: flex; flex-direction: column; gap: clamp(8px, 0.9vw, 12px);
+  }
+  .tv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .tv-head-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
+  .tv-badge { background: var(--board); color: #fff; font-family: 'Galmuri11', monospace; font-size: clamp(16px, 1.8vw, 26px); padding: 4px 12px; border-radius: 10px; }
+  .tv-title { margin: 0; font-family: 'Jua', 'Pretendard', sans-serif; font-size: clamp(20px, 2.3vw, 36px); line-height: 1.15; }
+  .tv-date { font-size: clamp(14px, 1.5vw, 24px); font-weight: 700; color: var(--muted); }
+  .tv-exit {
+    border: 2px solid var(--border); background: var(--surface); color: var(--text);
+    font-weight: 800; font-size: clamp(13px, 1.2vw, 18px); padding: 7px 14px; border-radius: 12px; cursor: pointer;
+    min-height: 40px;
+  }
+  .tv-exit:hover { border-color: var(--accent); color: var(--accent); }
+  .tv-grid {
+    display: grid; gap: clamp(8px, 0.9vw, 12px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    align-content: start;
+    flex: 1 1 auto;
+  }
+  .tv-card {
+    background: var(--surface); border: 2px solid var(--border); border-radius: clamp(14px, 1.4vw, 24px);
+    padding: clamp(10px, 1vw, 16px); box-shadow: var(--shadow); min-width: 0; display: flex; flex-direction: column; gap: clamp(4px, 0.55vw, 8px);
+  }
+  .tv-card-title { margin: 0; font-family: 'Jua', 'Pretendard', sans-serif; font-size: clamp(16px, 1.45vw, 25px); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tv-card-sub { color: var(--muted); font-size: clamp(12px, 1vw, 17px); font-weight: 600; }
+  .tv-big { font-size: clamp(20px, 2.1vw, 36px); font-weight: 900; line-height: 1.1; }
+  .tv-pill { display: inline-flex; align-items: center; gap: 5px; border: 1.5px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 1px 8px; font-weight: 800; font-size: clamp(11px, 0.95vw, 16px); }
+  .tv-pill.green { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .tv-pill.red { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+  .tv-pill.blue { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+  .tv-pill.gold { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+  .tv-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .tv-period-list { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(3px, 0.4vw, 6px); }
+  .tv-period {
+    background: var(--surface-2); border: 1.5px solid var(--border); border-radius: clamp(7px, 0.7vw, 12px);
+    padding: clamp(3px, 0.4vw, 6px) clamp(3px, 0.4vw, 6px); min-width: 0; text-align: center; overflow: hidden;
+  }
+  .tv-period .p { font-size: clamp(9px, 0.78vw, 13px); color: var(--muted); font-weight: 700; }
+  .tv-period .s { font-size: clamp(12px, 1.1vw, 19px); font-weight: 800; line-height: 1.15; word-break: keep-all; }
+  .tv-period .g { font-size: clamp(9px, 0.78vw, 13px); color: var(--gold); font-weight: 700; word-break: keep-all; }
+  .tv-period.lunch { background: var(--gold-soft); border-color: var(--gold); }
+  .tv-period.ib { background: var(--blue-soft); border-color: var(--blue); }
+  .tv-chips { display: flex; flex-wrap: wrap; gap: clamp(4px, 0.5vw, 8px); }
+  .tv-chip {
+    border-radius: 999px; padding: 1px clamp(6px, 0.55vw, 9px); font-weight: 800; font-size: clamp(11px, 0.95vw, 16px);
+    border: 1.5px solid var(--border); background: var(--surface-2); white-space: nowrap;
+  }
+  .tv-chip.done { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .tv-chip.todo { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+  .tv-chip.hand { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .tv-chip .note { font-weight: 700; opacity: 0.8; font-size: 0.85em; }
+  .tv-check-item { border: 1.5px solid var(--border); border-radius: clamp(8px, 0.8vw, 13px); padding: clamp(4px, 0.45vw, 7px) clamp(6px, 0.6vw, 10px); background: var(--surface-2); }
+  .tv-check-item .h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .tv-check-item .t { font-weight: 800; font-size: clamp(12px, 1.1vw, 18px); }
+  .tv-check-item .c { font-weight: 800; font-size: clamp(11px, 0.9vw, 15px); color: var(--muted); }
+  .tv-check-item.all-done .c { color: var(--green); }
+  .tv-empty { color: var(--muted); font-weight: 700; font-size: clamp(12px, 1vw, 17px); }
+  .tv-temp-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .tv-temp-bar { flex: 1 1 120px; height: clamp(10px, 1vw, 18px); border-radius: 999px; background: var(--surface-2); border: 1.5px solid var(--border); overflow: hidden; min-width: 80px; }
+  .tv-temp-fill { height: 100%; border-radius: 999px; }
+  .tv-praise-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tv-praise-bar { flex: 1 1 140px; height: clamp(12px, 1.2vw, 20px); border-radius: 999px; background: var(--surface-2); border: 1.5px solid var(--border); overflow: hidden; }
+  .tv-praise-fill { height: 100%; background: linear-gradient(90deg, var(--gold), #f2b749); }
+  .tv-timer-box { display: flex; align-items: center; gap: clamp(6px, 0.8vw, 12px); flex-wrap: wrap; }
+  .tv-timer-big { font-family: 'Galmuri11', monospace; font-size: clamp(26px, 2.6vw, 46px); font-weight: 900; letter-spacing: 1px; min-width: 3.2em; text-align: center; }
+  .tv-timer-big.done { color: var(--danger); }
+  .tv-timer-btn { border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 800; font-size: clamp(11px, 0.92vw, 15px); padding: 4px 9px; border-radius: 9px; cursor: pointer; min-height: 34px; }
+  .tv-timer-btn.on, .tv-timer-btn.primary { border-color: var(--green); background: var(--green); color: #fff; }
+  .tv-weather-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: clamp(11px, 0.98vw, 16px); font-weight: 700; }
+  .tv-weather-line svg { width: clamp(20px, 1.7vw, 30px); height: clamp(20px, 1.7vw, 30px); }
+  .tv-meal-dish { font-size: clamp(11px, 0.98vw, 16px); font-weight: 700; }
+  @media (max-width: 720px) {
+    .tv-grid { grid-template-columns: minmax(0, 1fr); }
+    body.tv-mode-on { overflow: auto; }
+  }
+  /* 사진첩 페이지 나누기 · 사진 본문 캐시 안내 */
+  .photo-more-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 12px 0 4px; }
+  .photo-more-row .muted { font-size: 12px; }
+  .photo-body-notice { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+  .photo-body-notice.warn { color: var(--danger); font-weight: 700; }
+  .photo-loading-note { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -2600,6 +2692,19 @@
 
 <!-- 하단 고정 6개 메뉴 바 -->
 <nav class="bottom-nav" id="tabBar"></nav>
+
+<!-- v22: 📺 교실 TV 전용 화면 (교사 모드 → 📺 TV 모드) -->
+<div id="tvModeView" class="tv-mode" hidden>
+  <header class="tv-head">
+    <div class="tv-head-left">
+      <span class="tv-badge" id="tvClassBadge">우리반</span>
+      <h1 class="tv-title" id="tvTitle">🏫 우리반 대시보드</h1>
+      <span class="tv-date" id="tvDate"></span>
+    </div>
+    <button type="button" class="tv-exit" id="btnTvModeExit">📺 TV 모드 나가기</button>
+  </header>
+  <div class="tv-grid" id="tvGrid"></div>
+</div>
 
 <!-- 1. 학생 로그인 모달 -->
 <div class="modal-backdrop" id="studentLoginModal">
@@ -3639,11 +3744,13 @@
       if (keys && typeof keys === 'object' && Object.keys(keys).length) return false;
       // 명단이 아직 없는 기기(빈 화면·예시 명단)는 올리지 않는다.
       if (!localStorage.getItem('c21_students')) return false;
+      if (localStorage.getItem(SAMPLE_ROSTER_FLAG) === '1') return false; // 예시 명단뿐이면 클라우드에 올리지 않는다
       // 클라우드가 비어 있을 때만 이 기기의 자료를 처음 한 번 올려 둔다.
       const local = collectAllC21Keys();
       const payload = {};
       Object.keys(local).forEach(k => {
         if (k === 'c21_cloud_url' || k === CLOUD_OFF_KEY || k === 'c21_meal_cache') return;
+        if (k === PHOTO_BODY_CACHE_KEY || k === SAMPLE_ROSTER_FLAG) return; // v22: 이 기기 사진 캐시·표시는 올리지 않는다
         payload[k] = local[k];
       });
       if (!Object.keys(payload).length) return false;
@@ -3772,6 +3879,13 @@
       // 🎂 생일 칸·🎁 마니또 미션 선택 칸도 학생 칸마다 합친다(동시에 저장해도 서로 덮어쓰지 않게).
       if (mergeBirthdayCells(data[BIRTHDAYS_KEY])) changed = true;
       if (mergeManittoChoiceCells(data[MANITTO_CHOICES_KEY])) changed = true;
+      // v22: 🏦 학생별 경제 칸 · 거래 칸 · 🎁 마니또 회차별 기록 칸 · 🎲 예시 시드 표시
+      if (data[K.STUDENTS] || data[STUDENT_ITEMS_KEY]) {
+        if (mergeStudentsFromCloud(data[K.STUDENTS], data[STUDENT_ITEMS_KEY])) changed = true;
+      }
+      if (mergeEconTxCells(data[ECON_TX_ITEMS_KEY])) changed = true;
+      if (mergeManittoHistoryCells(data[MANITTO_HISTORY_ITEMS_KEY])) changed = true;
+      if (mergeSeededDefaults(data[SEEDED_DEFAULTS_KEY])) changed = true;
       // v21: 🙋 손들기 · 🗒️ 교사 메모 · 📸 사진·댓글 · 🎟️ 쿠폰 신청 칸도 칸마다 합친다.
       if (mergeHandItemCells(data[HAND_ITEMS_KEY])) changed = true;
       if (mergeTeacherNoteCells(data[TEACHER_NOTES_KEY])) changed = true;
@@ -3805,6 +3919,8 @@
         if (k === WANT_ITEMS_KEY || k === WANT_JOINS_KEY) return; // 위에서 칸별로 병합
         if (k === BIRTHDAYS_KEY || k === MANITTO_CHOICES_KEY) return; // 위에서 칸별로 병합
         if (k === HAND_ITEMS_KEY || k === TEACHER_NOTES_KEY || k === PHOTO_ITEMS_KEY || k === PHOTO_REPLY_ITEMS_KEY || k === SHOP_REQ_ITEMS_KEY) return; // v21 칸별 병합
+        if (k === K.STUDENTS || k === STUDENT_ITEMS_KEY || k === ECON_TX_ITEMS_KEY || k === MANITTO_HISTORY_ITEMS_KEY || k === SEEDED_DEFAULTS_KEY) return; // v22 칸별 병합
+        if (k === PHOTO_BODY_CACHE_KEY || k === SAMPLE_ROSTER_FLAG) return; // v22: 이 기기 전용
         if (k === K.MESSAGES || k === MSG_ITEMS_KEY || k === MSG_REPLIES_KEY || k === MSG_REPLY_ITEMS_KEY) return; // 위에서 병합
         if (k === K.ROLE_CHECKS) return; // 위에서 날짜별로 병합
         let val = v;
@@ -3831,7 +3947,7 @@
           if (!k) return;
           if (data[k] !== undefined && data[k] !== null) return; // 아직 내용이 있으면 그대로 둔다
           const raw = localStorage.getItem(k);
-          if (raw == null) return;
+          if (raw == null) { try { localStorage.setItem(k, '[]'); changed = true; } catch (e) {} return; }
           let parsed = null;
           try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
           const empty = Array.isArray(parsed) ? '[]' : (parsed && typeof parsed === 'object' ? '{}' : '');
@@ -3853,6 +3969,8 @@
           if (k === WANT_ITEMS_KEY || k === WANT_JOINS_KEY) return;
           if (k === BIRTHDAYS_KEY || k === MANITTO_CHOICES_KEY) return;
           if (k === HAND_ITEMS_KEY || k === TEACHER_NOTES_KEY || k === PHOTO_ITEMS_KEY || k === PHOTO_REPLY_ITEMS_KEY || k === SHOP_REQ_ITEMS_KEY) return;
+          if (k === K.STUDENTS || k === STUDENT_ITEMS_KEY || k === ECON_TX_ITEMS_KEY || k === MANITTO_HISTORY_ITEMS_KEY || k === SEEDED_DEFAULTS_KEY) return;
+          if (k === PHOTO_BODY_CACHE_KEY || k === SAMPLE_ROSTER_FLAG) return;
           if (k === K.MESSAGES || k === MSG_ITEMS_KEY || k === MSG_REPLIES_KEY || k === MSG_REPLY_ITEMS_KEY) return;
           if (k === K.ROLE_CHECKS) return;
           const raw = localStorage.getItem(k);
@@ -3871,7 +3989,15 @@
   }
   function writeKey(key, val, opts) {
     // 한마디는 한 칸씩 올린다(여러 명이 동시에 써도 서로 지우지 않게).
-    if (key === K.MESSAGES) { saveMessages(val); return; }
+    if (key === K.MESSAGES) {
+      const prevMsg = hasStored(key) ? readKey(key, []) : null;
+      saveMessages(val);
+      if (Array.isArray(val)) {
+        if (!val.length && Array.isArray(prevMsg) && prevMsg.length) markListCleared(key);
+        else if (val.length) unmarkListCleared(key);
+      }
+      return;
+    }
     // 기분 체크는 그 날·그 학생 칸만 올린다(다른 패드가 체크한 기분을 덮어쓰지 않게).
     if (key === K.MOODS) {
       localStorage.setItem(key, JSON.stringify(val));
@@ -3879,9 +4005,18 @@
       return;
     }
     // 명단에는 이 기기가 아는 학생별 캐릭터를 함께 실어 보낸다(예전 화면·백업 호환).
-    if (key === K.STUDENTS) val = applyAvatarsToStudents(val);
+    // (경제 변화는 commitStudentsEcon 이 학생별 칸으로 올린다 — 명단 전체 PUT은 명단 편집 때만)
+    if (key === K.STUDENTS) { val = applyAvatarsToStudents(val); try { localStorage.setItem(SAMPLE_ROSTER_FLAG, '0'); } catch (e) {} }
     // 책장은 책별 저장(동시 등록 보호)을 거친다.
-    if (key === K.BOOKS) { saveBooks(val); return; }
+    if (key === K.BOOKS) {
+      const prevBk = hasStored(key) ? readKey(key, []) : null;
+      saveBooks(val);
+      if (Array.isArray(val)) {
+        if (!val.length && Array.isArray(prevBk) && prevBk.length) markListCleared(key);
+        else if (val.length) unmarkListCleared(key);
+      }
+      return;
+    }
     if (key === DELETED_MARKS_KEY) { saveDeletedMarks(val); return; }
     if (key === CLEARED_KEY || key === CLEARED_LOCAL_KEY) { localStorage.setItem(key, JSON.stringify(val)); return; }
     // 이 기기에서 사라진 항목은 삭제 표시를 남긴다 → 다른 패드가 예전 목록을 올려도 되살아나지 않는다.
@@ -4090,10 +4225,16 @@
       const arr = readKey(K.STUDENTS, []);
       if (Array.isArray(arr)) return arr.map(normalizeStudent);
     }
-    if (!_sampleStuCache) _sampleStuCache = buildSampleStudents();
+    // v22: 예시 명단은 최초 1회만 시드한다(교사가 명단을 비우면 다시 살아나지 않는다).
+    if (!canSeedDefault(K.STUDENTS)) return [];
+    _sampleStuCache = buildSampleStudents();
+    try {
+      localStorage.setItem(K.STUDENTS, JSON.stringify(_sampleStuCache));
+      localStorage.setItem(SAMPLE_ROSTER_FLAG, '1');
+    } catch (e) {}
+    markDefaultSeeded(K.STUDENTS);
     return _sampleStuCache;
   }
-
   // ===== 🧩 학생별 블록 캐릭터 저장소 =====
   // 캐릭터는 명단(c21_students) 안에도 남겨 두지만(예전 화면·백업과 호환),
   // 저장할 때는 그 학생 칸(c21_avatar_items/{학생id})만 따로 올린다.
@@ -4246,18 +4387,25 @@
       avatarParts: parts ? { ...parts } : null,
     });
     const saved = getAvatarStore()[stuId] || { pixelArt: dataUrl, avatarParts: parts ? { ...parts } : null };
-    writeKey(K.STUDENTS, getStudentsRaw().map(s => {
-      if (!s || s.id !== stuId) return s;
-      const next = { ...s, pixelArt: saved.pixelArt || dataUrl };
-      if (saved.avatarParts) next.avatarParts = { ...saved.avatarParts };
-      return next;
-    }));
+    // v22: 명단 전체를 클라우드에 PUT하지 않는다(학생 칸 c21_avatar_items/{학생id}가 최신을 들고 있다).
+    try {
+      localStorage.setItem(K.STUDENTS, JSON.stringify(getStudentsRaw().map(s => {
+        if (!s || s.id !== stuId) return s;
+        const next = { ...s, pixelArt: saved.pixelArt || dataUrl };
+        if (saved.avatarParts) next.avatarParts = { ...saved.avatarParts };
+        return next;
+      })));
+    } catch (e) {}
     if (typeof pushAvatarItemToCloud === 'function') pushAvatarItemToCloud(stuId, saved);
   }
   function getList(key, fallback) {
-    const arr = hasStored(key) ? readKey(key, fallback) : fallback;
-    if (Array.isArray(arr)) return arr;
-    return Array.isArray(fallback) ? fallback.slice() : [];
+    if (hasStored(key)) {
+      const arr = readKey(key, []);
+      if (Array.isArray(arr)) return arr;
+      return Array.isArray(fallback) ? fallback.slice() : [];
+    }
+    // v22: 저장값이 없을 때 예시(fallback)는 최초 1회만 시드한다(교사가 비운 목록이 예시로 되살아나지 않게).
+    return seedListOnce(key, fallback);
   }
   // ===== 🤖 자동 연동 주식 (📚 책방나무=독서량, 😊 행복지수=우리반 온도) =====
   const AUTO_STOCK_HISTORY_MAX = 12;
@@ -4343,23 +4491,31 @@
     });
     return { stocks: out, changed };
   }
+  function getStocksBase() {
+    if (hasStored(K.STOCKS)) {
+      const raw = readKey(K.STOCKS, []);
+      return Array.isArray(raw) ? raw : [];
+    }
+    // v22: 예시 종목은 최초 1회만 시드한다.
+    return seedListOnce(K.STOCKS, SAMPLES.stocks);
+  }
   // 현재 지표로 자동 연동 주식을 맞춰 저장한다. 주가가 그대로면 아무것도 쓰지 않는다.
   function syncAutoStocks() {
-    const stored = hasStored(K.STOCKS);
-    const raw = stored ? readKey(K.STOCKS, []) : SAMPLES.stocks;
-    const base = Array.isArray(raw) ? raw : (stored ? [] : SAMPLES.stocks);
+    const base = getStocksBase();
     const res = applyAutoStocks(base, getAutoStockMetrics());
     if (res.changed) writeKey(K.STOCKS, res.stocks);
     return res.stocks;
   }
   function getStocks() {
-    const raw = hasStored(K.STOCKS) ? readKey(K.STOCKS, []) : SAMPLES.stocks;
-    const base = Array.isArray(raw) ? raw : SAMPLES.stocks;
-    return applyAutoStocks(base, getAutoStockMetrics()).stocks;
+    return applyAutoStocks(getStocksBase(), getAutoStockMetrics()).stocks;
   }
   function getShopItems() {
-    const arr = hasStored(K.SHOP) ? readKey(K.SHOP, []) : SAMPLES.shop;
-    return Array.isArray(arr) ? arr : SAMPLES.shop;
+    if (hasStored(K.SHOP)) {
+      const arr = readKey(K.SHOP, []);
+      return Array.isArray(arr) ? arr : [];
+    }
+    // v22: 예시 상품은 최초 1회만 시드한다.
+    return seedListOnce(K.SHOP, SAMPLES.shop);
   }
   function calcStudentStockValue(stu, stocks = getStocks()) {
     const map = Object.fromEntries(stocks.map(x => [x.id, x]));
@@ -4847,16 +5003,18 @@
       if (Array.isArray(arr) && arr.indexOf(stuId) >= 0) doneCount++;
     });
     const totalDays = period.totalDays;
+    const noSchoolDays = totalDays <= 0;
     const pct = totalDays > 0 ? (doneCount / totalDays) * 100 : 0;
-    const rate = calcRolePayRate(pct);
+    // v22: 등교일이 0일인 기간(방학·휴업 주)은 지급률 0% · 지급액 0원으로 계산한다.
+    const rate = noSchoolDays ? 0 : calcRolePayRate(pct);
     // 기준 금액 = 경제 탭 1인 1역에 설정된 그 학생 역할의 금액(월급·주급 모두 같은 기준 금액).
     const roleInfo = getStudentRolePayInfo(stuId);
     const baseAmount = roleInfo.baseAmount;
     // 소수점 단위는 반드시 올림한다. 예: 기준 333원의 50% = 166.5 → 167원.
-    const pay = baseAmount > 0 ? Math.ceil(baseAmount * rate / 100) : 0;
+    const pay = (!noSchoolDays && baseAmount > 0) ? Math.ceil(baseAmount * rate / 100) : 0;
     return {
       stuId, mode: m, modeLabel: m === 'week' ? '주급' : '월급',
-      period, doneCount, totalDays, pct, pctText: pct.toFixed(1), rate,
+      period, doneCount, totalDays, noSchoolDays, pct, pctText: pct.toFixed(1), rate,
       baseAmount, pay, roleName: roleInfo.roleName, roleId: roleInfo.roleId, hasRole: roleInfo.hasRole && baseAmount > 0,
     };
   }
@@ -4877,6 +5035,14 @@
     const stocks = getStocks();
     const items = {};
     let paidCount = 0, totalAmount = 0;
+    if (period.totalDays <= 0) {
+      // v22: 등교일이 0일인 기간(방학 주)은 지급률 0% · 지급액 0원 → 아무에게도 입금하지 않는다.
+      students.forEach(s => {
+        const st = calcRolePayStatus(s.id, mode, refYmd);
+        items[s.id] = { done: st.doneCount, total: st.totalDays, pct: 0, rate: 0, amount: 0, roleName: st.roleName, baseAmount: st.baseAmount };
+      });
+      return { period, items, paidCount: 0, totalAmount: 0, studentCount: students.length, skippedCount: students.length, noSchoolDays: true };
+    }
     const list = students.map(s => {
       const st = calcRolePayStatus(s.id, mode, refYmd);
       const amount = st.pay;
@@ -4888,7 +5054,8 @@
       const upd = { ...s, balance: (s.balance || 0) + amount, txs: [{ time: fmtDateShort(), label, amount }, ...(s.txs || [])].slice(0, 40) };
       return { ...upd, assetHistory: appendAssetPoint(upd, stocks) };
     });
-    writeKey(K.STUDENTS, list);
+    // v22: 학생 명단 전체 PUT 대신 학생별 칸(c21_student_items/{학생id})으로 올린다.
+    commitStudentsEcon(list, { kind: 'rolepay' });
     const log = getRolePayLog();
     log[period.periodKey] = {
       t: Date.now(), mode, periodKey: period.periodKey, period: period.key, label: period.label,
@@ -4897,7 +5064,6 @@
     writeKey(ROLE_PAY_LOG_KEY, log);
     return { period, items, paidCount, totalAmount, studentCount: students.length, skippedCount: students.length - paidCount };
   }
-
   // 선택한 날짜의 여러 학생을 한 번에 완료/해제한다. 날짜+학생 칸(c21_role_items)마다 따로 저장한다.
   function setRoleChecksForDate(ymd, stuIds, on) {
     const day = isYmdStr(ymd) ? ymd : todayYmdStr();
@@ -4942,13 +5108,14 @@
     const students = getStudents();
     const rec = getRolePayLogRecord(period.periodKey);
     const armed = rolePayArmKey === period.periodKey && (Date.now() - rolePayArmAt < 60000);
+    const noSchool = period.totalDays <= 0;
     const excludedTxt = period.excluded.length
       ? period.excluded.map(x => `${Number(x.ymd.slice(5, 7))}/${Number(x.ymd.slice(8, 10))} ${x.name}`).join(', ')
       : '없음';
     const stats = students.map(s => ({ s, st: calcRolePayStatus(s.id, mode) }));
     const rows = stats.map(({ s, st }) => {
       const paidItem = rec && rec.items ? rec.items[s.id] : null;
-      const zero = !st.hasRole || st.baseAmount <= 0;
+      const zero = !noSchool && (!st.hasRole || st.baseAmount <= 0);
       return `<div class="role-pay-row${zero ? ' role-pay-zero' : ''}" data-role-pay-row="${esc(s.id)}" data-base-amount="${st.baseAmount}">
         <div class="rp-line1">
           <span class="rp-name">${esc(s.num)}번 ${esc(s.name)}</span>
@@ -4991,12 +5158,13 @@
           <span>등교 평일 <b>${period.totalDays}일</b></span>
           <span class="muted" style="font-size:11.5px;">제외: ${esc(excludedTxt)}</span>
         </div>
+        ${noSchool ? `<div class="role-pay-zero-note" id="rolePayNoSchoolNote" style="border-color:var(--danger); color:var(--danger);">🏖️ 이 기간(${esc(period.label)})은 <b>등교일이 0일</b>이라 급여를 지급하지 않아요. 지급률 <b>0%</b> · 지급액 <b>0원</b></div>` : ''}
         <div class="role-pay-list" id="rolePayList">
           ${rows || '<div class="muted" style="font-size:12px;">등록된 학생이 없어요.</div>'}
         </div>
         <div class="role-pay-actions">
           <span class="role-pay-paid-note" id="rolePayPaidNote">${rec ? `⚠️ 이 기간은 이미 지급했어요 (${esc(rec.paidAt || '')} · ${Number(rec.paidCount) || 0}명 · ${fmtMoney(Number(rec.totalAmount) || 0)}). 다시 지급하면 두 번 들어가요.` : '아직 이 기간 급여를 지급하지 않았어요.'}</span>
-          <button type="button" class="btn ${armed ? 'btn-gold' : 'btn-green'}" id="btnPayAllSalaries">${armed ? '⚠️ 이미 지급된 기간 · 한 번 더 누르면 다시 지급' : `💰 1인 1역 급여 일괄 지급 (${modeLabel})`}</button>
+          <button type="button" class="btn ${noSchool ? '' : (armed ? 'btn-gold' : 'btn-green')}" id="btnPayAllSalaries" ${noSchool ? 'disabled' : ''}>${noSchool ? '🏖️ 등교일 0일 · 지급할 급여가 없어요 (0원)' : (armed ? '⚠️ 이미 지급된 기간 · 한 번 더 누르면 다시 지급' : `💰 1인 1역 급여 일괄 지급 (${modeLabel})`)}</button>
         </div>
         <div class="muted" id="rolePayMsg" style="font-size:12px; min-height:15px; margin-top:5px; color:${flashColor};">${esc(rolePayFlash.text || '')}</div>
       </div>
@@ -6859,8 +7027,23 @@
     if (!rec) return false;
     const list = getManittoHistory();
     const idx = list.findIndex(r => String(r.roundId) === String(rec.roundId));
-    if (idx >= 0) list[idx] = rec; else list.push(rec);
+    if (idx >= 0) {
+      // v22: 같은 회차(같은 고유 ID)는 이름·기간을 덮어쓰지 않는다.
+      // 회차 이름을 바꾼 뒤 새 회차를 열어도 지난 회차 기록은 원래 이름·기간 그대로 남는다.
+      const prev = list[idx];
+      list[idx] = {
+        ...rec,
+        round: prev.round || rec.round,
+        startDate: prev.startDate || rec.startDate,
+        endDate: prev.endDate || rec.endDate,
+        archivedAt: prev.archivedAt || rec.archivedAt,
+      };
+    } else {
+      list.push(rec);
+    }
     writeKey(MANITTO_HISTORY_KEY, list);
+    // 회차 고유 ID별 칸(c21_manitto_history_items/{회차id})에도 따로 저장한다.
+    pushManittoHistoryCell(list[idx >= 0 ? idx : list.length - 1]);
     return true;
   }
   function manittoYmdFromMs(ms) {
@@ -7614,7 +7797,7 @@
   }
   function getHandCells() { return readCells(HAND_ITEMS_KEY); }
   function getHands(dayOpt) {
-    const day = dayOpt || todayYmdStr();
+    const day = dayOpt || handDayYmd();
     const cells = getHandCells();
     const out = [];
     Object.keys(cells).forEach(k => {
@@ -7631,20 +7814,20 @@
     if (!stuId) return null;
     const c = getHandCells()[String(stuId)];
     if (!c || typeof c !== 'object' || !c.active) return null;
-    if (String(c.day || '') !== todayYmdStr()) return null;
+    if (String(c.day || '') !== handDayYmd()) return null;
     return handTypeDef(c.type).key;
   }
   function raiseHand(stu, type) {
     if (!stu) return '';
     const key = String(stu.id);
     const cur = getHandCells()[key];
-    const curActive = !!(cur && cur.active && String(cur.day || '') === todayYmdStr());
+    const curActive = !!(cur && cur.active && String(cur.day || '') === handDayYmd());
     const want = handTypeDef(type).key;
     // 같은 버튼을 다시 누르면 취소, 다른 버튼을 누르면 그 손으로 바꾼다.
     const nextActive = !(curActive && cur.type === want);
     const cell = {
       stuId: key, num: Number(stu.num) || 0, name: String(stu.name || ''), type: want,
-      active: nextActive, day: todayYmdStr(), t: Math.max(Date.now(), Number((cur || {}).t || 0) + 1),
+      active: nextActive, day: handDayYmd(), t: Math.max(Date.now(), Number((cur || {}).t || 0) + 1),
     };
     const cells = getHandCells();
     cells[key] = cell;
@@ -7664,7 +7847,7 @@
     pushCellToCloud(HAND_ITEMS_KEY, key, cell);
   }
   function clearAllHands() {
-    const day = todayYmdStr();
+    const day = handDayYmd();
     const cells = getHandCells();
     let any = false;
     Object.keys(cells).forEach(k => {
@@ -7688,9 +7871,18 @@
       try { ck = decodeURIComponent(k); } catch (e) { ck = k; }
       const cur = local[ck];
       if (cur && Number(cur.t || 0) >= Number(cell.t || 0)) return;
+      // v22: 손들기 날짜는 KST 기준. 기기 시간대가 어긋나 '어제'로 저장된 칸은 KST 날짜로 보정해 받는다.
+      const rawT = Number(cell.t) || 0;
+      let day = String(cell.day || '');
+      if (rawT >= 1e12) {
+        const kstDay = handDayYmd(rawT);
+        let utcDay = '';
+        try { utcDay = utcYmdOf(rawT); } catch (e) { utcDay = ''; }
+        if (kstDay && day !== kstDay && day === utcDay) day = kstDay;
+      }
       local[ck] = {
         stuId: String(cell.stuId || ck), num: Number(cell.num) || 0, name: String(cell.name || ''),
-        type: handTypeDef(cell.type).key, active: !!cell.active, day: String(cell.day || ''), t: Number(cell.t) || 0,
+        type: handTypeDef(cell.type).key, active: !!cell.active, day: day, t: rawT,
       };
       changed = true;
     });
@@ -8072,12 +8264,14 @@
       if (!c || typeof c !== 'object') return;
       const id = String(c.id || k);
       if (marks[id]) return;
-      if (!c.data && !c.photoDriveUrl) return;
+      const body = getPhotoBody(id) || String(c.data || '');
+      const hasData = !!(c.hasData || c.data || body);
+      if (!body && !c.photoDriveUrl && !hasData) return;
       out.push({
         id, caption: String(c.caption || ''), by: String(c.by || ''), byName: String(c.byName || ''),
         day: String(c.day || ''), album: String(c.album || ''), src: String(c.src || 'data'),
-        data: String(c.data || ''), photoDriveUrl: String(c.photoDriveUrl || ''), driveFileUrl: String(c.driveFileUrl || ''),
-        createdAt: Number(c.createdAt) || 0, t: Number(c.t) || 0,
+        data: body, photoDriveUrl: String(c.photoDriveUrl || ''), driveFileUrl: String(c.driveFileUrl || ''),
+        createdAt: Number(c.createdAt) || 0, t: Number(c.t) || 0, hasData: hasData ? 1 : 0,
       });
     });
     return out.sort((a, b) => (b.t - a.t) || (b.createdAt - a.createdAt));
@@ -8085,32 +8279,41 @@
   function photoUrlOf(p) {
     if (!p) return '';
     if (p.photoDriveUrl) return p.photoDriveUrl;
-    return p.data || '';
+    return p.data || getPhotoBody(p.id) || '';
   }
   function addPhotoItem(fields) {
     const now = Date.now();
     const id = uid('pho');
-    const cell = {
+    const body = String((fields && fields.data) || '');
+    // v22: 메타(c21_photo_items/{id})에는 본문(base64)을 넣지 않는다 → 5초 동기화가 가볍다.
+    const cell = photoMetaOf({
       id, caption: String((fields && fields.caption) || '').slice(0, 80),
       by: String((fields && fields.by) || ''), byName: String((fields && fields.byName) || ''),
       day: todayYmdStr(), album: String((fields && fields.album) || todayYmdStr()),
       src: (fields && fields.src) === 'drive' ? 'drive' : 'data',
-      data: String((fields && fields.data) || ''),
       photoDriveUrl: String((fields && fields.photoDriveUrl) || ''),
       driveFileUrl: String((fields && fields.driveFileUrl) || ''),
-      createdAt: now, t: now,
-    };
+      createdAt: now, t: now, hasData: body ? 1 : 0, data: '',
+    }, id);
+    cell.createdAt = now; cell.t = now;
+    if (body) {
+      cachePhotoBody(id, body, now);        // 메모리(+한도 지키는 기기 캐시)에 본문 보관
+      pushPhotoBodyToCloud(cell, body);     // 클라우드에는 c21_data 밖 사진 전용 칸으로
+    }
     const cells = readCells(PHOTO_ITEMS_KEY);
     cells[id] = cell;
     writeCells(PHOTO_ITEMS_KEY, cells);
     pushCellToCloud(PHOTO_ITEMS_KEY, id, cell);
-    return cell;
+    return { ...cell, data: body };
   }
   function deletePhotoItem(photoId) {
     const id = String(photoId || '');
     if (!id) return;
     const cells = readCells(PHOTO_ITEMS_KEY);
+    const prev = cells[id];
     if (cells[id]) { delete cells[id]; writeCells(PHOTO_ITEMS_KEY, cells); }
+    dropPhotoBody(id);
+    deletePhotoBodyInCloud(prev || { id: id, day: todayYmdStr() });
     recordDeletedMark(PHOTO_ITEMS_KEY, id);
     pushCellToCloud(PHOTO_ITEMS_KEY, id, null);
     // 이 사진에 달린 댓글도 함께 지운다.
@@ -8139,17 +8342,28 @@
       try { ck = decodeURIComponent(k); } catch (e) { ck = k; }
       const id = String(cell.id || ck);
       if (marks[id]) return;
+      const legacyBody = String(cell.data || '');
+      if (legacyBody) {
+        // v21 이전 사진: c21_photo_items 안의 base64를 본문 칸으로 옮기고 메타만 남긴다(마이그레이션).
+        if (!_photoBodyMem.has(id)) cachePhotoBody(id, legacyBody, cell.t || cell.createdAt || Date.now());
+        migrateLegacyPhotoCell(cell, id, legacyBody, ck);
+      }
+      const meta = photoMetaOf({ ...cell, hasData: (cell.hasData || legacyBody) ? 1 : 0 }, id);
       const cur = local[ck];
-      if (cur && Number(cur.t || 0) >= Number(cell.t || 0)) return;
-      local[ck] = {
-        id, caption: String(cell.caption || ''), by: String(cell.by || ''), byName: String(cell.byName || ''),
-        day: String(cell.day || ''), album: String(cell.album || ''), src: String(cell.src || 'data'),
-        data: String(cell.data || ''), photoDriveUrl: String(cell.photoDriveUrl || ''), driveFileUrl: String(cell.driveFileUrl || ''),
-        createdAt: Number(cell.createdAt) || 0, t: Number(cell.t) || 0,
-      };
+      const stripCur = !!(cur && cur.data);
+      const newer = !cur || Number(meta.t || 0) > Number(cur.t || 0);
+      if (!stripCur && cur && Number(cur.t || 0) >= Number(meta.t || 0)) return;
+      if (JSON.stringify(cur) === JSON.stringify(meta)) return;
+      local[ck] = meta;
       changed = true;
+      if (meta.hasData && !meta.photoDriveUrl) {
+        // 새 사진 버전이면 예전 본문을 버리고(사진첩을 열 때 새 본문을 받는다), 보고 있는 중이면 바로 불러온다.
+        if (newer && !legacyBody) dropPhotoBody(id);
+        if (activeTab === 'photos' && !tvModeOn) _pendingPhotoBodyIds.add(id);
+      }
     });
     if (changed) writeCells(PHOTO_ITEMS_KEY, local);
+    if (_pendingPhotoBodyIds.size) flushPendingPhotoBodies();
     return changed;
   }
   function getPhotoReplies(photoId) {
@@ -8265,7 +8479,7 @@
     const delArmed = photoDeleteArmId === p.id;
     return `<div class="photo-card" data-photo-card="${esc(p.id)}">
       <button type="button" class="photo-thumb-btn" data-photo-open="${esc(p.id)}" aria-label="${esc(p.caption || '우리반 사진')} 크게 보기">
-        <img src="${esc(url)}" alt="${esc(p.caption || '우리반 사진')}" loading="lazy">
+        ${url ? `<img src="${esc(url)}" alt="${esc(p.caption || '우리반 사진')}" loading="lazy">` : `<span class="photo-loading-note">🫧 사진 불러오는 중…</span>`}
       </button>
       <div class="photo-body">
         <div class="photo-cap">${capHtml}</div>
@@ -8293,6 +8507,10 @@
     const photos = getPhotos();
     const canUpload = !!admin || (!!me && pset.allowStudents);
     const webhook = getDriveWebhookUrl();
+    // v22: 12장씩 보기 — 40장이 넘어도 한 번에 다 그리지 않아 5초 동기화가 멈추지 않는다.
+    const total = photos.length;
+    const limit = Math.max(PHOTO_PAGE_SIZE, photoPageLimit);
+    const visible = photos.slice(0, limit);
     container.innerHTML = `
       <section class="card" id="photoUploadCard" style="padding:13px; margin-bottom:14px;">
         <div class="section-head" style="margin-bottom:6px; align-items:flex-start;">
@@ -8300,7 +8518,7 @@
             <h2 class="section-title font-title">📸 우리반 사진첩</h2>
             <div class="muted" style="font-size:12px;">우리반 한 주의 추억을 사진과 한 줄 캡션으로 남겨요. 사진을 누르면 크게 보고 댓글을 달 수 있어요.</div>
           </div>
-          <span class="pill-tag" style="flex:0 0 auto;">${photos.length}장</span>
+          <span class="pill-tag" id="photoCountPill" style="flex:0 0 auto;">${total}장</span>
         </div>
         ${canUpload ? `
           <div class="photo-upload-row">
@@ -8308,13 +8526,18 @@
             <input type="text" id="photoCaptionInput" maxlength="80" placeholder="한 줄 캡션 (예: 가을 운동회 한 컷!)" aria-label="사진 캡션">
             <button type="button" class="btn btn-primary btn-sm" id="btnPhotoUpload">⬆️ 사진 올리기</button>
           </div>
-          <div class="photo-upload-note">📷 사진은 긴 변 <b>640px JPEG</b>로 자동으로 줄여(약 100KB 이하) 올라가 패드와 Firebase 용량을 아껴요.${webhook ? ' 🔗 Google 드라이브 연동이 켜져 있어 사진은 드라이브에 저장하고 Firebase에는 가벼운 주소만 남겨요.' : ' ⚙️ 학급 설정에서 Google 드라이브 연동 주소를 넣으면 사진을 드라이브에 보관할 수 있어요.'}</div>
+          <div class="photo-upload-note">📷 사진은 긴 변 <b>640px JPEG</b>로 자동으로 줄여(약 100KB 이하) 올라가요.${webhook ? ' 🔗 Google 드라이브 연동이 켜져 있어 사진은 드라이브에 저장하고 Firebase에는 가벼운 주소만 남겨요.' : ' ☁️ 드라이브 연동이 없으면 사진 본문은 Firebase 사진 전용 칸에 따로 보관해 5초 동기화에는 가벼운 메타 정보만 오고가요. ⚙️ 학급 설정에서 Google 드라이브 연동 주소를 넣으면 사진을 드라이브에 보관할 수 있어요.'}</div>
           <div class="muted" id="photoUploadStatus" style="font-size:12px; min-height:17px; margin-top:5px;"></div>
         ` : `<div class="muted" style="font-size:12.5px; margin-top:6px;">${pset.allowStudents ? '학생으로 로그인하면 사진과 한 줄 캡션을 올리고 댓글을 달 수 있어요.' : '사진 올리기는 선생님이 해요. 댓글은 학생 로그인 후 달 수 있어요.'}</div>`}
         ${admin ? `<label class="photo-allow-row"><input type="checkbox" id="photoAllowStudents" ${pset.allowStudents ? 'checked' : ''}> 🎒 학생도 사진을 올리게 허용</label>` : ''}
+        <div class="photo-body-notice" id="photoBodyNotice">${photoBodyNoticeHtml()}</div>
       </section>
-      ${photos.length
-        ? `<div class="photo-grid" id="photoGrid">${photos.map(p => photoCardHtml(p, admin, me)).join('')}</div>`
+      ${total
+        ? `<div class="photo-grid" id="photoGrid">${visible.map(p => photoCardHtml(p, admin, me)).join('')}</div>
+           <div class="photo-more-row" id="photoMoreRow">
+             ${total > visible.length ? `<button type="button" class="btn btn-primary" id="btnPhotoMore">⬇️ 더 보기 (${total - visible.length}장 남음)</button>` : ''}
+             <span class="muted">전체 ${total}장 중 ${visible.length}장 보는 중</span>
+           </div>`
         : `<section class="card photo-empty" id="photoEmpty">아직 올린 사진이 없어요. 첫 사진으로 우리반의 한 컷을 남겨 보세요! 📷</section>`}
     `;
     // 사진 고르기 → 미리보기 없이 올리기 버튼에서 압축·저장한다.
@@ -8322,6 +8545,10 @@
     container.querySelector('#photoAllowStudents')?.addEventListener('change', e => {
       if (!isAdmin()) return;
       savePhotoSettings({ allowStudents: !!e.target.checked });
+      render();
+    });
+    container.querySelector('#btnPhotoMore')?.addEventListener('click', () => {
+      photoPageLimit = Math.min(total, limit + PHOTO_PAGE_SIZE);
       render();
     });
     container.querySelectorAll('[data-photo-open]').forEach(btn => btn.addEventListener('click', () => openPhotoView(btn.dataset.photoOpen)));
@@ -8345,6 +8572,10 @@
     container.querySelectorAll('[data-photo-reply-del]').forEach(btn => {
       btn.addEventListener('click', () => { deletePhotoReply(btn.dataset.photoReplyDel); render(); });
     });
+    // 사진 본문은 사진첩을 열어 화면에 보이는 것만, 아직 없을 때만 불러온다(5초 동기화와 분리).
+    if (_pendingPhotoBodyIds.size) flushPendingPhotoBodies();
+    const needIds = visible.filter(p => !photoUrlOf(p) && p.hasData).map(p => p.id);
+    if (needIds.length) ensurePhotoBodies(needIds);
   }
   async function handlePhotoUploadSubmit(container) {
     const stEl = container.querySelector('#photoUploadStatus');
@@ -8393,8 +8624,10 @@
     const admin = isAdmin();
     const me = currentStudent();
     const canReply = !!(admin || me);
+    const url = photoUrlOf(p);
+    if (!url && p.hasData) ensurePhotoBodies([p.id], { force: true });
     body.innerHTML = `
-      <img class="photo-view-img" src="${esc(photoUrlOf(p))}" alt="${esc(p.caption || '우리반 사진')}">
+      ${url ? `<img class="photo-view-img" src="${esc(url)}" alt="${esc(p.caption || '우리반 사진')}">` : `<div class="photo-loading-note">🫧 사진을 불러오는 중…</div>`}
       <div class="photo-view-cap">${esc(p.caption || '')}</div>
       <div class="photo-meta" style="margin-top:4px;">${photoAuthorAvatar(p.by)}<span>${esc(p.byName || photoReplyName(p.by))}</span><span>· ${esc(p.day || '')}</span></div>
       <div class="photo-replies photo-view-replies" id="photoViewReplies">${photoReplyRowsHtml(p.id, admin, me)}</div>
@@ -8416,7 +8649,6 @@
       btn.addEventListener('click', () => { deletePhotoReply(btn.dataset.photoReplyDel); render(); renderPhotoViewModal(); });
     });
   }
-
   // ---------- 5) 🏪 교실 경제 상점: 추천 쿠폰 예시 + 쿠폰 신청·사용 승인 ----------
   //  · 쿠폰 신청 하나 = 한 칸 c21_shop_requests_items/{신청id} → PUT (status: pending → approved/rejected).
   //  · 신청할 때 돈을 먼저 내고(잔액 차감), 교사가 '사용 승인'하거나 '반려(환불)'한다.
@@ -8476,7 +8708,8 @@
       const upd = { ...s, balance: (s.balance || 0) - sp.price, txs: [{ time: fmtDateShort(), label: `쿠폰 신청 (${sp.name})`, amount: -sp.price }, ...(s.txs || [])].slice(0, 40) };
       return { ...upd, assetHistory: appendAssetPoint(upd, stocks) };
     });
-    writeKey(K.STUDENTS, list);
+    // v22: 명단 전체 PUT 대신 그 학생 칸(c21_student_items/{학생id})만 저장한다(동시 구매 보호).
+    commitStudentsEcon(list, { kind: 'coupon' });
     setShopRequestCell(cell);
     return { ok: true, cell };
   }
@@ -8494,7 +8727,7 @@
         const upd = { ...s, balance: (s.balance || 0) + req.price, txs: [{ time: fmtDateShort(), label: `쿠폰 신청 반려·환불 (${req.itemName})`, amount: req.price }, ...(s.txs || [])].slice(0, 40) };
         return { ...upd, assetHistory: appendAssetPoint(upd, stocks) };
       });
-      writeKey(K.STUDENTS, list);
+      commitStudentsEcon(list, { kind: 'refund' });
     }
     setShopRequestCell(cell);
     return { ok: true, cell };
@@ -8526,6 +8759,673 @@
     return '⏳ 선생님 확인 기다리는 중';
   }
 
+
+  // ===================================================================
+  // v22 정비 블록: 예시 1회 시드 · 사진 본문 분리 · 경제 칸 저장 · 마니또 기록 · 손들기 KST · 📺 TV 모드
+  // ===================================================================
+
+  // ---------- 1) 🎲 예시 데이터는 최초 1회만 시드 (c21_seeded_defaults) ----------
+  const SEEDED_DEFAULTS_KEY = 'c21_seeded_defaults';
+  const SAMPLE_ROSTER_FLAG = 'c21_students_autosample';
+  function getSeededDefaults() {
+    if (!hasStored(SEEDED_DEFAULTS_KEY)) return {};
+    const raw = readKey(SEEDED_DEFAULTS_KEY, {});
+    return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+  }
+  function canSeedDefault(key) {
+    if (!key) return false;
+    if (getSeededDefaults()[key]) return false;
+    try { if (typeof getClearedLocal === 'function' && getClearedLocal()[key]) return false; } catch (e) {}
+    return true;
+  }
+  function markDefaultSeeded(key, ts) {
+    if (!key) return;
+    const all = getSeededDefaults();
+    if (all[key]) return;
+    all[key] = Number(ts) || Date.now();
+    // 이 기기에만 표시해 둔다(클라우드에는 seedCloudIfEmpty 처럼 빈 학급을 처음 올릴 때만 함께 올라간다).
+    try { localStorage.setItem(SEEDED_DEFAULTS_KEY, JSON.stringify(all)); } catch (e) {}
+  }
+  function mergeSeededDefaults(cloud) {
+    if (!cloud || typeof cloud !== 'object' || Array.isArray(cloud)) return false;
+    const all = getSeededDefaults();
+    let changed = false;
+    Object.keys(cloud).forEach(k => {
+      let key = k; try { key = decodeURIComponent(k); } catch (e) {}
+      if (!all[key]) { all[key] = Number(cloud[k]) || Date.now(); changed = true; }
+    });
+    if (changed) { try { localStorage.setItem(SEEDED_DEFAULTS_KEY, JSON.stringify(all)); } catch (e) {} }
+    return changed;
+  }
+  // 저장값이 없을 때 예시(fallback)가 있으면 '최초 1회'만 실제 값으로 시드한다. 이후에는 교사가 비운 빈 목록이 빈 목록으로 남는다.
+  function seedListOnce(key, fallback) {
+    const fb = Array.isArray(fallback) ? fallback : [];
+    if (!fb.length) return [];
+    if (!canSeedDefault(key)) return [];
+    markDefaultSeeded(key);
+    // 이 기기에는 시드해 두되, 클라우드에는 올리지 않는다(새 기기가 켜지자마자 클라우드의 실제 자료를 예시로 덮지 않게).
+    try { localStorage.setItem(key, JSON.stringify(fb)); } catch (e) {}
+    return fb.slice();
+  }
+
+  // ---------- 2) 📸 사진첩: 사진 본문(base64)을 5초 동기화 밖으로 분리 ----------
+  //  · c21_photo_items/{id} : 메타만(id·캡션·작성자·날짜·드라이브 주소·t·hasData) → 가벼워서 5초 동기화에 실려도 OK
+  //  · 사진 본문(base64) : 클라우드 c21_photo_blobs/{YYYY-MM}/{id}.json (c21_data 밖 → 5초 동기화가 받지 않음)
+  //  · 이 기기: 메모리(_photoBodyMem) 우선 + localStorage 캐시(c21_photo_bodies)는 한도 보호(넘치면 오래된 것부터 정리)
+  const PHOTO_BLOBS_ROOT = 'c21_photo_blobs';
+  const PHOTO_BODY_CACHE_KEY = 'c21_photo_bodies';
+  const PHOTO_CACHE_CLOUD_BUDGET = 700 * 1024;
+  const PHOTO_CACHE_LOCAL_BUDGET = 3200 * 1024;
+  const PHOTO_PAGE_SIZE = 12;
+  const _photoBodyMem = new Map();
+  const _photoBodyFetching = new Set();
+  const _photoBodyTried = new Set();
+  const _pendingPhotoBodyIds = new Set();
+  const _legacyPhotoMigrated = new Set();
+  let _photoBodyCacheWarn = '';
+  let _photoBodyLoadingCount = 0;
+  let photoPageLimit = PHOTO_PAGE_SIZE;
+  let photoViewIdMem = '';
+  let tvModeOn = false;
+
+  function photoCloudUrl() {
+    try { return (typeof getCloudSyncUrl === 'function') ? (getCloudSyncUrl() || '') : ''; } catch (e) { return ''; }
+  }
+  function photoMonthOf(p) {
+    const s = String((p && (p.album || p.day)) || '').trim();
+    const m = s.match(/^(\d{4})-(\d{2})/);
+    if (m) return `${m[1]}-${m[2]}`;
+    return (typeof todayYmdStr === 'function') ? todayYmdStr().slice(0, 7) : 'unknown';
+  }
+  function photoBodyCacheRead() {
+    if (!hasStored(PHOTO_BODY_CACHE_KEY)) return {};
+    const raw = readKey(PHOTO_BODY_CACHE_KEY, {});
+    return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+  }
+  function photoBodyCacheSize(obj) { try { return JSON.stringify(obj || {}).length; } catch (e) { return 0; } }
+  // 기기 저장 공간 한도 보호: 예산을 넘거나 QuotaExceededError가 나면 오래된 사진 본문부터 기기에서만 정리한다.
+  // (메모리에는 그대로 남아 있어 화면은 정상 렌더링되고, 클라우드 사진 본문은 서버에 그대로 있다)
+  function photoBodyCacheWrite(cache) {
+    const cloud = photoCloudUrl();
+    const budget = cloud ? PHOTO_CACHE_CLOUD_BUDGET : PHOTO_CACHE_LOCAL_BUDGET;
+    const sortOldest = () => Object.keys(cache).sort((a, b) => Number((cache[a] || {}).t || 0) - Number((cache[b] || {}).t || 0));
+    let total = photoBodyCacheSize(cache);
+    if (total > budget) {
+      const keys = sortOldest();
+      let removed = 0;
+      for (let i = 0; i < keys.length && total > budget; i++) {
+        total -= photoBodyCacheSize({ [keys[i]]: cache[keys[i]] }) - 2;
+        delete cache[keys[i]];
+        removed++;
+      }
+      if (removed) _photoBodyCacheWarn = `🧹 이 기기 저장 공간을 아끼려고 오래된 사진 ${removed}장은 기기 캐시에서만 정리했어요. (사진은 서버에 그대로 있어요)`;
+    }
+    let saved = false;
+    for (let attempt = 0; attempt < 16; attempt++) {
+      try {
+        localStorage.setItem(PHOTO_BODY_CACHE_KEY, JSON.stringify(cache));
+        saved = true;
+        break;
+      } catch (e) {
+        // QuotaExceededError → 오래된 것부터 더 비우고 다시 시도. 조용히 실패하지 않고 안내를 남긴다.
+        const keys = sortOldest();
+        if (!keys.length) break;
+        const drop = keys.slice(0, Math.max(1, Math.ceil(keys.length / 3)));
+        drop.forEach(k => { delete cache[k]; });
+        _photoBodyCacheWarn = '⚠️ 이 기기 저장 공간이 가득 차서 오래된 사진은 기기 캐시에서만 정리했어요. 화면에는 사진을 그대로 보여 주고, 다시 열면 서버에서 불러와요.';
+      }
+    }
+    if (!saved) _photoBodyCacheWarn = '⚠️ 이 기기 저장 공간이 가득 차 사진을 기기에 저장하지 못했어요. 화면에는 지금 사진을 그대로 보여 주고, 다시 열면 서버에서 불러와요.';
+    return saved;
+  }
+  function cachePhotoBody(id, data, t) {
+    const k = String(id || '');
+    if (!k || !data) return;
+    _photoBodyMem.set(k, String(data));
+    const cache = photoBodyCacheRead();
+    cache[k] = { data: String(data), t: Number(t) || Date.now() };
+    photoBodyCacheWrite(cache);
+  }
+  function getPhotoBody(id) {
+    const k = String(id || '');
+    if (!k) return '';
+    if (_photoBodyMem.has(k)) return _photoBodyMem.get(k) || '';
+    const cache = photoBodyCacheRead();
+    const hit = cache[k];
+    if (hit && hit.data) { _photoBodyMem.set(k, hit.data); return hit.data; }
+    return '';
+  }
+  function dropPhotoBody(id) {
+    const k = String(id || '');
+    if (!k) return;
+    _photoBodyMem.delete(k);
+    _photoBodyTried.delete(k);
+    const cache = photoBodyCacheRead();
+    if (cache[k]) { delete cache[k]; photoBodyCacheWrite(cache); }
+  }
+  function photoCloudBlobUrl(cloud, p) {
+    return `${cloud}/${PHOTO_BLOBS_ROOT}/${encodeURIComponent(photoMonthOf(p))}/${encodeURIComponent(p.id)}.json`;
+  }
+  function pushPhotoBodyToCloud(p, data) {
+    const cloud = photoCloudUrl();
+    if (!cloud || !p || !p.id || !data || typeof pushJsonNode !== 'function') return null;
+    return pushJsonNode(photoCloudBlobUrl(cloud, p), { id: String(p.id), data: String(data), t: Number(p.t) || Date.now() }, 'PUT');
+  }
+  function deletePhotoBodyInCloud(p) {
+    const cloud = photoCloudUrl();
+    if (!cloud || !p || !p.id || typeof pushJsonNode !== 'function') return null;
+    return pushJsonNode(photoCloudBlobUrl(cloud, p), null, 'DELETE');
+  }
+  function photoMetaOf(cell, id) {
+    const c = cell || {};
+    const hasBody = !!(c.hasData || c.data);
+    return {
+      id: String(c.id || id || ''), caption: String(c.caption || ''), by: String(c.by || ''), byName: String(c.byName || ''),
+      day: String(c.day || ''), album: String(c.album || ''), src: (c.src === 'drive') ? 'drive' : 'data',
+      photoDriveUrl: String(c.photoDriveUrl || ''), driveFileUrl: String(c.driveFileUrl || ''),
+      createdAt: Number(c.createdAt) || 0, t: Number(c.t) || 0, hasData: hasBody ? 1 : 0, data: '',
+    };
+  }
+  function photoBodyNoticeHtml() {
+    if (_photoBodyCacheWarn) return `<span class="warn">${esc(_photoBodyCacheWarn)}</span>`;
+    if (_photoBodyLoadingCount > 0) return '🫧 사진을 불러오는 중…';
+    return '⚡ 사진 본문은 사진첩을 열 때만 불러와요(5초 동기화에는 가벼운 정보만 오고가요).';
+  }
+  async function ensurePhotoBodies(ids, opts) {
+    const o = opts || {};
+    const cloud = photoCloudUrl();
+    if (!cloud) return 0;
+    const list = Array.from(new Set((ids || []).map(String).filter(Boolean)));
+    if (!list.length) return 0;
+    const cells = readCells(PHOTO_ITEMS_KEY);
+    const metaById = {};
+    Object.keys(cells).forEach(k => {
+      const c = cells[k];
+      if (!c || typeof c !== 'object') return;
+      const id = String(c.id || k);
+      metaById[id] = photoMetaOf(c, k);
+    });
+    let loaded = 0;
+    for (let i = 0; i < list.length; i++) {
+      const id = list[i];
+      if (_photoBodyFetching.has(id)) continue;
+      if (!o.force && getPhotoBody(id)) continue;
+      if (!o.force && _photoBodyTried.has(id)) continue;
+      const meta = metaById[id];
+      if (!meta || meta.photoDriveUrl || !meta.hasData) { _photoBodyTried.add(id); continue; }
+      _photoBodyFetching.add(id);
+      _photoBodyTried.add(id);
+      _photoBodyLoadingCount++;
+      try {
+        const res = await fetch(photoCloudBlobUrl(cloud, meta));
+        if (res && res.ok) {
+          const got = await res.json();
+          const data = typeof got === 'string' ? got : (got && got.data ? String(got.data) : '');
+          if (data) { cachePhotoBody(id, data, meta.t); loaded++; }
+        }
+      } catch (e) {}
+      _photoBodyFetching.delete(id);
+      _photoBodyLoadingCount = Math.max(0, _photoBodyLoadingCount - 1);
+      _pendingPhotoBodyIds.delete(id);
+    }
+    if (loaded) repaintPhotoBodies();
+    return loaded;
+  }
+  function flushPendingPhotoBodies() {
+    if (activeTab !== 'photos' || tvModeOn) return;
+    const ids = Array.from(_pendingPhotoBodyIds);
+    _pendingPhotoBodyIds.clear();
+    if (ids.length) ensurePhotoBodies(ids);
+  }
+  function repaintPhotoBodies() {
+    // 사진첩 카드의 이미지 주소만 바꿔 끼운다(입력 중인 캡션 칸·스크롤을 건드리지 않는다).
+    try {
+      const main = document.getElementById('mainView');
+      if (main) {
+        const metas = getPhotos();
+        const byId = {};
+        metas.forEach(p => { byId[p.id] = p; });
+        main.querySelectorAll('[data-photo-card]').forEach(card => {
+          const id = card.getAttribute('data-photo-card');
+          const p = byId[id];
+          if (!p) return;
+          const url = photoUrlOf(p);
+          if (!url) return;
+          const img = card.querySelector('.photo-thumb-btn img');
+          if (img) {
+            if (img.getAttribute('src') !== url) { try { img.setAttribute('src', url); } catch (e) {} }
+          } else {
+            const btn = card.querySelector('.photo-thumb-btn');
+            if (btn) btn.innerHTML = `<img src="${esc(url)}" alt="${esc(p.caption || '우리반 사진')}" loading="lazy">`;
+          }
+        });
+        const note = main.querySelector('#photoBodyNotice');
+        if (note) note.innerHTML = photoBodyNoticeHtml();
+      }
+      if (photoViewId && document.getElementById('photoViewBody')) {
+        const p = getPhotos().find(x => x.id === photoViewId);
+        if (p && photoUrlOf(p)) renderPhotoViewModal();
+      }
+    } catch (e) {}
+  }
+  // v21 이전: c21_photo_items/{id} 안에 base64(data)가 들어 있던 사진을 본문 칸으로 옮긴다(한 번만).
+  function migrateLegacyPhotoCell(cell, id, body, ck) {
+    const cloud = photoCloudUrl();
+    if (!cloud || !body || _legacyPhotoMigrated.has(id) || typeof pushJsonNode !== 'function') return;
+    _legacyPhotoMigrated.add(id);
+    const meta = photoMetaOf({ ...cell, data: '', hasData: 1 }, id);
+    try {
+      pushJsonNode(photoCloudBlobUrl(cloud, meta), { id, data: body, t: Number(cell.t) || Date.now() }, 'PUT');
+      pushJsonNode(`${cloud}/c21_data/${PHOTO_ITEMS_KEY}/${encodeURIComponent(ck || id)}.json`, meta, 'PUT');
+    } catch (e) {}
+  }
+  // 이 기기 저장소(c21_photo_items)에 남아 있는 예전 본문(base64)을 메모리·기기 캐시·본문 칸으로 옮기고 메타만 남긴다.
+  function normalizeLocalPhotoCells() {
+    const cells = readCells(PHOTO_ITEMS_KEY);
+    let changed = false;
+    Object.keys(cells).forEach(k => {
+      const c = cells[k];
+      if (!c || typeof c !== 'object') return;
+      const id = String(c.id || k);
+      if (c.data) {
+        cachePhotoBody(id, c.data, c.t || c.createdAt || Date.now());
+        cells[k] = photoMetaOf({ ...c, hasData: 1 }, id);
+        changed = true;
+      } else if (c.hasData === undefined) {
+        cells[k] = photoMetaOf(c, id);
+        changed = true;
+      }
+    });
+    if (changed) writeCells(PHOTO_ITEMS_KEY, cells);
+  }
+
+  // ---------- 3) 🏦 교실 경제: 학생별 칸(c21_student_items) + 거래 칸(c21_econ_tx_items) ----------
+  const STUDENT_ITEMS_KEY = 'c21_student_items';
+  const ECON_TX_ITEMS_KEY = 'c21_econ_tx_items';
+  const ECON_FIELDS = ['balance', 'savings', 'holdings', 'txs', 'assetHistory'];
+  function econStampOf(stu) { return Number(stu && stu.econT) || 0; }
+  function econSnapshotOf(stu, t) {
+    const out = { id: String(stu && stu.id), econT: Number(t) || 0 };
+    ECON_FIELDS.forEach(f => {
+      if (f === 'holdings') out[f] = (stu.holdings && typeof stu.holdings === 'object') ? stu.holdings : {};
+      else if (f === 'txs' || f === 'assetHistory') out[f] = Array.isArray(stu[f]) ? stu[f] : [];
+      else if (f === 'savings') out[f] = Number(stu.savings) || 0;
+      else out[f] = Number(stu.balance) || 0;
+    });
+    if (stu.roleName !== undefined) out.roleName = String(stu.roleName);
+    if (stu.salary !== undefined) out.salary = Number(stu.salary) || 0;
+    return out;
+  }
+  function pushStudentEconCell(stu) {
+    if (!stu || !stu.id) return null;
+    return pushCellToCloud(STUDENT_ITEMS_KEY, String(stu.id), econSnapshotOf(stu, econStampOf(stu)));
+  }
+  function pushEconTxCell(tx) {
+    if (!tx || !tx.id) return null;
+    return pushCellToCloud(ECON_TX_ITEMS_KEY, String(tx.id), tx);
+  }
+  // 바뀐 학생만 각자 칸(c21_student_items/{학생id})으로 저장 + 새 통장 기록은 거래 칸(c21_econ_tx_items/{거래id})으로.
+  // → c21_students 명단 전체를 클라우드에 PUT하지 않으므로 3명이 같은 순간에 매점에서 사도 3명 모두 정확히 차감된다.
+  function commitStudentsEcon(nextList, opts) {
+    const o = opts || {};
+    const prevList = getStudents();
+    const prevById = new Map();
+    (prevList || []).forEach(s => { if (s && s.id) prevById.set(String(s.id), s); });
+    const out = [];
+    const baseT = Date.now();
+    let n = 0;
+    (Array.isArray(nextList) ? nextList : []).forEach(s => {
+      if (!s || !s.id) return;
+      const sid = String(s.id);
+      const prev = prevById.get(sid);
+      const sameEcon = !!prev && ECON_FIELDS.every(f => JSON.stringify(prev[f] === undefined ? null : prev[f]) === JSON.stringify(s[f] === undefined ? null : s[f]))
+        && String(prev.roleName || '') === String(s.roleName || '') && Number(prev.salary || 0) === Number(s.salary || 0);
+      let item = s;
+      if (!sameEcon) {
+        const t = Math.max(baseT + (n++), econStampOf(prev) + 1, econStampOf(s) + 1);
+        item = { ...s, econT: t };
+        pushStudentEconCell(item);
+        if (!o.noTx && Array.isArray(item.txs) && item.txs.length) {
+          const prevTxKeys = new Set(((prev && prev.txs) || []).map(tx => `${tx.time}|${tx.label}|${tx.amount}`));
+          item.txs.forEach(tx => {
+            if (!tx) return;
+            const k = `${tx.time}|${tx.label}|${tx.amount}`;
+            if (prevTxKeys.has(k)) return;
+            pushEconTxCell({
+              id: uid('etx'), stuId: sid, delta: Number(tx.amount) || 0, label: String(tx.label || ''),
+              time: String(tx.time || ''), t: item.econT, kind: String(o.kind || ''),
+            });
+          });
+        }
+      } else if (econStampOf(prev)) {
+        item = { ...s, econT: econStampOf(prev) };
+      }
+      out.push(item);
+    });
+    try { localStorage.setItem(K.STUDENTS, JSON.stringify(out)); } catch (e) {}
+    return out;
+  }
+  function mergeEconTxCells(cloudCells) {
+    if (!cloudCells || typeof cloudCells !== 'object' || Array.isArray(cloudCells)) return false;
+    const local = readCells(ECON_TX_ITEMS_KEY);
+    let changed = false;
+    Object.keys(cloudCells).forEach(k => {
+      const c = cloudCells[k];
+      if (!c || typeof c !== 'object') return;
+      let ck = k; try { ck = decodeURIComponent(k); } catch (e) { ck = k; }
+      if (JSON.stringify(local[ck]) === JSON.stringify(c)) return;
+      local[ck] = c; changed = true;
+    });
+    if (changed) writeCells(ECON_TX_ITEMS_KEY, local);
+    return changed;
+  }
+  function normStudentListAny(raw) {
+    if (Array.isArray(raw)) return raw.filter(s => s && typeof s === 'object' && s.id);
+    if (raw && typeof raw === 'object') {
+      const ks = Object.keys(raw);
+      if (ks.length && ks.every(k => /^\d+$/.test(k))) return ks.sort((a, b) => Number(a) - Number(b)).map(k => raw[k]).filter(s => s && s.id);
+      return ks.map(k => raw[k]).filter(s => s && typeof s === 'object' && s.id);
+    }
+    return null;
+  }
+  // 5초 동기화: 명단은 '경제 칸(c21_student_items)'이 더 새것이면 그 값으로 덮어쓴다(오래된 명단 배열이 새 잔액을 되돌리지 못하게).
+  function mergeStudentsFromCloud(cloudArrRaw, cloudItems) {
+    const rawLocal = hasStored(K.STUDENTS) ? readKey(K.STUDENTS, []) : null;
+    const localList = Array.isArray(rawLocal) ? rawLocal.filter(s => s && s.id) : [];
+    const localById = new Map(); localList.forEach(s => localById.set(String(s.id), s));
+    const cloudArr = normStudentListAny(cloudArrRaw);
+    const cloudById = new Map(); (cloudArr || []).forEach(s => cloudById.set(String(s.id), s));
+    const itemById = new Map();
+    if (cloudItems && typeof cloudItems === 'object' && !Array.isArray(cloudItems)) {
+      Object.keys(cloudItems).forEach(k => {
+        const it = cloudItems[k];
+        if (!it || typeof it !== 'object') return;
+        let id = k; try { id = decodeURIComponent(k); } catch (e) {}
+        itemById.set(String(it.id || id), it);
+      });
+    }
+    if (!cloudArr && !itemById.size) return false;
+    const out = [];
+    const baseIds = cloudArr ? (cloudArr || []).map(s => String(s.id)) : localList.map(s => String(s.id));
+    baseIds.forEach(sid => {
+      const cStu = cloudById.get(sid) || null;
+      const lStu = localById.get(sid) || null;
+      const it = itemById.get(sid) || null;
+      if (!cStu && !lStu && !it) return;
+      const base = cStu ? { ...cStu } : { ...lStu };
+      // 경제 상태는 econT가 가장 큰 쪽(로컬 / 명단 배열 / 학생 칸)이 이긴다.
+      const cands = [];
+      if (lStu) cands.push({ t: econStampOf(lStu), src: lStu });
+      if (cStu) cands.push({ t: econStampOf(cStu), src: cStu });
+      if (it) cands.push({ t: econStampOf(it), src: it });
+      cands.sort((a, b) => b.t - a.t);
+      const best = cands[0];
+      if (best && best.t > 0) {
+        ECON_FIELDS.forEach(f => { if (best.src[f] !== undefined) base[f] = best.src[f]; });
+        if (best.src.roleName !== undefined) base.roleName = best.src.roleName;
+        if (best.src.salary !== undefined) base.salary = best.src.salary;
+      }
+      base.econT = best ? best.t : 0;
+      out.push(base);
+    });
+    itemById.forEach((it, sid) => {
+      if (out.some(s => String(s.id) === sid)) return;
+      const lStu = localById.get(sid);
+      if (!lStu) return;
+      const base = { ...lStu };
+      ECON_FIELDS.forEach(f => { if (it[f] !== undefined) base[f] = it[f]; });
+      if (it.roleName !== undefined) base.roleName = it.roleName;
+      if (it.salary !== undefined) base.salary = it.salary;
+      base.econT = econStampOf(it);
+      out.push(base);
+    });
+    const nextStr = JSON.stringify(out);
+    if (localStorage.getItem(K.STUDENTS) !== nextStr) {
+      try { localStorage.setItem(K.STUDENTS, nextStr); return true; } catch (e) {}
+    }
+    return false;
+  }
+
+  // ---------- 4) 🎁 마니또: 회차별 고유 ID로 기록 보존 ----------
+  const MANITTO_HISTORY_ITEMS_KEY = 'c21_manitto_history_items';
+  function pushManittoHistoryCell(rec) {
+    if (!rec || !rec.roundId) return null;
+    return pushCellToCloud(MANITTO_HISTORY_ITEMS_KEY, String(rec.roundId), rec);
+  }
+  function mergeManittoHistoryCells(cloudCells) {
+    if (!cloudCells || typeof cloudCells !== 'object' || Array.isArray(cloudCells)) return false;
+    const list = getManittoHistory();
+    let changed = false;
+    Object.keys(cloudCells).forEach(k => {
+      const rec = manittoHistoryNormRec(cloudCells[k]);
+      if (!rec) return;
+      const idx = list.findIndex(r => String(r.roundId) === String(rec.roundId));
+      if (idx < 0) { list.push(rec); changed = true; return; }
+      const cur = list[idx];
+      // 이미 있는 회차: 이름·기간 같은 '정체'는 먼저 기록된 쪽(archivedAt이 작은 쪽)을 지킨다.
+      const keepOldName = cur.archivedAt && rec.archivedAt && cur.archivedAt < rec.archivedAt;
+      const merged = keepOldName
+        ? { ...rec, round: cur.round, startDate: cur.startDate || rec.startDate, endDate: cur.endDate || rec.endDate, archivedAt: cur.archivedAt }
+        : rec;
+      if (JSON.stringify(cur) !== JSON.stringify(merged)) { list[idx] = merged; changed = true; }
+    });
+    if (changed) {
+      try { localStorage.setItem(MANITTO_HISTORY_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+    return changed;
+  }
+
+  // ---------- 5) 🙋 손들기 날짜 KST 보정 ----------
+  function handDayYmd(tsOpt) {
+    return (typeof kstYmdOf === 'function') ? kstYmdOf(Number(tsOpt) || Date.now()) : todayYmdStr();
+  }
+  // 기기 시간대가 어긋나 '어제' 칸에 저장된 손들기 칸을 KST 날짜 칸으로 되돌린다(기분·1인 1역과 같은 방식).
+  function repairMisdayHandCells() {
+    const cells = getHandCells();
+    let changed = false;
+    Object.keys(cells).forEach(k => {
+      const c = cells[k];
+      if (!c || typeof c !== 'object') return;
+      const t = Number(c.t || 0);
+      if (!t || t < 1e12) return;
+      const kst = handDayYmd(t);
+      const curDay = String(c.day || '');
+      if (!kst || kst === curDay) return;
+      let utc = '';
+      try { utc = utcYmdOf(t); } catch (e) { utc = ''; }
+      if (curDay && curDay !== utc && curDay < kst) return;
+      const cell = { ...c, day: kst };
+      cells[k] = cell;
+      pushCellToCloud(HAND_ITEMS_KEY, k, cell);
+      changed = true;
+    });
+    if (changed) writeCells(HAND_ITEMS_KEY, cells);
+    return changed;
+  }
+
+  // ---------- 6) 📺 교실 TV 전용 화면 ----------
+  function tvShowDayInfo() {
+    const days = ['일','월','화','수','목','금','토'];
+    const todayName = days[new Date().getDay()];
+    const weekday = ['월','화','수','목','금'].includes(todayName);
+    return { todayName, showDay: weekday ? todayName : '월', isWeekend: !weekday };
+  }
+  function tvWeatherHtml() {
+    const c = readWeatherCache();
+    if (!c) return `<div class="tv-weather-line"><span>🌤️</span><span>${weatherError ? '날씨를 불러오지 못했어요' : '날씨 불러오는 중…'}</span></div>`;
+    const info = wmoWeatherInfo(c.weatherCode);
+    const dust = dustSummary(c.pm10, c.pm25);
+    const numTxt = (v, suffix) => (v == null || v === '' || isNaN(Number(v))) ? ('--' + suffix) : (String(Math.round(Number(v))) + suffix);
+    return `<div class="tv-weather-line" id="tvWeatherLine">${weatherIconSvg(info.kind)}<b>${esc(info.label)} ${numTxt(c.temp, '°')}</b><span class="muted">최고 ${numTxt(c.max, '°')} / 최저 ${numTxt(c.min, '°')}</span>${dust ? `<span class="tv-pill blue">미세먼지 ${esc(dust.label)}</span>` : ''}<span class="muted">📍${esc(c.name || getWeatherLoc().name || '전주')}</span></div>`;
+  }
+  function tvCleanDishName(raw) {
+    if (typeof cleanDishName === 'function') return cleanDishName(raw);
+    return String(raw || '').replace(/\s*\([0-9.]+\)/g, '').trim();
+  }
+  function tvMealHtml() {
+    if (!mealState) return `<div class="tv-empty">급식 정보를 불러오지 못했어요.</div>`;
+    const tm = mealState.today_meal;
+    if (tm && Array.isArray(tm.dishes) && tm.dishes.length) {
+      return `<div class="tv-line">${tm.dishes.map(d => `<span class="tv-chip">${esc(tvCleanDishName(d))}</span>`).join('')}</div>`;
+    }
+    return `<div class="tv-empty">오늘은 급식이 없는 날이에요.</div>`;
+  }
+  function tvTimetableCardHtml() {
+    const tt = getTimetable();
+    const mAct = getMorningActivities();
+    const { todayName, showDay, isWeekend } = tvShowDayInfo();
+    const slots = tt[showDay] || ['—','—','—','—','—','—'];
+    const supSlots = (getTimetableSupplies() || {})[showDay] || [];
+    const lunchPlace = (getLunchPlaces() || {})[showDay] || LUNCH_DEFAULT_PLACE;
+    const morning = mAct[showDay] || '아침 독서 및 1인 1역';
+    const cellsHtml = [0,1,2,3,4,5].map(i => {
+      const sup = supSlots[i] && supSlots[i] !== '없음' ? supSlots[i] : '';
+      const isIB = /^ib$/i.test(String(slots[i] || '').trim());
+      const lunch = i === 4 ? `<div class="tv-period lunch"><div class="p">🍽️ 점심시간</div><div class="s">${esc(lunchPlace)}</div></div>` : '';
+      return `${lunch}<div class="tv-period${isIB ? ' ib' : ''}"><div class="p">${i + 1}교시</div><div class="s">${esc(slots[i] || '—')}</div>${isIB ? '<div class="g">🌐 IB 수업</div>' : ''}${sup ? `<div class="g">🎒 ${esc(sup)}</div>` : ''}</div>`;
+    }).join('');
+    const prep = [];
+    supSlots.forEach(s => { const t = String(s || '').trim(); if (t && t !== '없음' && prep.indexOf(t) < 0) prep.push(t); });
+    return `<section class="tv-card tv-card-today" id="tvCardToday">
+      <h2 class="tv-card-title">🗓️ 오늘 시간표 · 준비물 · 아침활동 <span class="tv-pill ${isWeekend ? 'gold' : 'green'}">${isWeekend ? esc(todayName) + '요일 · ' + esc(showDay) + '요일 미리보기' : '오늘 ' + esc(showDay) + '요일'}</span></h2>
+      <div class="tv-line"><span class="tv-pill gold">🌅 아침활동</span><b>${esc(morning)}</b></div>
+      <div class="tv-line"><span class="tv-pill">🎒 준비물</span><b>${prep.length ? esc(prep.join(', ')) : '없음'}</b></div>
+      <div class="tv-period-list">${cellsHtml}</div>
+      <div class="tv-line" style="align-items:flex-start;"><span class="tv-pill gold">🍱 오늘 급식</span><div style="flex:1 1 200px; min-width:0;">${tvMealHtml()}</div></div>
+      ${tvWeatherHtml()}
+    </section>`;
+  }
+  function tvRoleCardHtml() {
+    const students = getStudents();
+    const today = todayYmdStr();
+    const arr = (getRoleChecks() || {})[today];
+    const doneIds = new Set(Array.isArray(arr) ? arr : []);
+    const done = students.filter(s => doneIds.has(s.id));
+    const todo = students.filter(s => !doneIds.has(s.id));
+    const schoolDay = (typeof isSchoolDayYmd === 'function') ? isSchoolDayYmd(today) : true;
+    const doneChips = done.map(s => `<span class="tv-chip done">${esc(s.num)}번 ${esc(s.name)} <span class="note">${esc(getRoleName(s))}</span></span>`).join('');
+    const todoChips = todo.map(s => `<span class="tv-chip todo">${esc(s.num)}번 ${esc(s.name)} <span class="note">${esc(getRoleName(s))}</span></span>`).join('');
+    return `<section class="tv-card tv-card-role" id="tvCardRole">
+      <h2 class="tv-card-title">🧹 오늘 1인 1역 현황 <span class="tv-pill green">완료 ${done.length} / ${students.length}명</span>${!schoolDay ? '<span class="tv-pill gold">오늘은 등교일이 아니에요</span>' : ''}</h2>
+      <div class="tv-line"><span class="tv-pill green">✅ 완료 ${done.length}명</span></div>
+      <div class="tv-chips" id="tvRoleDoneChips">${doneChips || '<span class="tv-empty">아직 완료한 친구가 없어요.</span>'}</div>
+      <div class="tv-line" style="margin-top:2px;"><span class="tv-pill red">⏳ 아직 안 한 친구 ${todo.length}명</span>${todo.length === 0 && students.length ? '<span class="tv-chip done">🎉 전원 완료!</span>' : ''}</div>
+      <div class="tv-chips" id="tvRoleTodoChips">${todoChips || (students.length ? '' : '<span class="tv-empty">등록된 학생이 없어요.</span>')}</div>
+    </section>`;
+  }
+  function tvCheckCardHtml() {
+    const today = todayYmdStr();
+    const students = getStudents();
+    const subs = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' }));
+    const tasks = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' }));
+    const items = [...subs, ...tasks].filter(it => (typeof noticeItemIsToday === 'function') ? noticeItemIsToday(it, today) : String(it.due || '') === today);
+    const rows = items.map(it => {
+      const doneCnt = getItemDoneCount(it, students);
+      const todo = students.filter(s => !isItemDoneForStu(it, s.id));
+      const badge = getCheckKindBadge(it);
+      const chips = todo.map(s => `<span class="tv-chip todo">${esc(s.num)}번 ${esc(s.name)}</span>`).join('');
+      return `<div class="tv-check-item${todo.length === 0 && students.length ? ' all-done' : ''}" data-tv-check="${esc(it.id)}">
+        <div class="h"><span class="t"><span class="tv-pill">${badge}</span> ${esc(it.title)}</span><span class="c">${todo.length === 0 && students.length ? '🎉 전원 완료' : `미제출 ${todo.length}명 · 완료 ${doneCnt}/${students.length}명`}</span></div>
+        ${todo.length ? `<div class="tv-chips">${chips}</div>` : ''}
+      </div>`;
+    }).join('');
+    return `<section class="tv-card tv-card-check" id="tvCardCheck">
+      <h2 class="tv-card-title">📋 오늘 제출·과제 미제출자 <span class="tv-pill ${items.length ? 'gold' : ''}">${items.length}개 항목</span></h2>
+      ${rows || '<div class="tv-empty">오늘 마감인 제출·과제가 없어요. 🎉</div>'}
+    </section>`;
+  }
+  function tvFunCardHtml() {
+    const hands = getHands();
+    const handsHtml = hands.length ? hands.map((h, i) => {
+      const td = handTypeDef(h.type);
+      return `<span class="tv-chip hand">${i + 1}. ${esc(h.num)}번 ${esc(h.name)} · ${td.emoji} ${esc(td.label)}</span>`;
+    }).join('') : '<span class="tv-empty">지금 손든 친구가 없어요.</span>';
+    const t = calcClassTemp();
+    const pct = Math.round(((t.temp - 32.0) / 8.0) * 100);
+    const color = t.temp >= 37.5 ? '#ef6c35' : (t.temp >= 36.0 ? '#2f8f5b' : '#4a8fe7');
+    const p = getPraise();
+    const ppct = Math.max(0, Math.min(100, Math.round((p.stickers / p.goal) * 100)));
+    const remainSec = timerState.running ? Math.max(0, Math.ceil((timerState.endAt - Date.now()) / 1000)) : Math.max(0, Math.ceil(timerState.remain));
+    const presets = [60, 180, 300, 600, 900];
+    return `<section class="tv-card tv-card-fun" id="tvCardFun">
+      <h2 class="tv-card-title">🙋 손든 친구 <span class="tv-pill ${hands.length ? 'red' : ''}">${hands.length}명</span></h2>
+      <div class="tv-chips" id="tvHandChips">${handsHtml}</div>
+      <h2 class="tv-card-title" style="margin-top:4px;">🌡️ 오늘 우리반 마음 온도 <b style="color:${color};">${t.temp.toFixed(1)}°C</b></h2>
+      <div class="tv-temp-row">
+        <div class="tv-temp-bar"><div class="tv-temp-fill" style="width:${pct}%; background:${color};"></div></div>
+        <span class="tv-chip">😊 ${t.pos}</span><span class="tv-chip">😐 ${t.neu}</span><span class="tv-chip">😢 ${t.neg}</span>
+        <span class="tv-chip">${t.joined}/${t.total}명 체크</span>
+      </div>
+      <h2 class="tv-card-title" style="margin-top:4px;">🌟 우리반 칭찬스티커 <b>${p.stickers} / ${p.goal}</b></h2>
+      <div class="tv-praise-row">
+        <div class="tv-praise-bar"><div class="tv-praise-fill" style="width:${ppct}%;"></div></div>
+        <span class="tv-chip gold">🎁 ${esc(p.reward || '학급보상')}</span>
+      </div>
+      <h2 class="tv-card-title" style="margin-top:4px;">⏱️ 타이머</h2>
+      <div class="tv-timer-box" id="tvTimerBox">
+        <span class="tv-timer-big${timerState.done ? ' done' : ''}" id="tvTimerBig">${fmtClock(remainSec)}</span>
+        ${presets.map(sec => `<button type="button" class="tv-timer-btn${timerState.total === sec && !timerState.running ? ' on' : ''}" data-tv-timer-preset="${sec}">${sec / 60}분</button>`).join('')}
+        <button type="button" class="tv-timer-btn primary" id="btnTvTimerToggle" ${timerState.total <= 0 ? 'disabled' : ''}>${timerState.running ? '⏸️ 일시정지' : (timerState.done ? '🔁 다시 시작' : '▶️ 시작')}</button>
+        <button type="button" class="tv-timer-btn" id="btnTvTimerReset">↺ 초기화</button>
+      </div>
+    </section>`;
+  }
+  function bindTvModeGrid(grid) {
+    grid.querySelectorAll('[data-tv-timer-preset]').forEach(btn => {
+      btn.addEventListener('click', () => { setTimer(Number(btn.dataset.tvTimerPreset) || 0); renderTvMode(); });
+    });
+    grid.querySelector('#btnTvTimerToggle')?.addEventListener('click', () => {
+      if (timerState.total <= 0) return;
+      toggleTimer();
+      renderTvMode();
+    });
+    grid.querySelector('#btnTvTimerReset')?.addEventListener('click', () => {
+      stopTimerTick();
+      timerState.running = false;
+      timerState.done = false;
+      timerState.remain = timerState.total;
+      renderTimerDisplay();
+      renderTvMode();
+    });
+  }
+  function renderTvMode() {
+    const view = document.getElementById('tvModeView');
+    if (!view) return;
+    view.hidden = !tvModeOn;
+    try { document.body.classList.toggle('tv-mode-on', !!tvModeOn); } catch (e) {}
+    if (!tvModeOn) return;
+    const cfg = getClassSettings();
+    const badge = document.getElementById('tvClassBadge');
+    if (badge) badge.textContent = `${cfg.grade}-${cfg.classNum}반`;
+    const title = document.getElementById('tvTitle');
+    if (title) title.textContent = `🏫 ${cfg.title}`;
+    const dt = document.getElementById('tvDate');
+    if (dt) {
+      const now = new Date();
+      const days = ['일','월','화','수','목','금','토'];
+      dt.textContent = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${days[now.getDay()]})`;
+    }
+    const grid = document.getElementById('tvGrid');
+    if (grid) {
+      grid.innerHTML = tvTimetableCardHtml() + tvRoleCardHtml() + tvCheckCardHtml() + tvFunCardHtml();
+      bindTvModeGrid(grid);
+    }
+  }
+  function enterTvMode() {
+    tvModeOn = true;
+    try { sessionStorage.setItem('c21_tv_mode', '1'); } catch (e) {}
+    render();
+  }
+  function exitTvMode() {
+    tvModeOn = false;
+    try { sessionStorage.setItem('c21_tv_mode', '0'); } catch (e) {}
+    render();
+  }
+  function bindTvModeStatic() {
+    document.getElementById('btnTvModeExit')?.addEventListener('click', exitTvMode);
+    try { tvModeOn = sessionStorage.getItem('c21_tv_mode') === '1'; } catch (e) {}
+  }
+
   // ===== 헤더 액션 렌더링 =====
   function renderHeaderActions() {
     const box = document.getElementById('headerActions');
@@ -8553,6 +9453,7 @@
 
     if (admin) {
       html += `
+        <button class="board-btn primary" id="hdrBtnTvMode">📺 TV 모드</button>
         <button class="board-btn primary" id="hdrBtnClassCfg">⚙️ 학급 설정</button>
         <button class="board-btn primary" id="hdrBtnRoster">👥 명단·계정 (${getStudents().length}명)</button>
         <button class="board-btn" id="hdrBtnAdminPw">🔑 교사 비번</button>
@@ -8633,6 +9534,7 @@
       renderRosterModal();
       openModal('rosterModal');
     });
+    box.querySelector('#hdrBtnTvMode')?.addEventListener('click', enterTvMode);
     box.querySelector('#hdrBtnClassCfg')?.addEventListener('click', openClassSettingsModal);
     box.querySelector('#hdrBtnBadges')?.addEventListener('click', openBadgeModal);
     box.querySelector('#hdrBtnTeacherReport')?.addEventListener('click', openTeacherReportModal);
@@ -8773,11 +9675,11 @@
     const now = new Date();
     const y = now.getFullYear(), m = String(now.getMonth() + 1).padStart(2, '0');
     const dd = String(now.getDate()).padStart(2, '0');
-    return [
+    // v22: 예시 일정은 최초 1회만 시드한다.
+    return seedListOnce(K.EVENTS, [
       { id: 'ev_1', date: `${y}-${m}-${dd}`, title: '오늘도 즐거운 우리반 하루!' },
-    ];
+    ]);
   }
-  // 우리반 일정(c21_events)을 저장한다 — 업무 탭에서 가져온 예전 .ics 칸은 잃지 않게 그대로 보존.
   function saveClassEvents(list) {
     const clean = (Array.isArray(list) ? list : []).filter(e => e && typeof e === 'object');
     const keepLegacy = getLegacyIcsEvents().filter(le => !clean.some(e => String(e.id) === String(le.id)));
@@ -12603,7 +13505,7 @@
         const upd = { ...s, balance: s.balance - amt, savings: (s.savings || 0) + amt, txs: [{ time: fmtDateShort(), label: '저축 입금', amount: -amt }, ...(s.txs || [])].slice(0, 40) };
         return { ...upd, assetHistory: appendAssetPoint(upd, stocks) };
       });
-      writeKey(K.STUDENTS, list);
+      commitStudentsEcon(list, { kind: 'saving' });
       render();
       const fresh = findStudent(stu.id);
       if (fresh) openMyPassbookModal(fresh);
@@ -12617,7 +13519,7 @@
         const upd = { ...s, balance: s.balance + amt, savings: (s.savings || 0) - amt, txs: [{ time: fmtDateShort(), label: '저축 출금', amount: amt }, ...(s.txs || [])].slice(0, 40) };
         return { ...upd, assetHistory: appendAssetPoint(upd, stocks) };
       });
-      writeKey(K.STUDENTS, list);
+      commitStudentsEcon(list, { kind: 'saving' });
       render();
       const fresh = findStudent(stu.id);
       if (fresh) openMyPassbookModal(fresh);
@@ -13021,7 +13923,7 @@
           const upd = { ...s, balance: s.balance - sp.price, txs: [{ time: fmtDateShort(), label: `매점 구입 (${sp.name})`, amount: -sp.price }, ...(s.txs || [])].slice(0, 40) };
           return { ...upd, assetHistory: appendAssetPoint(upd, stocks) };
         });
-        writeKey(K.STUDENTS, list);
+        commitStudentsEcon(list, { kind: 'shop' });
         render();
       });
     });
@@ -13055,7 +13957,7 @@
           };
           return { ...upd, assetHistory: appendAssetPoint(upd, stocks) };
         });
-        writeKey(K.STUDENTS, list);
+        commitStudentsEcon(list, { kind: 'stock' });
         render();
       });
     });
@@ -13079,7 +13981,7 @@
           };
           return { ...upd, assetHistory: appendAssetPoint(upd, stocks) };
         });
-        writeKey(K.STUDENTS, list);
+        commitStudentsEcon(list, { kind: 'stock' });
         render();
       });
     });
@@ -13123,6 +14025,12 @@
       container.querySelector('#btnPayAllSalaries')?.addEventListener('click', () => {
         const settings = getRolePaySettings();
         const period = getRolePayPeriod(settings.mode);
+        if (period.totalDays <= 0) {
+          // v22: 등교일 0일(방학 주)은 지급률 0% · 0원 → 버튼을 눌러도 입금하지 않는다.
+          rolePayFlash = { text: '🏖️ 이 기간은 등교일이 없어(0일) 급여를 지급하지 않아요. (지급률 0% · 0원)', ok: false };
+          render();
+          return;
+        }
         const rec = getRolePayLogRecord(period.periodKey);
         const armFresh = rolePayArmKey === period.periodKey && (Date.now() - rolePayArmAt < 60000);
         if (rec && !armFresh) {
@@ -13135,7 +14043,9 @@
         rolePayArmKey = '';
         rolePayArmAt = 0;
         const res = payAllRoleSalariesNow();
-        rolePayFlash = { text: `✅ ${res.period.label} 급여: ${res.paidCount}명에게 총 ${fmtMoney(res.totalAmount)}을 입금했어요.${res.skippedCount ? ` (역할 금액 0원·미배정 ${res.skippedCount}명은 0원이라 제외)` : ''}`, ok: true };
+        rolePayFlash = res.noSchoolDays
+          ? { text: '🏖️ 이 기간은 등교일이 없어(0일) 지급률 0% · 0원이라 입금하지 않았어요.', ok: false }
+          : { text: `✅ ${res.period.label} 급여: ${res.paidCount}명에게 총 ${fmtMoney(res.totalAmount)}을 입금했어요.${res.skippedCount ? ` (역할 금액 0원·미배정 ${res.skippedCount}명은 0원이라 제외)` : ''}`, ok: true };
         render();
       });
 
@@ -13147,7 +14057,7 @@
           const upd = { ...s, savings: (s.savings || 0) + interest, txs: [{ time: fmtDateShort(), label: `저축 이자 (+${rate}%)`, amount: interest }, ...(s.txs || [])].slice(0, 40) };
           return { ...upd, assetHistory: appendAssetPoint(upd, stocks) };
         });
-        writeKey(K.STUDENTS, list);
+        commitStudentsEcon(list, { kind: 'interest' });
         render();
       });
 
@@ -13163,7 +14073,7 @@
           const upd = { ...s, balance: Math.max(0, (s.balance || 0) + amt), txs: [{ time: fmtDateShort(), label, amount: amt }, ...(s.txs || [])].slice(0, 40) };
           return { ...upd, assetHistory: appendAssetPoint(upd, stocks) };
         });
-        writeKey(K.STUDENTS, list);
+        commitStudentsEcon(list, { kind: 'manual' });
         render();
       });
 
@@ -13294,7 +14204,7 @@
         roles.push({ id: uid('rol'), name, salary, studentId });
         writeKey(K.ROLES, roles);
         if (studentId) {
-          writeKey(K.STUDENTS, getStudents().map(s => s.id === studentId ? { ...s, roleName: name, salary } : s));
+          commitStudentsEcon(getStudents().map(s => s.id === studentId ? { ...s, roleName: name, salary } : s), { kind: 'role', noTx: true });
         }
         render();
       });
@@ -13317,7 +14227,7 @@
             if (s.roleName === target.name && s.id !== studentId) return { ...s, roleName: '학생' };
             return s;
           });
-          writeKey(K.STUDENTS, nextStus);
+          commitStudentsEcon(nextStus, { kind: 'role', noTx: true });
           if (studentId) recordRoleHistory(studentId, target.name);
           render();
         });
@@ -15746,6 +16656,11 @@
     if (badge) badge.classList.toggle('show', timerState.done);
     const startBtn = document.getElementById('btnTimerStart');
     if (startBtn) startBtn.textContent = timerState.running ? '⏸️ 일시정지' : (timerState.done ? '🔁 다시 시작' : '▶️ 시작');
+    // v22: 📺 TV 모드 타이머 표시도 같은 값으로
+    const tvBig = document.getElementById('tvTimerBig');
+    if (tvBig) { tvBig.textContent = fmtClock(Math.ceil(Math.max(0, timerState.remain))); tvBig.classList.toggle('done', !!timerState.done); }
+    const tvTog = document.getElementById('btnTvTimerToggle');
+    if (tvTog) tvTog.textContent = timerState.running ? '⏸️ 일시정지' : (timerState.done ? '🔁 다시 시작' : '▶️ 시작');
   }
   function stopTimerTick() {
     if (timerState.intervalId) {
@@ -16151,6 +17066,7 @@
     let changed = false;
     if (repairMisdayMoodCells()) changed = true;
     if (repairMisdayRoleCells()) changed = true;
+    if (repairMisdayHandCells()) changed = true;
     if (importLegacyRoleChecks()) changed = true;
     return changed;
   }
@@ -16400,7 +17316,7 @@
       };
       return { ...upd, assetHistory: appendAssetPoint(upd, stocks) };
     });
-    writeKey(K.STUDENTS, list);
+    commitStudentsEcon(list, { kind: 'badge' });
     return newAwards.length;
   }
 
@@ -18085,6 +19001,8 @@
     try { renderManittoAdminModal(); } catch (e) {}
     // 🎁 마니또 비밀 확인 팝업 — 어느 탭에 있더라도(모달 위에서도) 1단계 확인부터 뜬다.
     try { renderManittoPopup(); } catch (e) {}
+    // v22: 📺 TV 모드 화면
+    try { renderTvMode(); } catch (e) {}
   }
 
   // ===== 입력 보존 렌더 (5초 동기화가 쓰던 글을 지우지 않게) =====
@@ -18167,6 +19085,7 @@
       if (!dirty && !isTypingNow()) refreshOpenDataModal(openEl.id);
       // 창이 열려 있어도 뒤쪽의 온도 배너·기분 버튼·D-DAY는 새 자료로 바로 맞춘다.
       try { renderClassTempBanner(); renderPraiseCard(); renderMoodQuick(); renderDDayBanner(); renderHdrSummary(); renderHandBanner(); } catch (e) {}
+      try { if (tvModeOn) renderTvMode(); } catch (e) {}
       if (!dirty) restoreFormValues(snap);
       pendingSyncRender = true; // 창을 닫을 때 본문도 한 번 맞춘다
       try { renderManittoPopup(); } catch (e) {}
@@ -18544,12 +19463,15 @@
     } catch (e) {}
   }, 10000);
 
+  // v22: 예전 사진 본문(base64)을 기기 저장소에서 메모리·본문 칸으로 옮기고 메타만 남긴다.
+  try { normalizeLocalPhotoCells(); } catch (e) {}
   try { seedAvatarStoreFromStudents(); } catch (e) {}
   try { importLegacyMoods(); } catch (e) {}
   // 어제 칸에 잘못 들어간 오늘 기록을 되돌리고, 예전 목록의 1인 1역 체크를 칸 기록으로 옮긴다.
   try { healDayRecords(); } catch (e) {}
   try { setupFreshnessGuard(); } catch (e) {}
   initClassFeatures();
+  try { bindTvModeStatic(); } catch (e) {}
   render();
   refreshMealIfNeeded(false);
   try { restoreOpenModalAfterReload(); } catch (e) {}
@@ -18576,6 +19498,10 @@
     }
   }
   setInterval(syncTick, 5000);
+  // v22: 📺 TV 모드 — 10초마다 최신 자료로 다시 그린다(타이머 숫자는 타이머 함수가 갱신).
+  setInterval(() => {
+    try { if (tvModeOn && !anyModalOpen() && !isTypingNow()) renderTvMode(); } catch (e) {}
+  }, 10000);
 })();
 </script>
 </body>
