@@ -3225,6 +3225,18 @@
   .tv-memo-view { display: flex; align-items: flex-start; gap: 8px; }
   .tv-memo-view .tv-memo-display { flex: 1 1 auto; min-width: 0; }
   .tv-memo-actions { display: flex; gap: 6px; align-items: center; flex: 0 0 auto; }
+  /* ================================================================
+     v27: 📦 제출·과제 완료 — 교사모드 ✅ 완료 버튼 · 완료한 과제 월별 팝업 · TV 마감 임박 정렬
+     ================================================================ */
+  .chk-done-flash { margin: 0 0 10px; padding: 8px 10px; border-radius: 10px; background: var(--green-soft); color: var(--green); font-size: 12.5px; font-weight: 800; }
+  .chk-complete-btn { flex: 0 0 auto; }
+  .done-month { border: 1.5px solid var(--border); border-radius: 12px; margin-bottom: 8px; overflow: hidden; background: var(--surface); }
+  .done-month.open { border-color: var(--accent); }
+  .done-month-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 46px; padding: 10px 12px; border: none; background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; text-align: left; }
+  .done-month-title { display: inline-flex; align-items: center; gap: 6px; }
+  .done-month-body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 7px; }
+  .done-item { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 9px 10px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-2); }
+  .done-item-title { font-size: 13.5px; font-weight: 800; word-break: break-word; }
 </style>
 </head>
 <body>
@@ -3820,6 +3832,20 @@
   </div>
 </div>
 
+<!-- 24. 📦 완료한 과제 — 월별 목록 팝업 (v27) -->
+<div class="modal-backdrop" id="doneTasksModal">
+  <div class="modal" style="max-width:720px;">
+    <div class="section-head">
+      <div style="min-width:0;">
+        <h2 class="section-title font-title">📦 완료한 과제</h2>
+        <div class="muted" style="font-size:12px;">✅ 완료로 옮긴 제출·과제가 월별로 모여 있어요. 제출 현황을 보고, 진행 중으로 되돌리거나 지울 수 있어요.</div>
+      </div>
+      <button class="btn btn-sm" data-close-modal="doneTasksModal">닫기</button>
+    </div>
+    <div id="doneTasksBody"></div>
+  </div>
+</div>
+
 <script>
 (() => {
   const K = {
@@ -3955,6 +3981,131 @@
   // 지운 책은 c21_books_deleted/{책id} 표시로 다시 살아나지 않게 한다.
   const BOOKS_ITEMS_KEY = 'c21_books_items';
   const BOOKS_DELETED_KEY = 'c21_books_deleted';
+
+  // ===== 📉 v26: 파이어베이스 트래픽 절감 동기화 =====
+  // 예전: 5초마다 c21_data.json 전체(약 1.55MB — 그중 책장이 1.38MB)를 받아,
+  //       학생 1명이 기분·1인1역·한마디를 누를 때마다 패드 20대+TV 가 전부 다시 받았다.
+  // v26: ① 책장(c21_books_items)은 실시간 동기화에서 빼고 앱 시작·책 변경·6분 간격·책장 탭 열 때만
+  //          ETag 조건부 GET(304 = 0 bytes)으로 받는다. 무거운 c21_books 배열 PUT/GET 은 쓰지 않는다.
+  //      ② 실시간 자료는 작은 버전 노드 c21_meta_ver(영역별 마지막 수정 시각, 약 200 bytes)만
+  //          SSE(EventSource) 1개로 보고, 바뀐 영역의 키만 ETag 조건부 GET(304 = 0 bytes)으로 받는다.
+  //      ③ 구버전 기기가 meta 없이 쓴 경우를 대비해 60초마다 경량 라이브 키 ETag 확인(책장·명단 제외).
+  //      ④ 화면이 가려지면(document.hidden) SSE·타이머를 멈추고, 다시 보이면 즉시 한 번 맞춘다.
+  const META_VER_KEY = 'c21_meta_ver';
+  const LOCAL_ETAGS_KEY = 'c21l_sync_etags';        // 이 기기 전용 ETag 캐시(c21_ 접두사 아님 → 동기화·백업 제외)
+  const LOCAL_META_KEY = 'c21l_meta_seen';          // 이 기기 전용 마지막 meta 버전
+  const META_POLL_MS = 15000;                       // SSE가 없거나 끊긴 환경: meta 15초 폴링
+  const LIVE_BACKUP_MS = 60000;                     // 구버전 기기 대비 60초 경량 ETag 백업
+  const BOOKS_RECHECK_MS = 6 * 60 * 1000;           // 책장 ETag 재확인 최대 간격(6분)
+  const BOOKS_TAB_GAP_MS = 15000;                   // 책장 탭을 열 때 ETag 확인 최소 간격
+  // 영역별로 묶인 c21_data 키. c21_meta_ver의 영역 시각이 바뀌면 이 키들만 ETag로 확인한다.
+  // (영역 안에서도 실제로 바뀐 키만 200으로 본문이 오고, 안 바뀐 키는 304 → 0 bytes)
+  const AREA_KEYS = {
+    mood: ['c21_moods_items'],
+    role: ['c21_role_items'],
+    want: ['c21_want_items', 'c21_want_joins'],
+    hand: ['c21_hand_items'],
+    msg: ['c21_msg_items', 'c21_msg_replies_items', 'c21_secret_notes'],
+    task: ['c21_tasks', 'c21_submissions', 'c21_submissions_v1'],
+    link: ['c21_lesson_links', 'c21_lesson_link_items'],
+    notice: ['c21_notices'],
+    class: ['c21_class_mode', 'c21_tv_memo', 'c21_timetable', 'c21_tt_supplies', 'c21_custom_subjects', 'c21_morning',
+            'c21_lunch', 'c21_seating', 'c21_events', 'c21_work_events', 'c21_dday', 'c21_menus', 'c21_theme',
+            'c21_playlist', 'c21_work_todos', 'c21_work_memo', 'c21_praise', 'c21_settings', 'c21_photo_settings', 'c21_scoreboard'],
+    poll: ['c21_polls', 'c21_poll_items', 'c21_poll_votes'],
+    manitto: ['c21_manitto', 'c21_manitto_choices', 'c21_manitto_history', 'c21_manitto_history_items'],
+    econ: ['c21_roles', 'c21_role_history', 'c21_role_pay', 'c21_role_pay_log', 'c21_stocks', 'c21_shop',
+           'c21_econ_log', 'c21_econ_tx_items', 'c21_shop_requests_items'],
+    roster: ['c21_students', 'c21_student_items', 'c21_avatar_items', 'c21_birthdays_items'],
+    photo: ['c21_photo_items', 'c21_photo_reply_items', 'c21_teacher_notes_items'],
+    misc: ['c21_admin_id', 'c21_admin_pw', 'c21_entry_code_hash', 'c21_deleted_ids', 'c21_cleared', 'c21_cleared_local',
+           'c21_drive_webhook_url', 'c21_seeded_defaults', 'c21_badges', 'c21_supplies'],
+    books: ['c21_books_items', 'c21_books_deleted'],
+    legacy: ['c21_moods', 'c21_role_checks', 'c21_messages', 'c21_msg_replies', 'c21_books'],
+  };
+  const KEY_AREA = {};
+  Object.keys(AREA_KEYS).forEach(a => AREA_KEYS[a].forEach(k => { KEY_AREA[k] = a; }));
+  // v26b: 한 칸(자식)만 바뀐 것이 확실할 때 그 칸만 받아도 되는 키들(칸별 병합 함수가 있는 키).
+  const CELL_SAFE_TOPS = {
+    c21_moods_items: 1, c21_role_items: 1, c21_msg_items: 1, c21_msg_replies_items: 1,
+    c21_want_items: 1, c21_want_joins: 1, c21_hand_items: 1, c21_poll_items: 1, c21_poll_votes: 1,
+    c21_manitto_choices: 1, c21_manitto_history_items: 1, c21_birthdays_items: 1,
+    c21_photo_items: 1, c21_photo_reply_items: 1, c21_teacher_notes_items: 1, c21_shop_requests_items: 1,
+    c21_student_items: 1, c21_econ_tx_items: 1, c21_avatar_items: 1,
+  };
+  // 쓰기 URL(.../c21_data/{top}/{child}.json)에서 '한 칸' 경로(top/child)를 뽑는다. 아니면 ''.
+  function cellPathOfCloudUrl(url) {
+    const s = String(url || '');
+    const i = s.indexOf('/c21_data/');
+    if (i < 0) return '';
+    let rest = s.slice(i + '/c21_data/'.length).split('?')[0].replace(/\.json$/, '');
+    const segs = rest.split('/').filter(Boolean).map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } });
+    if (segs.length !== 2) return '';
+    if (!CELL_SAFE_TOPS[segs[0]]) return '';
+    return segs[0] + '/' + segs[1];
+  }
+  function areaOfCloudKey(key) {
+    if (!key) return '';
+    if (key === META_VER_KEY) return 'meta';
+    return KEY_AREA[key] || 'misc';
+  }
+  function areaOfCloudUrl(url) {
+    const s = String(url || '');
+    const i = s.indexOf('/c21_data/');
+    if (i < 0) return '';
+    let rest = s.slice(i + '/c21_data/'.length);
+    rest = rest.split('?')[0].replace(/\.json$/, '');
+    const seg = rest.split('/')[0];
+    if (!seg) return '';
+    let key = seg;
+    try { key = decodeURIComponent(seg); } catch (e) { key = seg; }
+    return areaOfCloudKey(key);
+  }
+  function readSyncEtags() {
+    try {
+      const raw = localStorage.getItem(LOCAL_ETAGS_KEY);
+      const o = raw ? JSON.parse(raw) : null;
+      return o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+    } catch (e) { return {}; }
+  }
+  function saveSyncEtags(o) {
+    try { localStorage.setItem(LOCAL_ETAGS_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  // Firebase RTDB REST: X-Firebase-ETag: true → 응답 ETag. If-None-Match 가 같으면 304(본문 0 bytes).
+  async function etagGet(base, rel) {
+    const ekey = base + '|' + rel;
+    const cached = readSyncEtags()[ekey] || '';
+    const headers = { 'X-Firebase-ETag': 'true' };
+    if (cached) headers['if-none-match'] = cached;
+    try {
+      const res = await fetch(`${base}/${rel}.json`, { headers });
+      if (res.status === 304) return { notModified: true };
+      if (res.ok) {
+        let tag = '';
+        try { tag = (res.headers && typeof res.headers.get === 'function' && res.headers.get('ETag')) || ''; } catch (e) { tag = ''; }
+        if (tag && tag !== cached) {
+          const cur = readSyncEtags();
+          cur[ekey] = tag;
+          const ks = Object.keys(cur);
+          if (ks.length > 240) ks.slice(0, ks.length - 200).forEach(k => { if (k !== ekey) delete cur[k]; });
+          saveSyncEtags(cur);
+        }
+        let data = null;
+        try { data = await res.json(); } catch (e) { data = null; }
+        return { data: data };
+      }
+      if (res.status === 412 && cached) {
+        // ETag가 어긋나면 캐시를 지우고 조건부 없이 한 번 더 받는다.
+        const cur = readSyncEtags();
+        delete cur[ekey];
+        saveSyncEtags(cur);
+        return await etagGet(base, rel);
+      }
+      return { failed: true, status: res.status };
+    } catch (e) {
+      return { failed: true };
+    }
+  }
 
   // ===== 🗑 삭제 표시 (지운 항목이 다른 패드에서 되살아나지 않게) =====
   // 목록에서 빠진 항목의 id를 c21_deleted_ids/{자료키}/{항목id} 에 남긴다.
@@ -4153,7 +4304,9 @@
     });
   }
   // 클라우드에 한 노드만 PUT/DELETE (실패해도 화면은 그대로 쓸 수 있게 조용히 넘어간다)
-  function pushJsonNode(url, val, method = 'PUT') {
+  // v26: 쓰기가 끝나면 그 자료가 속한 영역의 버전(c21_meta_ver)을 올려
+  //      다른 패드가 SSE로 즉시 알아채고 바뀐 키만 ETag로 받게 한다(책장·예전 키는 제외).
+  function pushJsonNode(url, val, method = 'PUT', bump = true) {
     try {
       const opt = { method };
       if (method !== 'DELETE') {
@@ -4162,11 +4315,21 @@
       }
       const p = fetch(url, opt);
       if (p && typeof p.catch === 'function') p.catch(() => {});
+      if (bump && p && typeof p.then === 'function' && typeof areaOfCloudUrl === 'function') {
+        const area = areaOfCloudUrl(url);
+        if (area && area !== 'legacy' && area !== 'books' && area !== 'meta') {
+          const cellPath = cellPathOfCloudUrl(url);
+          p.then(() => { bumpMetaArea(area, cellPath); }).catch(() => {});
+        }
+      }
       return p;
     } catch {}
   }
   // 책장 저장은 전부 이 함수를 지난다.
-  // 1) 이 기기 localStorage 2) 예전 화면과 호환되는 배열 전체 PUT 3) 바뀐 책만 책별 PUT 4) 지운 책은 항목 삭제+삭제 표시
+  // v27: 책 1권(리뷰·대출·반납·좋아요·수정)만 바뀌면 그 책 항목 1건만 PUT 하고(다른 책·배열 전체 안 보냄),
+  //      c21_meta_ver.books + books_p='c21_books_items/{id}/{필드}' 로 '바뀐 필드 경로'를 알린다
+  //      → 다른 패드는 그 칸(수십~수백 bytes)만 ETag 조건부 GET 해서 로컬 책장에 병합한다(책장 전체 722KB 재다운로드 0).
+  //      책 추가·삭제·여러 권 일괄 변경은 books_p='' 폴백(전체 동기화)을 그대로 쓴다.
   function saveBooks(nextVal) {
     const cloud = getCloudSyncUrl();
     const prevList = readKey(K.BOOKS, []);
@@ -4178,7 +4341,7 @@
       if (id) prevById.set(id, b);
     });
     const stamped = [];
-    const touched = [];
+    const touched = [];   // { item, prev }
     nextList.forEach(b => {
       if (!b || typeof b !== 'object') return;
       const id = bookIdOf(b);
@@ -4187,7 +4350,7 @@
       let item = b;
       if (!same) {
         item = { ...b, updatedAt: now };
-        touched.push(item);
+        touched.push({ item, prev: prev || null });
       } else if (bookStampOf(prev)) {
         item = { ...b, updatedAt: bookStampOf(prev) };
       }
@@ -4197,17 +4360,46 @@
     const removedIds = Array.from(prevById.keys());
     localStorage.setItem(K.BOOKS, JSON.stringify(stamped));
     if (!cloud) return;
-    // 예전 화면·백업과 100% 호환되도록 배열 전체도 그대로 올린다.
-    pushJsonNode(`${cloud}/c21_data/c21_books.json`, stamped, 'PUT');
-    // 이번에 바뀐 책만 책별 항목으로 올린다 → 다른 패드가 올린 책을 덮어쓰지 않는다.
-    touched.forEach(b => {
-      const id = bookIdOf(b);
-      if (id) pushJsonNode(`${cloud}/c21_data/${BOOKS_ITEMS_KEY}/${encodeURIComponent(id)}.json`, b, 'PUT');
-    });
-    // 지운 책은 항목 삭제 + 삭제 표시를 함께 남겨 다른 패드에서도 되살아나지 않게 한다.
-    removedIds.forEach(id => {
-      pushJsonNode(`${cloud}/c21_data/${BOOKS_ITEMS_KEY}/${encodeURIComponent(id)}.json`, null, 'DELETE');
-      pushJsonNode(`${cloud}/c21_data/${BOOKS_DELETED_KEY}/${encodeURIComponent(id)}.json`, now, 'PUT');
+    // 1권만 바뀌었고 그 책이 전에도 있었으면 '부분 동기화'(바뀐 필드만), 아니면 전체 확인 폴백.
+    const single = touched.length === 1 && removedIds.length === 0 && !!touched[0].prev && !!bookIdOf(touched[0].item);
+    const bookPushes = [];
+    const bookPaths = [];
+    if (single) {
+      const t = touched[0];
+      const id = bookIdOf(t.item);
+      const encId = encodeURIComponent(id);
+      const changedKeys = [];
+      const keys = new Set([...Object.keys(t.prev || {}), ...Object.keys(t.item || {})]);
+      keys.forEach(k => {
+        if (k === 'updatedAt') return;
+        if (JSON.stringify(t.prev ? t.prev[k] : undefined) === JSON.stringify(t.item[k])) return;
+        changedKeys.push(k);
+      });
+      if (changedKeys.length) {
+        // 업로드는 이 책 항목 1건만(PUT) — 다른 책 644권·배열 전체는 건드리지 않고,
+        // 항목에 id·표지·제목이 모두 들어 있어 다른 패드 병합과 예전 배열(c21_books) 호환도 안전하다.
+        bookPushes.push(pushJsonNode(`${cloud}/c21_data/${BOOKS_ITEMS_KEY}/${encId}.json`, t.item, 'PUT', false));
+        // 다른 패드에는 '바뀐 필드 경로'만 알린다(books_p) → 그 칸들만 ETag GET(수십~수백 bytes).
+        changedKeys.forEach(k => { bookPaths.push(`${BOOKS_ITEMS_KEY}/${id}/${k}`); });
+        bookPaths.push(`${BOOKS_ITEMS_KEY}/${id}/updatedAt`);
+      }
+    } else {
+      touched.forEach(t => {
+        const b = t.item;
+        const id = bookIdOf(b);
+        if (id) bookPushes.push(pushJsonNode(`${cloud}/c21_data/${BOOKS_ITEMS_KEY}/${encodeURIComponent(id)}.json`, b, 'PUT', false));
+      });
+      // 지운 책은 항목 삭제 + 삭제 표시를 함께 남겨 다른 패드에서도 되살아나지 않게 한다.
+      removedIds.forEach(id => {
+        bookPushes.push(pushJsonNode(`${cloud}/c21_data/${BOOKS_ITEMS_KEY}/${encodeURIComponent(id)}.json`, null, 'DELETE', false));
+        bookPushes.push(pushJsonNode(`${cloud}/c21_data/${BOOKS_DELETED_KEY}/${encodeURIComponent(id)}.json`, now, 'PUT', false));
+      });
+    }
+    if (!bookPushes.length) return;
+    // 모두 올라간 뒤 책장 버전을 한 번만 올린다 — 1권이면 books_p 에 그 책의 바뀐 칸 경로들, 아니면 ''(전체 확인).
+    Promise.all(bookPushes.map(p => Promise.resolve(p).catch(() => null))).then(() => {
+      if (single && bookPaths.length) bookPaths.forEach(p => bumpMetaArea('books', p));
+      else bumpMetaArea('books');
     });
   }
 
@@ -4327,8 +4519,8 @@
     const removedIds = Array.from(prevById.keys());
     localStorage.setItem(K.MESSAGES, JSON.stringify(stamped));
     if (!cloud) return;
-    // 예전 화면·백업과 호환되도록 목록도 함께 올린다.
-    pushJsonNode(`${cloud}/c21_data/c21_messages.json`, stamped, 'PUT');
+    // v26: 목록 전체(c21_messages.json) PUT 은 멈춘다 — 한마디별 칸(c21_msg_items/{id})만 올린다.
+    //      (다른 패드는 칸들을 id로 합치고, 예전 목록은 시작 시 1회 읽는 폴백으로만 쓴다)
     touched.forEach(m => pushMsgCellToCloud(m));
     removedIds.forEach(id => {
       pushMsgCellDeleteToCloud(id);
@@ -4417,7 +4609,9 @@
       const res = await fetch(`${base}/c21_data.json?shallow=true`);
       if (!res.ok) return false;
       const keys = await res.json();
-      if (keys && typeof keys === 'object' && Object.keys(keys).length) return false;
+      // v26: 버전 노드(c21_meta_ver)만 있는 빈 학급도 '비어 있는 것'으로 보고 처음 자료를 올린다.
+      const realKeys = (keys && typeof keys === 'object') ? Object.keys(keys).filter(k => k !== META_VER_KEY) : [];
+      if (realKeys.length) return false;
       // 명단이 아직 없는 기기(빈 화면·예시 명단)는 올리지 않는다.
       if (!localStorage.getItem('c21_students')) return false;
       if (localStorage.getItem(SAMPLE_ROSTER_FLAG) === '1') return false; // 예시 명단뿐이면 클라우드에 올리지 않는다
@@ -4449,16 +4643,29 @@
           [payload[K.BOOKS], cloudBooks, cloudItems],
           normalizeBookDeletes(cloudDeleted)
         ));
-        payload[K.BOOKS] = merged;
+        // v26: 무거운 예전 배열(c21_books)은 더 이상 올리지 않는다 — 책별 항목만 올린다.
+        delete payload[K.BOOKS];
         const items = {};
         merged.forEach(b => { const id = bookIdOf(b); if (id) items[id] = b; });
         if (Object.keys(items).length) payload[BOOKS_ITEMS_KEY] = items;
       }
+      delete payload[META_VER_KEY];
       await fetch(`${base}/c21_data.json`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
+      // v26: 처음 올린 자료의 영역 버전을 만들어 둔다.
+      try {
+        const meta = { v: 1 };
+        const seedTs = Date.now();
+        Object.keys(AREA_KEYS).forEach(a => { if (a !== 'legacy') meta[a] = seedTs; });
+        await fetch(`${base}/c21_data/${META_VER_KEY}.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(meta),
+        });
+      } catch (e) {}
       return true;
     } catch { return false; }
   }
@@ -4471,42 +4678,652 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(val),
       });
+      // v26: 이 쓰기가 끝나면 그 자료의 영역 버전을 올린다(예전 키 c21_moods·c21_role_checks 등은 제외).
+      const area = areaOfCloudKey(key);
+      if (area && area !== 'legacy' && area !== 'meta') bumpMetaArea(area);
     } catch {}
   }
-  // 5초마다 부르는 클라우드 읽기. 바뀐 것이 없으면 304로 답해 오는 ETag를 써서
-  // 책 표지 사진까지 매번 다시 받지 않게 한다(서버·브라우저가 막으면 예전 방식으로 돌아간다).
-  let cloudPullEtag = '';
-  let cloudEtagOk = true;
-  async function fetchCloudTree(base) {
-    if (cloudEtagOk) {
-      try {
-        const headers = { 'X-Firebase-ETag': 'true' };
-        if (cloudPullEtag) headers['if-none-match'] = cloudPullEtag;
-        const res = await fetch(`${base}/c21_data.json`, { headers });
-        if (res.status === 304) return { notModified: true };
-        if (res.ok) {
-          try {
-            const tag = res.headers && typeof res.headers.get === 'function' ? res.headers.get('ETag') : '';
-            cloudPullEtag = tag || '';
-          } catch { cloudPullEtag = ''; }
-          return { data: await res.json() };
-        }
-      } catch {}
-      cloudEtagOk = false;
-    }
-    const res = await fetch(`${base}/c21_data.json`);
-    if (!res.ok) return { failed: true };
-    return { data: await res.json() };
+  // ===== 📉 v26: 영역 버전(c21_meta_ver) · SSE · ETag 조건부 GET =====
+  // v27: 지난 세션의 마지막 meta 버전을 되살린다(meta ETag 가 304 일 때 '이미 책장을 맞춘 버전' 비교가 되도록).
+  let _metaVer = (function () {
+    try {
+      const raw = localStorage.getItem(LOCAL_META_KEY);
+      const o = raw ? JSON.parse(raw) : null;
+      return (o && typeof o === 'object' && !Array.isArray(o)) ? o : null;
+    } catch (e) { return null; }
+  })();
+  let _metaSseOk = false;
+  let _metaEs = null;
+  let _metaEsFails = 0;
+  let _metaEsRetryTimer = null;
+  let _metaPollTimer = null;
+  let _metaBackupTimer = null;
+  let _booksRecheckTimer = null;
+  let _cloudPaused = false;
+  let _realtimeStarted = false;
+  let _liveSyncBusy = false;
+  let _liveSyncAgain = false;
+  let _backupBusy = false;
+  let _booksFetchBusy = false;
+  let _lastBooksFetchAt = 0;
+  let _booksRetryTimer = null;   // v27: 전체 확인이 잠금(2초)에 걸려 건너뛰어지면 조금 뒤 다시 확인
+  let _booksTabCheckAt = 0;
+  let _lastOwnMetaTs = 0;
+  const _ownMetaTs = {};
+
+  // 이 기기의 쓰기가 성공하면 그 영역의 버전을 PATCH 로 올린다(다른 children 은 Firebase 가 합쳐 준다).
+  const _metaBumpPending = {};
+  let _metaBumpTimer = null;
+  // 모아 둔 영역 버전을 한 번에 PATCH 로 올린다(짧은 시간의 연속 저장은 하나로 합침).
+  // 영역마다 `{area}_p` 에 '바뀐 칸 경로'(top/child, 여러 개면 |)를 함께 싣는다.
+  // 통째 쓰기가 하나라도 섞이면 `{area}_p` 는 '' → 다른 패드는 그 영역을 전체 ETag 로 확인한다.
+  function flushMetaBumps() {
+    try { if (_metaBumpTimer) { clearTimeout(_metaBumpTimer); _metaBumpTimer = null; } } catch (e) { _metaBumpTimer = null; }
+    const base = getCloudSyncUrl();
+    if (!base) return null;
+    const areas = Object.keys(_metaBumpPending);
+    if (!areas.length) return null;
+    const body = { v: 1 };
+    areas.forEach(a => {
+      const pend = _metaBumpPending[a];
+      body[a] = pend.ts;
+      body[a + '_p'] = pend.full ? '' : pend.paths.join('|');
+      delete _metaBumpPending[a];
+    });
+    try {
+      const p = fetch(`${base}/c21_data/${META_VER_KEY}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      // v27: 이 기기가 책장 버전을 올렸으면 그 시점 책장 자료로 이미 맞춰져 있으므로 '맞춤'으로 표시한다.
+      if (p && typeof p.then === 'function') {
+        const booksTs = body.books;
+        p.then(res => { if (res && res.ok && booksTs !== undefined) setBooksMetaSeen(booksTs); }).catch(() => {});
+      }
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+      return p || null;
+    } catch (e) { return null; }
   }
-  async function pullAllFromCloud() {
+  function bumpMetaArea(area, childPath) {
+    const base = getCloudSyncUrl();
+    if (!base || !area || area === 'legacy' || area === 'meta') return null;
+    _lastOwnMetaTs = Math.max(Date.now(), _lastOwnMetaTs + 1);
+    const ts = _lastOwnMetaTs;
+    _ownMetaTs[area] = ts;
+    const cp = (typeof childPath === 'string') ? childPath : '';
+    let pend = _metaBumpPending[area];
+    if (!pend) pend = _metaBumpPending[area] = { ts: ts, full: false, paths: [] };
+    pend.ts = ts;
+    if (!cp) pend.full = true;
+    else if (!pend.full && pend.paths.indexOf(cp) < 0) {
+      pend.paths.push(cp);
+      if (pend.paths.length > 24) pend.full = true;
+    }
+    if (!_metaBumpTimer) {
+      try { _metaBumpTimer = setTimeout(flushMetaBumps, 120); } catch (e) { _metaBumpTimer = null; flushMetaBumps(); }
+    }
+    return null;
+  }
+
+  // meta 버전이 바뀌면 바뀐 영역만 받는다.
+  function applyMetaVer(next, source) {
+    if (!next || typeof next !== 'object' || Array.isArray(next)) next = {};
+    const prev = _metaVer || {};
+    const areas = [];
+    Object.keys(next).forEach(a => {
+      if (a === 'v' || a.charAt(0) === '_') return;
+      if (a !== 'books' && !AREA_KEYS[a]) return;
+      if (next[a] !== prev[a]) areas.push(a);
+    });
+    _metaVer = Object.assign({}, next);
+    try { localStorage.setItem(LOCAL_META_KEY, JSON.stringify(_metaVer)); } catch (e) {}
+    if (!areas.length || _cloudPaused) return;
+    areas.forEach(area => {
+      if (area === 'books') {
+        // 이 기기가 방금 저장한 책장 변경의 메아리는 건너뛴다(이미 로컬에 있음).
+        if (_ownMetaTs.books && next.books === _ownMetaTs.books && (Date.now() - _ownMetaTs.books) < 60000) return;
+        // v27: 바뀐 책 경로(books_p)가 있으면 그 책의 바뀐 칸만 ETag 조건부 GET — 책장 전체(722KB)를 다시 받지 않는다.
+        const rawBp = next.books_p;
+        const bookPaths = (typeof rawBp === 'string' && rawBp) ? rawBp.split('|').filter(Boolean) : null;
+        if (source === 'sse' && bookPaths && bookPaths.length) {
+          fetchBookCellsFromCloud(bookPaths, next.books).then(res => {
+            try { if (res && res.changed) renderAfterSync(); } catch (e) {}
+          }).catch(() => {});
+          return;
+        }
+        fetchBookItemsIfChanged(getCloudSyncUrl(), { minGapMs: 2000, reason: 'meta' }).then(ch => {
+          try { if (ch) renderAfterSync(); } catch (e) {}
+        }).catch(() => {});
+        return;
+      }
+      if (area === 'misc') {
+        // 삭제 표시(c21_deleted_ids)·비움 표시(c21_cleared)는 전체 라이브 경량 재확인으로 처리한다.
+        syncLiveFromCloud('meta-misc').then(ch => { if (ch) { try { healMoodMapFromItems(); } catch (e) {} renderAfterSync(); } });
+        return;
+      }
+      // v26b: '바뀐 칸 경로'(area_p)가 있으면 그 칸(들)만 받는다. 없으면 영역 전체를 ETag 로 확인.
+      const rawP = next[area + '_p'];
+      const cellPaths = (typeof rawP === 'string' && rawP) ? rawP.split('|').filter(Boolean) : null;
+      if (cellPaths && cellPaths.length && source === 'sse') {
+        fetchCellsFromCloud(area, cellPaths);
+        return;
+      }
+      fetchAreaFromCloud(area);
+    });
+  }
+
+  // 바뀐 '칸'들만 ETag 조건부 GET(칸 하나 = 30~300 bytes). 실패·삭제면 영역 전체로 폴백.
+  async function fetchCellsFromCloud(area, paths) {
+    const base = getCloudSyncUrl();
+    if (!base || _cloudPaused) return false;
+    const uniq = [];
+    paths.forEach(p => { if (p && uniq.indexOf(p) < 0) uniq.push(p); });
+    if (!uniq.length) return false;
+    try {
+      const got = await Promise.all(uniq.map(p => etagGet(base, 'c21_data/' + p.split('/').map(encodeURIComponent).join('/')).then(g => ({ p, g }))));
+      const data = {};
+      const marks = getDeletedMarks();
+      let needFull = false;
+      got.forEach(({ p, g }) => {
+        const parts = p.split('/');
+        if (parts.length !== 2 || !CELL_SAFE_TOPS[parts[0]]) { needFull = true; return; }
+        if (!g || g.failed) return;
+        if (g.notModified) return;
+        if (g.data === null || g.data === undefined) { needFull = true; return; }
+        // 지운 칸의 삭제 표시가 있으면 그 칸은 버린다.
+        const mk = marks[parts[0]];
+        if (mk && mk[parts[1]]) return;
+        if (!data[parts[0]]) data[parts[0]] = {};
+        data[parts[0]][parts[1]] = g.data;
+      });
+      let changed = false;
+      if (Object.keys(data).length) changed = applyCloudData(data, { fullSnapshot: false });
+      if (changed) { try { healMoodMapFromItems(); } catch (e) {} renderAfterSync(); }
+      if (needFull) { await fetchAreaFromCloud(area); }
+      return changed;
+    } catch (e) { return false; }
+  }
+
+  // Firebase RTDB REST 스트리밍(SSE) 이벤트: put 은 노드 스냅샷, patch 는 바뀐 Children.
+  function handleMetaSseEvent(ev) {
+    let msg = null;
+    try { msg = JSON.parse(ev.data); } catch (e) { return; }
+    if (msg === null || msg === undefined) return;      // keep-alive
+    if (typeof msg !== 'object') return;
+    const p = String(msg.path || '/');
+    const d = msg.data;
+    const isPatch = (ev.type === 'patch');
+    if (p === '/' || p === '') {
+      if (d === null || d === undefined) { applyMetaVer({}, 'sse-put'); return; }
+      if (typeof d !== 'object' || Array.isArray(d)) return;
+      if (isPatch) applyMetaVer(Object.assign({}, _metaVer || {}, d), 'sse');
+      else applyMetaVer(d, 'sse-put');
+      return;
+    }
+    const seg = p.replace(/^\//, '').split('/')[0];
+    let k = seg;
+    try { k = decodeURIComponent(seg); } catch (e) { k = seg; }
+    const next = Object.assign({}, _metaVer || {});
+    next[k] = d;
+    // 한 필드만 온 패치(또는 put)는 '바뀐 칸 경로'가 온전한지 확신할 수 없어 영역 전체를 확인한다.
+    // v27: 책장 버전(books / books_p)은 한 필드만 바뀌어도 직전 books_p 가 그대로 유효하다
+    //      (같은 책을 연달아 고치면 books_p 문자열은 같아 'books' 한 필드만 온다) → 바뀐 책 칸만 받는다.
+    if (isPatch && (k === 'books' || k === 'books_p')) { applyMetaVer(next, 'sse'); return; }
+    applyMetaVer(next, 'sse-put');
+  }
+
+  function closeMetaStream() {
+    if (_metaEs) { try { _metaEs.close(); } catch (e) {} _metaEs = null; }
+    _metaSseOk = false;
+  }
+  function connectMetaStream() {
+    const base = getCloudSyncUrl();
+    if (!base || _cloudPaused) return;
+    closeMetaStream();
+    if (typeof EventSource !== 'function') { _metaSseOk = false; return; }
+    try {
+      const es = new EventSource(`${base}/c21_data/${META_VER_KEY}.json`);
+      _metaEs = es;
+      es.onopen = () => { _metaSseOk = true; _metaEsFails = 0; };
+      const onMsg = (ev) => { _metaSseOk = true; _metaEsFails = 0; handleMetaSseEvent(ev); };
+      es.addEventListener('put', onMsg);
+      es.addEventListener('patch', onMsg);
+      es.onerror = () => {
+        _metaSseOk = false;
+        _metaEsFails += 1;
+        // EventSource 는 스스로 재연결한다. 여러 번 실패하면 닫고 15초 meta 폴링으로 돌린다(5분 뒤 다시 시도).
+        if (_metaEsFails >= 3 && _metaEs) {
+          try { _metaEs.close(); } catch (e) {}
+          _metaEs = null;
+          if (!_metaEsRetryTimer) {
+            _metaEsRetryTimer = setInterval(() => {
+              if (_cloudPaused) return;
+              if (_metaEs) { clearInterval(_metaEsRetryTimer); _metaEsRetryTimer = null; return; }
+              _metaEsFails = 0;
+              connectMetaStream();
+            }, 5 * 60 * 1000);
+          }
+        }
+      };
+    } catch (e) {
+      _metaSseOk = false;
+      _metaEs = null;
+    }
+  }
+
+  // 바뀐 영역의 키만 ETag 조건부 GET(안 바뀐 키는 304 = 0 bytes) → 기존 병합 로직 재사용.
+  const _metaQueueBusy = {};
+  const _metaAgain = {};
+  async function fetchAreaFromCloud(area) {
+    const base = getCloudSyncUrl();
+    if (!base || !AREA_KEYS[area] || _cloudPaused) return false;
+    if (_metaQueueBusy[area]) { _metaAgain[area] = true; return false; }
+    _metaQueueBusy[area] = true;
+    let changed = false;
+    try {
+      const keys = AREA_KEYS[area];
+      const got = await Promise.all(keys.map(k => etagGet(base, 'c21_data/' + encodeURIComponent(k)).then(g => ({ k, g }))));
+      const data = {};
+      got.forEach(({ k, g }) => {
+        if (!g || g.failed || g.notModified) return;
+        if (g.data !== null && g.data !== undefined) data[k] = g.data;
+      });
+      if (Object.keys(data).length) changed = applyCloudData(data, { fullSnapshot: false });
+      if (changed) { try { healMoodMapFromItems(); } catch (e) {} renderAfterSync(); }
+    } catch (e) {
+    } finally {
+      _metaQueueBusy[area] = false;
+    }
+    if (_metaAgain[area]) { _metaAgain[area] = false; fetchAreaFromCloud(area); }
+    return changed;
+  }
+
+  // 전체 라이브 스냅샷: c21_data 의 키 목록(shallow, ~1KB) → 키마다 ETag 조건부 GET.
+  // 책장(c21_books*: 1.38MB)과 c21_meta_ver 는 여기서 받지 않는다.
+  async function syncLiveFromCloud(reason) {
     const base = getCloudSyncUrl();
     if (!base) return false;
+    if (_liveSyncBusy) { _liveSyncAgain = true; return false; }
+    _liveSyncBusy = true;
+    let changed = false;
     try {
-      const got = await fetchCloudTree(base);
-      if (got.notModified || got.failed) return false;
-      const data = got.data;
-      if (!data || typeof data !== 'object') return false;
+      // 1) meta 버전을 먼저 읽어 기준을 맞춘다(이어지는 키 조회가 그보다 새 스냅샷이 되도록).
+      const mg = await etagGet(base, 'c21_data/' + META_VER_KEY);
+      let metaExists = false;
+      if (mg && !mg.failed) {
+        if (!mg.notModified) {
+          if (mg.data && typeof mg.data === 'object' && !Array.isArray(mg.data)) { _metaVer = Object.assign({}, mg.data); metaExists = true; }
+          else _metaVer = {};
+          try { localStorage.setItem(LOCAL_META_KEY, JSON.stringify(_metaVer)); } catch (e) {}
+        } else if (_metaVer === null) {
+          _metaVer = {};
+        }
+      }
+      // 2) c21_data 키 목록만(shallow) — 책장·meta 제외
+      const res = await fetch(`${base}/c21_data.json?shallow=true`);
+      if (!res || !res.ok) return changed;
+      const keyMap = await res.json();
+      const cloudKeys = (keyMap && typeof keyMap === 'object') ? Object.keys(keyMap) : [];
+      const liveKeys = cloudKeys.filter(k => k !== K.BOOKS && k !== BOOKS_ITEMS_KEY && k !== BOOKS_DELETED_KEY && k !== META_VER_KEY && k !== 'c21_photo_blobs');
+      // 3) 키마다 ETag 조건부 GET — 안 바뀐 키는 304(본문 0 bytes)
+      const data = {};
+      const got = await Promise.all(liveKeys.map(k => etagGet(base, 'c21_data/' + encodeURIComponent(k)).then(g => ({ k, g }))));
+      got.forEach(({ k, g }) => {
+        if (!g || g.failed || g.notModified) return;
+        if (g.data !== null && g.data !== undefined) data[k] = g.data;
+      });
+      // 4) 라이브 자료 병합(전체 스냅샷 기준)
+      if (Object.keys(data).length) {
+        if (applyCloudData(data, { fullSnapshot: true, cloudKeys })) changed = true;
+      }
+      // 5) c21_meta_ver 이 아직 없는 학급이면 이 기기가 한 번 만들어 둔다(다음 쓰기부터 영역 버전이 올라간다).
+      if (mg && !mg.failed && !mg.notModified && !metaExists) await ensureMetaInit(base);
+    } catch (e) {
+    } finally {
+      _liveSyncBusy = false;
+    }
+    if (_liveSyncAgain) { _liveSyncAgain = false; syncLiveFromCloud('again'); }
+    return changed;
+  }
+
+  async function ensureMetaInit(base) {
+    try { if (sessionStorage.getItem('c21l_meta_inited') === '1') return; } catch (e) {}
+    try {
+      await fetch(`${base}/c21_data/${META_VER_KEY}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ v: 1 }),
+      });
+      try { sessionStorage.setItem('c21l_meta_inited', '1'); } catch (e) {}
+    } catch (e) {}
+  }
+
+  // 책장: c21_books_items 만 ETag 조건부 GET(304 = 0 bytes).
+  // 앱 시작 1회 · 책 추가/수정/삭제(meta.books) · 최대 6분 간격 · 책장 탭 열 때.
+  // v27: books_p 로 책 1권만 받아 이미 최신(맞춤 표시 == meta.books)이면 탭 열기·재점검·다시 보임 때
+  //      책장 전체를 다시 확인하지 않는다(부모 ETag 가 낡아 722KB 를 다시 받는 일이 없게).
+  async function fetchBookItemsIfChanged(base, opts) {
+    opts = opts || {};
+    base = base || getCloudSyncUrl();
+    if (!base) return false;
+    if (_booksFetchBusy) return false;
+    const now = Date.now();
+    if (opts.minGapMs && now - _lastBooksFetchAt < opts.minGapMs) {
+      // v27: 잠깐 사이에 또 바뀌었으면(전체 확인 폴백) 잠금이 풀린 뒤 한 번 더 확인한다.
+      if (!opts.skipIfSynced && !_booksRetryTimer) {
+        try {
+          _booksRetryTimer = setTimeout(() => {
+            _booksRetryTimer = null;
+            fetchBookItemsIfChanged(getCloudSyncUrl(), { reason: opts.reason || 'retry' });
+          }, Math.max(50, opts.minGapMs - (now - _lastBooksFetchAt) + 30));
+        } catch (e) { _booksRetryTimer = null; }
+      }
+      return false;
+    }
+    if (opts.skipIfSynced) {
+      const seenMeta = getBooksMetaSeen();
+      const curMetaBooks = (_metaVer && _metaVer.books) || '';
+      if (seenMeta && curMetaBooks && String(seenMeta) === String(curMetaBooks)) return false;
+    }
+    _booksFetchBusy = true;
+    _lastBooksFetchAt = now;
+    const metaBooksBefore = (_metaVer && _metaVer.books) || '';
+    let changed = false;
+    try {
+      const itemsGot = await etagGet(base, 'c21_data/' + BOOKS_ITEMS_KEY);
+      const itemsVal = (itemsGot && !itemsGot.failed && !itemsGot.notModified) ? itemsGot.data : undefined;
+      const hasItems = !!(itemsVal && typeof itemsVal === 'object' && Object.keys(itemsVal).length > 0);
+      const delGot = await etagGet(base, 'c21_data/' + BOOKS_DELETED_KEY);
+      const delVal = (delGot && !delGot.failed && !delGot.notModified) ? delGot.data : undefined;
+      // c21_books_items 가 비어 있을 때만 예전 배열(c21_books)을 1회 폴백으로 읽는다(기존 DB 호환).
+      let legacyVal = undefined;
+      let legacyChecked = false;
+      try { legacyChecked = localStorage.getItem('c21l_books_legacy_checked') === '1'; } catch (e) {}
+      if (itemsVal !== undefined && !hasItems && !legacyChecked) {
+        const legGot = await etagGet(base, 'c21_data/c21_books');
+        if (legGot && !legGot.failed) {
+          if (!legGot.notModified) legacyVal = legGot.data;
+          try { localStorage.setItem('c21l_books_legacy_checked', '1'); } catch (e) {}
+        }
+      }
+      const hasLegacy = !!(legacyVal && (Array.isArray(legacyVal) ? legacyVal.length : (typeof legacyVal === 'object' && Object.keys(legacyVal).length)));
+      const hasDel = !!(delVal && typeof delVal === 'object' && Object.keys(delVal).length);
+      if (hasItems || hasLegacy || hasDel) {
+        const merged = mergeBookLists(
+          [readKey(K.BOOKS, []), hasItems ? itemsVal : null, legacyVal || null],
+          normalizeBookDeletes(delVal),
+          true
+        );
+        const nextStr = JSON.stringify(merged);
+        if (localStorage.getItem(K.BOOKS) !== nextStr) {
+          localStorage.setItem(K.BOOKS, nextStr);
+          changed = true;
+        }
+      }
+      // v27: 책장 전체를 확인했으니 지금의 meta.books 까지 맞춘 것으로 표시한다.
+      if (metaBooksBefore && itemsGot && !itemsGot.failed && delGot && !delGot.failed) setBooksMetaSeen(metaBooksBefore);
+    } catch (e) {
+    } finally {
+      _booksFetchBusy = false;
+    }
+    return changed;
+  }
+
+  // ===== 📖 v27: 책 1권(또는 그 바뀐 필드)만 동기화 =====
+  // books_p 예: 'c21_books_items/bk_1/reviews|c21_books_items/bk_1/updatedAt' (책 항목 전체 경로도 받아 준다)
+  const BOOKS_META_SEEN_KEY = 'c21l_books_meta_seen';   // 이 기기 전용: 마지막으로 책장을 맞춘 meta.books 값
+  function getBooksMetaSeen() {
+    try { return localStorage.getItem(BOOKS_META_SEEN_KEY) || ''; } catch (e) { return ''; }
+  }
+  function setBooksMetaSeen(ts) {
+    try {
+      if (ts === undefined || ts === null || ts === '') localStorage.removeItem(BOOKS_META_SEEN_KEY);
+      else localStorage.setItem(BOOKS_META_SEEN_KEY, String(ts));
+    } catch (e) {}
+  }
+  // Firebase 는 빈 배열·빈 문자열을 저장하지 않아 지워진 칸이 null 로 온다 → 기본값으로 되돌린다.
+  const BOOK_FIELD_EMPTY = { reviews: [], borrowerId: '', borrowCount: 0, noBorrow: false, photo: '', cover: '' };
+  function parseBookCellPath(p) {
+    const segs = String(p || '').split('/');
+    if (segs.length < 2 || segs.length > 3 || segs[0] !== BOOKS_ITEMS_KEY) return null;
+    let id = segs[1]; try { id = decodeURIComponent(id); } catch (e) {}
+    let field = segs.length === 3 ? segs[2] : ''; try { if (field) field = decodeURIComponent(field); } catch (e) {}
+    if (!id) return null;
+    return { id: id, field: field };
+  }
+  let _bookCellQueue = [];
+  let _bookCellBusy = false;
+  // books_p 의 책 칸 경로들을 ETag 조건부 GET(304 = 0 bytes) → 로컬 c21_books(와 사본 c21_books_items)에 병합.
+  async function fetchBookCellsFromCloud(paths, metaTs) {
+    const base = getCloudSyncUrl();
+    if (!base || _cloudPaused) return { handled: false, changed: false };
+    const uniq = [];
+    (paths || []).forEach(p => { if (p && uniq.indexOf(p) < 0) uniq.push(p); });
+    const parsed = uniq.map(parseBookCellPath).filter(Boolean);
+    if (!parsed.length) return { handled: false, changed: false };
+    const ts = (metaTs === undefined || metaTs === null) ? ((_metaVer && _metaVer.books) || '') : metaTs;
+    _bookCellQueue.push({ paths: uniq, metaTs: ts });
+    if (_bookCellBusy) return { handled: true, changed: false };
+    _bookCellBusy = true;
+    let anyChanged = false;
+    let handled = true;
+    try {
+      while (_bookCellQueue.length) {
+        const job = _bookCellQueue.shift();
+        const res = await runBookCellFetch(job);
+        if (res && res.changed) anyChanged = true;
+        if (res && res.handled === false) handled = false;
+      }
+    } catch (e) {
+    } finally { _bookCellBusy = false; }
+    return { handled: handled, changed: anyChanged };
+  }
+  async function runBookCellFetch(job) {
+    const base = getCloudSyncUrl();
+    if (!base || _cloudPaused) return { handled: false, changed: false };
+    try {
+      const got = await Promise.all(job.paths.map(p => etagGet(base, 'c21_data/' + p.split('/').map(encodeURIComponent).join('/')).then(g => ({ p: p, g: g }))));
+      const localBooks = readKey(K.BOOKS, []);
+      const byId = new Map();
+      (Array.isArray(localBooks) ? localBooks : []).forEach(b => { const id = bookIdOf(b); if (id) byId.set(id, b); });
+      const fieldUpdates = {};   // id -> { 필드: 새 값 }
+      const wholeItems = {};     // id -> 책 1권 전체
+      const wholeIds = [];
+      let failed = false;
+      let needFull = false;
+      got.forEach(({ p, g }) => {
+        const pc = parseBookCellPath(p);
+        if (!pc) { needFull = true; return; }
+        if (!g || g.failed) { failed = true; return; }
+        if (g.notModified) return;
+        if (!pc.field) {
+          if (!g.data || typeof g.data !== 'object' || Array.isArray(g.data)) { needFull = true; return; }
+          wholeItems[pc.id] = g.data; wholeIds.push(pc.id);
+          return;
+        }
+        // 이 기기에 없는 책이면 전체 동기화로 채운다.
+        if (!byId.has(pc.id) && !fieldUpdates[pc.id]) { needFull = true; return; }
+        let v = g.data;
+        if (v === null || v === undefined) {
+          if (pc.field === 'updatedAt') return;
+          v = Object.prototype.hasOwnProperty.call(BOOK_FIELD_EMPTY, pc.field) ? BOOK_FIELD_EMPTY[pc.field] : undefined;
+        }
+        if (!fieldUpdates[pc.id]) fieldUpdates[pc.id] = {};
+        fieldUpdates[pc.id][pc.field] = v;
+      });
       let changed = false;
+      if (wholeIds.length) {
+        const merged = mergeBookLists([localBooks, wholeItems], null, false);
+        const nextStr = JSON.stringify(merged);
+        if (localStorage.getItem(K.BOOKS) !== nextStr) { localStorage.setItem(K.BOOKS, nextStr); changed = true; }
+      }
+      const updIds = Object.keys(fieldUpdates);
+      if (updIds.length) {
+        let dirty = false;
+        const next = (Array.isArray(localBooks) ? localBooks : []).map(b => {
+          const id = bookIdOf(b);
+          const fu = id ? fieldUpdates[id] : null;
+          if (!fu) return b;
+          const out = Object.assign({}, b);
+          Object.keys(fu).forEach(k => {
+            if (k === 'updatedAt') { const t = Number(fu[k]); if (Number.isFinite(t) && t > 0) out.updatedAt = t; return; }
+            if (fu[k] === undefined) delete out[k]; else out[k] = fu[k];
+          });
+          if (!out.updatedAt && job.metaTs) out.updatedAt = Number(job.metaTs) || out.updatedAt;
+          dirty = true;
+          return out;
+        });
+        if (dirty) {
+          const nextStr = JSON.stringify(next);
+          if (localStorage.getItem(K.BOOKS) !== nextStr) { localStorage.setItem(K.BOOKS, nextStr); changed = true; }
+        }
+      }
+      if (changed) syncLocalBookItemsCopy();
+      if (needFull) {
+        // 지워졌거나 이 기기에 없는 책이면 전체 동기화로 폴백한다.
+        await fetchBookItemsIfChanged(getCloudSyncUrl(), { minGapMs: 0, reason: 'book-cell' });
+        return { handled: false, changed: changed };
+      }
+      if (!failed && job.metaTs) setBooksMetaSeen(job.metaTs);
+      return { handled: true, changed: changed };
+    } catch (e) { return { handled: false, changed: false }; }
+  }
+  // 이 기기에 책별 항목 사본(c21_books_items)이 있으면 함께 맞춘다(보통은 로컬 책장 배열 c21_books 만 쓴다).
+  function syncLocalBookItemsCopy() {
+    try {
+      const raw = localStorage.getItem(BOOKS_ITEMS_KEY);
+      if (raw == null) return;
+      const cur = JSON.parse(raw);
+      if (!cur || typeof cur !== 'object' || Array.isArray(cur)) return;
+      const list = readKey(K.BOOKS, []);
+      let dirty = false;
+      (Array.isArray(list) ? list : []).forEach(b => {
+        const id = bookIdOf(b);
+        if (id && cur[id] && JSON.stringify(cur[id]) !== JSON.stringify(b)) { cur[id] = b; dirty = true; }
+      });
+      if (dirty) localStorage.setItem(BOOKS_ITEMS_KEY, JSON.stringify(cur));
+    } catch (e) {}
+  }
+
+  function maybeFetchBooksOnTabOpen() {
+    const base = getCloudSyncUrl();
+    if (!base || _cloudPaused) return;
+    const now = Date.now();
+    if (now - _booksTabCheckAt < BOOKS_TAB_GAP_MS) return;
+    _booksTabCheckAt = now;
+    fetchBookItemsIfChanged(base, { minGapMs: 0, reason: 'tab', skipIfSynced: true }).then(ch => {
+      if (ch) { try { renderAfterSync(); } catch (e) {} }
+    });
+  }
+
+  // 60초 경량 백업: 구버전 기기가 c21_meta_ver 없이 쓴 자료를 잡는다(ETag 304 = 0 bytes).
+  // 칸별(CELL_SAFE_TOPS)로 주고받는 큰 맵(기분·1인1역·한마디 칸)은 부모 ETag 가 낡아 매번 200 으로
+  // 받게 되므로 여기 넣지 않는다. 대신 구버전 기기가 함께 쓰는 작은 예전 키(c21_moods·c21_role_checks·
+  // c21_messages)를 백업해 그 변화를 잡는다. 책장·명단도 제외.
+  const LIVE_BACKUP_KEYS = (function () {
+    const out = [];
+    ['mood', 'role', 'want', 'hand', 'msg', 'task', 'link', 'notice', 'class', 'poll', 'manitto', 'econ', 'photo'].forEach(a => {
+      (AREA_KEYS[a] || []).forEach(k => { if (!CELL_SAFE_TOPS[k] && out.indexOf(k) < 0) out.push(k); });
+    });
+    ['c21_moods', 'c21_role_checks', 'c21_messages'].forEach(k => { if (out.indexOf(k) < 0) out.push(k); });
+    return out;
+  })();
+  async function backupLiveEtags() {
+    if (_backupBusy || _cloudPaused) return;
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+    const base = getCloudSyncUrl();
+    if (!base) return;
+    _backupBusy = true;
+    try {
+      const keys = LIVE_BACKUP_KEYS;
+      const got = await Promise.all(keys.map(k => etagGet(base, 'c21_data/' + encodeURIComponent(k)).then(g => ({ k, g }))));
+      const data = {};
+      got.forEach(({ k, g }) => {
+        if (!g || g.failed || g.notModified) return;
+        if (g.data !== null && g.data !== undefined) data[k] = g.data;
+      });
+      if (Object.keys(data).length) {
+        if (applyCloudData(data, { fullSnapshot: false })) {
+          try { healMoodMapFromItems(); } catch (e) {}
+          renderAfterSync();
+        }
+      }
+    } catch (e) {
+    } finally {
+      _backupBusy = false;
+    }
+  }
+
+  function ensureCloudTimers() {
+    if (!_metaPollTimer) {
+      _metaPollTimer = setInterval(() => {
+        if (_cloudPaused || _metaSseOk) return;        // SSE가 살아 있으면 meta 폴링은 하지 않는다
+        const base = getCloudSyncUrl();
+        if (!base) return;
+        etagGet(base, 'c21_data/' + META_VER_KEY).then(got => {
+          if (!got || got.failed || got.notModified) return;
+          if (got.data && typeof got.data === 'object' && !Array.isArray(got.data)) applyMetaVer(got.data, 'poll');
+          else applyMetaVer({}, 'poll');
+        }).catch(() => {});
+      }, META_POLL_MS);
+    }
+    if (!_metaBackupTimer) {
+      _metaBackupTimer = setInterval(() => { backupLiveEtags(); }, LIVE_BACKUP_MS);
+    }
+    if (!_booksRecheckTimer) {
+      _booksRecheckTimer = setInterval(() => {
+        if (_cloudPaused) return;
+        fetchBookItemsIfChanged(getCloudSyncUrl(), { minGapMs: Math.floor(BOOKS_RECHECK_MS * 0.8), reason: 'recheck', skipIfSynced: true });
+      }, BOOKS_RECHECK_MS);
+    }
+  }
+  function clearCloudTimers() {
+    if (_metaPollTimer) { clearInterval(_metaPollTimer); _metaPollTimer = null; }
+    if (_metaBackupTimer) { clearInterval(_metaBackupTimer); _metaBackupTimer = null; }
+    if (_booksRecheckTimer) { clearInterval(_booksRecheckTimer); _booksRecheckTimer = null; }
+  }
+
+  function startCloudRealtime() {
+    if (!getCloudSyncUrl()) return;
+    _realtimeStarted = true;
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') { _cloudPaused = true; return; }
+    _cloudPaused = false;
+    connectMetaStream();
+    ensureCloudTimers();
+  }
+  function pauseCloudRealtime() {
+    _cloudPaused = true;
+    closeMetaStream();
+    clearCloudTimers();
+  }
+  function resumeCloudRealtime() {
+    if (!getCloudSyncUrl()) return;
+    if (!_realtimeStarted) { startCloudRealtime(); return; }
+    _cloudPaused = false;
+    connectMetaStream();
+    ensureCloudTimers();
+    resumeCloudSync();
+  }
+  let _resumeBusy = false;
+  async function resumeCloudSync() {
+    if (_resumeBusy) return;
+    _resumeBusy = true;
+    try {
+      const base = getCloudSyncUrl();
+      if (!base) return;
+      let changed = await syncLiveFromCloud('resume');
+      if (await fetchBookItemsIfChanged(base, { minGapMs: 30000, reason: 'resume', skipIfSynced: true })) changed = true;
+      if (changed) { try { healMoodMapFromItems(); } catch (e) {} renderAfterSync(); }
+    } catch (e) {} finally { _resumeBusy = false; }
+  }
+
+  // 다른 자료 병합(예전 pullAllFromCloud 본문 그대로) — 부분 영역 조회에서도 재사용한다.
+  function applyCloudData(data, opts) {
+    opts = opts || {};
+    if (!data || typeof data !== 'object') return false;
+    const fullSnapshot = opts.fullSnapshot !== false;
+    let changed = false;
       // 📚 책장: 배열 + 책별 항목 + 삭제 표시를 id로 병합한다.
       // (삭제된 책 제외, 같은 id는 최신 updatedAt, 서로 다른 새 id는 모두 보존 → 동시 등록분이 살아남는다)
       if (data[K.BOOKS] || data[BOOKS_ITEMS_KEY] || data[BOOKS_DELETED_KEY]) {
@@ -4589,6 +5406,8 @@
       if (healDayRecords()) changed = true;
       Object.entries(data).forEach(([k, v]) => {
         if (!k.startsWith('c21_')) return;
+        if (v === null || v === undefined) return;   // v26: 부분 조회에서 없는 키(null)는 건너뛴다
+        if (k === META_VER_KEY) return;              // v26: 버전 노드는 화면 자료가 아니다
         if (k === K.BOOKS || k === BOOKS_ITEMS_KEY || k === BOOKS_DELETED_KEY) return; // 책장은 위에서 병합
         if (k === DELETED_MARKS_KEY) return; // 삭제 표시는 위에서 병합
         if (k === CLEARED_KEY) return;       // 빈 목록 표시는 아래에서 처리
@@ -4600,6 +5419,8 @@
         if (k === HAND_ITEMS_KEY || k === TEACHER_NOTES_KEY || k === PHOTO_ITEMS_KEY || k === PHOTO_REPLY_ITEMS_KEY || k === SHOP_REQ_ITEMS_KEY) return; // v21 칸별 병합
         if (k === K.STUDENTS || k === STUDENT_ITEMS_KEY || k === ECON_TX_ITEMS_KEY || k === MANITTO_HISTORY_ITEMS_KEY || k === SEEDED_DEFAULTS_KEY) return; // v22 칸별 병합
         if (k === PHOTO_BODY_CACHE_KEY || k === SAMPLE_ROSTER_FLAG) return; // v22: 이 기기 전용
+        if (k === 'c21_cloud_url' || k === CLOUD_OFF_KEY) return; // v26: 동기화 주소 설정은 기기 몫
+        if (k === 'c21_photo_blobs') return; // v26: 사진 본문은 필요할 때만 따로 읽는다
         if (k === K.MESSAGES || k === MSG_ITEMS_KEY || k === MSG_REPLIES_KEY || k === MSG_REPLY_ITEMS_KEY) return; // 위에서 병합
         if (k === K.ROLE_CHECKS) return; // 위에서 날짜별로 병합
         let val = v;
@@ -4612,6 +5433,17 @@
         }
         // 교사가 지운 항목은 목록에서 뺀다(로컬 캐시 때문에 되살아나지 않게).
         val = stripDeletedItems(k, val);
+        // v26: Firebase 는 빈 배열·빈 객체를 저장하지 않아 클라우드 목록 항목에서 그 필드가 빠진다.
+        //      (예: 과제 doneIds: [] → 키 없음) 이 기기에 있던 '빈 배열/객체' 필드는 남겨 둔다.
+        try {
+          if (Array.isArray(val)) {
+            const curRaw = localStorage.getItem(k);
+            if (curRaw) {
+              const curArr = JSON.parse(curRaw);
+              if (Array.isArray(curArr)) val = preserveLocalEmptyFields(curArr, val);
+            }
+          }
+        } catch (e) {}
         // 문자열 값(입장 코드 해시 등)은 그대로, 객체·배열은 JSON으로 저장한다.
         const nextStr = typeof val === 'string' ? val : JSON.stringify(val);
         if (localStorage.getItem(k) !== nextStr) {
@@ -4619,12 +5451,16 @@
           changed = true;
         }
       });
+      // v26: 목록 비움·사라진 키 정리는 전체 라이브 스냅샷일 때만 한다
+      //      (영역 부분 조회에서는 다른 키가 '없는 것'처럼 보이기 때문).
+      if (fullSnapshot) {
       // 목록을 통째로 비운 자료(빈 배열 → Firebase에서 키가 사라짐)도 이 기기에서 비운다.
       const cloudCleared = data[CLEARED_KEY];
       if (cloudCleared && typeof cloudCleared === 'object') {
         Object.keys(cloudCleared).forEach(k => {
           if (!k) return;
           if (data[k] !== undefined && data[k] !== null) return; // 아직 내용이 있으면 그대로 둔다
+          if (opts.cloudKeys && opts.cloudKeys.length && opts.cloudKeys.indexOf(k) >= 0) return; // v26: 클라우드에 키가 살아 있으면 그대로 둔다
           const raw = localStorage.getItem(k);
           if (raw == null) { try { localStorage.setItem(k, '[]'); changed = true; } catch (e) {} return; }
           let parsed = null;
@@ -4636,7 +5472,7 @@
         });
       }
       // 클라우드에서 아예 사라진 다른 자료도 이 기기에서 비운다(이 세션에서 한 번이라도 본 키만).
-      const present = new Set(Object.keys(data).filter(k => k.startsWith('c21_')));
+      const present = new Set((opts.cloudKeys && opts.cloudKeys.length ? opts.cloudKeys : Object.keys(data)).filter(k => k.startsWith('c21_') && k !== META_VER_KEY));
       let seen = [];
       try { seen = JSON.parse(sessionStorage.getItem(SYNC_SEEN_KEY) || '[]'); } catch (e) { seen = []; }
       if (Array.isArray(seen) && seen.length) {
@@ -4664,9 +5500,22 @@
         });
       }
       try { sessionStorage.setItem(SYNC_SEEN_KEY, JSON.stringify(Array.from(present))); } catch (e) {}
-      return changed;
-    } catch (e) { return false; }
+      }
+    return changed;
   }
+
+  // 앱 시작·다시 보임·백업·수동 pull: 라이브 전체(경량) + 책장(ETag) 을 함께 맞춘다.
+  async function pullAllFromCloud() {
+    const base = getCloudSyncUrl();
+    if (!base) return false;
+    let changed = false;
+    try {
+      if (await syncLiveFromCloud('pull')) changed = true;
+      try { if (await fetchBookItemsIfChanged(base, { skipIfSynced: true })) changed = true; } catch (e) {}
+    } catch (e) {}
+    return changed;
+  }
+
   function writeKey(key, val, opts) {
     // 한마디는 한 칸씩 올린다(여러 명이 동시에 써도 서로 지우지 않게).
     if (key === K.MESSAGES) {
@@ -4716,6 +5565,30 @@
     } catch (e) {}
     localStorage.setItem(key, JSON.stringify(val));
     pushKeyToCloud(key, val);
+  }
+  // v26: 클라우드(Firebase)가 빈 배열/빈 객체를 저장하지 않아 빠진 필드를 이 기기 값으로 살린다.
+  function preserveLocalEmptyFields(localArr, cloudArr) {
+    try {
+      const byId = {};
+      localArr.forEach(it => { if (it && it.id !== undefined) byId[String(it.id)] = it; });
+      return cloudArr.map(c => {
+        if (!c || c.id === undefined) return c;
+        const l = byId[String(c.id)];
+        if (!l || typeof l !== 'object') return c;
+        let patched = null;
+        Object.keys(l).forEach(k => {
+          if (k in c && c[k] !== undefined) return;
+          const lv = l[k];
+          const emptyArr = Array.isArray(lv) && lv.length === 0;
+          const emptyObj = !!(lv && typeof lv === 'object' && !Array.isArray(lv) && Object.keys(lv).length === 0);
+          if (emptyArr || emptyObj) {
+            if (!patched) patched = Object.assign({}, c);
+            patched[k] = lv;
+          }
+        });
+        return patched || c;
+      });
+    } catch (e) { return cloudArr; }
   }
   function esc(str) {
     return String(str ?? '').replace(/[&<>"']/g, s => (
@@ -5180,10 +6053,28 @@
     return seedListOnce(K.STOCKS, SAMPLES.stocks);
   }
   // 현재 지표로 자동 연동 주식을 맞춰 저장한다. 주가가 그대로면 아무것도 쓰지 않는다.
+  let _autoStocksTimer = null;
+  // v26b: 22대가 같은 자동 주가를 동시에 PUT 하던 증폭을 줄인다.
+  // 로컬 반영은 즉시, 클라우드 업로드는 0.4~1.3초 무작위 지연 뒤 한 번만(그 사이 다른 패드가 올린 값이 들어와 같으면 생략).
+  function pushAutoStocksLater() {
+    if (_autoStocksTimer) return;
+    try {
+      _autoStocksTimer = setTimeout(() => {
+        _autoStocksTimer = null;
+        try {
+          const res2 = applyAutoStocks(getStocksBase(), getAutoStockMetrics());
+          if (res2.changed) writeKey(K.STOCKS, res2.stocks);
+        } catch (e) {}
+      }, 400 + Math.floor(Math.random() * 900));
+    } catch (e) { _autoStocksTimer = null; }
+  }
   function syncAutoStocks() {
     const base = getStocksBase();
     const res = applyAutoStocks(base, getAutoStockMetrics());
-    if (res.changed) writeKey(K.STOCKS, res.stocks);
+    if (res.changed) {
+      try { localStorage.setItem(K.STOCKS, JSON.stringify(res.stocks)); } catch (e) {}
+      pushAutoStocksLater();
+    }
     return res.stocks;
   }
   function getStocks() {
@@ -8973,8 +9864,9 @@
     }
     lines.push('');
     lines.push('📋 오늘의 제출·과제 (미제출)');
-    const subsAll = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' }));
-    const tasksAll = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' }));
+    // v27: 완료한 과제는 오늘의 미제출 항목에서 뺀다.
+    const subsAll = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' })).filter(x => !isCheckItemCompleted(x));
+    const tasksAll = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' })).filter(x => !isCheckItemCompleted(x));
     const students = getStudents();
     const todayItems = [...subsAll, ...tasksAll].filter(it => noticeItemIsToday(it, today));
     const leftItems = todayItems.filter(it => getItemDoneCount(it, students) < students.length);
@@ -10613,14 +11505,31 @@
   function tvCheckCardHtml() {
     const today = todayYmdStr();
     const students = getStudents();
-    const subs = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' }));
-    const tasks = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' }));
+    // v27: 완료한 과제는 TV 미제출자 카드에서 빠진다(진행 중인 과제만).
+    const subs = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' })).filter(x => !isCheckItemCompleted(x));
+    const tasks = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' })).filter(x => !isCheckItemCompleted(x));
     // v25: 오늘 마감인 것만 보여 주면 아이들이 안 하므로, 제출·과제 목록의 모든 항목을 이름·마감일과 함께 보여 준다.
+    // v27: 297px 창 안에서 오늘 할 일이 맨 위에 보이게 — 오늘/다가오는 마감일(오름차순) → 지난 기한(최근 순) → 기한 없음.
+    const tvDueRank = it => {
+      const d = String((it && it.due) || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d < today ? 1 : 0;
+      if (d && d.indexOf('오늘') >= 0) return 0;
+      return 2;
+    };
+    const tvDueYmd = it => {
+      const d = String((it && it.due) || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+      if (d && d.indexOf('오늘') >= 0) return today;
+      return '';
+    };
     const items = [...subs, ...tasks].map((it, idx) => ({ it, idx }));
     items.sort((a, b) => {
-      const da = /^\d{4}-\d{2}-\d{2}$/.test(String(a.it.due || '')) ? String(a.it.due) : '9999-99-99';
-      const db = /^\d{4}-\d{2}-\d{2}$/.test(String(b.it.due || '')) ? String(b.it.due) : '9999-99-99';
-      return (da < db ? -1 : da > db ? 1 : 0) || (a.idx - b.idx);
+      const ra = tvDueRank(a.it), rb = tvDueRank(b.it);
+      if (ra !== rb) return ra - rb;
+      const da = tvDueYmd(a.it), db = tvDueYmd(b.it);
+      if (ra === 0) return (da < db ? -1 : da > db ? 1 : 0) || (a.idx - b.idx);
+      if (ra === 1) return (da > db ? -1 : da < db ? 1 : 0) || (a.idx - b.idx);   // 지난 기한은 최근 순
+      return a.idx - b.idx;
     });
     const rows = items.map(({ it }) => {
       const doneCnt = getItemDoneCount(it, students);
@@ -11038,8 +11947,9 @@
 
   // ===== 탭 바 (필수 메뉴 + 선생님이 켠 기능 + 교사 전용 업무) =====
   function renderTabs() {
-    const subs = getList(K.SUBMISSIONS, SAMPLES.submissions);
-    const tasks = getList(K.TASKS, SAMPLES.tasks);
+    // v27: 완료한 과제는 제출·과제 메뉴 배지 개수에서 뺀다.
+    const subs = getList(K.SUBMISSIONS, SAMPLES.submissions).filter(x => !isCheckItemCompleted(x));
+    const tasks = getList(K.TASKS, SAMPLES.tasks).filter(x => !isCheckItemCompleted(x));
     const books = getList(K.BOOKS, SAMPLES.books);
     const pl = getList(K.PLAYLIST, SAMPLES.playlist);
     const msgs = getList(K.MESSAGES, SAMPLES.messages);
@@ -11618,6 +12528,144 @@
   function getItemDoneCount(it, students) {
     return students.filter(s => isItemDoneForStu(it, s.id)).length;
   }
+  // ===== 📦 v27: 제출·과제 완료 · 완료한 과제 월별 팝업 =====
+  // ✅ 완료를 누르면 completed=true, completedAt(YYYY-MM-DD)로 표시해 진행 중 목록(교사·학생)과
+  // TV 미제출자 카드에서 즉시 빠지고, 📦 완료한 과제 팝업에 due(없으면 completedAt)의 YYYY-MM 월별로 모인다.
+  function isCheckItemCompleted(it) { return !!(it && it.completed); }
+  function checkItemKindOf(it) { return it && it._kind === 'sub' ? 'sub' : (it && it._kind === 'prog' ? 'prog' : 'tsk'); }
+  function checkItemStoreKey(it) { return checkItemKindOf(it) === 'sub' ? K.SUBMISSIONS : K.TASKS; }
+  function checkItemMonthKey(it) {
+    const due = String((it && it.due) || '').trim();
+    if (/^\d{4}-\d{2}/.test(due)) return due.slice(0, 7);
+    const at = String((it && it.completedAt) || '').trim();
+    if (/^\d{4}-\d{2}/.test(at)) return at.slice(0, 7);
+    return '';
+  }
+  function checkMonthLabel(ym) {
+    const m = /^(\d{4})-(\d{2})$/.exec(String(ym || ''));
+    if (!m) return '날짜 없음';
+    return `${m[1]}년 ${Number(m[2])}월`;
+  }
+  // 완료된 과제·제출 전체(진행 중 목록에서 빠진 항목)
+  function getCompletedCheckItems() {
+    const subs = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' }));
+    const tasks = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' }));
+    return [...subs, ...tasks].filter(isCheckItemCompleted);
+  }
+  function findCheckItemById(id, kind) {
+    if (!id) return null;
+    const subs = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' }));
+    const tasks = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' }));
+    return [...subs, ...tasks].find(x => x.id === id && (!kind || x._kind === kind)) || null;
+  }
+  // 완료로 옮기기(completed=true, completedAt=오늘) / 진행 중으로 되돌리기(완료 표시를 지운다).
+  function setCheckItemCompleted(item, completed) {
+    if (!item || !item.id) return false;
+    const found = findCheckItemById(item.id, checkItemKindOf(item));
+    const target = found || item;
+    const skey = checkItemStoreKey(target);
+    const next = getList(skey, skey === K.SUBMISSIONS ? SAMPLES.submissions : SAMPLES.tasks).map(it => {
+      if (it.id !== target.id) return it;
+      if (completed) {
+        const at = String(it.completedAt || '').trim() || todayYmdStr();
+        return { ...it, completed: true, completedAt: at };
+      }
+      const out = { ...it };
+      delete out.completed;
+      delete out.completedAt;
+      return out;
+    });
+    writeKey(skey, next);
+    return true;
+  }
+  function deleteCheckItemRecord(id, kind) {
+    if (!id) return false;
+    const skey = kind === 'sub' ? K.SUBMISSIONS : K.TASKS;
+    writeKey(skey, getList(skey, skey === K.SUBMISSIONS ? SAMPLES.submissions : SAMPLES.tasks).filter(x => x.id !== id));
+    return true;
+  }
+  function renderDoneChecksModal() {
+    const body = document.getElementById('doneTasksBody');
+    if (!body) return;
+    const students = getStudents();
+    const done = getCompletedCheckItems();
+    if (!done.length) {
+      body.innerHTML = `<div class="muted" style="padding:20px 0; text-align:center;">아직 완료한 과제가 없어요.<br>제출·과제 카드에서 <b>✅ 완료</b>를 누르면 여기에 월별로 모여요.</div>`;
+      return;
+    }
+    const byMonth = {};
+    done.forEach(it => {
+      const ym = checkItemMonthKey(it) || 'none';
+      (byMonth[ym] = byMonth[ym] || []).push(it);
+    });
+    const months = Object.keys(byMonth).sort((a, b) => (a === 'none' ? 1 : 0) - (b === 'none' ? 1 : 0) || b.localeCompare(a));
+    body.innerHTML = months.map(ym => {
+      const list = byMonth[ym].slice().sort((a, b) =>
+        String(b.completedAt || '').localeCompare(String(a.completedAt || '')) || String(b.due || '').localeCompare(String(a.due || '')));
+      const open = !!doneMonthOpen[ym];
+      return `
+        <div class="done-month ${open ? 'open' : ''}" data-done-month="${esc(ym)}">
+          <button type="button" class="done-month-head" data-toggle-done-month="${esc(ym)}" aria-expanded="${open ? 'true' : 'false'}">
+            <span class="done-month-title">📅 ${esc(ym === 'none' ? '날짜 없음' : checkMonthLabel(ym))} <span class="pill-tag">${list.length}건</span></span>
+            <span class="muted">${open ? '▴ 접기' : '▾ 펼치기'}</span>
+          </button>
+          ${open ? `<div class="done-month-body">
+            ${list.map(it => {
+              const cnt = getItemDoneCount(it, students);
+              return `
+                <div class="done-item" data-done-item="${esc(it.id)}|${it._kind}">
+                  <div style="min-width:0; flex:1;">
+                    <div class="done-item-title"><span class="pill-tag" style="margin-right:4px;">${getCheckKindBadge(it)}</span>${esc(it.title)}</div>
+                    <div class="muted" style="font-size:11.5px;">
+                      ${it.due ? `마감 ${esc(it.due)} · ` : ''}완료 ${esc(it.completedAt || '-')} · <b>${cnt}/${students.length}명 완료</b>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+                    <button type="button" class="btn btn-sm" data-restore-check="${esc(it.id)}|${it._kind}" title="진행 중인 과제로 되돌리기">↩️ 진행 중으로 되돌리기</button>
+                    <button type="button" class="btn btn-sm" data-del-done-check="${esc(it.id)}|${it._kind}" title="삭제">🗑️ 삭제</button>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>` : ''}
+        </div>`;
+    }).join('');
+    body.querySelectorAll('[data-toggle-done-month]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ym = btn.dataset.toggleDoneMonth;
+        doneMonthOpen[ym] = !doneMonthOpen[ym];
+        renderDoneChecksModal();
+      });
+    });
+    body.querySelectorAll('[data-restore-check]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [id, kind] = String(btn.dataset.restoreCheck || '').split('|');
+        if (!id) return;
+        setCheckItemCompleted({ id: id, _kind: kind || 'tsk' }, false);
+        renderDoneChecksModal();
+        try { render(); } catch (e) {}
+      });
+    });
+    body.querySelectorAll('[data-del-done-check]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [id, kind] = String(btn.dataset.delDoneCheck || '').split('|');
+        if (!id) return;
+        deleteCheckItemRecord(id, kind);
+        renderDoneChecksModal();
+        try { render(); } catch (e) {}
+      });
+    });
+  }
+  function openDoneChecksModal() {
+    if (!isAdmin()) return;
+    const done = getCompletedCheckItems();
+    doneMonthOpen = {};
+    const months = Array.from(new Set(done.map(it => checkItemMonthKey(it) || 'none')));
+    months.sort((a, b) => (a === 'none' ? 1 : 0) - (b === 'none' ? 1 : 0) || b.localeCompare(a));
+    if (months.length) doneMonthOpen[months[0]] = true;   // 기본은 최신 월만 펼친다
+    chkCompleteFlash = '';
+    renderDoneChecksModal();
+    openModal('doneTasksModal');
+  }
   function promptLoginForCheck() {
     document.getElementById('studentLoginAlert').textContent = '체크하려면 먼저 학생 로그인을 해 주세요! (자기 것만 체크할 수 있어요)';
     document.getElementById('stuLoginId').value = '';
@@ -11641,6 +12689,8 @@
   let chkRoleDate = '';
   let chkRoleSessionLoaded = false;
   let chkRoleFlash = '';
+  let chkCompleteFlash = '';   // v27: ✅ 완료로 옮긴 뒤 안내
+  let doneMonthOpen = {};      // v27: 📦 완료한 과제 팝업 — 펼쳐 둔 월(기본: 최신 월만)
 
   // 교사 모드 '전체 선택(완료) ↔ 전체 해제': 과제·제출은 doneIds에 전원을 채우거나 비우고, 진척도는 전원 5단계 ↔ 0단계.
   function markCheckItemAllDone(id, kind) {
@@ -11741,9 +12791,11 @@
   }
 
   function renderCheckBoard(container) {
-    const subs = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' }));
-    const tasks = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' }));
+    // v27: 완료한 과제(completed)는 진행 중 목록(교사·학생)에서 빠지고 📦 완료한 과제 팝업에 모인다.
+    const subs = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' })).filter(x => !isCheckItemCompleted(x));
+    const tasks = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' })).filter(x => !isCheckItemCompleted(x));
     const items = [...subs, ...tasks];
+    const doneChecks = getCompletedCheckItems();
     const students = getStudents();
     const admin = isAdmin();
     const me = currentStudent();
@@ -11778,8 +12830,12 @@
         <section class="card" id="checkItemList">
           <div class="section-head">
             <h2 class="section-title font-title">📋 제출·과제·진척도</h2>
-            ${admin ? `<button class="btn btn-primary btn-sm" id="btnShowAddCheck">+ 추가</button>` : ''}
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              ${admin ? `<button type="button" class="btn btn-sm" id="btnOpenDoneChecks" title="완료한 과제를 월별로 보기">📦 완료한 과제 <span class="pill-tag" id="doneChecksBadge" style="font-size:11px;">${doneChecks.length}</span></button>` : ''}
+              ${admin ? `<button class="btn btn-primary btn-sm" id="btnShowAddCheck">+ 추가</button>` : ''}
+            </div>
           </div>
+          ${chkCompleteFlash ? `<div class="chk-done-flash" id="chkCompleteFlash">${esc(chkCompleteFlash)}</div>` : ''}
           ${admin ? `
             <div id="addCheckBox" class="hidden" style="margin-bottom:12px; padding:10px; background:var(--surface-2); border-radius:12px; border:1.5px solid var(--border);">
               <div class="form-row">
@@ -11899,6 +12955,7 @@
                           <span class="chk-caret">${doneCntIt}/${students.length} ${open ? '▴' : '▾'}</span>
                         </button>
                         ${admin ? `<button type="button" class="btn ${allDoneIt ? '' : 'btn-green'} btn-sm chk-all-done-btn" data-all-done-item="${esc(it.id)}|${it._kind}" data-all-done-mode="${allDoneIt ? 'clear' : 'done'}" title="${allDoneIt ? '모든 학생의 완료를 해제' : '모든 학생을 완료로 체크'}">${allDoneIt ? '↩️ 전체 해제' : '✅ 전체 선택(완료)'}</button>` : ''}
+                        ${admin ? `<button type="button" class="btn btn-sm chk-complete-btn" data-complete-item="${esc(it.id)}|${it._kind}" title="완료한 과제로 옮기기 — 진행 중 목록과 TV에서 빠지고 📦 완료한 과제 팝업에 모여요">✅ 완료</button>` : ''}
                       </div>
                       ${open ? `<div class="chk-block-body">
                         ${todoStus.length === 0 ? `<div class="muted" style="font-size:12.5px;">모든 친구가 마쳤어요. 최고예요! 🌟</div>` : `
@@ -11928,6 +12985,7 @@
                 <span class="pill-tag" style="font-size:13px;">완료 ${doneCntCur} / ${students.length}명 (${pct}%)</span>
                 <button type="button" class="btn btn-sm" data-check-go-list="1">📋 목록</button>
                 ${admin ? `<button class="btn btn-sm" id="btnEditCheckTitle">✏️ 수정</button>` : ''}
+                ${admin ? `<button type="button" class="btn btn-sm" data-complete-item="${esc(current.id)}|${current._kind}" title="완료한 과제로 옮기기">✅ 완료</button>` : ''}
               </div>
             </div>
             ${admin ? `
@@ -12209,6 +13267,26 @@
         const id = parts[0], kind = parts[1];
         if (!id) return;
         toggleCheckItemAllDone(id, kind);
+        render();
+      });
+    });
+    // v27: 📦 완료한 과제 팝업 열기
+    container.querySelector('#btnOpenDoneChecks')?.addEventListener('click', () => { if (admin) openDoneChecksModal(); });
+    // v27: ✅ 완료 — completed=true, completedAt=오늘 → 진행 중 목록·TV에서 즉시 빠지고 완료한 과제 팝업으로.
+    container.querySelectorAll('[data-complete-item]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!admin) return;
+        const parts = String(btn.dataset.completeItem || '').split('|');
+        const id = parts[0], kind = parts[1];
+        if (!id) return;
+        const target = findCheckItemById(id, kind);
+        if (!target) return;
+        setCheckItemCompleted(target, true);
+        if (activeCheckPick === id) {
+          activeCheckPick = 'ALL';
+          try { sessionStorage.setItem('c21_check_pick', 'ALL'); } catch (e) {}
+        }
+        chkCompleteFlash = `📦 「${target.title}」을(를) 완료한 과제로 옮겼어요. 위쪽 📦 완료한 과제에서 다시 볼 수 있어요.`;
         render();
       });
     });
@@ -14410,8 +15488,9 @@
     const bdayCell = birthdayCellOf(stu.id);
     const roleDone = isRoleChecked(stu.id);
     const rolePayInfo = getStudentRolePayInfo(stu);
-    const subs = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' }));
-    const tasks = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' }));
+    // v27: 완료한 과제는 내야 할 과제 / 할 일에서 뺀다.
+    const subs = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' })).filter(x => !isCheckItemCompleted(x));
+    const tasks = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' })).filter(x => !isCheckItemCompleted(x));
     const todo = [...subs, ...tasks].filter(it => !isItemDoneForStu(it, stu.id));
     return `
       <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px; flex-wrap:wrap;">
@@ -17978,7 +19057,7 @@
   // 아이패드·태블릿은 화면을 꺼 두면 메모리에 있던 이전 페이지를 그대로 다시 보여 준다.
   // 그 상태에서는 예전 저장 방식(목록 통째로 덮어쓰기)이 계속 돌아 다른 친구 기록을 지운다.
   // 20분 넘게 가려져 있다가 다시 보이거나, 뒤로 가기로 되살아난 화면은 한 번 새로 읽는다.
-  const APP_VERSION = 'v13.0-2026-12-18';
+  const APP_VERSION = 'v27.0-2026-12-21';
   let _hiddenAtMs = 0;
   let _reloadingForFresh = false;
   let _uiDayKey = '';
@@ -20737,7 +21816,7 @@
     if (activeTab === 'calendar') renderCalendar(main);
     else if (activeTab === 'class') renderClassTab(main);
     else if (activeTab === 'checkboard') renderCheckBoard(main);
-    else if (activeTab === 'books') renderBooks(main);
+    else if (activeTab === 'books') { renderBooks(main); try { maybeFetchBooksOnTabOpen(); } catch (e) {} }
     else if (activeTab === 'economy') renderEconomy(main);
     else if (activeTab === 'playlist') renderSpeechTab(main, 'playlist');
     else if (activeTab === 'messages') renderSpeechTab(main, 'messages');
@@ -20822,6 +21901,7 @@
       else if (id === 'seatingModal') renderSeatingModal();
       else if (id === 'manittoAdminModal') renderManittoAdminModal();
       else if (id === 'photoViewModal') renderPhotoViewModal();
+      else if (id === 'doneTasksModal') renderDoneChecksModal();   // v27
     } catch (e) {}
   }
   function applyDataToScreen() {
@@ -21243,23 +22323,18 @@
     try { pushAvatarStoreToCloudOnce(); } catch (e) {}
     checkEntryLock();
     if (changed) renderAfterSync();
+    // v26: 책장을 뺀 작은 버전 노드(c21_meta_ver) 1개만 SSE로 보고, 바뀐 영역만 ETag로 받는다.
+    startCloudRealtime();
   });
-  // 5초마다: 자료는 항상 받아 두고, 화면은 (입력 중이면 미루고) 안전하게 다시 그린다.
-  let syncTickBusy = false;
-  async function syncTick() {
-    if (syncTickBusy) return;
-    if (!getCloudSyncUrl()) return;
-    syncTickBusy = true;
+  // v26: 5초 전체 폴링(c21_data.json 약 1.55MB) 폐지 — SSE · 15초 meta 폴백 · 60초 경량 ETag 백업이 대신한다.
+  // 화면이 가려져 있으면(다른 앱·화면 꺼짐) 동기화를 멈추고, 다시 보이면 즉시 한 번 맞춘다.
+  document.addEventListener('visibilitychange', () => {
     try {
-      const changed = await pullAllFromCloud();
-      try { healMoodMapFromItems(); } catch (e) {}
-      if (changed) renderAfterSync();
-    } catch (e) {
-    } finally {
-      syncTickBusy = false;
-    }
-  }
-  setInterval(syncTick, 5000);
+      if (document.visibilityState === 'hidden') pauseCloudRealtime();
+      else resumeCloudRealtime();
+    } catch (e) {}
+  });
+  window.addEventListener('online', () => { try { resumeCloudRealtime(); } catch (e) {} });
   // v22: 📺 TV 모드 — 10초마다 최신 자료로 다시 그린다(타이머 숫자는 타이머 함수가 갱신).
   setInterval(() => {
     try { if (tvModeOn && !anyModalOpen() && !isTypingNow()) renderTvMode(); } catch (e) {}
