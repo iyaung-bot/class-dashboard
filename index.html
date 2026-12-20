@@ -3168,8 +3168,15 @@
   /* 수업 링크 팝업은 시간표 설정 팝업 위에 뜬다 */
   #lessonLinkModal { z-index: 130; }
   #workTtModal .modal { max-width: 1120px; }
-  .wtt-topbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; padding: 8px 10px; background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px; }
-  .wtt-topbar-note { font-size: 11.5px; line-height: 1.4; flex: 1 1 220px; min-width: 0; }
+  /* v25.2: 시간표 설정 상단 '닫기' 옆 💾 저장하기 · 맨 아래 접기 '새 교과 · 준비물 추가 설정' */
+  .work-tt-head-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 0 0 auto; margin-left: auto; }
+  .wtt-add-acc { margin-top: 10px; background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .wtt-add-acc.open { border-color: var(--accent); background: var(--surface); }
+  .wtt-add-toggle { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 44px; text-align: left; background: transparent; border: none; padding: 9px 12px; font-family: inherit; color: var(--text); font-size: 13.5px; font-weight: 800; cursor: pointer; }
+  .wtt-add-toggle:active { background: var(--surface-2); }
+  .wtt-add-arrow { display: inline-block; width: 12px; flex: 0 0 auto; font-size: 11px; color: var(--muted); text-align: center; }
+  .wtt-add-panel { display: none; padding: 0 12px 12px; }
+  .wtt-add-acc.open .wtt-add-panel { display: block; }
   .wtt-tags { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
   .work-tt-day { padding: 6px; }
   .wtt-slot { display: flex; flex-direction: column; gap: 3px; padding: 3px 4px; margin-bottom: 0; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); min-width: 0; }
@@ -3797,7 +3804,10 @@
         <h2 class="section-title font-title">⚙️ 시간표 설정</h2>
         <div class="muted" style="font-size:12px;">요일별 교시·과목·준비물(여러 개)·점심시간·아침활동을 고치고, 교시마다 <b>수업 링크</b>까지 달아 저장하면 업무 탭 표와 위쪽 <b>오늘의 시간표</b>에 바로 반영돼요. (링크는 주간 표에만 보이고 위쪽 시간표 바에는 나오지 않아요)</div>
       </div>
-      <button class="btn btn-sm" data-close-modal="workTtModal">닫기</button>
+      <div class="work-tt-head-actions">
+        <button class="btn btn-sm" data-close-modal="workTtModal">닫기</button>
+        <button type="button" class="btn btn-green btn-sm" id="btnWorkSaveTimetableTop">💾 저장하기</button>
+      </div>
     </div>
     <div id="workTtModalBody"></div>
     <div class="work-tt-modal-foot">
@@ -7335,6 +7345,8 @@
     if (!ok) return null;
     return { tt, sup, morning, lunch };
   }
+  // v25.2: 맨 아래 '새 교과 · 준비물 추가 설정' 접기 상태 — 시간표 설정을 열 때마다 접힘(false)으로 시작한다.
+  let workAddOpen = false;
   function renderWorkTimetableForm() {
     const body = document.getElementById('workTtModalBody');
     if (!body) return;
@@ -7351,20 +7363,6 @@
     const days = ['월', '화', '수', '목', '금'];
     const now = new Date();
     body.innerHTML = `
-      <div class="wtt-topbar">
-        <button type="button" class="btn btn-green btn-sm" id="btnWorkOpenLessonLink">🔗 수업 링크 올리기</button>
-        <span class="muted wtt-topbar-note">👩‍🏫 수업 → 🔗 수업 링크의 <b>링크 올리기</b>와 같은 창이 열려요. 교시 칸의 <b>＋🔗 링크</b>를 누르면 그 요일·교시로 미리 채워집니다.</span>
-      </div>
-      <div class="work-add" style="margin:0 0 6px;">
-        <input type="text" id="workNewSubjectInput" placeholder="새 교과 추가 (예: 환경)" maxlength="20">
-        <button type="button" class="btn btn-primary btn-sm" id="btnWorkAddSubject">+ 교과 추가</button>
-        <span id="workSubjectTags" class="wtt-tags">${customSubjs.length ? customSubjs.map(sj => `<span class="pill-tag">📚 ${esc(sj)}</span>`).join('') : '<span class="muted" style="font-size:11px;">직접 추가한 교과가 여기에 보여요</span>'}</span>
-      </div>
-      <div class="work-add" style="margin:0 0 8px;">
-        <input type="text" id="workNewSupplyInput" placeholder="새 준비물 (예: 컴퍼스)" maxlength="20">
-        <button type="button" class="btn btn-primary btn-sm" id="btnWorkAddSupply">+ 준비물 추가</button>
-        <span id="workSupplyTags" class="wtt-tags">${supplies.filter(x => x !== '없음').map(sp => `<span class="pill-tag">🎒 ${esc(sp)}</span>`).join('')}</span>
-      </div>
       <div class="work-tt-grid">
         ${days.map((dy, di) => `
           <div class="work-tt-day">
@@ -7404,6 +7402,23 @@
               </div>
             </div>
           </div>`).join('')}
+      </div>
+      <div class="wtt-add-acc${workAddOpen ? ' open' : ''}" id="workAddAcc">
+        <button type="button" class="wtt-add-toggle" id="btnWorkAddToggle" aria-expanded="${workAddOpen ? 'true' : 'false'}" aria-controls="workAddPanel" title="눌러서 새 교과·준비물 추가 설정 접기·펼치기">
+          <span class="wtt-add-arrow" aria-hidden="true">${workAddOpen ? '▼' : '▶'}</span> 새 교과 · 준비물 추가 설정
+        </button>
+        <div class="wtt-add-panel" id="workAddPanel">
+          <div class="work-add" style="margin:0 0 6px;">
+            <input type="text" id="workNewSubjectInput" placeholder="새 교과 추가 (예: 환경)" maxlength="20">
+            <button type="button" class="btn btn-primary btn-sm" id="btnWorkAddSubject">+ 교과 추가</button>
+            <span id="workSubjectTags" class="wtt-tags">${customSubjs.length ? customSubjs.map(sj => `<span class="pill-tag">📚 ${esc(sj)}</span>`).join('') : '<span class="muted" style="font-size:11px;">직접 추가한 교과가 여기에 보여요</span>'}</span>
+          </div>
+          <div class="work-add" style="margin:0;">
+            <input type="text" id="workNewSupplyInput" placeholder="새 준비물 (예: 컴퍼스)" maxlength="20">
+            <button type="button" class="btn btn-primary btn-sm" id="btnWorkAddSupply">+ 준비물 추가</button>
+            <span id="workSupplyTags" class="wtt-tags">${supplies.filter(x => x !== '없음').map(sp => `<span class="pill-tag">🎒 ${esc(sp)}</span>`).join('')}</span>
+          </div>
+        </div>
       </div>`;
     bindWorkTimetableForm(body);
   }
@@ -7425,8 +7440,18 @@
   }
   // v25: 시간표 설정 폼의 동작 — 준비물 여러 개 배지, 교과 직접 추가, 교시별 수업 링크(추가·수정·삭제).
   function bindWorkTimetableForm(body) {
-    // 맨 위 🔗 수업 링크 올리기 — 수업 메뉴의 '링크 올리기'와 같은 팝업을 연다.
-    body.querySelector('#btnWorkOpenLessonLink')?.addEventListener('click', () => openLessonLinkModal('', { fromTimetable: true }));
+    // v25.2: 맨 아래 '새 교과 · 준비물 추가 설정' — 누를 때마다 펼침/접힘(기본 접힘).
+    body.querySelector('#btnWorkAddToggle')?.addEventListener('click', () => {
+      workAddOpen = !workAddOpen;
+      const acc = body.querySelector('#workAddAcc');
+      if (acc) acc.classList.toggle('open', workAddOpen);
+      const btn = body.querySelector('#btnWorkAddToggle');
+      if (btn) {
+        btn.setAttribute('aria-expanded', workAddOpen ? 'true' : 'false');
+        const arrow = btn.querySelector('.wtt-add-arrow');
+        if (arrow) arrow.textContent = workAddOpen ? '▼' : '▶';
+      }
+    });
     // 준비물: 드롭다운에서 고르면 배지가 쌓이고, 배지를 누르면 빠진다.
     body.querySelectorAll('[data-wsup-day]').forEach(sel => {
       sel.addEventListener('change', () => {
@@ -7498,10 +7523,15 @@
     });
   }
   function openWorkTimetableModal() {
+    workAddOpen = false;   // v25.2: 팝업을 열면 맨 아래 추가 설정은 접힌 상태로 시작한다.
     renderWorkTimetableForm();
     const st = document.getElementById('workTtStatus');
     if (st) st.textContent = '';
     openModal('workTtModal');
+    // v25.2: 다시 열 때는 맨 위(제목·💾 저장하기·요일별 교시 시작)부터 보이게 스크롤을 맨 위로 되돌린다.
+    const ttBox = document.getElementById('workTtModal');
+    const ttScroll = ttBox && ttBox.querySelector('.modal');
+    if (ttScroll) ttScroll.scrollTop = 0;
   }
   function saveWorkTimetableFromModal() {
     const days = ['월', '화', '수', '목', '금'];
@@ -7551,6 +7581,8 @@
       if (e && e.key === 'Enter') { e.preventDefault(); runWorkIcsFetch(); }
     });
     document.getElementById('btnWorkSaveTimetable')?.addEventListener('click', saveWorkTimetableFromModal);
+    // v25.2: 팝업 맨 위 '닫기' 옆 💾 저장하기 — 하단 💾 저장과 같은 저장 로직.
+    document.getElementById('btnWorkSaveTimetableTop')?.addEventListener('click', saveWorkTimetableFromModal);
     // v25: 시간표 설정 폼 안의 배지·링크 칸은 다시 그릴 때마다 새로 만들어지므로 본문에 한 번만 이벤트 위임을 건다.
     const ttBody = document.getElementById('workTtModalBody');
     if (ttBody && !ttBody._v25Delegated) {
