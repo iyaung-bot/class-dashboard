@@ -3237,8 +3237,63 @@
   .done-month-body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 7px; }
   .done-item { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 9px 10px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-2); }
   .done-item-title { font-size: 13.5px; font-weight: 800; word-break: break-word; }
+  /* ================================================================
+     v28: 업무·일정 카드 순서 이동 · 제출·과제 항목 순서 · 한마디 삭제/리포트 · QR 코드 · TV 메모 5줄
+     ================================================================ */
+  /* 💼 업무 탭: 빈 칸 없는 2열 균형(멀티컬럼) · 모바일 1열 */
+  .work-grid.work-grid-v28 { display: block; column-count: 2; column-gap: 12px; margin-bottom: 12px; }
+  .work-grid.work-grid-v28 > .work-item { display: block; break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid; margin: 0 0 12px; min-width: 0; }
+  .work-grid.work-grid-v28 > .work-item > .card { margin: 0; }
+  .work-grid.work-grid-v28 .work-card .wc-head { row-gap: 4px; }
+  .work-grid.work-grid-v28 #workNoticeCard .notice-textarea { min-height: 150px; }
+  @media (max-width: 720px) { .work-grid.work-grid-v28 { column-count: 1; } }
+  /* 카드 순서 이동 버튼(⠿ 끌기 · ▲ ▼) */
+  .card-move-bar { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+  .card-move-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; min-height: 30px; padding: 0 5px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 800; line-height: 1; cursor: pointer; user-select: none; }
+  .card-move-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .card-move-btn:disabled { opacity: 0.35; cursor: default; }
+  .card-move-btn.card-drag-handle { cursor: grab; letter-spacing: 1px; }
+  .work-card.dragging, .cal-card.dragging, .item-row.dragging { opacity: 0.45; }
+  .work-card.drag-over, .cal-card.drag-over, .item-row.drag-over { outline: 2px dashed var(--accent); outline-offset: 2px; }
+  .cal-card-stack { display: flex; flex-direction: column; gap: 12px; }
+  .cal-card-stack > .cal-card { width: 100%; }
+  .item-row .item-move-bar { margin-left: 4px; }
+  .item-row .card-move-btn { min-width: 24px; min-height: 24px; font-size: 10.5px; padding: 0 4px; }
+  /* 💬 한마디 삭제 배지 · 교사 리포트 도구 */
+  .msg-deleted-badge { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 999px; background: #fde7ea; color: #b3261e; border: 1px solid #f4a9a3; font-size: 11px; font-weight: 800; white-space: nowrap; }
+  .tr-msg-row.deleted { background: #fff5f5 !important; border-color: #f4a9a3 !important; }
+  .tr-msg-row.deleted .tr-msg-text { color: var(--muted); text-decoration: line-through; }
+  .tr-msg-badge { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); white-space: nowrap; }
+  .tr-msg-badge.group { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+  .tr-msg-badge.private { background: #fff1c9; border-color: #f0d78b; color: #8b5e00; }
+  .tr-chat-tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .tr-chat-tools input[type="search"], .tr-chat-tools input[type="text"], .tr-chat-tools select { font-family: inherit; font-size: 12.5px; padding: 5px 8px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); min-height: 32px; }
+  .tr-chat-tools input[type="search"] { flex: 1 1 150px; min-width: 0; }
+  /* 🔳 QR 코드 */
+  .hdr-qr-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; padding: 4px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.6); background: #fff; cursor: pointer; line-height: 0; box-shadow: 0 1px 4px rgba(0,0,0,0.16); }
+  .hdr-qr-btn:hover { border-color: #fff; box-shadow: 0 0 0 2px rgba(255,255,255,0.4); }
+  .hdr-qr-btn svg { width: 56px; height: 56px; display: block; }
+  .tv-head-right { display: flex; align-items: center; gap: clamp(8px, 0.8vw, 14px); flex: 0 0 auto; }
+  .tv-qr { flex: 0 0 auto; background: #fff; border-radius: clamp(8px, 0.8vw, 14px); border: 2px solid rgba(255,255,255,0.65); padding: clamp(3px, 0.3vw, 5px); line-height: 0; box-shadow: 0 1px 4px rgba(0,0,0,0.14); }
+  .tv-qr svg { width: clamp(56px, 4.8vw, 92px); height: clamp(56px, 4.8vw, 92px); display: block; }
+  .qr-modal-body { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .qr-modal-big { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 10px; line-height: 0; }
+  .qr-modal-big svg { width: min(250px, 66vw); height: min(250px, 66vw); display: block; }
+  .qr-modal-url { font-size: 12.5px; font-weight: 800; word-break: break-all; text-align: center; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; width: 100%; }
+  .qr-modal-row { display: flex; gap: 6px; width: 100%; flex-wrap: wrap; }
+  .qr-modal-row input[type="url"] { flex: 1 1 180px; min-width: 0; }
+  .qr-modal-hint { font-size: 11.5px; color: var(--muted); line-height: 1.5; width: 100%; }
+  @media (max-width: 720px) { .hdr-qr-btn svg { width: 44px; height: 44px; } }
+  /* 📺 TV 모드: 오늘의 메모 5줄 높이 + 헤더 QR·메모가 1600×900 한 화면에 들어오도록 여백 조정 */
+  textarea.tv-memo-input { min-height: calc(1.35em * 5 + 10px); }
+  .tv-memo-display { min-height: calc(1.4em * 5 + 8px); }
+  .tv-mode { padding: clamp(6px, 0.7vw, 12px); gap: clamp(6px, 0.55vw, 9px); }
+  .tv-mode .tv-card { padding: clamp(8px, 0.85vw, 14px); }
+  .tv-check-list { max-height: clamp(120px, 22vh, 320px); }
+
 </style>
 </head>
+<!-- v28 (2026-12-21): 업무·일정 카드 순서 이동 · 제출·과제 항목 순서 · 한마디 학생 삭제/리포트 검색·정렬·구분 · 자체 QR 코드 · TV 메모 5줄 -->
 <body>
 <div id="entryLockOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:linear-gradient(135deg,#1e4d32,#2b6a46); color:#fff; align-items:center; justify-content:center; padding:20px;">
   <div style="background:#fff; color:#1f1b18; border-radius:24px; padding:24px 22px; max-width:360px; width:100%; box-shadow:0 16px 40px rgba(0,0,0,0.35); text-align:center;">
@@ -3261,6 +3316,7 @@
         <div class="board-sub" id="todayDateText">오늘도 즐거운 우리 반!</div>
       </div>
     </div>
+    <button type="button" class="hdr-qr-btn" id="hdrQrBtn" title="접속 QR 코드 크게 보기" aria-label="접속 QR 코드 크게 보기"></button>
     <div class="board-actions" id="headerActions"></div>
   </header>
 
@@ -3322,7 +3378,10 @@
       <h1 class="tv-title" id="tvTitle">🏫 우리반 대시보드</h1>
       <span class="tv-date" id="tvDate"></span>
     </div>
-    <button type="button" class="tv-exit" id="btnTvModeExit">📺 TV 모드 나가기</button>
+    <div class="tv-head-right">
+      <div class="tv-qr" id="tvQrBox" title="패드·휴대폰으로 찍어 접속하는 QR 코드" aria-label="접속 QR 코드"></div>
+      <button type="button" class="tv-exit" id="btnTvModeExit">📺 TV 모드 나가기</button>
+    </div>
   </header>
   <div class="tv-grid" id="tvGrid"></div>
 </div>
@@ -3833,6 +3892,32 @@
 </div>
 
 <!-- 24. 📦 완료한 과제 — 월별 목록 팝업 (v27) -->
+<!-- v28: 🔳 접속 QR 코드 크게 보기 모달 -->
+<div class="modal-backdrop" id="qrModal">
+  <div class="modal sm" style="max-width:420px;">
+    <div class="section-head">
+      <h2 class="section-title font-title">🔳 접속 QR 코드</h2>
+      <button class="btn btn-sm" data-close-modal="qrModal">닫기</button>
+    </div>
+    <div id="qrModalBody"></div>
+  </div>
+</div>
+
+<!-- v28: 확인 모달(한마디 삭제 등 — 앱에서는 기본 확인창이 뜨지 않아 직접 만든 확인창) -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal sm" style="max-width:380px;">
+    <div class="section-head">
+      <h2 class="section-title font-title" id="confirmModalTitle">확인</h2>
+      <button class="btn btn-sm" data-close-modal="confirmModal">닫기</button>
+    </div>
+    <div id="confirmModalMsg" style="font-size:13.5px; line-height:1.55; margin-bottom:12px;"></div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button type="button" class="btn btn-sm" id="btnConfirmModalCancel" data-close-modal="confirmModal">취소</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btnConfirmModalOk">확인</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="doneTasksModal">
   <div class="modal" style="max-width:720px;">
     <div class="section-head">
@@ -4011,7 +4096,8 @@
     notice: ['c21_notices'],
     class: ['c21_class_mode', 'c21_tv_memo', 'c21_timetable', 'c21_tt_supplies', 'c21_custom_subjects', 'c21_morning',
             'c21_lunch', 'c21_seating', 'c21_events', 'c21_work_events', 'c21_dday', 'c21_menus', 'c21_theme',
-            'c21_playlist', 'c21_work_todos', 'c21_work_memo', 'c21_praise', 'c21_settings', 'c21_photo_settings', 'c21_scoreboard'],
+            'c21_playlist', 'c21_work_todos', 'c21_work_memo', 'c21_praise', 'c21_settings', 'c21_photo_settings', 'c21_scoreboard',
+            'c21_ui_order', 'c21_check_order'],
     poll: ['c21_polls', 'c21_poll_items', 'c21_poll_votes'],
     manitto: ['c21_manitto', 'c21_manitto_choices', 'c21_manitto_history', 'c21_manitto_history_items'],
     econ: ['c21_roles', 'c21_role_history', 'c21_role_pay', 'c21_role_pay_log', 'c21_stocks', 'c21_shop',
@@ -7038,6 +7124,12 @@
   document.querySelectorAll('[data-close-modal]').forEach(btn => {
     btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
   });
+  // v28: 확인 모달 '확인' 버튼
+  document.getElementById('btnConfirmModalOk')?.addEventListener('click', () => {
+    const cb = _confirmCb; _confirmCb = null;
+    closeModal('confirmModal');
+    if (typeof cb === 'function') cb();
+  });
   document.querySelectorAll('.modal-backdrop').forEach(bg => {
     bg.addEventListener('click', e => {
       if (e.target !== bg) return;
@@ -7432,6 +7524,17 @@
               <input type="checkbox" id="cfgCloudOff" ${getCloudSyncUrl() ? '' : 'checked'}> 동기화 끄기 (이 기기에서만 쓰기)
             </label>
         </div>
+        <div class="card" style="padding:12px; margin-bottom:12px;" id="qrUrlCard">
+          <div style="font-weight:700; margin-bottom:4px;">🔳 접속 QR 코드 주소 (선택)</div>
+          <div class="muted" style="font-size:12px; margin-bottom:6px;">
+            화면 위쪽·TV 모드의 QR 코드에는 <b>지금 보고 있는 페이지 주소</b>가 들어가요. 앱(미니앱)에서 열거나 따로 정한 주소를 QR에 넣고 싶을 때만 아래에 적어 주세요. 비워 두면 지금 페이지 주소를 씁니다.
+          </div>
+          <input type="url" id="cfgQrUrl" value="${esc(getQrOverrideUrl())}" placeholder="https://내-우리반-대시보드-주소" style="width:100%;" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="QR 코드에 넣을 접속 주소">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:6px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveQrUrl">💾 QR 주소 저장</button>
+            <span class="muted" id="qrUrlStatus" style="font-size:11.5px; min-height:15px;">지금 QR 주소: ${esc(getQrTargetUrl() || '알 수 없음')}</span>
+          </div>
+        </div>
         <div class="card" style="padding:12px; margin-bottom:12px;" id="driveWebhookCard">
           <div style="font-weight:700; margin-bottom:4px;">📸 사진첩 · Google 드라이브 연동 (선택)</div>
           <div class="muted" style="font-size:12px; margin-bottom:6px;">
@@ -7457,6 +7560,16 @@
       `;
 
       body.querySelector('#btnCancelCfg').addEventListener('click', () => closeModal('classSettingsModal'));
+      // ---- 🔳 QR 접속 주소 저장 (v28) ----
+      body.querySelector('#btnSaveQrUrl')?.addEventListener('click', () => {
+        const inp = body.querySelector('#cfgQrUrl');
+        const v = setQrOverrideUrl(inp ? inp.value : '');
+        if (inp) inp.value = v;
+        try { renderHdrQr(); } catch (e) {}
+        try { if (tvModeOn) renderTvQrBox(); } catch (e) {}
+        const st = body.querySelector('#qrUrlStatus');
+        if (st) st.textContent = v ? ('✅ QR 주소를 저장했어요: ' + v) : ('지금 QR 주소: ' + (getQrTargetUrl() || '알 수 없음'));
+      });
       // ---- 🔐 교사 로그인 정보 (v24) — 아이디·비밀번호 변경 ----
       body.querySelector('#btnSaveTeacherLogin')?.addEventListener('click', async () => {
         const st = body.querySelector('#teacherLoginStatus');
@@ -8497,6 +8610,578 @@
       });
     }
   }
+  // ===== 🧩 v28: 카드 순서(업무·일정) · 제출·과제 항목 순서 =====
+  //  · c21_ui_order  = { work: [...카드id], calendar: [...카드id] }  (선생님이 정한 화면 배치 — 로컬+클라우드)
+  //  · c21_check_order = [...항목id]  (교사가 정한 우선순위 — 학생 화면·TV에도 같은 순서로 보인다)
+  const UI_ORDER_KEY = 'c21_ui_order';
+  const UI_CARD_DEFAULTS = {
+    work: ['notice', 'cal', 'todo', 'memo', 'school', 'dday', 'tt'],
+    calendar: ['cal', 'bulk', 'dday', 'list'],
+  };
+  function getUiOrder(scope) {
+    const defs = UI_CARD_DEFAULTS[scope] || [];
+    const raw = readKey(UI_ORDER_KEY, {});
+    const saved = (raw && Array.isArray(raw[scope])) ? raw[scope].map(String) : [];
+    const out = [];
+    saved.forEach(id => { if (defs.indexOf(id) >= 0 && out.indexOf(id) < 0) out.push(id); });
+    defs.forEach(id => { if (out.indexOf(id) < 0) out.push(id); });
+    return out;
+  }
+  function setUiOrder(scope, ids) {
+    const raw = readKey(UI_ORDER_KEY, {});
+    const next = Object.assign({}, (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {});
+    next[scope] = ids.slice();
+    writeKey(UI_ORDER_KEY, next);
+    return next[scope];
+  }
+  function moveUiCard(scope, id, dir) {
+    const order = getUiOrder(scope);
+    const i = order.indexOf(String(id));
+    if (i < 0) return false;
+    const j = i + (dir < 0 ? -1 : 1);
+    if (j < 0 || j >= order.length) return false;
+    const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    setUiOrder(scope, order);
+    return true;
+  }
+  function dropUiCard(scope, srcId, targetId, after) {
+    if (!srcId || !targetId || srcId === targetId) return false;
+    const order = getUiOrder(scope).filter(x => x !== srcId);
+    const idx = order.indexOf(targetId);
+    if (idx < 0) return false;
+    order.splice(after ? idx + 1 : idx, 0, srcId);
+    setUiOrder(scope, order);
+    return true;
+  }
+  function uiCardMoveBarHtml(scope, id) {
+    const order = getUiOrder(scope);
+    const i = order.indexOf(String(id));
+    const atTop = i <= 0, atBottom = i >= order.length - 1;
+    return `<span class="card-move-bar" data-card-move-bar="${scope}:${esc(id)}">` +
+      `<span class="card-move-btn card-drag-handle" draggable="true" data-card-drag="${scope}|${esc(id)}" title="끌어서 이 카드 순서를 옮겨요" aria-label="끌어서 순서 옮기기" role="button" tabindex="0">⠿</span>` +
+      `<button type="button" class="card-move-btn" data-card-move="${scope}|${esc(id)}|-1" title="이 카드를 앞(위)으로" aria-label="앞으로 옮기기"${atTop ? ' disabled' : ''}>▲</button>` +
+      `<button type="button" class="card-move-btn" data-card-move="${scope}|${esc(id)}|1" title="이 카드를 뒤(아래)로" aria-label="뒤로 옮기기"${atBottom ? ' disabled' : ''}>▼</button>` +
+      `</span>`;
+  }
+  function bindUiCardMove(container, scope, cardSelector) {
+    if (!container) return;
+    container.querySelectorAll('[data-card-move]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        const p = String(btn.dataset.cardMove || '').split('|');
+        if (p.length < 3) return;
+        if (moveUiCard(p[0], p[1], Number(p[2]))) render();
+      });
+    });
+    let dragId = '';
+    container.querySelectorAll('[data-card-drag]').forEach(h => {
+      h.addEventListener('dragstart', e => {
+        const p = String(h.dataset.cardDrag || '').split('|');
+        dragId = p[1] || '';
+        try { if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', p[0] + '|' + p[1]); } } catch (err) {}
+        const card = h.closest ? h.closest(cardSelector) : null;
+        if (card) card.classList.add('dragging');
+      });
+      h.addEventListener('dragend', () => {
+        dragId = '';
+        container.querySelectorAll('.dragging').forEach(el => el.classList.remove('dragging'));
+        container.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+      });
+    });
+    container.querySelectorAll(cardSelector).forEach(card => {
+      card.addEventListener('dragover', e => {
+        if (!dragId) return;
+        const id = String(card.dataset.cardId || '');
+        if (!id || id === dragId) return;
+        if (e && e.preventDefault) e.preventDefault();
+        try { if (e.dataTransfer) e.dataTransfer.dropEffect = 'move'; } catch (err) {}
+        card.classList.add('drag-over');
+      });
+      card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
+      card.addEventListener('drop', e => {
+        if (!dragId) return;
+        if (e && e.preventDefault) e.preventDefault();
+        const id = String(card.dataset.cardId || '');
+        const r = card.getBoundingClientRect ? card.getBoundingClientRect() : { top: 0, height: 1 };
+        const after = Number(e.clientY || 0) > r.top + r.height / 2;
+        const src = dragId;
+        dragId = '';
+        if (dropUiCard(scope, src, id, after)) render();
+      });
+    });
+  }
+  function getCheckOrderIds() {
+    const arr = readKey('c21_check_order', []);
+    return Array.isArray(arr) ? arr.map(String) : [];
+  }
+  function applyCheckOrder(items) {
+    const order = getCheckOrderIds();
+    const rank = new Map();
+    order.forEach((id, i) => { if (!rank.has(id)) rank.set(id, i); });
+    return (Array.isArray(items) ? items : []).map((it, i) => ({ it, i }))
+      .sort((a, b) => {
+        const ra = rank.has(String(a.it.id)) ? rank.get(String(a.it.id)) : 1e9;
+        const rb = rank.has(String(b.it.id)) ? rank.get(String(b.it.id)) : 1e9;
+        return (ra - rb) || (a.i - b.i);
+      })
+      .map(x => x.it);
+  }
+  function saveCheckOrderFromDisplay(displayItems, movedId, dir) {
+    const cur = getCheckOrderIds();
+    const ids = (displayItems || []).map(it => String(it.id));
+    const i = ids.indexOf(String(movedId));
+    if (i < 0) return false;
+    const j = i + (dir < 0 ? -1 : 1);
+    if (j < 0 || j >= ids.length) return false;
+    const t = ids[i]; ids[i] = ids[j]; ids[j] = t;
+    cur.forEach(id => { if (ids.indexOf(id) < 0) ids.push(id); });
+    writeKey('c21_check_order', ids);
+    return true;
+  }
+  function dropCheckOrderFromDisplay(displayItems, srcId, targetId, after) {
+    if (!srcId || !targetId || srcId === targetId) return false;
+    const cur = getCheckOrderIds();
+    const ids = (displayItems || []).map(it => String(it.id)).filter(id => id !== srcId);
+    const idx = ids.indexOf(String(targetId));
+    if (idx < 0) return false;
+    ids.splice(after ? idx + 1 : idx, 0, String(srcId));
+    cur.forEach(id => { if (ids.indexOf(id) < 0) ids.push(id); });
+    writeKey('c21_check_order', ids);
+    return true;
+  }
+  function bindCheckItemMove(container, items) {
+    if (!container) return;
+    container.querySelectorAll('[data-check-move]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        const p = String(btn.dataset.checkMove || '').split('|');
+        if (p.length < 2) return;
+        if (saveCheckOrderFromDisplay(items, p[0], Number(p[1]))) render();
+      });
+    });
+    let dragId = '';
+    container.querySelectorAll('[data-check-drag]').forEach(h => {
+      h.addEventListener('dragstart', e => {
+        dragId = String(h.dataset.checkDrag || '');
+        try { if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragId); } } catch (err) {}
+        const row = h.closest ? h.closest('.item-row') : null;
+        if (row) row.classList.add('dragging');
+      });
+      h.addEventListener('dragend', () => {
+        dragId = '';
+        container.querySelectorAll('.item-row.dragging, .item-row.drag-over').forEach(el => el.classList.remove('dragging', 'drag-over'));
+      });
+    });
+    container.querySelectorAll('.item-row[data-pick-id]').forEach(row => {
+      const id = String(row.dataset.pickId || '');
+      if (!id || id === 'ALL') return;
+      row.addEventListener('dragover', e => {
+        if (!dragId || dragId === id) return;
+        if (e && e.preventDefault) e.preventDefault();
+        row.classList.add('drag-over');
+      });
+      row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
+      row.addEventListener('drop', e => {
+        if (!dragId) return;
+        if (e && e.preventDefault) e.preventDefault();
+        const r = row.getBoundingClientRect ? row.getBoundingClientRect() : { top: 0, height: 1 };
+        const after = Number(e.clientY || 0) > r.top + r.height / 2;
+        const src = dragId; dragId = '';
+        if (dropCheckOrderFromDisplay(items, src, id, after)) render();
+      });
+    });
+  }
+  // ===== 💬 v28: 한마디 학생 본인 글 소프트 삭제(deletedByStudent · deletedAt) =====
+  function isMsgDeletedByStudent(m) { return !!(m && m.deletedByStudent === true); }
+  function deleteOwnMessageById(msgId) {
+    const me = currentStudent();
+    const id = String(msgId || '');
+    if (!me || !id) return false;
+    const list = getList(K.MESSAGES, SAMPLES.messages);
+    const target = list.find(m => m && String(m.id) === id);
+    if (!target || target.isTeacher || String(target.stuId) !== String(me.id)) return false;
+    const at = new Date().toISOString();
+    const next = list.map(m => m && String(m.id) === id ? { ...m, deletedByStudent: true, deletedAt: at } : m);
+    writeKey(K.MESSAGES, next);
+    return true;
+  }
+  function softDeleteOwnReplyById(replyId) {
+    const me = currentStudent();
+    const id = String(replyId || '');
+    if (!me || !id) return false;
+    const rp = getReplies().find(r => String(r.id) === id);
+    if (!rp || rp.isTeacher || String(rp.stuId) !== String(me.id)) return false;
+    const at = new Date().toISOString();
+    const cells = readCells(MSG_REPLY_ITEMS_KEY);
+    const tomb = { id, deleted: 1, deletedByStudent: true, deletedAt: at, t: Date.now() };
+    cells[id] = tomb;
+    writeCells(MSG_REPLY_ITEMS_KEY, cells);
+    try {
+      const arr = getList(MSG_REPLIES_KEY, []).filter(r => r && String(r.id) !== id);
+      localStorage.setItem(MSG_REPLIES_KEY, JSON.stringify(arr));
+    } catch (e) {}
+    if (typeof pushReplyCellToCloud === 'function') pushReplyCellToCloud(tomb);
+    return true;
+  }
+  // 확인 창(인앱 모달 — 앱에서는 기본 확인창이 늘 '아니오'라 직접 만든다)
+  let _confirmCb = null;
+  function openConfirmModal(title, msgHtml, okLabel, cb) {
+    const m = document.getElementById('confirmModal');
+    if (!m) { if (typeof cb === 'function') cb(); return; }
+    const t = document.getElementById('confirmModalTitle'); if (t) t.textContent = title || '확인';
+    const b = document.getElementById('confirmModalMsg'); if (b) b.innerHTML = msgHtml || '';
+    const ok = document.getElementById('btnConfirmModalOk'); if (ok) ok.textContent = okLabel || '확인';
+    _confirmCb = cb || null;
+    openModal('confirmModal');
+  }
+  // ===== 🔳 v28: 자체 경량 QR 코드 생성기 (외부 CDN 없음 · SVG 출력) =====
+  //  QR Model 2(ISO/IEC 18004) · 바이트 모드(UTF-8) · 오류정정 M · 버전 1~10(최대 213바이트) · 마스크 8종 중 벌점 최소.
+  const QR_ECC_PER_BLOCK_M = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
+  const QR_NUM_BLOCKS_M = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+  function qrRawDataModules(ver) {
+    let result = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) {
+      const numAlign = Math.floor(ver / 7) + 2;
+      result -= (25 * numAlign - 10) * numAlign - 55;
+      if (ver >= 7) result -= 36;
+    }
+    return result;
+  }
+  function qrMul(x, y) {
+    let z = 0;
+    for (let i = 7; i >= 0; i--) {
+      z = ((z << 1) ^ ((z >>> 7) * 0x11D)) & 0xFF;
+      z ^= ((y >>> i) & 1) * x;
+    }
+    return z & 0xFF;
+  }
+  function qrRsDivisor(degree) {
+    const result = [];
+    for (let i = 0; i < degree - 1; i++) result.push(0);
+    result.push(1);
+    let root = 1;
+    for (let i = 0; i < degree; i++) {
+      for (let j = 0; j < result.length; j++) {
+        result[j] = qrMul(result[j], root);
+        if (j + 1 < result.length) result[j] ^= result[j + 1];
+      }
+      root = qrMul(root, 0x02);
+    }
+    return result;
+  }
+  function qrRsRemainder(data, divisor) {
+    const result = divisor.map(() => 0);
+    for (let di = 0; di < data.length; di++) {
+      const factor = data[di] ^ result.shift();
+      result.push(0);
+      for (let i = 0; i < divisor.length; i++) result[i] ^= qrMul(divisor[i], factor);
+    }
+    return result;
+  }
+  function qrTextToMatrix(text) {
+    const s = String(text == null ? '' : text);
+    const bytes = [];
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      if (c < 0x80) bytes.push(c);
+      else if (c < 0x800) bytes.push(0xC0 | (c >> 6), 0x80 | (c & 0x3F));
+      else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length) {
+        const c2 = s.charCodeAt(++i);
+        const cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+        bytes.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3F), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F));
+      } else bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+    }
+    let ver = 0;
+    for (let v = 1; v <= 10; v++) {
+      const totalCw = Math.floor(qrRawDataModules(v) / 8);
+      const dataCw = totalCw - QR_ECC_PER_BLOCK_M[v] * QR_NUM_BLOCKS_M[v];
+      const ccBits = v <= 9 ? 8 : 16;
+      if (4 + ccBits + bytes.length * 8 <= dataCw * 8) { ver = v; break; }
+    }
+    if (!ver) return null;
+    const totalCw = Math.floor(qrRawDataModules(ver) / 8);
+    const ecPer = QR_ECC_PER_BLOCK_M[ver], numBlocks = QR_NUM_BLOCKS_M[ver];
+    const dataCw = totalCw - ecPer * numBlocks;
+    const ccBits = ver <= 9 ? 8 : 16;
+    const bits = [];
+    const appendBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    appendBits(0x4, 4);
+    appendBits(bytes.length, ccBits);
+    for (let i = 0; i < bytes.length; i++) appendBits(bytes[i], 8);
+    for (let i = 0; i < 4 && bits.length < dataCw * 8; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const dataCws = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let v = 0;
+      for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+      dataCws.push(v);
+    }
+    for (let pad = 0xEC; dataCws.length < dataCw; pad ^= 0xEC ^ 0x11) dataCws.push(pad);
+    // 블록 나누기 · 오류정정 코드 · 인터리브
+    const numShortBlocks = numBlocks - totalCw % numBlocks;
+    const shortBlockLen = Math.floor(totalCw / numBlocks);
+    const divisor = qrRsDivisor(ecPer);
+    const blkData = [], blkEcc = [];
+    let k = 0;
+    for (let i = 0; i < numBlocks; i++) {
+      const datLen = shortBlockLen - ecPer + (i < numShortBlocks ? 0 : 1);
+      const dat = dataCws.slice(k, k + datLen); k += datLen;
+      blkData.push(dat);
+      blkEcc.push(qrRsRemainder(dat, divisor));
+    }
+    const codewords = [];
+    const maxDataLen = shortBlockLen - ecPer + 1;
+    for (let i = 0; i < maxDataLen; i++) {
+      for (let j = 0; j < numBlocks; j++) if (i < blkData[j].length) codewords.push(blkData[j][i]);
+    }
+    for (let i = 0; i < ecPer; i++) for (let j = 0; j < numBlocks; j++) codewords.push(blkEcc[j][i]);
+
+    const size = ver * 4 + 17;
+    const modules = [], isFn = [];
+    for (let y = 0; y < size; y++) {
+      modules.push(new Array(size).fill(false));
+      isFn.push(new Array(size).fill(false));
+    }
+    const setFn = (x, y, dark) => {
+      if (x < 0 || x >= size || y < 0 || y >= size) return;
+      modules[y][x] = !!dark; isFn[y][x] = true;
+    };
+    for (let i = 0; i < size; i++) { setFn(6, i, i % 2 === 0); setFn(i, 6, i % 2 === 0); }
+    const drawFinder = (cx, cy) => {
+      for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+        const dist = Math.max(Math.abs(dx), Math.abs(dy));
+        setFn(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+      }
+    };
+    drawFinder(3, 3); drawFinder(size - 4, 3); drawFinder(3, size - 4);
+    if (ver > 1) {
+      const numAlign = Math.floor(ver / 7) + 2;
+      const step = Math.ceil((ver * 4 + 4) / (numAlign * 2 - 2)) * 2;
+      const align = [6];
+      for (let pos = ver * 4 + 10; align.length < numAlign; pos -= step) align.splice(1, 0, pos);
+      for (let i = 0; i < align.length; i++) for (let j = 0; j < align.length; j++) {
+        if ((i === 0 && j === 0) || (i === 0 && j === align.length - 1) || (i === align.length - 1 && j === 0)) continue;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++)
+          setFn(align[i] + dx, align[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+      }
+    }
+    const drawFormat = mask => {
+      const data = mask;   // 오류정정 M = 형식 비트 00
+      let rem = data;
+      for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      const fb = ((data << 10) | rem) ^ 0x5412;
+      for (let i = 0; i <= 5; i++) setFn(8, i, (fb >>> i) & 1);
+      setFn(8, 7, (fb >>> 6) & 1);
+      setFn(8, 8, (fb >>> 7) & 1);
+      setFn(7, 8, (fb >>> 8) & 1);
+      for (let i = 9; i < 15; i++) setFn(14 - i, 8, (fb >>> i) & 1);
+      for (let i = 0; i < 8; i++) setFn(size - 1 - i, 8, (fb >>> i) & 1);
+      for (let i = 8; i < 15; i++) setFn(8, size - 15 + i, (fb >>> i) & 1);
+      setFn(8, size - 8, true);
+    };
+    drawFormat(0);
+    if (ver >= 7) {
+      let rem = ver;
+      for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+      const vb = (ver << 12) | rem;
+      for (let i = 0; i < 18; i++) {
+        const bit = (vb >>> i) & 1;
+        const a = size - 11 + (i % 3), b = Math.floor(i / 3);
+        setFn(a, b, bit); setFn(b, a, bit);
+      }
+    }
+    let bi = 0;
+    const totalBits = codewords.length * 8;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) {
+        for (let j = 0; j < 2; j++) {
+          const x = right - j;
+          const upward = ((right + 1) & 2) === 0;
+          const y = upward ? size - 1 - vert : vert;
+          if (!isFn[y][x] && bi < totalBits) {
+            modules[y][x] = ((codewords[bi >>> 3] >>> (7 - (bi & 7))) & 1) === 1;
+            bi++;
+          }
+        }
+      }
+    }
+    const maskHit = (m, x, y) => {
+      switch (m) {
+        case 0: return (x + y) % 2 === 0;
+        case 1: return y % 2 === 0;
+        case 2: return x % 3 === 0;
+        case 3: return (x + y) % 3 === 0;
+        case 4: return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0;
+        case 5: return ((x * y) % 2 + (x * y) % 3) === 0;
+        case 6: return (((x * y) % 2 + (x * y) % 3) % 2) === 0;
+        default: return (((x + y) % 2 + (x * y) % 3) % 2) === 0;
+      }
+    };
+    const applyMask = m => {
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!isFn[y][x] && maskHit(m, x, y)) modules[y][x] = !modules[y][x];
+    };
+    const FINDER_A = [true, false, true, true, true, false, true, false, false, false, false];
+    const FINDER_B = [false, false, false, false, true, false, true, true, true, false, true];
+    const linePenalty = arr => {
+      let sc = 0, runColor = arr[0], runLen = 1;
+      for (let i = 1; i < arr.length; i++) {
+        if (arr[i] === runColor) {
+          runLen++;
+          if (runLen === 5) sc += 3; else if (runLen > 5) sc += 1;
+        } else { runColor = arr[i]; runLen = 1; }
+      }
+      for (let i = 0; i + 11 <= arr.length; i++) {
+        let okA = true, okB = true;
+        for (let k = 0; k < 11; k++) {
+          if (arr[i + k] !== FINDER_A[k]) okA = false;
+          if (arr[i + k] !== FINDER_B[k]) okB = false;
+          if (!okA && !okB) break;
+        }
+        if (okA) sc += 40;
+        if (okB) sc += 40;
+      }
+      return sc;
+    };
+    const penaltyScore = () => {
+      let sc = 0, dark = 0;
+      for (let y = 0; y < size; y++) {
+        sc += linePenalty(modules[y]);
+        const col = [];
+        for (let x = 0; x < size; x++) col.push(modules[x][y]);
+        sc += linePenalty(col);
+        for (let x = 0; x < size; x++) if (modules[y][x]) dark++;
+      }
+      for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) {
+        const c = modules[y][x];
+        if (c === modules[y][x + 1] && c === modules[y + 1][x] && c === modules[y + 1][x + 1]) sc += 3;
+      }
+      const total = size * size;
+      sc += Math.floor(Math.abs(dark * 100 / total - 50) / 5) * 10;
+      return sc;
+    };
+    let bestMask = 0, bestScore = Infinity;
+    for (let m = 0; m < 8; m++) {
+      applyMask(m); drawFormat(m);
+      const sc = penaltyScore();
+      if (sc < bestScore) { bestScore = sc; bestMask = m; }
+      applyMask(m);
+    }
+    applyMask(bestMask); drawFormat(bestMask);
+    return modules;
+  }
+  let _qrSvgCache = { text: '', svg: '' };
+  function qrSvg(text) {
+    const t = String(text == null ? '' : text);
+    if (_qrSvgCache.text === t) return _qrSvgCache.svg;
+    const m = qrTextToMatrix(t);
+    if (!m) return '';
+    const n = m.length, q = 4, total = n + q * 2;
+    let d = '';
+    for (let y = 0; y < n; y++) {
+      let x = 0;
+      while (x < n) {
+        if (!m[y][x]) { x++; continue; }
+        let x2 = x;
+        while (x2 < n && m[y][x2]) x2++;
+        d += 'M' + (x + q) + ' ' + (y + q) + 'h' + (x2 - x) + 'v1h-' + (x2 - x) + 'z';
+        x = x2;
+      }
+    }
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" shape-rendering="crispEdges" role="img" aria-label="접속 QR 코드"><rect width="' + total + '" height="' + total + '" fill="#ffffff"/><path d="' + d + '" fill="#111111"/></svg>';
+    _qrSvgCache = { text: t, svg: svg };
+    return svg;
+  }
+  const QR_URL_KEY = 'c21l_qr_url';
+  function getQrOverrideUrl() {
+    try { return String(localStorage.getItem(QR_URL_KEY) || '').trim(); } catch (e) { return ''; }
+  }
+  function setQrOverrideUrl(u) {
+    const v = String(u || '').trim();
+    try { if (v) localStorage.setItem(QR_URL_KEY, v); else localStorage.removeItem(QR_URL_KEY); } catch (e) {}
+    _qrSvgCache = { text: '', svg: '' };
+    return v;
+  }
+  function getQrTargetUrl() {
+    const ov = getQrOverrideUrl();
+    if (ov) return ov;
+    try {
+      const h = String(location.href || '');
+      if (/^https?:\/\//i.test(h)) return location.origin + location.pathname;
+      return h.split('#')[0];
+    } catch (e) { return ''; }
+  }
+  function renderHdrQr() {
+    const btn = document.getElementById('hdrQrBtn');
+    if (!btn) return;
+    const url = getQrTargetUrl();
+    const svg = qrSvg(url);
+    if (btn.dataset.qrUrl !== url || !btn.innerHTML) { btn.innerHTML = svg; btn.dataset.qrUrl = url; btn.setAttribute('aria-label', '접속 QR 코드 크게 보기: ' + url); }
+    if (!btn.dataset.qrBound) {
+      btn.dataset.qrBound = '1';
+      btn.addEventListener('click', openQrModal);
+    }
+  }
+  function renderTvQrBox() {
+    const el = document.getElementById('tvQrBox');
+    if (!el) return;
+    const url = getQrTargetUrl();
+    if (el.dataset.qrUrl !== url || !el.innerHTML) { el.innerHTML = qrSvg(url); el.dataset.qrUrl = url; }
+  }
+  function openQrModal() {
+    const body = document.getElementById('qrModalBody');
+    if (!body) return;
+    const url = getQrTargetUrl();
+    const isHttp = /^https?:\/\//i.test(url || '');
+    const hint = isHttp
+      ? '아이들이 패드·휴대폰 카메라로 이 QR을 찍으면 우리반 대시보드가 바로 열려요.'
+      : '⚠️ 지금은 앱 안(또는 파일)에서 열려 있어 접속 주소를 알 수 없어요. 아래에 우리반 대시보드의 인터넷 주소(https://…)를 적고 저장하면 화면·TV의 QR이 그 주소로 바뀌어요.';
+    body.innerHTML = `
+      <div class="qr-modal-body">
+        <div class="qr-modal-big" id="qrModalBig">${qrSvg(url)}</div>
+        <div class="qr-modal-url" id="qrModalUrl">${esc(url || '주소를 알 수 없어요')}</div>
+        <div class="qr-modal-row">
+          <button type="button" class="btn btn-primary btn-sm" id="btnQrCopyUrl">📋 주소 복사</button>
+          <button type="button" class="btn btn-sm" id="btnQrRefresh">🔄 지금 주소로 새로 만들기</button>
+        </div>
+        <div class="qr-modal-hint" id="qrModalHint">${hint}</div>
+        <div class="qr-modal-row">
+          <input type="url" id="qrUrlInput" value="${esc(getQrOverrideUrl())}" placeholder="https://우리반-대시보드-주소" aria-label="QR에 넣을 접속 주소" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="button" class="btn btn-green btn-sm" id="btnQrUrlSave">💾 주소 저장</button>
+        </div>
+        <div class="muted" id="qrModalStatus" style="font-size:11.5px; min-height:15px; width:100%; text-align:center;"></div>
+      </div>`;
+    body.querySelector('#btnQrCopyUrl')?.addEventListener('click', async () => {
+      const okc = await copyNoticeText(getQrTargetUrl(), null);
+      const st = document.getElementById('qrModalStatus');
+      if (st) st.textContent = okc ? '📋 주소를 복사했어요.' : '⚠️ 자동 복사가 막혀 있어요. 위 주소를 길게 눌러 복사해 주세요.';
+    });
+    body.querySelector('#btnQrRefresh')?.addEventListener('click', () => {
+      const newUrl = getQrTargetUrl();
+      const big = document.getElementById('qrModalBig'); if (big) big.innerHTML = qrSvg(newUrl);
+      const uel = document.getElementById('qrModalUrl'); if (uel) uel.textContent = newUrl || '주소를 알 수 없어요';
+      renderHdrQr();
+      const st = document.getElementById('qrModalStatus'); if (st) st.textContent = '🔄 지금 주소로 QR을 다시 만들었어요.';
+    });
+    body.querySelector('#btnQrUrlSave')?.addEventListener('click', () => {
+      const inp = body.querySelector('#qrUrlInput');
+      const v = setQrOverrideUrl(inp ? inp.value : '');
+      const newUrl = getQrTargetUrl();
+      const big = document.getElementById('qrModalBig'); if (big) big.innerHTML = qrSvg(newUrl);
+      const uel = document.getElementById('qrModalUrl'); if (uel) uel.textContent = newUrl || '주소를 알 수 없어요';
+      const hintEl = document.getElementById('qrModalHint');
+      if (hintEl) hintEl.textContent = /^https?:\/\//i.test(newUrl || '')
+        ? '아이들이 패드·휴대폰 카메라로 이 QR을 찍으면 우리반 대시보드가 바로 열려요.'
+        : '⚠️ 지금은 앱 안(또는 파일)에서 열려 있어 접속 주소를 알 수 없어요. 아래에 우리반 대시보드의 인터넷 주소(https://…)를 적고 저장해 주세요.';
+      renderHdrQr();
+      const st = document.getElementById('qrModalStatus');
+      if (st) st.textContent = v ? ('✅ QR 주소를 저장했어요: ' + v) : '✅ 주소를 비웠어요. 지금 페이지 주소로 QR을 만들어요.';
+    });
+    openModal('qrModal');
+  }
+
   function renderWorkTab(container) {
     if (!container) return;
     if (!isAdmin()) {
@@ -8533,17 +9218,18 @@
     const days = ['월', '화', '수', '목', '금'];
 
     container.innerHTML = `
-      <div class="work-grid">
+      <div class="work-grid work-grid-v28" id="workGrid" data-card-scope="work">
         ${noticeCardHtml()}
-        <div class="work-col">
-          <section class="card work-card" id="workCalCard">
+        <div class="work-item" data-work-item="cal">
+          <section class="card work-card work-card-v28" id="workCalCard" data-card-id="cal">
             <div class="wc-head">
               <h3>🏫 ${workCalYear}년 ${workCalMonth}월 학교 전체 달력</h3>
-              <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <div style="display:flex; gap:4px; flex-wrap:wrap; align-items:center;">
                 <button type="button" class="btn btn-sm" id="btnWorkCalPrev" aria-label="이전 달">◀</button>
                 <button type="button" class="btn btn-sm" id="btnWorkCalToday">오늘</button>
                 <button type="button" class="btn btn-sm" id="btnWorkCalNext" aria-label="다음 달">▶</button>
                 <button type="button" class="btn btn-primary btn-sm" id="btnOpenWorkIcs">⚙️ 학사일정 가져오기</button>
+                ${uiCardMoveBarHtml('work', 'cal')}
               </div>
             </div>
             <div class="work-cal">
@@ -8584,15 +9270,14 @@
           </section>
         </div>
 
-        <div class="work-col">
-          <section class="card work-card" id="workTodoCard">          </section>
-        </div>
-
-        <div class="work-col">
-          <section class="card work-card" id="workTodoCard">
+        <div class="work-item" data-work-item="todo">
+          <section class="card work-card work-card-v28" id="workTodoCard" data-card-id="todo">
             <div class="wc-head">
               <h3>✅ 할 일</h3>
-              <span class="pill-tag">${left ? `${left}개 남음` : '모두 했어요'}</span>
+              <span style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+                <span class="pill-tag">${left ? `${left}개 남음` : '모두 했어요'}</span>
+                ${uiCardMoveBarHtml('work', 'todo')}
+              </span>
             </div>
             <div class="work-todo">
               ${todos.length ? todos.map(t => `
@@ -8609,11 +9294,16 @@
               <button type="button" class="btn btn-primary btn-sm" id="btnWorkTodoAdd">+ 추가</button>
             </div>
           </section>
+        </div>
 
-          <section class="card work-card work-memo" id="workMemoCard">
+        <div class="work-item" data-work-item="memo">
+          <section class="card work-card work-memo work-card-v28" id="workMemoCard" data-card-id="memo">
             <div class="wc-head">
               <h3>📝 메모</h3>
-              <button type="button" class="btn btn-green btn-sm" id="btnWorkMemoSave">💾 저장</button>
+              <span style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+                <button type="button" class="btn btn-green btn-sm" id="btnWorkMemoSave">💾 저장</button>
+                ${uiCardMoveBarHtml('work', 'memo')}
+              </span>
             </div>
             <textarea id="workMemoInput" placeholder="학급 운영·행사 준비 등 자유롭게 적어 두세요.">${esc(memo.text)}</textarea>
             <div class="muted" id="workMemoStatus" style="font-size:11.5px; margin-top:5px; min-height:15px;">
@@ -8622,11 +9312,14 @@
           </section>
         </div>
 
-        <div class="work-col">
-          <section class="card work-card" id="workSchoolCard">
+        <div class="work-item" data-work-item="school">
+          <section class="card work-card work-card-v28" id="workSchoolCard" data-card-id="school">
             <div class="wc-head">
               <h3>📌 학사일정</h3>
-              <span class="pill-tag">${upcoming.length}건</span>
+              <span style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+                <span class="pill-tag">${upcoming.length}건</span>
+                ${uiCardMoveBarHtml('work', 'school')}
+              </span>
             </div>
             <div class="work-list">
               ${upcoming.length ? upcoming.map(e => `
@@ -8637,11 +9330,16 @@
                 </div>`).join('') : '<div class="muted" style="font-size:12.5px;">앞으로의 학사일정이 없어요. 위 달력에서 추가하거나 캘린더를 가져와 보세요.</div>'}
             </div>
           </section>
+        </div>
 
-          <section class="card work-card" id="workDdayCard">
+        <div class="work-item" data-work-item="dday">
+          <section class="card work-card work-card-v28" id="workDdayCard" data-card-id="dday">
             <div class="wc-head">
               <h3>⏳ D-DAY</h3>
-              <span class="pill-tag">${ddayList.length}개</span>
+              <span style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+                <span class="pill-tag">${ddayList.length}개</span>
+                ${uiCardMoveBarHtml('work', 'dday')}
+              </span>
             </div>
             <div class="work-list" style="max-height:170px;">
               ${ddayList.length ? ddayList.map(e => `
@@ -8660,8 +9358,8 @@
           </section>
         </div>
 
-        <div class="work-full">
-          <section class="card work-card" id="workTtCard">
+        <div class="work-item" data-work-item="tt">
+          <section class="card work-card work-card-v28" id="workTtCard" data-card-id="tt">
             <div class="wc-head">
               <div style="min-width:0;">
                 <h3>🗓️ 주간 시간표</h3>
@@ -8670,14 +9368,23 @@
               <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
                 <span class="muted" id="workTtCardStatus" style="font-size:11.5px; min-height:15px;"></span>
                 <button type="button" class="btn btn-primary btn-sm" id="btnOpenWorkTt">⚙️ 시간표 설정</button>
+                ${uiCardMoveBarHtml('work', 'tt')}
               </div>
             </div>
             ${workTimetableTableHtml()}
           </section>
-          </section>
         </div>
       </div>
     `;
+
+    // v28: 저장된 순서대로 업무 카드 배치(끌기·▲▼로 바꾼 순서를 기기·클라우드에 저장)
+    const workGridEl = container.querySelector('#workGrid');
+    if (workGridEl) {
+      getUiOrder('work').forEach(id => {
+        const cardEl = workGridEl.querySelector('[data-work-item="' + id + '"]');
+        if (cardEl) workGridEl.appendChild(cardEl);
+      });
+    }
 
     // ---- 달력 ----
     container.querySelector('#btnWorkCalPrev')?.addEventListener('click', () => {
@@ -8743,6 +9450,9 @@
     // 설정 팝업이 닫혀 있을 때는 팝업 안의 입력칸도 최신 저장값으로 채워 둔다(다음에 열 때 그대로 보이게).
     const ttModalEl = document.getElementById('workTtModal');
     if (!ttModalEl || !ttModalEl.classList.contains('open')) renderWorkTimetableForm();
+
+    // v28: 업무 카드 순서 이동(끌기 + ▲/▼)
+    bindUiCardMove(container, 'work', '.work-grid-v28 .work-card');
 
     // ---- 할 일 ----
     container.querySelectorAll('[data-wtodo-toggle]').forEach(cb => {
@@ -9868,7 +10578,7 @@
     const subsAll = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' })).filter(x => !isCheckItemCompleted(x));
     const tasksAll = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' })).filter(x => !isCheckItemCompleted(x));
     const students = getStudents();
-    const todayItems = [...subsAll, ...tasksAll].filter(it => noticeItemIsToday(it, today));
+    const todayItems = applyCheckOrder([...subsAll, ...tasksAll]).filter(it => noticeItemIsToday(it, today));
     const leftItems = todayItems.filter(it => getItemDoneCount(it, students) < students.length);
     if (leftItems.length) {
       leftItems.forEach(it => {
@@ -9895,16 +10605,17 @@
   function noticeCardHtml() {
     const draftTxt = noticeDraftForToday();
     return `
-        <div class="work-full">
-          <section class="card work-card" id="workNoticeCard">
+        <div class="work-item" data-work-item="notice">
+          <section class="card work-card work-card-v28" id="workNoticeCard" data-card-id="notice">
             <div class="wc-head">
               <div style="min-width:0;">
                 <h3>📝 오늘의 알림장 자동 생성</h3>
                 <div class="muted" style="font-size:11.5px;">다음 등교일 시간표·준비물, 오늘 제출·과제 미제출 항목, 오늘 일정, 메모를 한 번에 모아 알림장 초안을 만들어요.</div>
               </div>
-              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
                 <button type="button" class="btn btn-primary btn-sm" id="btnNoticeGenerate">📝 오늘의 알림장 자동 생성</button>
                 <button type="button" class="btn btn-green btn-sm ${draftTxt ? '' : 'hidden'}" id="btnNoticeCopy">📋 복사</button>
+                ${uiCardMoveBarHtml('work', 'notice')}
               </div>
             </div>
             <textarea id="noticeDraftText" class="notice-textarea" placeholder="'📝 오늘의 알림장 자동 생성'을 누르면 초안이 여기에 나와요. 나온 글은 고쳐서 복사해도 됩니다." aria-label="오늘의 알림장 초안">${esc(draftTxt)}</textarea>
@@ -11522,7 +12233,8 @@
       if (d && d.indexOf('오늘') >= 0) return today;
       return '';
     };
-    const items = [...subs, ...tasks].map((it, idx) => ({ it, idx }));
+    // v28: 교사가 정한 항목 순서를 먼저 적용한 뒤 v27 마감일 정렬(같은 마감 구간 안에서는 교사 순서를 따른다)
+    const items = applyCheckOrder([...subs, ...tasks]).map((it, idx) => ({ it, idx }));
     items.sort((a, b) => {
       const ra = tvDueRank(a.it), rb = tvDueRank(b.it);
       if (ra !== rb) return ra - rb;
@@ -11631,7 +12343,7 @@
       <h2 class="tv-card-title">📝 오늘의 메모 <span class="tv-pill ${m.text ? 'gold' : ''}" id="tvMemoPill">${esc(pill)}</span>${admin ? `<span class="tv-memo-status" id="tvMemoStatus">${statusTxt}</span>` : ''}</h2>
       ${!admin ? `<div class="tv-memo-text" id="tvMemoDisplay">${m.text ? esc(m.text) : '<span class="tv-empty">아직 적어 둔 메모가 없어요.</span>'}</div>`
         : (editing ? `<div class="tv-memo-row" id="tvMemoEditor">
-        <textarea class="tv-memo-input" id="tvMemoInput" rows="2" maxlength="500" placeholder="오늘 준비물·안내 등 아이들에게 보여 줄 메모 (여러 줄로 쓸 수 있어요 · 저장하면 오늘 1건으로 덮어써요)" aria-label="TV 오늘의 메모">${esc(m.text)}</textarea>
+        <textarea class="tv-memo-input" id="tvMemoInput" rows="5" maxlength="500" placeholder="오늘 준비물·안내 등 아이들에게 보여 줄 메모 (여러 줄로 쓸 수 있어요 · 저장하면 오늘 1건으로 덮어써요)" aria-label="TV 오늘의 메모">${esc(m.text)}</textarea>
         <button type="button" class="tv-memo-save" id="btnTvMemoSave">💾 저장</button>
         ${m.text ? '<button type="button" class="tv-memo-cancel" id="btnTvMemoCancel" title="고치던 내용을 버리고 저장된 메모로 돌아가기">✕ 취소</button>' : ''}
       </div>` : `<div class="tv-memo-view" id="tvMemoView">
@@ -11727,6 +12439,7 @@
     view.hidden = !tvModeOn;
     try { document.body.classList.toggle('tv-mode-on', !!tvModeOn); } catch (e) {}
     if (!tvModeOn) return;
+    try { renderTvQrBox(); } catch (e) {}   // v28: TV 헤더 QR
     const cfg = getClassSettings();
     const badge = document.getElementById('tvClassBadge');
     if (badge) badge.textContent = `${cfg.grade}-${cfg.classNum}반`;
@@ -11952,7 +12665,7 @@
     const tasks = getList(K.TASKS, SAMPLES.tasks).filter(x => !isCheckItemCompleted(x));
     const books = getList(K.BOOKS, SAMPLES.books);
     const pl = getList(K.PLAYLIST, SAMPLES.playlist);
-    const msgs = getList(K.MESSAGES, SAMPLES.messages);
+    const msgs = getList(K.MESSAGES, SAMPLES.messages).filter(m => !isMsgDeletedByStudent(m));
     const stocks = getStocks();
     const evs = getClassEvents();
     const admin = isAdmin();
@@ -12349,16 +13062,18 @@
     }
 
     container.innerHTML = `
-      <section class="card" style="margin-bottom:14px;">
+      <div class="cal-card-stack" id="calCardStack" data-card-scope="calendar">
+      <section class="card cal-card" id="calMonthCard" data-card-id="cal">
         <div class="section-head" style="margin-bottom:10px;">
           <div style="display:flex; align-items:center; gap:8px;">
             <button class="btn btn-sm" id="btnCalPrev">◀</button>
             <h2 class="section-title font-title" style="margin:0;">📅 ${calYear}년 ${calMonth}월 우리반 달력</h2>
             <button class="btn btn-sm" id="btnCalNext">▶</button>
           </div>
-          <div style="display:flex; gap:6px;">
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             ${calSelectedYmd ? `<button class="btn btn-sm" id="btnCalAllMonth">이번 달 전체 보기</button>` : ''}
             <button class="btn btn-sm btn-primary" id="btnCalToday">오늘</button>
+            ${admin ? uiCardMoveBarHtml('calendar', 'cal') : ''}
           </div>
         </div>
 
@@ -12389,10 +13104,10 @@
       </section>
 
       ${admin ? `
-        <section class="admin-zone" style="margin-bottom:14px;">
+        <section class="admin-zone cal-card" id="calBulkCard" data-card-id="bulk">
           <div class="section-head" style="margin-bottom:8px;">
             <h2 class="section-title font-title">👩‍🏫 일정 일괄 붙여넣기 · 추가</h2>
-            <span class="pill-tag">교사 모드</span>
+            <span style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><span class="pill-tag">교사 모드</span>${uiCardMoveBarHtml('calendar', 'bulk')}</span>
           </div>
           <div class="muted" style="font-size:11.5px; margin:-2px 0 8px;">🎂 <b>학생 생일</b>은 <b>학생 대시보드(기본 정보)</b>나 <b>👥 명단·계정</b> 편집에서 넣으면 이 달력에 해마다 <b>🎂 ○○○ 생일</b>로 자동으로 떠요. <b>학교 전체 일정</b>은 <b>💼 업무</b> 탭 달력에서 관리해요.</div>
           <p class="muted" style="margin:0 0 8px;">
@@ -12406,13 +13121,13 @@
       ` : ''}
 
       ${admin ? `
-        <section class="admin-zone" style="margin-bottom:14px;">
+        <section class="admin-zone cal-card" id="calDdayCard" data-card-id="dday">
           <div class="section-head" style="margin-bottom:8px;">
             <div>
               <h2 class="section-title font-title">🎯 D-DAY 배너 설정</h2>
               <div class="muted">고른 일정이 <b>오늘 우리반 마음 온도</b> 바로 아래에 D-DAY로 떠요. 아이들 화면에도 똑같이 보이고, 날짜가 지나면 저절로 사라져요.</div>
             </div>
-            <span class="pill-tag">${activeDDayEvents().length}개 표시 중</span>
+            <span style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><span class="pill-tag">${activeDDayEvents().length}개 표시 중</span>${uiCardMoveBarHtml('calendar', 'dday')}</span>
           </div>
           ${(() => {
             const list = getClassEvents().filter(e => String(e.date) >= todayYmd).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
@@ -12433,11 +13148,12 @@
         </section>
       ` : ''}
 
-      <section class="card">
+      <section class="card cal-card" id="calListCard" data-card-id="list">
         <div class="section-head" style="margin-bottom:8px;">
           <h2 class="section-title font-title">
             📌 ${calSelectedYmd ? `${calSelectedYmd} 일정` : `${calMonth}월 우리반 일정 (${listEvents.length}건)`}
           </h2>
+          ${admin ? uiCardMoveBarHtml('calendar', 'list') : ''}
         </div>
         ${listEvents.length === 0 ? `<div class="muted">등록된 일정이 없어요.</div>` : `
           <div style="display:flex; flex-direction:column; gap:7px;">
@@ -12458,7 +13174,18 @@
           </div>
         `}
       </section>
+      </div>
     `;
+
+    // v28: 저장된 순서대로 일정 카드 배치 + 끌기·▲▼ 연결
+    const calStackEl = container.querySelector('#calCardStack');
+    if (calStackEl) {
+      getUiOrder('calendar').forEach(id => {
+        const el = calStackEl.querySelector('[data-card-id="' + id + '"]');
+        if (el) calStackEl.appendChild(el);
+      });
+    }
+    if (admin) bindUiCardMove(container, 'calendar', '.cal-card');
 
     container.querySelector('#btnCalPrev').addEventListener('click', () => {
       calMonth--;
@@ -12794,7 +13521,8 @@
     // v27: 완료한 과제(completed)는 진행 중 목록(교사·학생)에서 빠지고 📦 완료한 과제 팝업에 모인다.
     const subs = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' })).filter(x => !isCheckItemCompleted(x));
     const tasks = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' })).filter(x => !isCheckItemCompleted(x));
-    const items = [...subs, ...tasks];
+    // v28: 교사가 정한 항목 순서(먼저 해야 할 과제가 위로 — 학생 화면·TV에도 같은 순서)
+    const items = applyCheckOrder([...subs, ...tasks]);
     const doneChecks = getCompletedCheckItems();
     const students = getStudents();
     const admin = isAdmin();
@@ -12861,15 +13589,20 @@
                 <div class="muted">TV 화면용 · 항목별 미완료 명단</div>
               </div>
             </div>
-            ${items.map(it => {
+            ${items.map((it, itIdx) => {
               const cnt = getItemDoneCount(it, students);
               const badge = getCheckKindBadge(it);
               return `
-                <div class="item-row ${it.id === activeCheckPick ? 'active' : ''}" data-pick-id="${esc(it.id)}">
+                <div class="item-row ${it.id === activeCheckPick ? 'active' : ''}" data-pick-id="${esc(it.id)}" data-card-id="${esc(it.id)}">
                   <div style="min-width:0; flex:1;">
                     <div class="item-row-title"><span class="pill-tag" style="margin-right:4px;">${badge}</span>${esc(it.title)}</div>
                     <div class="muted">${it.due ? `기한: ${esc(it.due)} · ` : ''}${cnt}/${students.length}명 완료</div>
                   </div>
+                  ${admin ? `<span class="card-move-bar item-move-bar" data-check-move-bar="${esc(it.id)}">
+                    <span class="card-move-btn card-drag-handle" draggable="true" data-check-drag="${esc(it.id)}" title="끌어서 이 항목의 순서를 옮겨요" aria-label="끌어서 순서 옮기기" role="button" tabindex="0">⠿</span>
+                    <button type="button" class="card-move-btn" data-check-move="${esc(it.id)}|-1" title="이 항목을 위로 (학생 화면에도 이 순서로 보여요)" aria-label="위로 옮기기"${itIdx === 0 ? ' disabled' : ''}>▲</button>
+                    <button type="button" class="card-move-btn" data-check-move="${esc(it.id)}|1" title="이 항목을 아래로" aria-label="아래로 옮기기"${itIdx === items.length - 1 ? ' disabled' : ''}>▼</button>
+                  </span>` : ''}
                   ${admin ? `<button class="btn btn-sm" data-del-id="${esc(it.id)}|${it._kind}" title="삭제">🗑️</button>` : ''}
                 </div>
               `;
@@ -13204,6 +13937,8 @@
         render();
       });
     });
+    // v28: 교사모드 항목 순서 이동(끌기 + ▲/▼) — 저장하면 학생 화면·TV도 같은 순서
+    if (admin) bindCheckItemMove(container, items);
     container.querySelectorAll('[data-quick-done]').forEach(btn => {
       btn.addEventListener('click', () => {
         const [id, kind, stuId] = btn.dataset.quickDone.split('|');
@@ -14774,36 +15509,88 @@
   function trChatTabHtml(stu) {
     const msgs = getList(K.MESSAGES, SAMPLES.messages);
     const myGroup = stu.gender === '남' ? 'GROUP:남' : 'GROUP:여';
-    const related = msgs.filter(it => {
+    const relatedAll = msgs.filter(it => {
       const t = dashMsgTarget(it);
       return it.stuId === stu.id || t === stu.id || t === 'GROUP:ALL' || t === myGroup;
     });
-    const monthKeys = Array.from(new Set(related.map(getItemMonthKey))).sort().reverse();
-    if (!monthKeys.includes(trChatMonth)) trChatMonth = monthKeys[0] || currentMonthKey();
-    const visibleMsgs = related
-      .filter(it => getItemMonthKey(it) === trChatMonth)
-      .sort(compareMsgNewestFirst);
     const nameOf = id => { const s = findStudent(id); return s ? `${s.num}번 ${s.name}` : '선생님'; };
+    const isGroupMsg = it => !isPrivateTarget(dashMsgTarget(it));
+    const monthKeys = Array.from(new Set(relatedAll.map(getItemMonthKey))).sort().reverse();
+    if (!monthKeys.includes(trChatMonth)) trChatMonth = monthKeys[0] || currentMonthKey();
+    const monthMsgs = relatedAll.filter(it => getItemMonthKey(it) === trChatMonth);
+    const deletedCnt = monthMsgs.filter(isMsgDeletedByStudent).length;
+    const q = String(trChatSearch || '').trim().toLowerCase();
+    let rows = monthMsgs.slice();
+    if (trChatFilter === 'group') rows = rows.filter(isGroupMsg);
+    else if (trChatFilter === 'private') rows = rows.filter(it => !isGroupMsg(it));
+    if (q) {
+      rows = rows.filter(it => {
+        const tgt = dashMsgTarget(it);
+        const hay = [
+          String(it.text || ''),
+          it.stuId === stu.id ? '나' : nameOf(it.stuId),
+          isGroupMsg(it) ? '전체 모두 우리반' : ('특정 친구 ' + (tgt === 'GROUP:ALL' ? '' : nameOf(tgt))),
+          dashMsgDirection(it, stu),
+          isMsgDeletedByStudent(it) ? '삭제' : '',
+        ].join(' ').toLowerCase();
+        return hay.indexOf(q) >= 0;
+      });
+    }
+    if (trChatSort === 'oldest') rows.sort((a, b) => compareMsgNewestFirst(b, a));
+    else if (trChatSort === 'deleted') rows.sort((a, b) => (isMsgDeletedByStudent(b) ? 1 : 0) - (isMsgDeletedByStudent(a) ? 1 : 0) || compareMsgNewestFirst(a, b));
+    else rows.sort(compareMsgNewestFirst);
+    const delStamp = m => {
+      const ms = msgDateTextToMs(m.deletedAt || '');
+      if (ms > 0) return kstClockStamp(ms).short;
+      const s = String(m.deletedAt || '').trim();
+      return s ? s.slice(0, 16).replace('T', ' ') : '';
+    };
     return `
       <div class="card" style="padding:12px; margin:0;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:7px;">
-          <div style="font-weight:800; font-size:14px;">💬 친구 대화 (${related.length}개)</div>
-          <span class="pill-tag" style="font-size:11px;">${esc(formatMonthLabel(trChatMonth))} · ${visibleMsgs.length}개</span>
+          <div style="font-weight:800; font-size:14px;">💬 친구 대화 (${relatedAll.length}개)</div>
+          <span class="pill-tag" style="font-size:11px;">${esc(formatMonthLabel(trChatMonth))} · ${rows.length}개${deletedCnt ? ` · 🗑️ 학생 삭제 ${deletedCnt}개` : ''}</span>
         </div>
-        ${related.length === 0 ? `<div class="muted" style="font-size:12.5px;">주고받은 말이 없어요.</div>` : `
+        ${monthKeys.length ? `
           <div class="month-tabs" style="margin-bottom:8px;">
-            ${monthKeys.map(mk => `<button type="button" class="month-chip ${mk === trChatMonth ? 'active' : ''}" data-tr-chat-month="${esc(mk)}">📅 ${mk.slice(2, 4)}.${Number(mk.slice(5, 7))} (${related.filter(it => getItemMonthKey(it) === mk).length})</button>`).join('')}
-          </div>
+            ${monthKeys.map(mk => `<button type="button" class="month-chip ${mk === trChatMonth ? 'active' : ''}" data-tr-chat-month="${esc(mk)}">📅 ${mk.slice(2, 4)}.${Number(mk.slice(5, 7))} (${relatedAll.filter(it => getItemMonthKey(it) === mk).length})</button>`).join('')}
+          </div>` : ''}
+        <div class="tr-chat-tools">
+          <input type="search" id="trChatSearch" value="${esc(trChatSearch)}" placeholder="🔍 내용·이름 검색" autocomplete="off" aria-label="친구 대화 검색">
+          <select id="trChatSort" aria-label="친구 대화 정렬">
+            <option value="newest"${trChatSort === 'newest' ? ' selected' : ''}>최신순</option>
+            <option value="oldest"${trChatSort === 'oldest' ? ' selected' : ''}>오래된순</option>
+            <option value="deleted"${trChatSort === 'deleted' ? ' selected' : ''}>🗑️ 삭제글 우선</option>
+          </select>
+          <select id="trChatFilter" aria-label="친구 대화 구분">
+            <option value="all"${trChatFilter === 'all' ? ' selected' : ''}>전체 (모두 보기)</option>
+            <option value="group"${trChatFilter === 'group' ? ' selected' : ''}>🌐 전체에게 쓴 글</option>
+            <option value="private"${trChatFilter === 'private' ? ' selected' : ''}>💬 특정 친구에게 온/보낸 글</option>
+          </select>
+        </div>
+        ${rows.length === 0 ? `<div class="muted" style="font-size:12.5px;">${relatedAll.length === 0 ? '주고받은 말이 없어요.' : (q ? '검색어에 맞는 말이 없어요.' : '이 구분에 해당하는 말이 없어요.')}</div>` : `
           <div class="tr-list">
-            ${visibleMsgs.map(it => `
-              <div class="tr-row" style="flex-direction:column; align-items:stretch;">
+            ${rows.map(it => {
+              const dl = isMsgDeletedByStudent(it);
+              const grp = isGroupMsg(it);
+              const tgt = dashMsgTarget(it);
+              const badge = grp
+                ? `🌐 ${tgt === 'GROUP:ALL' ? '전체에게 쓴 글' : (tgt === 'GROUP:남' ? '남자 친구들에게 쓴 글' : '여자 친구들에게 쓴 글')}`
+                : `💬 특정 친구에게 온/보낸 글${tgt ? ` · ${nameOf(tgt)}` : ''}`;
+              return `
+              <div class="tr-row tr-msg-row${dl ? ' deleted' : ''}" style="flex-direction:column; align-items:stretch;">
                 <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap;">
                   <span style="font-size:12px; font-weight:800;">${esc(dashMsgDirection(it, stu))} · ${esc(it.stuId === stu.id ? '나' : nameOf(it.stuId))}</span>
                   <span class="muted" style="font-size:11px;">${esc(msgDisplayTime(it))}</span>
                 </div>
-                <div style="font-size:13.5px; margin-top:3px;">${esc(it.text || '')}</div>
+                <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:3px;">
+                  <span class="tr-msg-badge ${grp ? 'group' : 'private'}">${esc(badge)}</span>
+                  ${dl ? `<span class="msg-deleted-badge" data-tr-deleted-badge="1">🗑️ 학생 삭제 (${esc(delStamp(it))})</span>` : ''}
+                </div>
+                <div class="tr-msg-text" style="font-size:13.5px; margin-top:4px;">${esc(it.text || '')}</div>
               </div>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
         `}
       </div>
@@ -14813,6 +15600,9 @@
   let trAssetTxAll = false;
   let trAssetSavAll = false;
   let trChatMonth = '';
+  let trChatSearch = '';
+  let trChatSort = 'newest';
+  let trChatFilter = 'all';
   function trAssetTabHtml(stu) {
     const stocks = getStocks();
     const stockMap = Object.fromEntries(stocks.map(x => [x.id, x]));
@@ -15430,6 +16220,7 @@
         trTab = 'mood';
         trMoodDate = '';
         trMoodMonth = '';
+        trChatSearch = ''; trChatSort = 'newest'; trChatFilter = 'all';
         renderTeacherReport();
       });
     });
@@ -15439,6 +16230,7 @@
         trTab = 'mood';
         trMoodDate = '';
         trMoodMonth = '';
+        trChatSearch = ''; trChatSort = 'newest'; trChatFilter = 'all';
         renderTeacherReport();
       });
     });
@@ -15474,6 +16266,18 @@
         renderTeacherReport();
       });
     });
+    // v28: 친구 대화 검색 · 정렬 · 전체/특정 친구 구분 필터
+    body.querySelector('#trChatSearch')?.addEventListener('input', e => {
+      trChatSearch = e.target.value;
+      renderTeacherReport();
+      const inp = document.querySelector('#trChatSearch');
+      if (inp) {
+        if (typeof inp.focus === 'function') inp.focus();
+        try { const n = String(inp.value || '').length; if (typeof inp.setSelectionRange === 'function') inp.setSelectionRange(n, n); } catch (err) {}
+      }
+    });
+    body.querySelector('#trChatSort')?.addEventListener('change', e => { trChatSort = e.target.value || 'newest'; renderTeacherReport(); });
+    body.querySelector('#trChatFilter')?.addEventListener('change', e => { trChatFilter = e.target.value || 'all'; renderTeacherReport(); });
     body.querySelector('#btnExportStudentExcel')?.addEventListener('click', () => {
       const stu = getStudents().find(s => s.id === trSel);
       if (stu) exportStudentReportExcel(stu);
@@ -15491,7 +16295,7 @@
     // v27: 완료한 과제는 내야 할 과제 / 할 일에서 뺀다.
     const subs = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' })).filter(x => !isCheckItemCompleted(x));
     const tasks = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' })).filter(x => !isCheckItemCompleted(x));
-    const todo = [...subs, ...tasks].filter(it => !isItemDoneForStu(it, stu.id));
+    const todo = applyCheckOrder([...subs, ...tasks].filter(it => !isItemDoneForStu(it, stu.id)));
     return `
       <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px; flex-wrap:wrap;">
         <img class="pixel-avatar lg" src="${avatarSrc(stu)}" alt="">
@@ -15966,7 +16770,7 @@
     const songs = getList(K.PLAYLIST, SAMPLES.playlist);
     const mySongs = songs.filter(it => it.stuId === stu.id);
     const likedSongs = songs.filter(it => Array.isArray(it.likedBy) && it.likedBy.includes(stu.id) && it.stuId !== stu.id);
-    const msgs = getList(K.MESSAGES, SAMPLES.messages);
+    const msgs = getList(K.MESSAGES, SAMPLES.messages).filter(it => !isMsgDeletedByStudent(it));
     const myGroup = stu.gender === '남' ? 'GROUP:남' : 'GROUP:여';
     const related = msgs.filter(it => {
       const t = dashMsgTarget(it);
@@ -17127,7 +17931,8 @@
   function renderSpeechTab(container, mode) {
     const isSong = mode === 'playlist';
     const key = isSong ? K.PLAYLIST : K.MESSAGES;
-    const items = getList(key, isSong ? SAMPLES.playlist : SAMPLES.messages);
+    // v28: 학생이 스스로 지운 한마디(deletedByStudent)는 피드(학생·교사)에서 숨긴다 — 교사 학생 리포트에는 남는다.
+    const items = getList(key, isSong ? SAMPLES.playlist : SAMPLES.messages).filter(it => isSong || !isMsgDeletedByStudent(it));
     const notices = !isSong ? getList(K.NOTICES, [{ id: 'ntc_1', text: '서로에게 힘이 되는 고운 말을 나누어 보아요! 🌷', createdAt: '선생님' }]) : [];
     const secretNotes = !isSong ? getList(K.SECRET_NOTES, []) : [];
     const students = getStudents();
@@ -17426,9 +18231,10 @@
                         </div>
                       ` : ''}
                     </div>
-                    <div style="display:flex; gap:6px; align-items:center;">
+                    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                       ${isSong ? `<button class="like-btn ${likedByMe ? 'liked' : ''}" data-like-song="${esc(it.id)}">👍 추천 ${likeCount(it)}</button>` : ''}
                       ${admin ? `<button class="btn btn-sm" style="padding:2px 7px;" data-del-speech="${esc(it.id)}">삭제</button>` : ''}
+                      ${!isSong && !admin && me && !it.isTeacher && String(it.stuId) === String(me.id) ? `<button type="button" class="btn btn-sm msg-own-del-btn" style="padding:2px 7px;" data-del-own-msg="${esc(it.id)}" title="내가 쓴 한마디 지우기">🗑️ 삭제</button>` : ''}
                     </div>
                   </div>
                 </div>
@@ -17446,6 +18252,7 @@
                           <b>${rpName}</b>
                           <span class="muted">· ${esc(rp.createdAt || '')}</span>
                           ${admin ? `<button type="button" class="btn btn-sm" style="padding:1px 6px;" data-del-reply="${esc(rp.id)}" title="답글 삭제">×</button>` : ''}
+                          ${!admin && me && !rp.isTeacher && String(rp.stuId) === String(me.id) ? `<button type="button" class="btn btn-sm" style="padding:1px 6px;" data-del-own-reply="${esc(rp.id)}" title="내 답글 지우기">🗑️ 삭제</button>` : ''}
                         </div>
                         <div style="margin-top:2px; line-height:1.4;">↳ ${esc(rp.text)}</div>
                       </div>
@@ -17535,6 +18342,21 @@
         btn.addEventListener('click', () => {
           deleteReplyById(btn.dataset.delReply);
           render();
+        });
+      });
+      // v28: 학생 본인 글·본인 답글 삭제(확인 뒤 소프트 삭제 — deletedByStudent · deletedAt)
+      container.querySelectorAll('[data-del-own-msg]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          if (e && e.stopPropagation) e.stopPropagation();
+          const id = btn.dataset.delOwnMsg;
+          openConfirmModal('🗑️ 한마디 삭제', '내가 쓴 이 한마디를 지울까요?<br>지우면 친구들 화면에서는 보이지 않고, 선생님만 상담용 기록으로 볼 수 있어요.', '🗑️ 삭제', () => { deleteOwnMessageById(id); closeModal('confirmModal'); render(); });
+        });
+      });
+      container.querySelectorAll('[data-del-own-reply]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          if (e && e.stopPropagation) e.stopPropagation();
+          const id = btn.dataset.delOwnReply;
+          openConfirmModal('🗑️ 답글 삭제', '내가 단 답글을 지울까요?', '🗑️ 삭제', () => { softDeleteOwnReplyById(id); closeModal('confirmModal'); render(); });
         });
       });
       container.querySelector('#btnOpenSecretNote')?.addEventListener('click', () => {
@@ -19057,7 +19879,7 @@
   // 아이패드·태블릿은 화면을 꺼 두면 메모리에 있던 이전 페이지를 그대로 다시 보여 준다.
   // 그 상태에서는 예전 저장 방식(목록 통째로 덮어쓰기)이 계속 돌아 다른 친구 기록을 지운다.
   // 20분 넘게 가려져 있다가 다시 보이거나, 뒤로 가기로 되살아난 화면은 한 번 새로 읽는다.
-  const APP_VERSION = 'v27.0-2026-12-21';
+  const APP_VERSION = 'v28.0-2026-12-21';
   let _hiddenAtMs = 0;
   let _reloadingForFresh = false;
   let _uiDayKey = '';
@@ -21804,6 +22626,7 @@
     syncAutoStocks();
     renderClassAndTimetable();
     renderHeaderActions();
+    try { renderHdrQr(); } catch (e) {}   // v28: 제목 줄 오른쪽 끝 QR
     renderMealBanner();
     renderTabs();
     renderClassTempBanner();
