@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>2학년 1반 우리반 대시보드</title>
 <style>
   :root {
@@ -3446,11 +3448,59 @@
   .tv-badge-chip img { width: clamp(22px, 1.75vw, 38px); height: clamp(22px, 1.75vw, 38px); }
   .tv-badge-chip .tv-badge-n { padding: 0 clamp(4px, 0.4vw, 9px); font-size: 0.9em; font-weight: 900; }
 
+  /* ================================================================
+     v30.1: 📺 TV 학습자상 배지 — 이름 잘림(…) 없는 스마트 자동 맞춤
+     (v30 배지 CSS 위에 덧붙임 · JS fitTvBadgeGrid 가 칸 크기·학생 수·이름 길이를 재어
+      열 수 3~5 · 폰트 · 아바타 · 칩 여백 · 간격을 CSS 변수로 맞춘다)
+     ================================================================ */
+  #tvBadgeGrid.tv-badge-fit {
+    grid-template-columns: repeat(var(--tvb-cols, 4), minmax(0, 1fr));
+    gap: var(--tvb-grid-gap, clamp(2px, 0.28vw, 6px));
+    grid-auto-rows: minmax(0, 1fr);
+    align-content: stretch;
+    align-items: stretch;
+  }
+  #tvBadgeGrid.tv-badge-fit .tv-badge-chip {
+    height: 100%; min-width: 0; min-height: 0;
+    gap: var(--tvb-inner-gap, clamp(2px, 0.3vw, 6px));
+    padding: var(--tvb-pad-v, 1px) var(--tvb-pad-r, clamp(5px, 0.45vw, 11px)) var(--tvb-pad-v, 1px) var(--tvb-pad-l, clamp(4px, 0.3vw, 7px));
+    font-size: var(--tvb-font, clamp(14px, 1.08vw, 22px));
+    line-height: 1.1;
+    border-width: var(--tvb-border, 2px);
+  }
+  #tvBadgeGrid.tv-badge-fit .tv-badge-chip img {
+    width: var(--tvb-avatar, clamp(22px, 1.75vw, 38px));
+    height: var(--tvb-avatar, clamp(22px, 1.75vw, 38px));
+    flex: 0 0 auto;
+  }
+  /* 이름은 절대 …(줄임표)로 자르지 않는다 — 폰트·여백을 줄여 끝까지 보이게 */
+  #tvBadgeGrid.tv-badge-fit .tv-badge-chip .tv-badge-name {
+    flex: 1 1 auto; min-width: 0;
+    overflow: visible; text-overflow: clip; white-space: nowrap;
+  }
+  #tvBadgeGrid.tv-badge-fit .tv-badge-chip .tv-badge-n {
+    flex: 0 0 auto; white-space: nowrap;
+    padding: 0 var(--tvb-medal-pad, clamp(4px, 0.4vw, 9px));
+    font-size: var(--tvb-medal-font, 0.9em);
+    font-weight: 900;
+  }
+
+  /* ===== v30.1: 📈 학생 리포트·캐릭터 대시보드 꺾은선 그래프(SVG) · 친구 프로필 ===== */
+  .svg-trend-chart { display: block; width: 100%; height: auto; margin: 6px 0 2px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
+  .tr-mood-month .mmm-line { font-size: 9.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .dash-friend-note { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 8px 11px; border-radius: 11px; background: var(--surface-2); border: 1px dashed var(--border); font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+  #dashFriendMoodCard .svg-trend-chart, #dashFriendAssetChart .svg-trend-chart { margin-top: 6px; }
+
+  /* ===== v30.1: 📺 전자칠판(안드로이드 크롬) TV 모드 전체화면 — 헤더 🖥️ 전체화면 토글 ===== */
+  .tv-exit.on, html[data-theme] .tv-exit.on { border-color: var(--green); background: var(--green); color: #ffffff; }
+  .tv-fullscreen-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+
 </style>
 </head>
 <!-- v28 (2026-12-21): 업무·일정 카드 순서 이동 · 제출·과제 항목 순서 · 한마디 학생 삭제/리포트 검색·정렬·구분 · 자체 QR 코드 · TV 메모 5줄 -->
 <!-- v29 (2026-12-21): 롱프레스 드래그 이동 · TV 제출목록 확장·학습자상 배지 확대 · 헤더 QR→반→학급명→디지털 시계 -->
 <!-- v30 (2026-12-21): 제출·과제 제목 가로 표시 · 과제 링크(수업 링크 드롭다운) · 사진첩 수정 · TV 학습자상 배지 확대 · 학생 명단 10명×2줄/완료 아래로 -->
+<!-- v30.1 (2026-12-21): TV 학습자상 배지 이름 잘림(…) 해결 — 학생 수·이름 길이·화면에 맞춘 스마트 자동 맞춤(3~5열·폰트·아바타·여백) -->
 <body>
 <div id="entryLockOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:linear-gradient(135deg,#1e4d32,#2b6a46); color:#fff; align-items:center; justify-content:center; padding:20px;">
   <div style="background:#fff; color:#1f1b18; border-radius:24px; padding:24px 22px; max-width:360px; width:100%; box-shadow:0 16px 40px rgba(0,0,0,0.35); text-align:center;">
@@ -3539,6 +3589,7 @@
       <span class="tv-clock" id="tvClock" role="timer" aria-label="지금 시각">오전 00:00:00</span>
     </div>
     <div class="tv-head-right">
+      <button type="button" class="tv-exit tv-fullscreen-btn" id="btnTvFullscreen" aria-pressed="false" title="주소창 없는 전체화면으로 전환">🖥️ 전체화면</button>
       <button type="button" class="tv-exit" id="btnTvModeExit">📺 TV 모드 나가기</button>
     </div>
   </header>
@@ -12825,6 +12876,158 @@
       if (e && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); grid.querySelector('#btnTvMemoSave')?.click(); }
     });
   }
+  // ===== 📺 v30.1: TV 학습자상 배지 스마트 자동 맞춤 — 이름 잘림(…) 0 · 3~5열 · 가변 인원/긴 이름 =====
+  let tvBadgeFitMemo = null;        // 마지막 계산 결과 { key, cfg } — 같은 화면이면 다시 계산하지 않는다
+  let tvBadgeFitResizeTimer = 0;
+  function tvBadgeCfg(cols, font, W, H, N) {
+    const R = Math.max(1, Math.ceil(N / cols));
+    const gap = Math.max(1, Math.min(6, font * 0.26));
+    const cw = (W - (cols - 1) * gap) / cols;
+    const ch = (H - (R - 1) * gap) / R;
+    const innerGap = Math.max(1, Math.min(6, font * 0.24));
+    const padL = Math.max(1.5, Math.min(7, font * 0.30));
+    const padR = Math.max(1.5, Math.min(11, font * 0.45));
+    const padV = Math.max(0, Math.min(1.5, font * 0.05));
+    const border = Math.max(1, Math.min(2, font * 0.10));
+    const medalPad = Math.max(1.5, Math.min(8, font * 0.35));
+    const medalFont = font * 0.9;
+    const availH = Math.max(2, ch - border * 2 - padV * 2);
+    const avatar = Math.max(3, Math.min(44, font * 1.62, availH));
+    return { cols: cols, rows: R, font: font, gap: gap, cw: cw, ch: ch, innerGap: innerGap,
+             padL: padL, padR: padR, padV: padV, border: border, medalPad: medalPad, medalFont: medalFont,
+             avatar: avatar, availH: availH };
+  }
+  function tvBadgeApplyCfg(grid, c) {
+    if (!grid || !c) return;
+    try { grid.classList.add('tv-badge-fit'); } catch (e) {}
+    const st = grid.style || {};
+    try {
+      st.setProperty('--tvb-cols', String(c.cols));
+      st.setProperty('--tvb-font', c.font.toFixed(2) + 'px');
+      st.setProperty('--tvb-avatar', c.avatar.toFixed(2) + 'px');
+      st.setProperty('--tvb-grid-gap', c.gap.toFixed(2) + 'px');
+      st.setProperty('--tvb-inner-gap', c.innerGap.toFixed(2) + 'px');
+      st.setProperty('--tvb-pad-l', c.padL.toFixed(2) + 'px');
+      st.setProperty('--tvb-pad-r', c.padR.toFixed(2) + 'px');
+      st.setProperty('--tvb-pad-v', c.padV.toFixed(2) + 'px');
+      st.setProperty('--tvb-border', c.border.toFixed(2) + 'px');
+      st.setProperty('--tvb-medal-font', c.medalFont.toFixed(2) + 'px');
+      st.setProperty('--tvb-medal-pad', c.medalPad.toFixed(2) + 'px');
+    } catch (e) {}
+  }
+  function tvBadgeClearCfg(grid) {
+    if (!grid) return;
+    try { grid.classList.remove('tv-badge-fit'); } catch (e) {}
+    const st = grid.style || {};
+    try {
+      ['--tvb-cols','--tvb-font','--tvb-avatar','--tvb-grid-gap','--tvb-inner-gap','--tvb-pad-l','--tvb-pad-r','--tvb-pad-v','--tvb-border','--tvb-medal-font','--tvb-medal-pad'].forEach(function (k) { st.removeProperty(k); });
+    } catch (e) {}
+  }
+  function tvBadgeTextWidth(el) {
+    if (!el) return 0;
+    try {
+      if (typeof document.createRange !== 'function') return el.scrollWidth || 0;
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      const rect = r.getBoundingClientRect();
+      return (rect && rect.width) ? rect.width : 0;
+    } catch (e) { return (el && el.scrollWidth) || 0; }
+  }
+  function tvBadgeIsClean(grid) {
+    const chips = grid.querySelectorAll('.tv-badge-chip');
+    for (let i = 0; i < chips.length; i++) {
+      const ch = chips[i];
+      if (!ch || !(ch.clientWidth > 0) || !(ch.clientHeight > 0)) continue;
+      if (ch.scrollWidth > ch.clientWidth + 0.01) return false;
+      if (ch.scrollHeight > ch.clientHeight + 0.01) return false;
+      const nm = ch.querySelector('.tv-badge-name');
+      if (nm && nm.scrollWidth > nm.clientWidth + 0.01) return false;
+      const cr = ch.getBoundingClientRect();
+      const kids = ch.children || [];
+      for (let j = 0; j < kids.length; j++) {
+        const r = kids[j].getBoundingClientRect();
+        if (r.width > 0 && (r.right > cr.right + 0.5 || r.left < cr.left - 0.5 || r.bottom > cr.bottom + 0.5 || r.top < cr.top - 0.5)) return false;
+      }
+    }
+    return true;
+  }
+  function fitTvBadgeGrid(force) {
+    const grid = document.getElementById('tvBadgeGrid');
+    if (!grid) return;
+    const chips = grid.querySelectorAll('.tv-badge-chip');
+    if (!chips.length) { tvBadgeClearCfg(grid); return; }
+    // 좁은 화면(≤720px)은 기존 모바일 배치(자동 채움)를 그대로 둔다
+    if (window.innerWidth <= 720) { tvBadgeClearCfg(grid); return; }
+    tvBadgeClearCfg(grid);   // 이전 맞춤값을 지우고 칸 크기를 잰다 (칸 크기는 배지 내용과 무관)
+    const W = grid.clientWidth, H = grid.clientHeight;
+    if (!(W >= 40) || !(H >= 18)) return;
+    const N = chips.length;
+    const sigs = [];
+    for (let i = 0; i < chips.length; i++) sigs.push(String(chips[i].textContent || '').replace(/\s+/g, ' ').trim());
+    const theme = (document.documentElement.getAttribute('data-theme') || 'default');
+    const key = [W, H, N, window.innerWidth, window.innerHeight, theme, sigs.join('|')].join('#');
+    if (!force && tvBadgeFitMemo && tvBadgeFitMemo.key === key) {
+      tvBadgeApplyCfg(grid, tvBadgeFitMemo.cfg);
+      if (tvBadgeIsClean(grid)) return;
+    }
+    // 1) 기준 글자 크기(16px)에서 이름·메달 글자 폭을 잰다 — 글자 크기에 비례해 커진다.
+    tvBadgeApplyCfg(grid, tvBadgeCfg(4, 16, W, H, N));
+    let maxEm = 0;
+    for (let i = 0; i < chips.length; i++) {
+      const nm = chips[i].querySelector('.tv-badge-name');
+      const md = chips[i].querySelector('.tv-badge-n');
+      const wEm = (tvBadgeTextWidth(nm) + tvBadgeTextWidth(md)) / 16;
+      if (wEm > maxEm) maxEm = wEm;
+    }
+    if (!(maxEm > 0)) maxEm = 4.5;   // 측정 불가(구형 브라우저) 대비 기본값
+    const FMIN = 5, FMAX = 44;
+    function predClean(cols, f) {
+      const c = tvBadgeCfg(cols, f, W, H, N);
+      const needW = c.avatar + c.padL + c.padR + c.innerGap * 2 + c.border * 2 + c.medalPad * 2 + maxEm * f;
+      if (needW > c.cw - 1.2) return false;
+      const lineH = Math.max(c.avatar, f * 1.1);
+      if (lineH + c.padV * 2 + c.border * 2 > c.ch - 0.8) return false;
+      return true;
+    }
+    function maxFontForCols(cols) {
+      if (!predClean(cols, FMIN)) return { font: FMIN, ok: false };
+      let lo = FMIN, hi = FMAX;
+      if (predClean(cols, hi)) return { font: hi, ok: true };
+      for (let k = 0; k < 16; k++) {
+        const mid = (lo + hi) / 2;
+        if (predClean(cols, mid)) lo = mid; else hi = mid;
+      }
+      return { font: lo, ok: true };
+    }
+    // 2) 열 수 후보(3~5열, 학생이 적으면 그 수만큼)별 최대 글자 크기 — 빈 마지막 줄은 조금 벌점
+    let colsList = [3, 4, 5].filter(function (c) { return c <= N; });
+    if (!colsList.length) colsList = [Math.max(1, N)];
+    let best = null;
+    for (let ci = 0; ci < colsList.length; ci++) {
+      const cols = colsList[ci];
+      const mf = maxFontForCols(cols);
+      const R = Math.max(1, Math.ceil(N / cols));
+      const waste = R * cols - N;
+      const score = (mf.ok ? mf.font : mf.font * 0.3) * (1 - 0.28 * waste / cols);
+      if (!best || score > best.score + 0.01) best = { cols: cols, font: mf.font, ok: mf.ok, score: score };
+    }
+    // 3) 적용 → 실제 화면에서 잘림·넘침 0 확인(아니면 4%씩 줄여 다시 시도)
+    let cfg = tvBadgeCfg(best.cols, best.font, W, H, N);
+    tvBadgeApplyCfg(grid, cfg);
+    let tries = 0;
+    while (!tvBadgeIsClean(grid) && tries < 14) {
+      cfg = tvBadgeCfg(best.cols, Math.max(FMIN * 0.8, cfg.font * 0.96), W, H, N);
+      tvBadgeApplyCfg(grid, cfg);
+      tries++;
+    }
+    // 4) 아주 조금씩 늘려 남는 공간을 더 채운다(깨끗할 때만)
+    for (let up = 0; up < 4; up++) {
+      const testCfg = tvBadgeCfg(best.cols, cfg.font * 1.012, W, H, N);
+      tvBadgeApplyCfg(grid, testCfg);
+      if (tvBadgeIsClean(grid)) cfg = testCfg; else { tvBadgeApplyCfg(grid, cfg); break; }
+    }
+    tvBadgeFitMemo = { key: key, cfg: cfg };
+  }
   function renderTvMode() {
     const view = document.getElementById('tvModeView');
     if (!view) return;
@@ -12850,6 +13053,7 @@
       const draft = draftEl ? { v: draftEl.value, f: document.activeElement === draftEl, a: draftEl.selectionStart, b: draftEl.selectionEnd } : null;
       grid.innerHTML = tvTimetableCardHtml() + tvRoleCardHtml() + tvCheckCardHtml() + tvFunCardHtml();
       bindTvModeGrid(grid);
+      try { fitTvBadgeGrid(); } catch (e) {}
       const memo2 = document.getElementById('tvMemoInput');
       if (memo2 && draft && (draft.v !== memo2.value || draft.f)) {
         memo2.value = draft.v;
@@ -12857,23 +13061,154 @@
       }
     }
   }
+  // ===== 📺 v30.1: 전자칠판(안드로이드 크롬) TV 모드 전체화면 + PWA(display: fullscreen) 인라인 매니페스트 =====
+  function tvFullscreenEl() {
+    try {
+      return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement || null;
+    } catch (e) { return null; }
+  }
+  function tvIsFullscreen() { return !!tvFullscreenEl(); }
+  function tvRequestFullscreen() {
+    // 📺 TV 모드 버튼을 누른 손짓(사용자 제스처) 안에서 부른다 — 안드로이드 크롬 주소창이 사라진 전체화면으로 바로.
+    try {
+      if (tvIsFullscreen()) return null;
+      const el = document.documentElement;
+      if (!el) return null;
+      const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen || el.mozRequestFullScreen;
+      if (typeof fn === 'function') {
+        const r = fn.call(el);
+        if (r && typeof r.catch === 'function') r.catch(function () {});   // 정책상 막혀도 오류 없이 헤더 버튼으로
+        return r;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function tvExitFullscreen() {
+    try {
+      if (!tvIsFullscreen()) return null;
+      const fn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen || document.mozCancelFullScreen;
+      if (typeof fn === 'function') {
+        const r = fn.call(document);
+        if (r && typeof r.catch === 'function') r.catch(function () {});
+        return r;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function tvToggleFullscreen() {
+    if (tvIsFullscreen()) tvExitFullscreen();
+    else tvRequestFullscreen();
+    try { updateTvFullscreenButton(); } catch (e) {}
+  }
+  function updateTvFullscreenButton() {
+    const btn = document.getElementById('btnTvFullscreen');
+    if (!btn) return;
+    const on = tvIsFullscreen();
+    btn.textContent = on ? '🗗 전체화면 해제' : '🖥️ 전체화면';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.title = on ? '전체화면에서 나가기(주소창 다시 보기)' : '주소창 없는 전체화면으로 전환';
+    try { btn.classList.toggle('on', on); } catch (e) {}
+  }
+  // 홈 화면에 추가(Android Chrome)로 실행하면 주소창 없이 바로 전체화면 TV 모드로 열리게 하는 인라인 매니페스트
+  function setupTvPwaManifest() {
+    try {
+      if (document.getElementById('tvAppManifest') || document.querySelector('link[rel="manifest"]')) return;
+      const href = String(location.href || '').replace(/[?#].*$/, '');
+      const base = href.replace(/[^/]*$/, '');
+      const startUrl = href + '?tv=1';
+      const iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#234d3a"/><rect x="96" y="140" width="320" height="216" rx="28" fill="#ffffff"/><rect x="192" y="376" width="128" height="28" rx="14" fill="#ffffff"/><text x="256" y="292" text-anchor="middle" font-size="120" font-weight="900" fill="#234d3a">2-1</text></svg>';
+      const icon = 'data:image/svg+xml,' + encodeURIComponent(iconSvg);
+      const manifest = {
+        id: startUrl,
+        name: '우리반 대시보드',
+        short_name: '우리반',
+        start_url: startUrl,
+        scope: base,
+        display: 'fullscreen',
+        orientation: 'landscape',
+        background_color: '#fdf8ef',
+        theme_color: '#234d3a',
+        icons: [{ src: icon, sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+      };
+      const json = JSON.stringify(manifest);
+      let url = '';
+      try {
+        if (typeof Blob === 'function' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+          url = URL.createObjectURL(new Blob([json], { type: 'application/manifest+json' }));
+        }
+      } catch (e) { url = ''; }
+      if (!url) url = 'data:application/manifest+json,' + encodeURIComponent(json);
+      const link = document.createElement('link');
+      try { link.setAttribute('id', 'tvAppManifest'); link.setAttribute('rel', 'manifest'); } catch (e) {}
+      link.id = 'tvAppManifest';
+      link.rel = 'manifest';
+      link.href = url;
+      try { link.setAttribute('href', url); } catch (e) {}
+      link.setAttribute('data-manifest', json);
+      link.setAttribute('data-display', 'fullscreen');
+      link.setAttribute('data-orientation', 'landscape');
+      (document.head || document.documentElement).appendChild(link);
+    } catch (e) {}
+  }
   function enterTvMode() {
+    // v30.1: 📺 TV 모드 버튼을 누른 그 손짓(사용자 제스처) 안에서 바로 전체화면 요청 — 안드로이드 크롬 주소창 제거
+    try { tvRequestFullscreen(); } catch (e) {}
     tvModeOn = true;
     tvMemoEditing = false;   // v25.1: TV 모드에 새로 들어가면 저장된 고정 메모부터 보여 준다.
     tvMemoNotice = '';
     try { sessionStorage.setItem('c21_tv_mode', '1'); } catch (e) {}
     render();
+    try { updateTvFullscreenButton(); } catch (e) {}
   }
   function exitTvMode() {
     tvModeOn = false;
     tvMemoEditing = false;
     tvMemoNotice = '';
     try { sessionStorage.setItem('c21_tv_mode', '0'); } catch (e) {}
+    // v30.1: ?tv=1 로 들어온 주소는 나갈 때 주소에서 지우고, 전체화면이면 함께 빠져나온다
+    try {
+      if (/[?&]tv=/.test(location.search || '')) {
+        const qs = new URLSearchParams(location.search || '');
+        qs.delete('tv');
+        const q = qs.toString();
+        history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + (location.hash || ''));
+      }
+    } catch (e) {}
+    try { tvExitFullscreen(); } catch (e) {}
     render();
+    try { updateTvFullscreenButton(); } catch (e) {}
   }
   function bindTvModeStatic() {
     document.getElementById('btnTvModeExit')?.addEventListener('click', exitTvMode);
+    // v30.1: 헤더 🖥️ 전체화면 원터치 토글 + fullscreenchange 때 라벨(🖥️ 전체화면 ↔ 🗗 전체화면 해제) 갱신
+    document.getElementById('btnTvFullscreen')?.addEventListener('click', tvToggleFullscreen);
+    ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(function (evn) {
+      try { document.addEventListener(evn, updateTvFullscreenButton); } catch (e) {}
+    });
+    try { setupTvPwaManifest(); } catch (e) {}
+    // v30.1: 주소 뒤에 ?tv=1 을 붙여 열면 저장 상태와 상관없이 바로 TV 모드로 시작(자동 전체화면이 막히면 헤더 버튼을 한 번 톡)
+    let tvUrlOn = false, tvUrlOff = false;
+    try {
+      const qs = new URLSearchParams(location.search || '');
+      const tvq = String(qs.get('tv') || '').toLowerCase();
+      tvUrlOn = (tvq === '1' || tvq === 'full' || tvq === 'on' || tvq === 'true');
+      tvUrlOff = (tvq === '0' || tvq === 'off' || tvq === 'false');
+    } catch (e) {}
+    if (tvUrlOn) { try { sessionStorage.setItem('c21_tv_mode', '1'); } catch (e) {} }
+    else if (tvUrlOff) { try { sessionStorage.setItem('c21_tv_mode', '0'); } catch (e) {} }
     try { tvModeOn = sessionStorage.getItem('c21_tv_mode') === '1'; } catch (e) {}
+    try { updateTvFullscreenButton(); } catch (e) {}
+    // v30.1: 창 크기·글꼴이 바뀌면 TV 학습자상 배지를 다시 맞춘다
+    window.addEventListener('resize', () => {
+      if (!tvModeOn) return;
+      try { clearTimeout(tvBadgeFitResizeTimer); } catch (e) {}
+      tvBadgeFitResizeTimer = setTimeout(() => { try { if (tvModeOn) fitTvBadgeGrid(true); } catch (e) {} }, 70);
+    });
+    try {
+      if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(() => { try { if (tvModeOn) fitTvBadgeGrid(true); } catch (e) {} });
+      }
+    } catch (e) {}
   }
 
   // ===== 헤더 액션 렌더링 =====
@@ -15367,7 +15702,7 @@
       { i: coords.length - 1, anchor: 'end', x: w - padR },
     ];
     return `
-      <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; max-height:172px; background:var(--surface-2); border-radius:12px; border:1px solid var(--border);">
+      <svg data-trend-chart="asset-growth" class="asset-growth-chart" viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; max-height:172px; background:var(--surface-2); border-radius:12px; border:1px solid var(--border);">
         <polyline fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${linePts}"/>
         ${dotIdxs.map(idx => {
           const c = coords[idx];
@@ -15393,10 +15728,18 @@
   }
 
   // ===== 학생 캐릭터 대시보드 (4탭: 기본 정보 · 나의 독서 · 교실 경제 · 기타) =====
-  function dashTabs() {
+  function dashIsFriendView(stu) {
+    // v30.1: 선생님은 전체, 학생은 '내 캐릭터'만 전체 — 다른 친구(또는 로그인 전)는 친구 프로필(제한)로 본다.
+    if (!stu) return false;
+    if (isAdmin()) return false;
+    const me = currentStudent();
+    return !(me && me.id === stu.id);
+  }
+  function dashTabs(friendView) {
     // 교사가 끈 기능은 학생 캐릭터 대시보드 탭에서도 사라진다(책장 → 나의 독서, 경제 → 교실 경제).
+    // v30.1: 친구 프로필에는 '나의 독서' 탭 없이 기본 정보 · 교실 경제 · 기타만 보여 준다.
     const list = [{ key: 'info', label: '👤 기본 정보' }];
-    if (isMenuOn('books')) list.push({ key: 'books', label: '📚 나의 독서' });
+    if (!friendView && isMenuOn('books')) list.push({ key: 'books', label: '📚 나의 독서' });
     if (isMenuOn('economy')) list.push({ key: 'econ', label: '🏦 교실 경제' });
     list.push({ key: 'etc', label: '🎵 기타' });
     return list;
@@ -15409,7 +15752,7 @@
   function openStudentDash(stuId) {
     dashStuId = stuId;
     dashBirthdayFlash = { text: '', ok: true };
-    if (!dashTabs().some(t => t.key === dashTab)) dashTab = 'info';
+    if (!dashTabs(dashIsFriendView(findStudent(stuId))).some(t => t.key === dashTab)) dashTab = 'info';
     renderStudentDash();
     openModal('studentDashModal');
   }
@@ -15434,15 +15777,18 @@
     const body = document.getElementById('stuDashBody');
     if (!body) return;
     const editable = dashCanEdit(stu);
+    const friendView = dashIsFriendView(stu);
+    const tabs = dashTabs(friendView);
+    if (!tabs.some(t => t.key === dashTab)) dashTab = 'info';
     let inner = '';
     if (dashTab === 'books') inner = dashBooksTabHtml(stu, editable);
-    else if (dashTab === 'econ') inner = dashEconomyTabHtml(stu);
-    else if (dashTab === 'etc') inner = dashEtcTabHtml(stu);
-    else inner = dashInfoTabHtml(stu, editable);
+    else if (dashTab === 'econ') inner = dashEconomyTabHtml(stu, friendView);
+    else if (dashTab === 'etc') inner = dashEtcTabHtml(stu, friendView);
+    else inner = dashInfoTabHtml(stu, editable, friendView);
 
     body.innerHTML = `
       <div style="display:flex; gap:6px; overflow-x:auto; padding-bottom:9px; margin-bottom:12px; border-bottom:1.5px solid var(--border);">
-        ${dashTabs().map(t => `
+        ${tabs.map(t => `
           <button type="button" class="btn btn-sm ${dashTab === t.key ? 'btn-primary' : ''}" data-dash-tab="${t.key}" style="flex:0 0 auto; font-weight:800; white-space:nowrap;">${t.label}</button>
         `).join('')}
       </div>
@@ -15483,74 +15829,123 @@
     }
     return rows;
   }
-  function moodWeekChartHtml(stuId) {
-    const rows = weekMoodRows(stuId);
-    const filled = rows.filter(r => r.valence !== null);
-    const pos = filled.filter(r => r.valence > 0).length;
-    const neu = filled.filter(r => r.valence === 0).length;
-    const neg = filled.filter(r => r.valence < 0).length;
-    const bars = rows.map(r => {
-      let color = 'var(--border)';
-      let barStyle = 'top:23px; height:4px;';
-      if (r.valence === 1) { color = 'var(--green)'; barStyle = 'bottom:25px; height:23px;'; }
-      else if (r.valence === -1) { color = 'var(--danger)'; barStyle = 'top:25px; height:23px;'; }
-      else if (r.valence === 0) { color = 'var(--gold)'; barStyle = 'top:23px; height:4px;'; }
-      return `
-        <div style="flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:2px;">
-          <div style="font-size:15px; height:19px; line-height:19px;">${r.emoji}</div>
-          <div style="position:relative; width:100%; height:50px;">
-            <div style="position:absolute; left:0; right:0; top:24px; border-top:1px dashed var(--border);"></div>
-            <div style="position:absolute; left:50%; transform:translateX(-50%); width:66%; max-width:22px; border-radius:4px; background:${color}; ${barStyle}"></div>
-          </div>
-          <div class="muted" style="font-size:9.5px; white-space:nowrap;">${r.label}</div>
-          <div class="muted" style="font-size:9.5px; white-space:nowrap;">${r.dow}</div>
-        </div>
-      `;
+  // ===== v30.1: 📈 꺾은선 그래프(SVG) 공용 도우미 — 월별 기분 · 월별 독서 · 한 주간 감정 =====
+  function svgTrendChartHtml(opts) {
+    const o = opts || {};
+    const items = Array.isArray(o.items) ? o.items : [];
+    const width = o.width || 560;
+    const height = o.height || 170;
+    const padL = o.padL != null ? o.padL : 36;
+    const padR = o.padR != null ? o.padR : 18;
+    const padT = o.padT != null ? o.padT : 24;
+    const padB = o.padB != null ? o.padB : 28;
+    const yMin = Number(o.yMin), yMax = Number(o.yMax);
+    const span = (yMax - yMin) || 1;
+    const plotW = width - padL - padR;
+    const plotH = height - padT - padB;
+    const n = items.length;
+    const coords = items.map(function (it, i) {
+      const x = n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+      const v = (it.value == null || isNaN(Number(it.value))) ? null : Number(it.value);
+      const y = v == null ? null : padT + (1 - (Math.max(yMin, Math.min(yMax, v)) - yMin) / span) * plotH;
+      return { label: it.label || '', value: v, tip: it.tip || '', valText: it.valText != null ? it.valText : null,
+               dotColor: it.dotColor || o.dotColor || 'var(--accent)', x: Math.round(x), y: y == null ? null : Math.round(y) };
+    });
+    const ticks = Array.isArray(o.yTicks) ? o.yTicks : [yMin, (yMin + yMax) / 2, yMax];
+    const yFmt = typeof o.yFmt === 'function' ? o.yFmt : function (v) { return String(v); };
+    const grid = ticks.map(function (tv) {
+      const ty = Math.round(padT + (1 - (Math.max(yMin, Math.min(yMax, Number(tv))) - yMin) / span) * plotH);
+      return '<line x1="' + padL + '" y1="' + ty + '" x2="' + (width - padR) + '" y2="' + ty + '" stroke="var(--border)" stroke-width="1"' + (Number(tv) === 0 ? '' : ' stroke-dasharray="3 3"') + '/>'
+        + '<text x="' + (padL - 5) + '" y="' + (ty + 3.5) + '" text-anchor="end" font-size="9.5" fill="var(--muted)">' + esc(String(yFmt(tv))) + '</text>';
     }).join('');
-    return `
-      <div style="display:flex; gap:2px; margin:8px 0 6px;">${bars}</div>
-      <div class="muted" style="font-size:12px;">
-        ${filled.length === 0
-          ? '이번 주(7일) 기분 체크 기록이 아직 없어요.'
-          : `긍정 <b style="color:var(--green);">${pos}일</b> · 보통 <b style="color:var(--gold);">${neu}일</b> · 부정 <b style="color:var(--danger);">${neg}일</b> (기록 ${filled.length}/7일)`}
-      </div>
-    `;
+    // 기록이 없는 자리(null)는 선을 끊는다
+    const segs = [];
+    let cur = [];
+    coords.forEach(function (c) {
+      if (c.y == null) { if (cur.length) { segs.push(cur); cur = []; } }
+      else cur.push(c);
+    });
+    if (cur.length) segs.push(cur);
+    const lineCol = o.color || 'var(--green)';
+    const lines = segs.map(function (seg) {
+      if (seg.length < 2) return '';
+      return '<polyline class="svg-trend-line" fill="none" stroke="' + lineCol + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="' + seg.map(function (c) { return c.x + ',' + c.y; }).join(' ') + '"/>';
+    }).join('');
+    const dots = coords.map(function (c, i) {
+      if (c.y == null) return '<g class="svg-trend-pt empty" data-pt-idx="' + i + '" data-pt-label="' + esc(String(c.label)) + '"></g>';
+      const txt = c.valText != null ? String(c.valText) : (typeof o.valueFmt === 'function' ? String(o.valueFmt(c.value)) : '');
+      return '<g class="svg-trend-pt" data-pt-idx="' + i + '" data-pt-label="' + esc(String(c.label)) + '" data-pt-value="' + esc(String(c.value)) + '">'
+        + (c.tip ? '<title>' + esc(String(c.tip)) + '</title>' : '')
+        + '<circle class="svg-trend-dot" cx="' + c.x + '" cy="' + c.y + '" r="4.2" fill="' + c.dotColor + '" stroke="var(--surface)" stroke-width="1.6"/>'
+        + (txt ? '<text x="' + c.x + '" y="' + Math.max(11, c.y - 8) + '" text-anchor="middle" font-size="' + (o.pointFont || 10) + '" font-weight="800" fill="var(--text)">' + esc(txt) + '</text>' : '')
+        + '</g>';
+    }).join('');
+    const step = n > 12 ? Math.ceil(n / 12) : 1;
+    const xlabels = coords.map(function (c, i) {
+      if (i % step !== 0 && i !== n - 1) return '';
+      return '<text x="' + c.x + '" y="' + (height - 8) + '" text-anchor="middle" font-size="9.5" fill="var(--muted)">' + esc(String(c.label)) + '</text>';
+    }).join('');
+    const cls = 'svg-trend-chart' + (o.cls ? ' ' + o.cls : '');
+    return '<svg class="' + cls + '" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + esc(o.aria || '꺾은선 그래프') + '"' + (o.dataAttr ? ' ' + o.dataAttr : '') + '>'
+      + grid + lines + dots + xlabels + '</svg>';
   }
-  function moodMonthlyChartHtml(stuId) {
+  function moodMonthStats(stuId) {
     const all = getMoodData();
     const byMonth = {};
     Object.keys(all).forEach(ymd => {
       const def = moodDef((all[ymd] || {})[stuId]);
       if (!def) return;
       const mk = ymd.slice(0, 7);
-      if (!byMonth[mk]) byMonth[mk] = { pos: 0, neu: 0, neg: 0 };
+      if (!byMonth[mk]) byMonth[mk] = { pos: 0, neu: 0, neg: 0, total: 0 };
       if (def.valence > 0) byMonth[mk].pos++;
       else if (def.valence < 0) byMonth[mk].neg++;
       else byMonth[mk].neu++;
+      byMonth[mk].total++;
     });
-    const months = Object.keys(byMonth).sort();
-    if (!months.length) return `<div class="muted" style="font-size:12px; margin-top:6px;">아직 쌓인 기분 기록이 없어요.</div>`;
-    const maxTotal = Math.max(1, ...months.map(mk => byMonth[mk].pos + byMonth[mk].neu + byMonth[mk].neg));
-    const bars = months.map(mk => {
-      const b = byMonth[mk];
-      const total = b.pos + b.neu + b.neg;
-      const hgt = Math.max(10, Math.round((total / maxTotal) * 44));
-      const posH = Math.round((b.pos / total) * hgt);
-      const neuH = Math.round((b.neu / total) * hgt);
-      const negH = Math.max(0, hgt - posH - neuH);
-      return `<div class="mini-month-col" title="${esc(formatMonthLabel(mk))} · 😊 ${b.pos} · 😐 ${b.neu} · 😢 ${b.neg}">
-        <div class="mini-month-stack" style="height:${hgt}px;">
-          <div style="height:${posH}px; background:var(--green);"></div>
-          <div style="height:${neuH}px; background:var(--gold);"></div>
-          <div style="height:${negH}px; background:var(--danger);"></div>
-        </div>
-        <div class="mini-month-lbl">${Number(mk.slice(5, 7))}월</div>
-      </div>`;
-    }).join('');
-    return `
-      <div class="mini-month-chart">${bars}</div>
-      <div class="muted" style="font-size:11.5px;">😊 긍정 · 😐 보통 · 😢 부정 비율 · ${months.length}개월 누적</div>
-    `;
+    return { byMonth: byMonth, months: Object.keys(byMonth).sort() };
+  }
+  function moodMonthLineHtml(stuId, opts) {
+    const o = opts || {};
+    const st = moodMonthStats(stuId);
+    if (!st.months.length) return '<div class="muted" style="font-size:12px; margin-top:6px;">아직 쌓인 기분 기록이 없어요.</div>';
+    const items = st.months.map(mk => {
+      const b = st.byMonth[mk];
+      const avg = (b.pos - b.neg) / Math.max(1, b.total);
+      const vTxt = (avg > 0 ? '+' : '') + avg.toFixed(1);
+      return { label: Number(mk.slice(5, 7)) + '월', value: avg,
+               tip: formatMonthLabel(mk) + ' · 😊 ' + b.pos + ' · 😐 ' + b.neu + ' · 😢 ' + b.neg + ' (' + b.total + '일) · 평균 기분 ' + vTxt,
+               dotColor: avg > 0 ? 'var(--green)' : (avg < 0 ? 'var(--danger)' : 'var(--gold)'), valText: vTxt };
+    });
+    const svg = svgTrendChartHtml({
+      cls: 'mood-month-line', dataAttr: 'data-trend-chart="month-mood"', aria: o.aria || '월별 기분 꺾은선 그래프',
+      items: items, yMin: -1.25, yMax: 1.25, height: o.height || 176, padL: 36,
+      yTicks: [1, 0, -1], yFmt: v => (Number(v) > 0 ? '긍정' : (Number(v) < 0 ? '부정' : '보통')), color: 'var(--green)',
+    });
+    return svg + '<div class="muted" style="font-size:11.5px; margin-top:4px;">월별 평균 기분 점수 (긍정 +1 · 보통 0 · 부정 -1) · ' + st.months.length + '개월 누적</div>';
+  }
+  function moodWeekChartHtml(stuId) {
+    const rows = weekMoodRows(stuId);
+    const filled = rows.filter(r => r.valence !== null);
+    const pos = filled.filter(r => r.valence > 0).length;
+    const neu = filled.filter(r => r.valence === 0).length;
+    const neg = filled.filter(r => r.valence < 0).length;
+    if (!filled.length) return '<div class="muted" style="font-size:12px; margin:8px 0 6px;">이번 주(7일) 기분 체크 기록이 아직 없어요.</div>';
+    const items = rows.map(r => ({
+      label: r.label + ' ' + r.dow,
+      value: r.valence,
+      tip: r.ymd + ' (' + r.dow + ') · ' + (r.valence === null ? '기록 없음' : r.moodLabel + ' ' + r.emoji),
+      dotColor: r.valence === null ? null : (r.valence > 0 ? 'var(--green)' : (r.valence < 0 ? 'var(--danger)' : 'var(--gold)')),
+      valText: r.valence === null ? '' : r.emoji,
+    }));
+    const svg = svgTrendChartHtml({
+      cls: 'mood-week-line', dataAttr: 'data-trend-chart="week-mood" data-week-mood-chart="1"',
+      aria: '한 주간 감정 꺾은선 그래프', items: items, yMin: -1.25, yMax: 1.25, height: 168, padL: 36, padT: 26, padB: 26,
+      yTicks: [1, 0, -1], yFmt: v => (Number(v) > 0 ? '긍정' : (Number(v) < 0 ? '부정' : '보통')), color: 'var(--accent)', pointFont: 12,
+    });
+    return svg + '<div class="muted" style="font-size:12px; margin-top:4px;">긍정 <b style="color:var(--green);">' + pos + '일</b> · 보통 <b style="color:var(--gold);">' + neu + '일</b> · 부정 <b style="color:var(--danger);">' + neg + '일</b> (기록 ' + filled.length + '/7일)</div>';
+  }
+  function moodMonthlyChartHtml(stuId) {
+    return moodMonthLineHtml(stuId, { aria: '월별 평균 기분 꺾은선 그래프' });
   }
 
   function recordRoleHistory(stuId, roleName) {
@@ -15730,26 +16125,18 @@
     const sel = entries.find(e => e.ymd === trMoodDate) || monthEntries[monthEntries.length - 1];
     let pos = 0, neu = 0, neg = 0;
     entries.forEach(e => { if (e.valence > 0) pos++; else if (e.valence < 0) neg++; else neu++; });
-    const maxMonth = Math.max(1, ...months.map(mk => byMonth[mk].length));
-    const monthBars = months.map(mk => {
+    const monthChips = months.map(mk => {
       const list = byMonth[mk];
       const p = list.filter(e => e.valence > 0).length;
       const n = list.filter(e => e.valence < 0).length;
       const u = list.length - p - n;
-      const hgt = Math.max(12, Math.round((list.length / maxMonth) * 40));
-      const pH = Math.round((p / list.length) * hgt);
-      const nH = Math.round((u / list.length) * hgt);
-      const gH = Math.max(0, hgt - pH - nH);
       return `<button type="button" class="tr-mood-month ${mk === trMoodMonth ? 'active' : ''}" data-tr-mood-month="${esc(mk)}" title="${esc(formatMonthLabel(mk))} · 😊 ${p} 😐 ${u} 😢 ${n}">
-        <span class="mmm-bar" style="height:${hgt}px;">
-          <span class="mmm-seg" style="height:${pH}px; background:var(--green);"></span>
-          <span class="mmm-seg" style="height:${nH}px; background:var(--gold);"></span>
-          <span class="mmm-seg" style="height:${gH}px; background:var(--danger);"></span>
-        </span>
         <span>${Number(mk.slice(5, 7))}월</span>
+        <span class="mmm-line">😊${p} 😐${u} 😢${n}</span>
         <span class="muted" style="font-size:9px;">${list.length}일</span>
       </button>`;
     }).join('');
+    const monthLineHtml = moodMonthLineHtml(stu.id, { aria: `${stu.num}번 ${stu.name} 월별 기분 꺾은선 그래프` });
     const bars = monthEntries.map((e, idx) => {
       const p = e.ymd.split('-').map(Number);
       const cls = e.valence > 0 ? 'pos' : (e.valence < 0 ? 'neg' : 'neu');
@@ -15766,11 +16153,12 @@
     return `
       <div class="card" style="padding:12px; margin:0 0 10px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-          <div style="font-weight:800; font-size:14px;">😊 월별 기분 요약 (${entries.length}일)</div>
+          <div style="font-weight:800; font-size:14px;">📈 월별 기분 추이 (꺾은선 · ${entries.length}일)</div>
           <span class="pill-tag" style="font-size:11px;">긍정 ${pos} · 보통 ${neu} · 부정 ${neg}</span>
         </div>
-        <div class="muted" style="font-size:11.5px; margin-top:3px;">달을 누르면 그 달의 날짜별 기분이 아래에 펼쳐져요.</div>
-        <div class="tr-mood-months">${monthBars}</div>
+        <div class="muted" style="font-size:11.5px; margin-top:3px;">달별 평균 기분 점수(긍정 +1 · 보통 0 · 부정 -1)를 꺾은선으로 보여 줘요. 달을 누르면 그 달의 날짜별 기분이 아래에 펼쳐져요.</div>
+        ${monthLineHtml}
+        <div class="tr-mood-months">${monthChips}</div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-top:2px;">
           <div style="font-weight:800; font-size:12.5px;">${esc(formatMonthLabel(trMoodMonth))} · ${monthEntries.length}일</div>
           <div class="muted" style="font-size:11px;">날짜를 누르면 아래에 크게 보여 줘요</div>
@@ -15861,13 +16249,34 @@
     `;
   }
 
+  function trWeeklyReadSummary(recs) {
+    const thisMon = mondayOf(todayYmdStr());
+    const weeks = [];
+    for (let i = 7; i >= 0; i--) {
+      const start = ymdShift(thisMon, -7 * i);
+      weeks.push({ start: start, end: ymdShift(start, 6), count: 0, seen: new Set() });
+    }
+    recs.forEach(r => {
+      if (!r.ymd) return;
+      const w = weeks.find(x => r.ymd >= x.start && r.ymd <= x.end);
+      if (!w) return;
+      const t = String(r.title || '').trim();
+      if (!t || w.seen.has(t)) return;
+      w.seen.add(t);
+      w.count += 1;
+    });
+    const total = weeks.reduce((a, w) => a + w.count, 0);
+    return '최근 8주 합계 ' + total + '권 · 이번 주 ' + weeks[weeks.length - 1].count + '권';
+  }
+
   function trBooksTabHtml(stu) {
     const recs = dashReadRecords(stu);
     return `
       <div class="card" style="padding:12px; margin:0 0 10px;">
-        <div style="font-weight:800; font-size:14px;">📚 주별 독서량 (최근 8주)</div>
-        <div class="muted" style="font-size:11.5px; margin-top:2px;">우리반 책장 한 줄 기록 + 도서관·집 개인 독서 기록 (같은 주의 같은 책은 한 번만 셈)</div>
-        ${trWeeklyReadBars(recs)}
+        <div style="font-weight:800; font-size:14px;">📈 월별 독서량 (${esc(dashReadYear || String(new Date().getFullYear()))}년) — 꺾은선</div>
+        <div class="muted" style="font-size:11.5px; margin-top:2px;">우리반 책장 한 줄 기록 + 도서관·집 개인 독서 기록 (같은 달의 같은 책은 한 번만 셈)</div>
+        ${dashMonthlyReadBars(recs, { yearSelId: 'trReadYearSel', height: 176 })}
+        <div class="muted" style="font-size:11.5px; margin-top:4px;">${esc(trWeeklyReadSummary(recs))}</div>
       </div>
       <div class="card" style="padding:12px; margin:0;">
         <div style="font-weight:800; font-size:14px; margin-bottom:6px;">📖 읽은 책과 한 줄 글 (${recs.length}권)</div>
@@ -16765,6 +17174,11 @@
     });
     body.querySelector('#trChatSort')?.addEventListener('change', e => { trChatSort = e.target.value || 'newest'; renderTeacherReport(); });
     body.querySelector('#trChatFilter')?.addEventListener('change', e => { trChatFilter = e.target.value || 'all'; renderTeacherReport(); });
+    body.querySelector('#trReadYearSel')?.addEventListener('change', e => {
+      dashReadYear = e.target.value || dashReadYear;
+      try { sessionStorage.setItem('c21_read_year', dashReadYear); } catch (err) {}
+      renderTeacherReport();
+    });
     body.querySelector('#btnExportStudentExcel')?.addEventListener('click', () => {
       const stu = getStudents().find(s => s.id === trSel);
       if (stu) exportStudentReportExcel(stu);
@@ -16775,7 +17189,24 @@
     if (trSel !== 'ALL' && trTab === 'memo') bindTrMemoTab(body, students.find(s => s.id === trSel) || null);
   }
 
-  function dashInfoTabHtml(stu, editable) {
+  function dashInfoTabHtml(stu, editable, friendView) {
+    // v30.1: 다른 학생이 친구 캐릭터를 눌렀을 때 — 기본 정보 + 한 주간 감정 꺾은선 그래프만
+    if (friendView) {
+      return `
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px; flex-wrap:wrap;">
+          <img class="pixel-avatar lg" src="${avatarSrc(stu)}" alt="">
+          <div style="flex:1; min-width:170px;">
+            <div style="font-size:19px; font-weight:800;">${esc(stu.num)}번 ${esc(stu.name)} <span class="pill-tag">${esc(getRoleName(stu))}</span></div>
+            <div class="muted" style="margin-top:3px;">${esc(stu.gender || '')} · 1인 1역 <b>${esc(getRoleName(stu))}</b></div>
+          </div>
+        </div>
+        <div class="dash-friend-note" id="dashFriendNote">👀 친구 프로필에서는 <b>기본 정보</b>와 <b>한 주간 감정 그래프</b>만 보여 줘요.</div>
+        <div class="card" id="dashFriendMoodCard" style="padding:12px; margin-top:12px;">
+          <div style="font-weight:700; font-size:14px; margin-bottom:0;">📈 한 주간 감정 그래프</div>
+          ${moodWeekChartHtml(stu.id)}
+        </div>
+      `;
+    }
     const bdayCell = birthdayCellOf(stu.id);
     const roleDone = isRoleChecked(stu.id);
     const rolePayInfo = getStudentRolePayInfo(stu);
@@ -16928,7 +17359,8 @@
   }
   let dashReadYear = sessionStorage.getItem('c21_read_year') || '';
   let dashReadAll = false;
-  function dashMonthlyReadBars(recs) {
+  function dashMonthlyReadBars(recs, opts) {
+    const o = opts || {};
     const byMonth = {};
     recs.forEach(r => {
       if (!r.ymd) return;
@@ -16945,26 +17377,31 @@
     if (!years.includes(dashReadYear)) dashReadYear = years[0] || thisYear;
     const year = dashReadYear;
     const monthNums = Array.from({ length: 12 }, (_, i) => `${year}-${String(i + 1).padStart(2, '0')}`);
-    const max = Math.max(1, ...monthNums.map(mk => (byMonth[mk] ? byMonth[mk].count : 0)));
-    const bars = monthNums.map(mk => {
-      const c = byMonth[mk] ? byMonth[mk].count : 0;
-      const hgt = c ? Math.max(10, Math.round((c / max) * 42)) : 3;
-      return `<div class="mini-month-col" title="${esc(formatMonthLabel(mk))} · ${c}권">
-        <div style="font-size:9px; font-weight:800; color:${c ? 'var(--accent)' : 'var(--muted)'};">${c || ''}</div>
-        <div class="mini-month-bar" style="height:${hgt}px; ${c ? '' : 'background:var(--border);'}"></div>
-        <div class="mini-month-lbl">${Number(mk.slice(5, 7))}</div>
-      </div>`;
-    }).join('');
-    const total = monthNums.reduce((a, mk) => a + (byMonth[mk] ? byMonth[mk].count : 0), 0);
+    const vals = monthNums.map(mk => (byMonth[mk] ? byMonth[mk].count : 0));
+    const max = Math.max(1, ...vals);
+    const items = monthNums.map((mk, i) => {
+      const c = vals[i];
+      return { label: Number(mk.slice(5, 7)) + '월', value: c,
+               tip: formatMonthLabel(mk) + ' · ' + c + '권',
+               dotColor: c ? 'var(--accent)' : 'var(--muted)', valText: c ? (c + '권') : '' };
+    });
+    const total = vals.reduce((a, v) => a + v, 0);
+    const selId = o.yearSelId || 'dashReadYearSel';
+    const svg = svgTrendChartHtml({
+      cls: 'read-month-line', dataAttr: 'data-trend-chart="month-read" data-read-chart="' + esc(year) + '"',
+      aria: year + '년 월별 독서량 꺾은선 그래프',
+      items: items, yMin: 0, yMax: Math.max(1, max), height: o.height || 176, padL: 34, padT: 24, padB: 26,
+      yTicks: [0, Math.max(1, max)], yFmt: v => (Math.round(Number(v)) + '권'),
+      color: 'var(--accent)', valueFmt: v => (v ? (v + '권') : ''),
+    });
     return `
       ${years.length > 1 ? `<div class="month-tool-row" style="margin:6px 0 0;">
-        <select id="dashReadYearSel" title="연도">${years.map(y => `<option value="${y}" ${y === year ? 'selected' : ''}>${y}년</option>`).join('')}</select>
+        <select id="${esc(selId)}" data-read-year-sel="1" title="연도">${years.map(y => `<option value="${y}" ${y === year ? 'selected' : ''}>${y}년</option>`).join('')}</select>
       </div>` : ''}
-      <div class="mini-month-chart">${bars}</div>
+      ${svg}
       <div class="muted" style="font-size:12px;">${year}년 <b>${total}권</b> · 한 달에 같은 책은 한 번만 셈</div>
     `;
   }
-
   function dashWeeklyReadBars(recs) {
     const thisMon = mondayOf(todayYmdStr());
     const weeks = [];
@@ -17090,11 +17527,32 @@
   }
 
   // ---------- 탭 3: 교실 경제 ----------
-  function dashEconomyTabHtml(stu) {
+  function dashEconomyTabHtml(stu, friendView) {
     const stocks = getStocks();
     const stockMap = Object.fromEntries(stocks.map(s => [s.id, s]));
     const sv = calcStudentStockValue(stu, stocks);
     const total = (stu.balance || 0) + (stu.savings || 0) + sv;
+    // v30.1: 친구 프로필 — 현금 · 저축 · 주식 평가액 · 총 재산 + 재산 성장 꺾은선 그래프만 (세부 거래·상점 내역 제외)
+    if (friendView) {
+      return `
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:150px;">
+            <div style="font-size:17px; font-weight:800;">🏦 ${esc(stu.num)}번 ${esc(stu.name)}의 교실 경제</div>
+            <div class="muted" style="margin-top:3px;">현금 · 저축 · 주식 평가액 · 총 재산과 <b>재산 성장 꺾은선 그래프</b>만 보여 줘요.</div>
+          </div>
+        </div>
+        <div class="econ-summary-grid" id="dashFriendEconSummary">
+          <div class="stat-box"><div class="stat-label">현금</div><div class="stat-val" style="color:var(--green);">${fmtMoney(stu.balance)}</div></div>
+          <div class="stat-box"><div class="stat-label">저축(예금)</div><div class="stat-val" style="color:var(--gold);">${fmtMoney(stu.savings)}</div></div>
+          <div class="stat-box"><div class="stat-label">주식 평가액</div><div class="stat-val" style="color:var(--blue);">${fmtMoney(sv)}</div></div>
+          <div class="stat-box"><div class="stat-label">총 재산</div><div class="stat-val" style="color:var(--accent);">${fmtMoney(total)}</div></div>
+        </div>
+        <div id="dashFriendAssetChart" style="margin-bottom:14px;">
+          <div style="font-weight:700; font-size:14px; margin-bottom:6px;">📈 재산 성장 그래프 (꺾은선)</div>
+          ${assetGrowthSvg(stu.assetHistory)}
+        </div>
+      `;
+    }
     const holdEntries = Object.entries(stu.holdings || {}).filter(([, h]) => h.qty > 0);
     const txs = stu.txs || [];
     const shopSpent = txs.filter(t => String(t.label || '').startsWith('매점')).reduce((a, t) => a + Math.abs(t.amount || 0), 0);
@@ -17253,7 +17711,7 @@
     if (t === 'GROUP:ALL') return '전체에게 온 말';
     return stu.gender === '남' ? '남자 친구들에게 온 말' : '여자 친구들에게 온 말';
   }
-  function dashEtcTabHtml(stu) {
+  function dashEtcTabHtml(stu, friendView) {
     const songs = getList(K.PLAYLIST, SAMPLES.playlist);
     const mySongs = songs.filter(it => it.stuId === stu.id);
     const likedSongs = songs.filter(it => Array.isArray(it.likedBy) && it.likedBy.includes(stu.id) && it.stuId !== stu.id);
@@ -17282,23 +17740,30 @@
         </div>
       </div>
     `;
-    let html = `
+    const musicHtml = `
       <!--music-start-->
       <div class="card" style="padding:12px; margin-bottom:12px;">
-        <div style="font-weight:700; font-size:14px; margin-bottom:6px;">🎵 내가 신청한 노래 (${mySongs.length}곡)</div>
+        <div style="font-weight:700; font-size:14px; margin-bottom:6px;">${friendView ? '🎵 신청한 노래' : '🎵 내가 신청한 노래'} (${mySongs.length}곡)</div>
         ${mySongs.length === 0 ? `<div class="muted" style="font-size:12.5px;">아직 신청한 노래가 없어요.</div>` : `
           <div style="display:flex; flex-direction:column; gap:6px;">${mySongs.map(it => songRow(it, true)).join('')}</div>
         `}
       </div>
 
       <div class="card" style="padding:12px; margin-bottom:12px;">
-        <div style="font-weight:700; font-size:14px; margin-bottom:6px;">👍 내가 좋아요 한 노래 (${likedSongs.length}곡)</div>
-        ${likedSongs.length === 0 ? `<div class="muted" style="font-size:12.5px;">친구가 신청한 노래에 좋아요를 눌러 보세요.</div>` : `
+        <div style="font-weight:700; font-size:14px; margin-bottom:6px;">${friendView ? '👍 좋아요한 노래' : '👍 내가 좋아요 한 노래'} (${likedSongs.length}곡)</div>
+        ${likedSongs.length === 0 ? `<div class="muted" style="font-size:12.5px;">${friendView ? '아직 좋아요한 노래가 없어요.' : '친구가 신청한 노래에 좋아요를 눌러 보세요.'}</div>` : `
           <div style="display:flex; flex-direction:column; gap:6px;">${likedSongs.map(it => songRow(it, true)).join('')}</div>
         `}
       </div>
 
       <!--music-end-->
+    `;
+    // v30.1: 친구 프로필 — 신청한 노래 · 좋아요한 노래만 (한마디 모음 등 나머지 제외)
+    if (friendView) {
+      if (!isMenuOn('playlist')) return '<div class="muted" style="font-size:12.5px;">지금은 보여 줄 노래 기록이 없어요.</div>';
+      return musicHtml;
+    }
+    let html = musicHtml + `
       <!--msg-start-->
       <div class="card" style="padding:12px; margin-bottom:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
@@ -20366,7 +20831,7 @@
   // 아이패드·태블릿은 화면을 꺼 두면 메모리에 있던 이전 페이지를 그대로 다시 보여 준다.
   // 그 상태에서는 예전 저장 방식(목록 통째로 덮어쓰기)이 계속 돌아 다른 친구 기록을 지운다.
   // 20분 넘게 가려져 있다가 다시 보이거나, 뒤로 가기로 되살아난 화면은 한 번 새로 읽는다.
-  const APP_VERSION = 'v30.0-2026-12-21';
+  const APP_VERSION = 'v30.1-2026-12-21';
   let _hiddenAtMs = 0;
   let _reloadingForFresh = false;
   let _uiDayKey = '';
