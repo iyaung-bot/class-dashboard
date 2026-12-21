@@ -3291,9 +3291,79 @@
   .tv-mode .tv-card { padding: clamp(8px, 0.85vw, 14px); }
   .tv-check-list { max-height: clamp(120px, 22vh, 320px); }
 
+  /* ================================================================
+     v29: 롱프레스(0.35초) 드래그 이동 · TV 남는 높이 확장 · 헤더 QR→반→학급명→시계
+     ================================================================ */
+  /* 👆 길게 눌러 드래그(마우스·아이패드 터치 공통 · Pointer Events) */
+  .card-drag-handle { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .card-drag-handle.lp-pressing { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); cursor: grabbing; }
+  .lp-lifted {
+    position: relative; z-index: 70; pointer-events: none; cursor: grabbing;
+    transform: translate3d(var(--lp-dx, 0px), var(--lp-dy, 0px), 0) scale(1.015);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.30), 0 0 0 3px var(--accent) !important;
+    opacity: 0.97;
+  }
+  .item-row.lp-lifted { transform: translate3d(var(--lp-dx, 0px), var(--lp-dy, 0px), 0) scale(1.01); }
+  .lp-drop-before { box-shadow: 0 -5px 0 0 var(--accent), var(--shadow) !important; }
+  .lp-drop-after { box-shadow: 0 5px 0 0 var(--accent), var(--shadow) !important; }
+  body.lp-dragging { cursor: grabbing; }
+  body.lp-dragging * { -webkit-user-select: none; user-select: none; }
+  .card-drag-handle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* 🕒 헤더 실시간 디지털 시계 */
+  .board-title-area { flex: 1 1 auto; flex-wrap: wrap; }
+  .board-title-text { min-width: 0; }
+  .hdr-clock {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'Galmuri11', 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums;
+    font-size: clamp(14px, 1.3vw, 20px); font-weight: 800; letter-spacing: 0.5px; line-height: 1.1;
+    color: inherit; background: rgba(0, 0, 0, 0.28); border: 1.5px solid rgba(255, 255, 255, 0.38);
+    border-radius: 11px; padding: 5px 11px; white-space: nowrap; min-width: 8.2em; text-align: center;
+  }
+  html[data-theme="neobrutalism"] .hdr-clock { background: #FFFFFF; border-color: #111111; box-shadow: 2px 2px 0 #111111; color: #111111; }
+  .tv-clock {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'Galmuri11', 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums;
+    font-size: clamp(18px, 1.85vw, 33px); font-weight: 900; letter-spacing: 0.5px; line-height: 1.15;
+    color: var(--text); background: var(--surface); border: 2px solid var(--border);
+    border-radius: 12px; padding: 3px clamp(8px, 0.75vw, 14px); white-space: nowrap;
+  }
+  /* TV 모드: 헤더 순서(QR → 반 배지 → 학급명 → 큰 날짜 → 시계 → 나가기) + 날짜 확대 */
+  .tv-head-left { flex: 1 1 auto; gap: clamp(8px, 0.9vw, 14px); }
+  .tv-date { font-size: clamp(17px, 1.75vw, 31px); font-weight: 800; color: var(--text); line-height: 1.15; letter-spacing: -0.2px; }
+  .tv-head-right { margin-left: auto; }
+  /* TV 모드: 남는 높이만큼 미제출 목록 확장 · 학습자상 배지 확대 */
+  .tv-grid { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; min-height: 0; }
+  .tv-card-check, .tv-card-fun { min-height: 0; }
+  .tv-card-fun { overflow-y: auto; gap: clamp(2px, 0.2vw, 4px); }
+  #tvCardFun .tv-card-title { font-size: clamp(12.5px, 0.94vw, 17px); }
+  .tv-timer-big { font-size: clamp(24px, 2.2vw, 40px); }
+  .tv-check-list { flex: 1 1 auto; max-height: none; min-height: clamp(96px, 14vh, 170px); }
+  .tv-check-list .tv-check-item { padding: 2px clamp(5px, 0.45vw, 8px); }
+  .tv-check-list .tv-check-item .t { font-size: clamp(11px, 1vw, 16px); }
+  .tv-check-list .tv-check-item .c { font-size: clamp(10px, 0.8vw, 13.5px); }
+  .tv-check-list .tv-chips { gap: clamp(2px, 0.22vw, 4px); }
+  .tv-check-list .tv-chip { font-size: clamp(9.5px, 0.68vw, 11.5px); padding: 0 clamp(3px, 0.25vw, 4px); line-height: 1.15; }
+  .tv-badge-block .tv-card-title { font-size: clamp(13px, 1.05vw, 19px); }
+  .tv-badge-grid { grid-template-columns: repeat(auto-fill, minmax(clamp(145px, 11.3vw, 183px), 1fr)); gap: clamp(2px, 0.25vw, 4px); }
+  .tv-badge-chip {
+    gap: clamp(2px, 0.22vw, 4px); padding: clamp(0px, 0.1vw, 1px) clamp(5px, 0.4vw, 8px) clamp(0px, 0.1vw, 1px) clamp(3px, 0.25vw, 5px);
+    font-size: clamp(11.5px, 0.84vw, 13.5px); line-height: 1.2; border-width: 2px;
+  }
+  .tv-badge-chip img { width: clamp(17px, 1.15vw, 21px); height: clamp(17px, 1.15vw, 21px); }
+  .tv-badge-chip .tv-badge-n { padding: 0 clamp(4px, 0.32vw, 6px); font-size: 0.88em; }
+  @media (max-width: 720px) {
+    .board-title-area { gap: 8px; }
+    .hdr-clock { font-size: 13px; padding: 3px 8px; min-width: 7.6em; }
+    .tv-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; align-content: start; }
+    .tv-card-fun { overflow-y: visible; }
+    .tv-check-list { flex: 0 0 auto; max-height: clamp(180px, 42vh, 360px); }
+    .tv-badge-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  }
+
 </style>
 </head>
 <!-- v28 (2026-12-21): 업무·일정 카드 순서 이동 · 제출·과제 항목 순서 · 한마디 학생 삭제/리포트 검색·정렬·구분 · 자체 QR 코드 · TV 메모 5줄 -->
+<!-- v29 (2026-12-21): 롱프레스 드래그 이동 · TV 제출목록 확장·학습자상 배지 확대 · 헤더 QR→반→학급명→디지털 시계 -->
 <body>
 <div id="entryLockOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:linear-gradient(135deg,#1e4d32,#2b6a46); color:#fff; align-items:center; justify-content:center; padding:20px;">
   <div style="background:#fff; color:#1f1b18; border-radius:24px; padding:24px 22px; max-width:360px; width:100%; box-shadow:0 16px 40px rgba(0,0,0,0.35); text-align:center;">
@@ -3310,13 +3380,14 @@
   <!-- 칠판 헤더 -->
   <header class="board-header">
     <div class="board-title-area">
+      <button type="button" class="hdr-qr-btn" id="hdrQrBtn" title="접속 QR 코드 크게 보기" aria-label="접속 QR 코드 크게 보기"></button>
       <div class="board-badge font-pixel" id="hdrClassBadge">2-1반</div>
-      <div>
+      <div class="board-title-text">
         <h1 class="board-title font-title" id="hdrBoardTitle">🏫 2학년 1반 우리반 대시보드</h1>
         <div class="board-sub" id="todayDateText">오늘도 즐거운 우리 반!</div>
       </div>
+      <div class="hdr-clock" id="hdrClock" role="timer" aria-label="지금 시각">오전 00:00:00</div>
     </div>
-    <button type="button" class="hdr-qr-btn" id="hdrQrBtn" title="접속 QR 코드 크게 보기" aria-label="접속 QR 코드 크게 보기"></button>
     <div class="board-actions" id="headerActions"></div>
   </header>
 
@@ -3374,12 +3445,13 @@
 <div id="tvModeView" class="tv-mode" hidden>
   <header class="tv-head">
     <div class="tv-head-left">
+      <div class="tv-qr" id="tvQrBox" title="패드·휴대폰으로 찍어 접속하는 QR 코드" aria-label="접속 QR 코드"></div>
       <span class="tv-badge" id="tvClassBadge">우리반</span>
       <h1 class="tv-title" id="tvTitle">🏫 우리반 대시보드</h1>
       <span class="tv-date" id="tvDate"></span>
+      <span class="tv-clock" id="tvClock" role="timer" aria-label="지금 시각">오전 00:00:00</span>
     </div>
     <div class="tv-head-right">
-      <div class="tv-qr" id="tvQrBox" title="패드·휴대폰으로 찍어 접속하는 QR 코드" aria-label="접속 QR 코드"></div>
       <button type="button" class="tv-exit" id="btnTvModeExit">📺 TV 모드 나가기</button>
     </div>
   </header>
@@ -8658,10 +8730,125 @@
     const i = order.indexOf(String(id));
     const atTop = i <= 0, atBottom = i >= order.length - 1;
     return `<span class="card-move-bar" data-card-move-bar="${scope}:${esc(id)}">` +
-      `<span class="card-move-btn card-drag-handle" draggable="true" data-card-drag="${scope}|${esc(id)}" title="끌어서 이 카드 순서를 옮겨요" aria-label="끌어서 순서 옮기기" role="button" tabindex="0">⠿</span>` +
+      `<span class="card-move-btn card-drag-handle" data-card-drag="${scope}|${esc(id)}" title="길게 눌러(0.35초) 끌어서 이 카드 순서를 옮겨요" aria-label="끌어서 순서 옮기기" role="button" tabindex="0">⠿</span>` +
       `<button type="button" class="card-move-btn" data-card-move="${scope}|${esc(id)}|-1" title="이 카드를 앞(위)으로" aria-label="앞으로 옮기기"${atTop ? ' disabled' : ''}>▲</button>` +
       `<button type="button" class="card-move-btn" data-card-move="${scope}|${esc(id)}|1" title="이 카드를 뒤(아래)로" aria-label="뒤로 옮기기"${atBottom ? ' disabled' : ''}>▼</button>` +
       `</span>`;
+  }
+  // ===== 👆 v29: 길게 누르기(350ms) 드래그 이동 — 마우스·아이패드 터치 공통(Pointer Events) =====
+  const LP_HOLD_MS = 350;
+  const LP_TOL_PX = 8;
+  let _lpSuppressClickUntil = 0;
+  function lpFindDropTarget(x, y, selector, srcEl) {
+    let el = null;
+    try { el = document.elementFromPoint(x, y); } catch (e) { el = null; }
+    while (el && el !== document.body) {
+      if (el.matches && el.matches(selector) && el !== srcEl) break;
+      el = el.parentElement;
+    }
+    if (!el || el === document.body) return null;
+    const id = String((el.dataset && (el.dataset.cardId || el.dataset.pickId)) || '');
+    if (!id || id === 'ALL') return null;
+    const r = el.getBoundingClientRect();
+    const inX = x >= r.left && x <= r.right;
+    const after = inX ? (y > r.top + r.height / 2) : (x > r.left + r.width / 2);
+    return { el, id, after };
+  }
+  function bindLongPressDrag(handle, cfg) {
+    if (!handle || (handle.dataset && handle.dataset.lpBound === '1')) return;
+    if (handle.dataset) handle.dataset.lpBound = '1';
+    let pressTimer = null, pointerId = null, active = false, startX = 0, startY = 0;
+    let srcEl = null, lastTarget = null, curX = 0, curY = 0, rafId = 0;
+    const clearDropMark = () => {
+      if (lastTarget && lastTarget.el && lastTarget.el.classList) lastTarget.el.classList.remove('lp-drop-before', 'lp-drop-after');
+      lastTarget = null;
+    };
+    const cleanup = () => {
+      if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+      if (rafId) { try { cancelAnimationFrame(rafId); } catch (e) {} rafId = 0; }
+      if (handle.classList) handle.classList.remove('lp-pressing', 'lp-source');
+      clearDropMark();
+      if (srcEl && srcEl.classList) {
+        srcEl.classList.remove('lp-lifted');
+        try { srcEl.style.removeProperty('--lp-dx'); srcEl.style.removeProperty('--lp-dy'); srcEl.style.transform = ''; } catch (e) {}
+      }
+      try { document.body.classList.remove('lp-dragging'); } catch (e) {}
+      active = false; pointerId = null; srcEl = null;
+    };
+    const updateDrag = () => {
+      if (!active || !srcEl) return;
+      try {
+        srcEl.style.setProperty('--lp-dx', (curX - startX) + 'px');
+        srcEl.style.setProperty('--lp-dy', (curY - startY) + 'px');
+      } catch (e) {}
+      const t = lpFindDropTarget(curX, curY, cfg.targetSelector, srcEl);
+      if (t) {
+        if (lastTarget && lastTarget.el === t.el && lastTarget.after === t.after) return;
+        clearDropMark();
+        lastTarget = t;
+        if (t.el.classList) t.el.classList.add(t.after ? 'lp-drop-after' : 'lp-drop-before');
+      }
+      try {
+        const vh = window.innerHeight || 800;
+        if (curY < 56) window.scrollBy(0, -18); else if (curY > vh - 56) window.scrollBy(0, 18);
+      } catch (e) {}
+    };
+    const startActive = () => {
+      if (!cfg.canDrag || !cfg.canDrag()) { cleanup(); return; }
+      srcEl = cfg.getSourceEl ? cfg.getSourceEl() : (handle.closest ? handle.closest(cfg.targetSelector) : null);
+      if (!srcEl) { cleanup(); return; }
+      active = true;
+      if (handle.classList) { handle.classList.remove('lp-pressing'); handle.classList.add('lp-source'); }
+      if (srcEl.classList) srcEl.classList.add('lp-lifted');
+      try { document.body.classList.add('lp-dragging'); } catch (e) {}
+      try { if (handle.setPointerCapture && pointerId != null) handle.setPointerCapture(pointerId); } catch (e) {}
+      try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(12); } catch (e) {}
+      updateDrag();
+    };
+    handle.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (cfg.canDrag && !cfg.canDrag()) return;
+      if (pressTimer || active) return;
+      pointerId = e.pointerId;
+      startX = curX = e.clientX; startY = curY = e.clientY;
+      if (handle.classList) handle.classList.add('lp-pressing');
+      pressTimer = setTimeout(() => { pressTimer = null; startActive(); }, LP_HOLD_MS);
+    });
+    handle.addEventListener('pointermove', e => {
+      if (pointerId == null || e.pointerId !== pointerId) return;
+      curX = e.clientX; curY = e.clientY;
+      if (!active) {
+        if (Math.abs(curX - startX) > LP_TOL_PX || Math.abs(curY - startY) > LP_TOL_PX) cleanup();
+        return;
+      }
+      if (e.cancelable && e.preventDefault) e.preventDefault();
+      if (rafId) return;
+      try { rafId = requestAnimationFrame(() => { rafId = 0; updateDrag(); }); } catch (err) { updateDrag(); }
+    });
+    const finish = (commit) => {
+      if (pointerId == null && !pressTimer && !active) return;
+      if (!active) { cleanup(); return; }
+      const t = lastTarget;
+      const srcId = String((srcEl && srcEl.dataset && (srcEl.dataset.cardId || srcEl.dataset.pickId)) || '');
+      try { if (handle.releasePointerCapture && pointerId != null) handle.releasePointerCapture(pointerId); } catch (e) {}
+      cleanup();
+      _lpSuppressClickUntil = Date.now() + 400;
+      if (commit && t && srcId && t.id && srcId !== t.id) {
+        try { cfg.onDrop(srcId, t.id, t.after); } catch (e) {}
+      }
+    };
+    handle.addEventListener('pointerup', e => { if (pointerId != null && e.pointerId !== pointerId) return; finish(true); });
+    handle.addEventListener('pointercancel', e => { if (pointerId != null && e.pointerId !== pointerId) return; finish(false); });
+    handle.addEventListener('contextmenu', e => { if (e && e.preventDefault) e.preventDefault(); });
+    handle.addEventListener('click', e => {
+      if (e && e.stopPropagation) e.stopPropagation();
+      if (Date.now() < _lpSuppressClickUntil && e && e.preventDefault) e.preventDefault();
+    });
+    handle.addEventListener('keydown', e => {
+      if (!e || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+      if (e.preventDefault) e.preventDefault();
+      if (cfg.onKeyMove) cfg.onKeyMove(e.key === 'ArrowUp' ? -1 : 1);
+    });
   }
   function bindUiCardMove(container, scope, cardSelector) {
     if (!container) return;
@@ -8674,40 +8861,16 @@
         if (moveUiCard(p[0], p[1], Number(p[2]))) render();
       });
     });
-    let dragId = '';
     container.querySelectorAll('[data-card-drag]').forEach(h => {
-      h.addEventListener('dragstart', e => {
-        const p = String(h.dataset.cardDrag || '').split('|');
-        dragId = p[1] || '';
-        try { if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', p[0] + '|' + p[1]); } } catch (err) {}
-        const card = h.closest ? h.closest(cardSelector) : null;
-        if (card) card.classList.add('dragging');
-      });
-      h.addEventListener('dragend', () => {
-        dragId = '';
-        container.querySelectorAll('.dragging').forEach(el => el.classList.remove('dragging'));
-        container.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
-      });
-    });
-    container.querySelectorAll(cardSelector).forEach(card => {
-      card.addEventListener('dragover', e => {
-        if (!dragId) return;
-        const id = String(card.dataset.cardId || '');
-        if (!id || id === dragId) return;
-        if (e && e.preventDefault) e.preventDefault();
-        try { if (e.dataTransfer) e.dataTransfer.dropEffect = 'move'; } catch (err) {}
-        card.classList.add('drag-over');
-      });
-      card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
-      card.addEventListener('drop', e => {
-        if (!dragId) return;
-        if (e && e.preventDefault) e.preventDefault();
-        const id = String(card.dataset.cardId || '');
-        const r = card.getBoundingClientRect ? card.getBoundingClientRect() : { top: 0, height: 1 };
-        const after = Number(e.clientY || 0) > r.top + r.height / 2;
-        const src = dragId;
-        dragId = '';
-        if (dropUiCard(scope, src, id, after)) render();
+      const p = String(h.dataset.cardDrag || '').split('|');
+      const sid = p[1] || '';
+      if (!sid) return;
+      bindLongPressDrag(h, {
+        targetSelector: cardSelector,
+        canDrag: () => isAdmin(),
+        getSourceEl: () => (h.closest ? h.closest(cardSelector) : null),
+        onDrop: (srcId, targetId, after) => { if (dropUiCard(scope, srcId, targetId, after)) render(); },
+        onKeyMove: (dir) => { if (moveUiCard(scope, sid, dir)) render(); },
       });
     });
   }
@@ -8761,35 +8924,15 @@
         if (saveCheckOrderFromDisplay(items, p[0], Number(p[1]))) render();
       });
     });
-    let dragId = '';
     container.querySelectorAll('[data-check-drag]').forEach(h => {
-      h.addEventListener('dragstart', e => {
-        dragId = String(h.dataset.checkDrag || '');
-        try { if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragId); } } catch (err) {}
-        const row = h.closest ? h.closest('.item-row') : null;
-        if (row) row.classList.add('dragging');
-      });
-      h.addEventListener('dragend', () => {
-        dragId = '';
-        container.querySelectorAll('.item-row.dragging, .item-row.drag-over').forEach(el => el.classList.remove('dragging', 'drag-over'));
-      });
-    });
-    container.querySelectorAll('.item-row[data-pick-id]').forEach(row => {
-      const id = String(row.dataset.pickId || '');
-      if (!id || id === 'ALL') return;
-      row.addEventListener('dragover', e => {
-        if (!dragId || dragId === id) return;
-        if (e && e.preventDefault) e.preventDefault();
-        row.classList.add('drag-over');
-      });
-      row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
-      row.addEventListener('drop', e => {
-        if (!dragId) return;
-        if (e && e.preventDefault) e.preventDefault();
-        const r = row.getBoundingClientRect ? row.getBoundingClientRect() : { top: 0, height: 1 };
-        const after = Number(e.clientY || 0) > r.top + r.height / 2;
-        const src = dragId; dragId = '';
-        if (dropCheckOrderFromDisplay(items, src, id, after)) render();
+      const sid = String(h.dataset.checkDrag || '');
+      if (!sid) return;
+      bindLongPressDrag(h, {
+        targetSelector: '.item-row[data-pick-id]',
+        canDrag: () => isAdmin(),
+        getSourceEl: () => (h.closest ? h.closest('.item-row[data-pick-id]') : null),
+        onDrop: (srcId, targetId, after) => { if (dropCheckOrderFromDisplay(items, srcId, targetId, after)) render(); },
+        onKeyMove: (dir) => { if (saveCheckOrderFromDisplay(items, sid, dir)) render(); },
       });
     });
   }
@@ -9112,6 +9255,27 @@
       if (/^https?:\/\//i.test(h)) return location.origin + location.pathname;
       return h.split('#')[0];
     } catch (e) { return ''; }
+  }
+  // ===== 🕒 v29: 헤더 실시간 디지털 시계 (일반 모드 · TV 모드, 매초 갱신) =====
+  let _hdrClockTimer = null;
+  function fmtHdrClock(d) {
+    const t = d || new Date();
+    const hh = t.getHours(), mm = t.getMinutes(), ss = t.getSeconds();
+    const ap = hh < 12 ? '오전' : '오후';
+    const h12 = (hh % 12) === 0 ? 12 : (hh % 12);
+    return `${ap} ${String(h12).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+  }
+  function renderHeaderClocks() {
+    const txt = fmtHdrClock(new Date());
+    const a = document.getElementById('hdrClock');
+    if (a && a.textContent !== txt) a.textContent = txt;
+    const b = document.getElementById('tvClock');
+    if (b && b.textContent !== txt) b.textContent = txt;
+  }
+  function startHeaderClock() {
+    renderHeaderClocks();
+    if (_hdrClockTimer) return;
+    _hdrClockTimer = setInterval(renderHeaderClocks, 1000);
   }
   function renderHdrQr() {
     const btn = document.getElementById('hdrQrBtn');
@@ -13599,7 +13763,7 @@
                     <div class="muted">${it.due ? `기한: ${esc(it.due)} · ` : ''}${cnt}/${students.length}명 완료</div>
                   </div>
                   ${admin ? `<span class="card-move-bar item-move-bar" data-check-move-bar="${esc(it.id)}">
-                    <span class="card-move-btn card-drag-handle" draggable="true" data-check-drag="${esc(it.id)}" title="끌어서 이 항목의 순서를 옮겨요" aria-label="끌어서 순서 옮기기" role="button" tabindex="0">⠿</span>
+                    <span class="card-move-btn card-drag-handle" data-check-drag="${esc(it.id)}" title="길게 눌러(0.35초) 끌어서 이 항목의 순서를 옮겨요" aria-label="끌어서 순서 옮기기" role="button" tabindex="0">⠿</span>
                     <button type="button" class="card-move-btn" data-check-move="${esc(it.id)}|-1" title="이 항목을 위로 (학생 화면에도 이 순서로 보여요)" aria-label="위로 옮기기"${itIdx === 0 ? ' disabled' : ''}>▲</button>
                     <button type="button" class="card-move-btn" data-check-move="${esc(it.id)}|1" title="이 항목을 아래로" aria-label="아래로 옮기기"${itIdx === items.length - 1 ? ' disabled' : ''}>▼</button>
                   </span>` : ''}
@@ -13924,6 +14088,7 @@
     container.querySelectorAll('[data-pick-id]').forEach(el => {
       el.addEventListener('click', e => {
         if (e.target.closest('[data-del-id]')) return;
+        if (e.target.closest('.card-move-bar')) return;
         activeCheckPick = el.dataset.pickId;
         sessionStorage.setItem('c21_check_pick', activeCheckPick);
         render();
@@ -19879,7 +20044,7 @@
   // 아이패드·태블릿은 화면을 꺼 두면 메모리에 있던 이전 페이지를 그대로 다시 보여 준다.
   // 그 상태에서는 예전 저장 방식(목록 통째로 덮어쓰기)이 계속 돌아 다른 친구 기록을 지운다.
   // 20분 넘게 가려져 있다가 다시 보이거나, 뒤로 가기로 되살아난 화면은 한 번 새로 읽는다.
-  const APP_VERSION = 'v28.0-2026-12-21';
+  const APP_VERSION = 'v29.0-2026-12-21';
   let _hiddenAtMs = 0;
   let _reloadingForFresh = false;
   let _uiDayKey = '';
@@ -23127,6 +23292,7 @@
   try { setupFreshnessGuard(); } catch (e) {}
   initClassFeatures();
   try { bindTvModeStatic(); } catch (e) {}
+  try { startHeaderClock(); } catch (e) {}   // v29: 헤더 실시간 디지털 시계
   // v24: 시각이 지나 수업중/쉬는시간이 자동으로 바뀌면 다시 그린다(학생 화면 수업 탭 자동 이동 포함).
   setInterval(() => {
     try {
