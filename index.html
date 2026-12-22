@@ -3408,13 +3408,30 @@
   .student-check-grid.chk-grid-10 .stu-chip-name { font-size: clamp(10.5px, 0.82vw, 13px); line-height: 1.2; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .student-check-grid.chk-grid-10 .stu-chip.done { border-color: var(--green); background: var(--green-soft); }
   .student-check-grid.chk-grid-10 .stu-chip.sel-chip { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); }
-  .student-check-grid.chk-grid-10 .stu-chip.prog-chip { align-items: stretch; text-align: center; gap: 3px; }
-  .student-check-grid.chk-grid-10 .stu-chip.prog-chip > .stu-chip-top { gap: 3px; justify-content: center; }
-  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .stu-chip-info { align-items: center; }
-  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .prog-step-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; width: 100%; }
-  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .prog-step-btn { flex: initial !important; padding: 3px 0 !important; font-size: 9.5px !important; border-radius: 5px !important; min-width: 0; line-height: 1.1; }
-  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .prog-step-pill { display: none; }
-  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .prog-done-mark { font-size: clamp(11px, 0.95vw, 15px); }
+  /* ===== v30.2: 📊 진척도 — 5명씩 한 줄(repeat(5)) + 마우스로 누르기 쉬운 큰 단계 버튼(1~maxStep) ===== */
+  .student-check-grid.chk-grid-10.chk-grid-prog { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 0.75vw, 13px); }
+  .student-check-grid.chk-grid-10 .stu-chip.prog-chip { align-items: stretch; text-align: left; gap: clamp(6px, 0.55vw, 9px); padding: clamp(8px, 0.7vw, 12px) clamp(8px, 0.65vw, 11px) clamp(8px, 0.7vw, 11px); border-radius: 15px; }
+  .student-check-grid.chk-grid-10 .stu-chip.prog-chip > .stu-chip-top { gap: 7px; justify-content: flex-start; align-items: center; }
+  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .stu-chip-top .pixel-avatar { width: clamp(32px, 2.6vw, 42px); height: clamp(32px, 2.6vw, 42px); border-radius: 9px; }
+  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .stu-chip-info { align-items: flex-start; text-align: left; flex: 1 1 auto; }
+  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .stu-chip-num { font-size: clamp(10px, 0.78vw, 12.5px); white-space: normal; overflow: visible; text-overflow: clip; }
+  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .stu-chip-name { font-size: clamp(14px, 1.08vw, 17px); font-weight: 800; }
+  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .stu-chip-mark.prog-done-mark { position: absolute; top: 6px; right: 8px; font-size: clamp(14px, 1.15vw, 18px); line-height: 1; flex: 0 0 auto; }
+  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .prog-step-pill { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; flex: 0 0 auto; font-size: clamp(10.5px, 0.8vw, 12.5px); font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-left: 2px; }
+  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .prog-step-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(4px, 0.38vw, 7px); width: 100%; }
+  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .prog-step-btn { flex: initial !important; min-width: 0; width: 100%; height: clamp(38px, 3.1vw, 52px); padding: 0 !important; border-radius: 11px !important; border: 2px solid var(--border) !important; background: var(--surface) !important; color: var(--muted) !important; font-family: inherit; font-size: clamp(16px, 1.4vw, 22px) !important; font-weight: 900; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.08s ease, box-shadow 0.12s ease; }
+  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .prog-step-btn.on { background: var(--green) !important; border-color: var(--green) !important; color: #ffffff !important; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.16), 0 2px 5px rgba(0, 0, 0, 0.12); }
+  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .prog-step-btn:not(.on):not([data-clickable="0"]):hover { background: var(--green-soft) !important; border-color: var(--green) !important; color: var(--green) !important; }
+  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .prog-step-btn:not([data-clickable="0"]):active { transform: scale(0.94); }
+  .student-check-grid.chk-grid-10 .stu-chip.prog-chip .prog-step-btn[data-clickable="0"] { opacity: 0.6; cursor: not-allowed; }
+  /* v30.2: 👥 모둠별 선택(1모둠·2모둠…) — 선택/전체선택 옆 */
+  .chk-group-pick { display: inline-flex; flex-wrap: wrap; gap: 5px; align-items: center; padding: 3px 8px 3px 9px; border-radius: 14px; background: var(--surface); border: 1.5px dashed var(--border); }
+  .chk-group-pick-label { font-size: 11.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .chk-group-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 4px 11px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease; }
+  .chk-group-btn:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .chk-group-btn:active { transform: scale(0.96); }
+  .chk-group-btn.picked { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .chk-group-empty { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
   @media (max-width: 600px) {
     .chk-legend-hint { display: none; }
     .student-check-grid.chk-grid-10 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
@@ -3422,8 +3439,8 @@
     .student-check-grid.chk-grid-10 .stu-chip-top .pixel-avatar { width: 26px; height: 26px; }
     .student-check-grid.chk-grid-10 .stu-chip-name { font-size: 11.5px; }
     .student-check-grid.chk-grid-10 .stu-chip-num { font-size: 10px; }
-    .student-check-grid.chk-grid-10 .stu-chip.prog-chip .prog-step-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .student-check-grid.chk-grid-10 .stu-chip.prog-chip .prog-step-btn { font-size: 10.5px !important; padding: 5px 0 !important; }
+    .student-check-grid.chk-grid-10.chk-grid-prog { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .student-check-grid.chk-grid-10 .stu-chip.prog-chip .prog-step-btn { height: 46px; font-size: 19px !important; }
   }
   /* 📸 사진첩 수정 */
   .photo-desc { font-size: 12.5px; color: var(--text); margin-top: 3px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -3949,7 +3966,7 @@
     <div class="section-head">
       <div>
         <h2 class="section-title font-title" id="lessonLinkModalTitle">🔗 수업 링크 올리기</h2>
-        <div class="muted">일자·교시·교과·차시를 넣으면 그 날 그 교시 시작 시각부터 아이들 화면에 보여요. 하루가 지나면 아이들 화면에서 사라지고, 내가 올린 목록엔 남아요.</div>
+        <div class="muted">일자·교시·교과를 넣으면 그 날 그 교시 시작 시각부터 아이들 화면에 보여요. 하루가 지나면 아이들 화면에서 사라지고, 내가 올린 목록엔 남아요.</div>
       </div>
       <button class="btn btn-sm" data-close-modal="lessonLinkModal">닫기</button>
     </div>
@@ -3992,9 +4009,6 @@
         <option value="always">상시 (언제나 보임)</option>
       </select>
       <input type="text" id="lessonLinkTitle" placeholder="제목 (예: 국어 3단원 낱말 퀴즈)">
-    </div>
-    <div class="lesson-form-row" style="margin-top:8px;">
-      <input type="text" id="lessonLinkLesson" placeholder="차시 (예: 3 또는 3차시)" aria-label="차시" style="flex:1 1 100%;">
     </div>
     <input type="url" id="lessonLinkUrl" placeholder="주소 (예: https://www.example.com)" style="margin-top:8px; width:100%;" inputmode="url" autocapitalize="off" autocorrect="off">
     <div class="lesson-form-check">
@@ -13972,11 +13986,22 @@
     if (it._kind === 'prog') return '📊 진척도';
     return it._kind === 'sub' ? '📥 제출' : '✅ 과제';
   }
+  // v30.2: 진척도 최대 단계 수(1~5). 값이 없으면 5 — 기존에 저장된 진척도 항목과 하위 호환.
+  function progMaxStep(it) {
+    const raw = Number(it && it.maxStep);
+    if (!isFinite(raw) || raw < 1) return 5;
+    return Math.max(1, Math.min(5, Math.round(raw)));
+  }
+  function progStepRange(it) {
+    const out = [];
+    for (let n = 1; n <= progMaxStep(it); n++) out.push(n);
+    return out;
+  }
   function getProgStep(it, stuId) {
-    return Math.max(0, Math.min(5, Number(it.steps?.[stuId] || 0)));
+    return Math.max(0, Math.min(progMaxStep(it), Number(it.steps?.[stuId] || 0)));
   }
   function isItemDoneForStu(it, stuId) {
-    if (it._kind === 'prog') return getProgStep(it, stuId) >= 5;
+    if (it._kind === 'prog') return getProgStep(it, stuId) >= progMaxStep(it);
     return (it.doneIds || []).includes(stuId);
   }
   function getItemDoneCount(it, students) {
@@ -14155,7 +14180,8 @@
       const next = getList(K.TASKS, SAMPLES.tasks).map(it => {
         if (it.id !== id) return it;
         const steps = { ...(it.steps || {}) };
-        students.forEach(s => { if (Number(steps[s.id] || 0) < 5) n++; steps[s.id] = 5; });
+        const maxStep = progMaxStep(it);
+        students.forEach(s => { if (Number(steps[s.id] || 0) < maxStep) n++; steps[s.id] = maxStep; });
         return { ...it, steps };
       });
       writeKey(K.TASKS, next);
@@ -14205,7 +14231,7 @@
     const want = new Set(ids.filter(id => students.some(s => s.id === id)).map(String));
     if (!want.size) return 0;
     if (item._kind === 'prog') {
-      const step = Math.max(1, Math.min(5, Math.round(Number(val) || 0)));
+      const step = Math.max(1, Math.min(progMaxStep(item), Math.round(Number(val) || 0)));
       const next = getList(K.TASKS, SAMPLES.tasks).map(it => {
         if (it.id !== item.id) return it;
         const steps = { ...(it.steps || {}) };
@@ -14242,6 +14268,66 @@
     const st = checkItemAllDoneState({ ...raw, _kind: kind === 'prog' ? 'prog' : (kind === 'sub' ? 'sub' : 'tsk') }, students);
     if (st.all) return { action: 'clear', changed: clearCheckItemAllDone(id, kind) };
     return { action: 'done', changed: markCheckItemAllDone(id, kind) };
+  }
+
+  // ===== 👥 v30.2: 모둠별 선택(1모둠·2모둠…) — 자리 배치표(c21_seating) 기준 실제 모둠 =====
+  // pickerGroupList()(랜덤 발표 도구와 같은 모둠 목록: 자리 배치 순서 4명씩, 자리표에 없는 친구는 '그 외')
+  function checkGroupList() {
+    try {
+      const ids = new Set(getStudents().map(s => s.id));
+      return pickerGroupList().map(g => ({ ...g, ids: (g.ids || []).filter(id => ids.has(id)) })).filter(g => g.ids.length > 0);
+    } catch (e) { return []; }
+  }
+  function checkGroupAllDone(item, ids) {
+    const students = getStudents();
+    const want = (ids || []).filter(id => students.some(s => s.id === id));
+    return want.length > 0 && want.every(id => isItemDoneForStu(item, id));
+  }
+  // 선택 모드가 아닐 때: 그 모둠 학생들 전원 완료 ↔ 해제(진척도는 maxStep ↔ 0단계) 한 번에 토글.
+  function toggleCheckGroupDone(item, ids) {
+    const students = getStudents();
+    const want = (ids || []).filter(id => students.some(s => s.id === id));
+    if (!item || !want.length) return { action: 'none', changed: 0 };
+    const allDone = checkGroupAllDone(item, want);
+    if (item._kind === 'prog') {
+      const maxStep = progMaxStep(item);
+      let n = 0;
+      const next = getList(K.TASKS, SAMPLES.tasks).map(it => {
+        if (it.id !== item.id) return it;
+        const steps = { ...(it.steps || {}) };
+        want.forEach(id => {
+          const cur = Math.max(0, Math.min(maxStep, Number(steps[id] || 0)));
+          if (allDone) { if (cur > 0) n++; steps[id] = 0; }
+          else { if (cur < maxStep) n++; steps[id] = maxStep; }
+        });
+        return { ...it, steps };
+      });
+      writeKey(K.TASKS, next);
+      return { action: allDone ? 'clear' : 'done', changed: n };
+    }
+    const skey = item._kind === 'sub' ? K.SUBMISSIONS : K.TASKS;
+    let n = 0;
+    const next = getList(skey, item._kind === 'sub' ? SAMPLES.submissions : SAMPLES.tasks).map(it => {
+      if (it.id !== item.id) return it;
+      const dIds = new Set(it.doneIds || []);
+      want.forEach(id => {
+        if (allDone) { if (dIds.has(id)) { dIds.delete(id); n++; } }
+        else if (!dIds.has(id)) { dIds.add(id); n++; }
+      });
+      return { ...it, doneIds: Array.from(dIds) };
+    });
+    writeKey(skey, next);
+    return { action: allDone ? 'clear' : 'done', changed: n };
+  }
+  // 선택 모드일 때: 그 모둠 학생들만 선택(이미 전원 선택돼 있으면 선택 해제).
+  function toggleCheckGroupSelect(ids) {
+    const want = (ids || []).slice();
+    if (!want.length) return 0;
+    const hasAll = want.every(id => chkSelectedIds.includes(id));
+    if (hasAll) chkSelectedIds = chkSelectedIds.filter(id => !want.includes(id));
+    else { const set = new Set(chkSelectedIds); want.forEach(id => set.add(id)); chkSelectedIds = Array.from(set); }
+    chkSelectMode = true;
+    return want.length;
   }
 
   // ===== 🔗 v30: 제출·과제 링크(URL) — 수업 링크(시간표)에서 고르기 + 직접 입력 =====
@@ -14354,6 +14440,11 @@
     if (chkSelItemId !== activeCheckPick) { chkSelItemId = activeCheckPick; chkSelectMode = false; chkSelectedIds = []; chkApplyFlash = ''; }
     chkSelectedIds = chkSelectedIds.filter(id => students.some(s => s.id === id));
     const selCount = chkSelectedIds.length;
+    // v30.2: 👥 모둠별 선택 버튼 — 실제 자리 배치표 모둠(1모둠·2모둠…)을 동적으로. 모둠 데이터가 없으면 안내만.
+    const chkGroups = checkGroupList();
+    const groupPickHtml = chkGroups.length
+      ? `<span class="chk-group-pick" id="chkGroupPick" role="group" aria-label="모둠별 선택"><span class="chk-group-pick-label">👥 모둠별 선택</span>${chkGroups.map(g => `<button type="button" class="chk-group-btn${g.ids.length && g.ids.every(id => chkSelectedIds.includes(id)) ? ' picked' : ''}" data-chk-group="${esc(g.key)}" title="${esc(g.label)} (${g.ids.length}명) — 누르면 그 모둠을 한 번에 완료/해제 · 선택 모드에서는 모둠 선택">${esc(g.label)}</button>`).join('')}</span>`
+      : `<span class="chk-group-empty" id="chkGroupPickEmpty">👥 모둠 없음</span>`;
 
     container.innerHTML = `
       <div class="split-grid" id="checkSplit">
@@ -14372,9 +14463,20 @@
                 <select id="chkKind" style="flex:0 0 110px;">
                   <option value="sub">📥 제출</option>
                   <option value="tsk">✅ 과제</option>
-                  <option value="prog">📊 진척도 (5단계)</option>
+                  <option value="prog">📊 진척도</option>
                 </select>
                 <input type="text" id="chkTitle" placeholder="제목 (예: 가정통신문)">
+              </div>
+              <div class="form-row hidden" id="chkProgMaxRow">
+                <label class="muted" for="chkProgMax" style="flex:0 0 88px;">진척도 단계</label>
+                <select id="chkProgMax" aria-label="진척도 최대 단계 수" title="진척도 최대 단계 수 — 이 단계에 닿으면 완료">
+                  <option value="5" selected>5단계</option>
+                  <option value="4">4단계</option>
+                  <option value="3">3단계</option>
+                  <option value="2">2단계</option>
+                  <option value="1">1단계</option>
+                </select>
+                <span class="muted" style="font-size:11.5px;">1 ~ 이 단계까지 버튼이 생겨요</span>
               </div>
               <div class="form-row"><input type="text" id="chkDesc" placeholder="안내 (선택)"></div>
               <div class="form-row"><label class="muted" style="flex:0 0 60px;">마감일</label><input type="date" id="chkDue"></div>
@@ -14505,7 +14607,7 @@
                               const canClick = admin || (me && me.id === s.id);
                               const stp = it._kind === 'prog' ? getProgStep(it, s.id) : 0;
                               return `<button type="button" class="chk-chip ${me && me.id === s.id ? 'me' : ''}" style="${canClick ? '' : 'opacity:0.72;'}" data-quick-done="${esc(it.id)}|${it._kind}|${esc(s.id)}" title="눌러서 완료로 체크">
-                                ${esc(s.num)} ${esc(s.name)}${it._kind === 'prog' ? `<span class="chk-step">${stp}/5</span>` : ''}
+                                ${esc(s.num)} ${esc(s.name)}${it._kind === 'prog' ? `<span class="chk-step">${stp}/${progMaxStep(it)}</span>` : ''}
                               </button>`;
                             }).join('')}
                           </div>
@@ -14537,6 +14639,13 @@
                   <input type="date" id="editChkDue" value="${/^\d{4}-\d{2}-\d{2}$/.test(current.due || '') ? esc(current.due) : ''}">
                 </div>
                 <div class="form-row"><input type="text" id="editChkDesc" value="${esc(current.desc || '')}" placeholder="안내"></div>
+                ${current._kind === 'prog' ? `<div class="form-row">
+                  <label class="muted" for="editChkMaxStep" style="flex:0 0 88px;">진척도 단계</label>
+                  <select id="editChkMaxStep" aria-label="진척도 최대 단계 수" title="진척도 최대 단계 수 — 이 단계에 닿으면 완료">
+                    ${[1,2,3,4,5].map(n => `<option value="${n}"${progMaxStep(current) === n ? ' selected' : ''}>${n}단계</option>`).join('')}
+                  </select>
+                  <span class="muted" style="font-size:11.5px;">1 ~ 이 단계까지 버튼이 생겨요</span>
+                </div>` : ''}
                 <div class="form-row chk-link-pick-row"><label class="muted" style="flex:0 0 60px;">링크</label><select id="editChkLinkPick" class="chk-link-pick" aria-label="수업 링크에서 고르기">${checkLinkLessonOptions(current.link || '')}</select></div>
                 <div class="form-row"><input type="url" id="editChkLink" class="chk-link-input" value="${esc(normCheckLink(current.link) || current.link || '')}" placeholder="🔗 링크 주소 (선택 · https://...)" inputmode="url" autocapitalize="off" autocorrect="off" aria-label="과제 링크 주소"></div>
                 <div style="display:flex; gap:6px; justify-content:flex-end;">
@@ -14558,11 +14667,12 @@
                 <div class="chk-select-row">
                   <button type="button" class="btn btn-sm ${chkSelectMode ? 'btn-primary' : ''}" id="btnChkSelectMode" aria-pressed="${chkSelectMode ? 'true' : 'false'}">${chkSelectMode ? '✖ 선택 끝내기' : '☑ 선택'}</button>
                   <button type="button" class="btn btn-sm" id="btnChkSelectAll" title="우리반 전체를 선택해요">전체선택</button>
+                  ${groupPickHtml}
                   ${chkSelectMode ? `
                     <span class="chk-apply-wrap" id="chkApplyWrap" role="group" aria-label="선택한 친구에게 적용">
                       <span class="chk-apply-label">${current._kind === 'prog' ? '📊 진척도' : '✅ 적용'}</span>
                       ${current._kind === 'prog'
-                        ? [1,2,3,4,5].map(n => `<button type="button" class="btn btn-sm chk-apply-btn" data-chk-apply="${n}" id="btnChkApply${n}" title="선택한 친구를 ${n}단계로">${n}단계</button>`).join('')
+                        ? progStepRange(current).map(n => `<button type="button" class="btn btn-sm chk-apply-btn" data-chk-apply="${n}" id="btnChkApply${n}" title="선택한 친구를 ${n}단계로">${n}단계</button>`).join('')
                         : `<button type="button" class="btn btn-sm btn-green chk-apply-btn" data-chk-apply="done" id="btnChkApplyDone" title="선택한 친구를 완료로">✅ 완료</button>
                            <button type="button" class="btn btn-sm chk-apply-btn" data-chk-apply="undone" id="btnChkApplyUndone" title="선택한 친구를 미완료로">⬜ 미완료</button>`}
                     </span>
@@ -14588,21 +14698,22 @@
                 const canClick = admin || isMe;
                 if (current._kind === 'prog') {
                   const step = getProgStep(current, s.id);
+                  const progMax = progMaxStep(current);
                   const selectable = admin && chkSelectMode;
                   const selected = selectable && chkSelectedIds.includes(s.id);
                   return `
-                    <div class="stu-chip prog-chip ${done ? 'done' : ''} ${isMe ? 'me-chip' : ''} ${selected ? 'sel-chip' : ''} ${selectable ? 'selectable' : ''}" data-stu-chip="${esc(s.id)}" data-stu-done="${done ? '1' : '0'}" ${selectable ? `data-select-stu="${esc(s.id)}" role="button" tabindex="0"` : ''} title="${done ? '5단계 완료 — 단계를 다시 조절할 수 있어요' : '단계마다 눌러 진척도를 기록해요'}" style="flex-direction:column; align-items:stretch; gap:6px; cursor:${selectable ? 'pointer' : 'default'}; ${canClick ? '' : 'opacity:0.75;'}">
-                      <div class="stu-chip-top" style="display:flex; align-items:center; gap:8px; min-width:0;">
+                    <div class="stu-chip prog-chip ${done ? 'done' : ''} ${isMe ? 'me-chip' : ''} ${selected ? 'sel-chip' : ''} ${selectable ? 'selectable' : ''}" data-stu-chip="${esc(s.id)}" data-stu-done="${done ? '1' : '0'}" data-prog-max="${progMax}" ${selectable ? `data-select-stu="${esc(s.id)}" role="button" tabindex="0"` : ''} title="${done ? `${progMax}단계 완료 — 단계를 다시 조절할 수 있어요` : '단계마다 눌러 진척도를 기록해요'}" style="flex-direction:column; align-items:stretch; gap:6px; cursor:${selectable ? 'pointer' : 'default'}; ${canClick ? '' : 'opacity:0.75;'}">
+                      <div class="stu-chip-top">
                         <img class="pixel-avatar sm" src="${avatarSrc(s)}" data-stu-avatar="${esc(s.id)}" style="cursor:pointer;" alt="${esc(s.name)}" title="캐릭터 대시보드 열기">
                         <div class="stu-chip-info">
-                          <div class="stu-chip-num">${esc(s.num)}번 ${isMe ? '⭐나' : ''}${selectable ? ` · ${step}/5` : ''}</div>
+                          <div class="stu-chip-num">${esc(s.num)}번${isMe ? ' ⭐나' : ''}${selectable ? ` · ${step}/${progMax}` : ` <span class="pill-tag prog-step-pill" style="${done ? 'background:var(--green); color:#fff;' : ''}">${step}/${progMax}</span>`}</div>
                           <div class="stu-chip-name">${esc(s.name)}</div>
                         </div>
-                        ${selectable ? `<span class="stu-chip-mark">${selected ? '☑️' : '⬜'}</span>` : `<span class="stu-chip-mark prog-done-mark">${done ? '✅' : ''}</span><span class="pill-tag prog-step-pill" style="font-size:11px; ${done ? 'background:var(--green); color:#fff;' : ''}">${step}/5</span>`}
+                        ${selectable ? `<span class="stu-chip-mark">${selected ? '☑️' : '⬜'}</span>` : `<span class="stu-chip-mark prog-done-mark">${done ? '✅' : ''}</span>`}
                       </div>
-                      ${selectable ? '' : `<div class="prog-step-row">
-                        ${[1,2,3,4,5].map(n => `
-                          <button type="button" class="prog-step-btn" data-prog-step="${esc(s.id)}|${n}" style="flex:1; padding:4px 0; border-radius:7px; border:1px solid var(--border); font-size:11.5px; font-weight:800; cursor:${canClick ? 'pointer' : 'not-allowed'}; background:${step >= n ? 'var(--green)' : 'var(--surface)'}; color:${step >= n ? '#fff' : 'var(--muted)'};">${n}</button>
+                      ${selectable ? '' : `<div class="prog-step-row" style="grid-template-columns:repeat(${progMax}, minmax(0, 1fr));">
+                        ${progStepRange(current).map(n => `
+                          <button type="button" class="prog-step-btn${step >= n ? ' on' : ''}" data-prog-step="${esc(s.id)}|${n}" aria-pressed="${step >= n ? 'true' : 'false'}" data-clickable="${canClick ? '1' : '0'}" title="${esc(s.name)} ${n}단계">${n}</button>
                         `).join('')}
                       </div>`}
                     </div>
@@ -14640,6 +14751,13 @@
     container.querySelector('#btnCancelAddCheck')?.addEventListener('click', () => {
       container.querySelector('#addCheckBox').classList.add('hidden');
     });
+    const addKindSel = container.querySelector('#chkKind');
+    const paintAddProgMax = () => {
+      const row = container.querySelector('#chkProgMaxRow');
+      if (row) row.classList.toggle('hidden', !addKindSel || addKindSel.value !== 'prog');
+    };
+    addKindSel?.addEventListener('change', paintAddProgMax);
+    paintAddProgMax();
     container.querySelector('#btnSaveAddCheck')?.addEventListener('click', () => {
       const kind = container.querySelector('#chkKind').value;
       const title = container.querySelector('#chkTitle').value.trim();
@@ -14647,10 +14765,11 @@
       const desc = container.querySelector('#chkDesc').value.trim();
       const due = container.querySelector('#chkDue').value.trim();
       const link = normCheckLink(container.querySelector('#chkLink')?.value || '');
+      const maxStep = Math.max(1, Math.min(5, Math.round(Number(container.querySelector('#chkProgMax')?.value) || 5)));
       const skey = kind === 'sub' ? K.SUBMISSIONS : K.TASKS;
       const next = getList(skey, kind === 'sub' ? SAMPLES.submissions : SAMPLES.tasks);
       const newItem = kind === 'prog'
-        ? { id: uid('prg'), kind: 'prog', title, desc, due, link, steps: {} }
+        ? { id: uid('prg'), kind: 'prog', title, desc, due, link, maxStep, steps: {} }
         : { id: uid(kind), title, desc, due, link, doneIds: [] };
       next.unshift(newItem);
       writeKey(skey, next);
@@ -14671,9 +14790,16 @@
       const desc = container.querySelector('#editChkDesc').value.trim();
       const due = container.querySelector('#editChkDue').value.trim();
       const link = normCheckLink(container.querySelector('#editChkLink')?.value || '');
+      const editMax = Math.max(1, Math.min(5, Math.round(Number(container.querySelector('#editChkMaxStep')?.value) || progMaxStep(current))));
       const skey = current._kind === 'sub' ? K.SUBMISSIONS : K.TASKS;
       const next = getList(skey, current._kind === 'sub' ? SAMPLES.submissions : SAMPLES.tasks)
-        .map(x => x.id === current.id ? { ...x, title, desc, due, link } : x);
+        .map(x => {
+          if (x.id !== current.id) return x;
+          if (current._kind !== 'prog') return { ...x, title, desc, due, link };
+          const steps = { ...(x.steps || {}) };
+          Object.keys(steps).forEach(id => { steps[id] = Math.max(0, Math.min(editMax, Number(steps[id] || 0))); });
+          return { ...x, title, desc, due, link, maxStep: editMax, steps };
+        });
       writeKey(skey, next);
       render();
     });
@@ -14717,6 +14843,30 @@
       chkSelectedIds = students.map(s => s.id);
       chkApplyFlash = '';
       render();
+    });
+    // v30.2: 👥 모둠별 선택 — 선택 모드면 그 모둠을 선택(토글), 아니면 그 모둠 전원 완료 ↔ 해제(진척도는 maxStep ↔ 0단계)
+    container.querySelectorAll('[data-chk-group]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!admin || !current) return;
+        const g = checkGroupList().find(x => x.key === btn.dataset.chkGroup);
+        if (!g || !g.ids.length) return;
+        if (chkSelectMode) {
+          toggleCheckGroupSelect(g.ids);
+          const picked = g.ids.every(id => chkSelectedIds.includes(id));
+          chkApplyFlash = picked
+            ? `👥 ${g.label} ${g.ids.length}명을 선택했어요. ${current._kind === 'prog' ? '단계' : '완료·미완료'} 버튼으로 한 번에 적용하세요.`
+            : `👥 ${g.label} 선택을 풀었어요.`;
+          render();
+          return;
+        }
+        const res = toggleCheckGroupDone(current, g.ids);
+        if (res.action === 'none') return;
+        const ms = current._kind === 'prog' ? progMaxStep(current) : 0;
+        chkApplyFlash = current._kind === 'prog'
+          ? (res.action === 'done' ? `📊 ${g.label} ${g.ids.length}명을 ${ms}단계(완료)로 바꿨어요.` : `↩️ ${g.label} ${g.ids.length}명의 진척도를 0단계로 되돌렸어요.`)
+          : (res.action === 'done' ? `✅ ${g.label} ${g.ids.length}명을 완료로 바꿨어요.` : `↩️ ${g.label} ${g.ids.length}명의 완료를 해제했어요.`);
+        render();
+      });
     });
     container.querySelectorAll('[data-chk-apply]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -14769,8 +14919,9 @@
         const next = getList(skey, kind === 'sub' ? SAMPLES.submissions : SAMPLES.tasks).map(it => {
           if (it.id !== id) return it;
           if (kind === 'prog') {
-            const curS = Number(it.steps?.[stuId] || 0);
-            return { ...it, steps: { ...(it.steps || {}), [stuId]: Math.min(5, curS + 1) } };
+            const ms = progMaxStep(it);
+            const curS = Math.max(0, Math.min(ms, Number(it.steps?.[stuId] || 0)));
+            return { ...it, steps: { ...(it.steps || {}), [stuId]: Math.min(ms, curS + 1) } };
           }
           const dIds = new Set(it.doneIds || []);
           dIds.add(stuId);
@@ -14855,8 +15006,10 @@
         const targetStep = Number(stepStr);
         const next = getList(K.TASKS, SAMPLES.tasks).map(it => {
           if (it.id !== current.id) return it;
-          const prev = Number(it.steps?.[stuId] || 0);
-          const nextStep = prev === targetStep ? targetStep - 1 : targetStep;
+          const maxStep = progMaxStep(it);
+          const prev = Math.max(0, Math.min(maxStep, Number(it.steps?.[stuId] || 0)));
+          const target = Math.max(1, Math.min(maxStep, targetStep));
+          const nextStep = prev === target ? target - 1 : target;
           return { ...it, steps: { ...(it.steps || {}), [stuId]: nextStep } };
         });
         writeKey(K.TASKS, next);
@@ -16319,7 +16472,7 @@
                   </div>
                   <div style="text-align:right; flex-shrink:0;">
                     <span class="pill-tag" style="${done ? 'background:var(--green-soft); color:var(--green);' : 'background:var(--danger-soft); color:var(--danger);'}">${done ? '✅ 완료' : '⬜ 미완료'}</span>
-                    ${isProg ? `<div style="font-weight:800; font-size:12.5px; margin-top:4px;">${step}/5단계</div>` : ''}
+                    ${isProg ? `<div style="font-weight:800; font-size:12.5px; margin-top:4px;">${step}/${progMaxStep(it)}단계</div>` : ''}
                   </div>
                 </div>
               `;
@@ -16900,7 +17053,7 @@
       const kind = it._kind === 'prog' ? '진척도 과제' : (it._kind === 'sub' ? '제출' : '과제');
       const done = isItemDoneForStu(it, stu.id);
       return [kind, it.title || '', it.desc || '', it.due || '', done ? '완료' : '미완료',
-        it._kind === 'prog' ? `${getProgStep(it, stu.id)}/5단계` : ''];
+        it._kind === 'prog' ? `${getProgStep(it, stu.id)}/${progMaxStep(it)}단계` : ''];
     });
     const bookRows = dashReadRecords(stu).map(r => [r.ymd || '', r.title || '', r.author || '', r.src || '', r.text || '']);
     const econRows = [
@@ -16948,7 +17101,7 @@
       trRoleExportRows(s).forEach(r => roleRows.push([s.num, s.name, ...r]));
       trWorkItems().forEach(it => {
         const kind = it._kind === 'prog' ? '진척도 과제' : (it._kind === 'sub' ? '제출' : '과제');
-        workRows.push([s.num, s.name, kind, it.title || '', it.due || '', isItemDoneForStu(it, s.id) ? '완료' : '미완료', it._kind === 'prog' ? `${getProgStep(it, s.id)}/5단계` : '']);
+        workRows.push([s.num, s.name, kind, it.title || '', it.due || '', isItemDoneForStu(it, s.id) ? '완료' : '미완료', it._kind === 'prog' ? `${getProgStep(it, s.id)}/${progMaxStep(it)}단계` : '']);
       });
       dashReadRecords(s).forEach(r => bookRows.push([s.num, s.name, r.ymd || '', r.title || '', r.author || '', r.src || '', r.text || '']));
       econRows.push([s.num, s.name, '현금 잔액', '', '현재', Number(s.balance) || 0]);
@@ -17273,7 +17426,7 @@
             ${todo.map(it => `
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:8px 10px; background:var(--surface-2); border-radius:10px; border:1px solid var(--border);">
                 <span style="font-size:13px; min-width:0;"><span class="pill-tag" style="font-size:10.5px; margin-right:4px;">${getCheckKindBadge(it)}</span>${esc(it.title)}</span>
-                <span class="muted" style="font-size:11.5px; white-space:nowrap;">${it._kind === 'prog' ? `${getProgStep(it, stu.id)}/5단계` : esc(it.due || '기한 없음')}</span>
+                <span class="muted" style="font-size:11.5px; white-space:nowrap;">${it._kind === 'prog' ? `${getProgStep(it, stu.id)}/${progMaxStep(it)}단계` : esc(it.due || '기한 없음')}</span>
               </div>
             `).join('')}
           </div>
@@ -20831,7 +20984,7 @@
   // 아이패드·태블릿은 화면을 꺼 두면 메모리에 있던 이전 페이지를 그대로 다시 보여 준다.
   // 그 상태에서는 예전 저장 방식(목록 통째로 덮어쓰기)이 계속 돌아 다른 친구 기록을 지운다.
   // 20분 넘게 가려져 있다가 다시 보이거나, 뒤로 가기로 되살아난 화면은 한 번 새로 읽는다.
-  const APP_VERSION = 'v30.1-2026-12-21';
+  const APP_VERSION = 'v30.2-2026-12-22';
   let _hiddenAtMs = 0;
   let _reloadingForFresh = false;
   let _uiDayKey = '';
@@ -23065,7 +23218,7 @@
           <div style="min-width:0; flex:1 1 auto;">
             <h2 class="section-title font-title">🔗 수업 링크</h2>
             <div class="muted" style="font-size:12px;">${admin
-              ? `일자·교시·교과·차시를 넣어 올리면 그 날 그 교시 시작 시각부터 아이들 화면에 보여요.${pendingLinks ? ` (아직 안 보이는 링크 ${pendingLinks}개)` : ''} 지난 링크는 아래 <b>📚 보관함</b>에 있어요.`
+              ? `일자·교시·교과를 넣어 올리면 그 날 그 교시 시작 시각부터 아이들 화면에 보여요.${pendingLinks ? ` (아직 안 보이는 링크 ${pendingLinks}개)` : ''} 지난 링크는 아래 <b>📚 보관함</b>에 있어요.`
               : '눌러서 오늘 수업 사이트로 들어가요.'}</div>
           </div>
           ${admin ? '<button type="button" class="btn btn-green btn-sm" id="btnAddLessonLink" style="flex:0 0 auto;">➕ 링크 올리기</button>' : ''}
@@ -23183,7 +23336,6 @@
     const dEl = document.getElementById('lessonLinkDate');
     const subjEl = document.getElementById('lessonLinkSubject');
     const cusEl = document.getElementById('lessonLinkSubjectCustom');
-    const lessonEl = document.getElementById('lessonLinkLesson');
     const keepEl = document.getElementById('lessonLinkKeepTomorrow');
     const noticeEl = document.getElementById('lessonLinkIsNotice');
     if (t) t.value = link ? link.title : '';
@@ -23207,7 +23359,6 @@
     const isCustomSubj = !!subj && LESSON_SUBJECTS.indexOf(subj) < 0;
     if (subjEl) subjEl.value = isCustomSubj ? LESSON_CUSTOM_SUBJECT : (subj || '');
     if (cusEl) cusEl.value = isCustomSubj ? subj : '';
-    if (lessonEl) lessonEl.value = link ? (link.lesson || '') : '';
     if (keepEl) keepEl.checked = link ? !!link.keepTomorrow : false;
     if (noticeEl) noticeEl.checked = link ? !!link.isNotice : false;
     syncLessonSubjectCustom();
@@ -23229,7 +23380,7 @@
       : String(subjSel?.value || '').trim();
     const subject = (subjCustom && subjRaw === LESSON_CUSTOM_SUBJECT) ? '' : subjRaw.slice(0, 30);
     const date = lessonNormDate(document.getElementById('lessonLinkDate')?.value || '') || lessonKstNow().ymd;
-    const lesson = lessonNormLesson(document.getElementById('lessonLinkLesson')?.value || '').slice(0, 20);
+    // v30.2: 차시 입력란 삭제 — 고칠 때는 기존 항목에 남아 있는 lesson 값을 그대로 보존한다.
     const keepTomorrow = !!document.getElementById('lessonLinkKeepTomorrow')?.checked;
     const isNotice = !!document.getElementById('lessonLinkIsNotice')?.checked;
     const url = normalizeLessonUrl(rawUrl);
@@ -23240,9 +23391,9 @@
     if (lessonEditId) {
       const idx = list.findIndex(l => l.id === lessonEditId);
       if (idx < 0) { if (alertEl) alertEl.textContent = '이 링크는 이미 지워졌어요.'; return; }
-      list[idx] = { ...list[idx], title, url, period, date, subject, lesson, keepTomorrow, isNotice };
+      list[idx] = { ...list[idx], title, url, period, date, subject, keepTomorrow, isNotice };
     } else {
-      list.push({ id: uid('lnk'), title, url, period, date, subject, lesson, keepTomorrow, isNotice, memo: '', createdAt: new Date().toISOString(), createdBy: 'teacher' });
+      list.push({ id: uid('lnk'), title, url, period, date, subject, lesson: '', keepTomorrow, isNotice, memo: '', createdAt: new Date().toISOString(), createdBy: 'teacher' });
     }
     saveLessonLinks(list);
     lessonEditId = '';
