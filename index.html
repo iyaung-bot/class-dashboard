@@ -3512,12 +3512,65 @@
   .tv-exit.on, html[data-theme] .tv-exit.on { border-color: var(--green); background: var(--green); color: #ffffff; }
   .tv-fullscreen-btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 
+  /* ===== v30.3: 🗂️ 업무 카드 공통 알약형 탭 바 (메모·할일·즐겨찾기) ===== */
+  .work-tabs { display: flex; align-items: center; gap: 4px; margin: 0 0 8px; min-width: 0; }
+  .work-tab-strip { display: flex; align-items: center; gap: 5px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; padding: 2px 1px; }
+  .work-tab-strip::-webkit-scrollbar { display: none; }
+  .work-tab-wrap { display: inline-flex; align-items: center; gap: 1px; flex: 0 0 auto; padding: 1px; border-radius: 999px; }
+  .work-tab-wrap.active { background: var(--surface-2); }
+  .work-tab { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; height: 30px; padding: 0 12px; border-radius: 999px; border: 1.5px solid transparent; background: var(--surface-2); color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .work-tab:hover { border-color: var(--border); color: var(--text); }
+  .work-tab.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 800; }
+  .work-tab-mini { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border-radius: 999px; border: none; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .work-tab-mini:hover { background: var(--accent-soft); color: var(--accent); }
+  .work-tab-mini.ok { color: var(--green); }
+  .work-tab-mini.del:hover { background: #fde7ea; color: var(--danger); }
+  .work-tab-add { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--surface); color: var(--accent); font-family: inherit; font-size: 15px; font-weight: 900; line-height: 1; cursor: pointer; }
+  .work-tab-add:hover { background: var(--accent-soft); }
+  .work-tab-add:active { transform: scale(0.94); }
+  .work-tabs-arrow { flex: 0 0 auto; display: none; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 17px; font-weight: 900; line-height: 1; cursor: pointer; }
+  .work-tabs.has-overflow .work-tabs-arrow { display: inline-flex; }
+  .work-tabs-arrow:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .work-tabs-arrow:disabled { opacity: 0.35; cursor: default; }
+  .work-tab-renaming { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; padding: 1px 3px; border-radius: 999px; background: var(--accent-soft); border: 1.5px solid var(--accent); }
+  .work-tab-name-input { width: 96px; height: 26px; padding: 0 8px; font-size: 12px; border-radius: 999px; min-width: 0; }
+  @media (max-width: 600px) {
+    .work-tab-mini { width: 30px; height: 30px; }
+    .work-tabs-arrow { width: 30px; height: 30px; }
+    .work-tabs-arrow, .work-tab-add, .work-tab, .work-tab-mini { touch-action: manipulation; }
+  }
+
+  /* ===== v30.3: 🔖 업무 즐겨찾기 인터넷주소 (교사 전용 · 업무 탭 카드) ===== */
+  .work-link-list { display: flex; flex-direction: column; gap: 6px; max-height: 250px; overflow-y: auto; }
+  .work-link-empty { padding: 11px 10px; border: 1.5px dashed var(--border); border-radius: 11px; background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.5; text-align: center; }
+  .work-link-row { display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 7px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; min-width: 0; }
+  .work-link-row:hover { border-color: var(--accent); }
+  .work-link-row.editing { align-items: stretch; flex-wrap: wrap; }
+  .work-link-main { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; text-decoration: none; color: inherit; padding: 3px 2px; border-radius: 8px; }
+  .work-link-main:hover .work-link-title { color: var(--accent); text-decoration: underline; }
+  .work-link-badge { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 9px; background: hsl(var(--wl-hue, 20) 75% 92%); color: hsl(var(--wl-hue, 20) 45% 28%); border: 1.5px solid hsl(var(--wl-hue, 20) 50% 76%); font-size: 14px; font-weight: 900; line-height: 1; }
+  .work-link-text { display: flex; flex-direction: column; gap: 1px; flex: 1 1 auto; min-width: 0; }
+  .work-link-title { display: block; font-size: 13px; font-weight: 800; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .work-link-url { display: block; font-size: 11px; font-weight: 600; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .work-link-open-hint { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--muted); }
+  .work-link-actions { display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto; }
+  .work-link-actions .card-move-btn { min-width: 26px; min-height: 26px; font-size: 10px; padding: 0 4px; }
+  .work-link-actions .btn-sm { padding: 3px 6px; font-size: 11px; min-height: 26px; }
+  .work-link-edit-fields { display: flex; flex-direction: column; gap: 4px; flex: 1 1 140px; min-width: 0; }
+  .work-link-edit-fields input { width: 100%; min-width: 0; font-size: 12px; padding: 5px 7px; }
+  .work-add input[type="url"] { flex: 1 1 170px; min-width: 0; }
+  .work-links-card .work-link-add { margin-top: 8px; }
+  @media (max-width: 600px) {
+    .work-link-actions .card-move-btn, .work-link-actions .btn-sm { min-width: 30px; min-height: 30px; }
+  }
+
 </style>
 </head>
 <!-- v28 (2026-12-21): 업무·일정 카드 순서 이동 · 제출·과제 항목 순서 · 한마디 학생 삭제/리포트 검색·정렬·구분 · 자체 QR 코드 · TV 메모 5줄 -->
 <!-- v29 (2026-12-21): 롱프레스 드래그 이동 · TV 제출목록 확장·학습자상 배지 확대 · 헤더 QR→반→학급명→디지털 시계 -->
 <!-- v30 (2026-12-21): 제출·과제 제목 가로 표시 · 과제 링크(수업 링크 드롭다운) · 사진첩 수정 · TV 학습자상 배지 확대 · 학생 명단 10명×2줄/완료 아래로 -->
 <!-- v30.1 (2026-12-21): TV 학습자상 배지 이름 잘림(…) 해결 — 학생 수·이름 길이·화면에 맞춘 스마트 자동 맞춤(3~5열·폰트·아바타·여백) -->
+<!-- v30.3 (2026-12-22): 💼 업무 탭 🔖 즐겨찾기 인터넷주소 카드(교사 전용 · 롱프레스 드래그 이동 · 수업 링크와 완전 분리) + 메모·할일·즐겨찾기 알약형 탭 보드(+/이름/삭제/‹›) -->
 <body>
 <div id="entryLockOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:linear-gradient(135deg,#1e4d32,#2b6a46); color:#fff; align-items:center; justify-content:center; padding:20px;">
   <div style="background:#fff; color:#1f1b18; border-radius:24px; padding:24px 22px; max-width:360px; width:100%; box-shadow:0 16px 40px rgba(0,0,0,0.35); text-align:center;">
@@ -4209,6 +4262,10 @@
     PHOTO_ITEMS: 'c21_photo_items',
     PHOTO_REPLY_ITEMS: 'c21_photo_reply_items',
     SHOP_REQUESTS: 'c21_shop_requests_items',
+    WORK_LINKS: 'c21_work_links',
+    WORK_MEMO_BOARDS: 'c21_work_memo_boards',
+    WORK_TODO_BOARDS: 'c21_work_todo_boards',
+    WORK_LINK_BOARDS: 'c21_work_link_boards',
   };
 
   // ===== v23: 🎨 우리반 디자인 테마 (6종) =====
@@ -4332,7 +4389,7 @@
     class: ['c21_class_mode', 'c21_tv_memo', 'c21_timetable', 'c21_tt_supplies', 'c21_custom_subjects', 'c21_morning',
             'c21_lunch', 'c21_seating', 'c21_events', 'c21_work_events', 'c21_dday', 'c21_menus', 'c21_theme',
             'c21_playlist', 'c21_work_todos', 'c21_work_memo', 'c21_praise', 'c21_settings', 'c21_photo_settings', 'c21_scoreboard',
-            'c21_ui_order', 'c21_check_order'],
+            'c21_ui_order', 'c21_check_order', 'c21_work_links', 'c21_work_memo_boards', 'c21_work_todo_boards', 'c21_work_link_boards'],
     poll: ['c21_polls', 'c21_poll_items', 'c21_poll_votes'],
     manitto: ['c21_manitto', 'c21_manitto_choices', 'c21_manitto_history', 'c21_manitto_history_items'],
     econ: ['c21_roles', 'c21_role_history', 'c21_role_pay', 'c21_role_pay_log', 'c21_stocks', 'c21_shop',
@@ -8117,28 +8174,573 @@
   let workSelectedYmd = '';
   let workEditEvId = '';   // 업무 일정 이름을 고치는 중인 일정 id (v18)
 
+  // ===== v30.3: 🗂️ 업무 카드 공통 알약형 탭 보드 (메모 · 할일 · 즐겨찾기) =====
+  //  · 카드마다 { v:1, activeId, tabs:[{ id, name, text|items, updatedAt }] } 하나를 저장한다.
+  //  · 저장 키: c21_work_memo_boards · c21_work_todo_boards · c21_work_link_boards (모두 AREA_KEYS.class)
+  //  · 예전 단일 저장(c21_work_memo · c21_work_todos · c21_work_links)은 첫 번째 탭으로 이어 받고,
+  //    지금 보고 있는 탭의 내용을 같은 예전 키에도 그대로 비춰 둔다(예전 화면·기존 테스트와 호환).
+  const WORK_BOARD_DEFS = {
+    memo: { boardsKey: 'c21_work_memo_boards', legacyKey: WORK_MEMO_KEY, label: '메모', idPrefix: 'wmb' },
+    todo: { boardsKey: 'c21_work_todo_boards', legacyKey: WORK_TODOS_KEY, label: '할일', idPrefix: 'wtb' },
+    links: { boardsKey: 'c21_work_link_boards', legacyKey: 'c21_work_links', label: '즐겨찾기', idPrefix: 'wlb' },
+  };
+  let workTabRename = null;   // { kind, id } — 이름을 고치는 중인 탭
+  let _lastWorkMemoRendered = '';   // 마지막으로 화면에 그린 메모 글(저장 안 한 초안 구분용)
+  function workBoardDef(kind) { return WORK_BOARD_DEFS[kind] || WORK_BOARD_DEFS.memo; }
+
+  function normalizeWorkTodoItem(t) {
+    return {
+      id: String((t && t.id) || uid('todo')),
+      text: String((t && t.text) || ''),
+      due: String((t && t.due) || ''),
+      done: !!(t && t.done),
+      createdAt: Number(t && t.createdAt) || Date.now(),
+    };
+  }
+  function normalizeWorkTodos(list) {
+    return (Array.isArray(list) ? list : []).filter(t => t && typeof t === 'object').map(normalizeWorkTodoItem);
+  }
+  function normalizeWorkTabName(raw, fallback) {
+    const s = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim().slice(0, 24);
+    return s || String(fallback || '');
+  }
+  function normalizeWorkLinkItem(l) {
+    if (!l || typeof l !== 'object' || !l.id) return null;
+    const url = normalizeWorkLinkUrl(l.url);
+    if (!url) return null;
+    return { id: String(l.id), title: normalizeWorkLinkTitle(l.title), url, createdAt: Number(l.createdAt) || 0 };
+  }
+  function normalizeWorkLinks(list) {
+    const out = [];
+    (Array.isArray(list) ? list : []).forEach(l => { const it = normalizeWorkLinkItem(l); if (it) out.push(it); });
+    return out;
+  }
+  // 예전 단일 저장값 → 첫 번째 탭으로 이어 받기(하위 호환)
+  function legacyWorkBoard(kind) {
+    const def = workBoardDef(kind);
+    const id = def.idPrefix + '_1';
+    const name = def.label + ' 1';
+    if (kind === 'memo') {
+      const raw = hasStored(WORK_MEMO_KEY) ? readKey(WORK_MEMO_KEY, null) : null;
+      let text = '', updatedAt = 0;
+      if (typeof raw === 'string') text = raw;
+      else if (raw && typeof raw === 'object') { text = String(raw.text || ''); updatedAt = Number(raw.updatedAt) || 0; }
+      return { v: 1, activeId: id, tabs: [{ id, name, text, updatedAt }] };
+    }
+    if (kind === 'todo') {
+      const raw = hasStored(WORK_TODOS_KEY) ? readKey(WORK_TODOS_KEY, []) : [];
+      return { v: 1, activeId: id, tabs: [{ id, name, items: normalizeWorkTodos(raw), updatedAt: 0 }] };
+    }
+    const raw = hasStored(def.legacyKey) ? readKey(def.legacyKey, []) : [];
+    return { v: 1, activeId: id, tabs: [{ id, name, items: normalizeWorkLinks(raw), updatedAt: 0 }] };
+  }
+  function normalizeWorkBoard(kind, raw) {
+    const def = workBoardDef(kind);
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.tabs) || !raw.tabs.length) return legacyWorkBoard(kind);
+    const used = {};
+    const tabs = [];
+    raw.tabs.forEach((t, i) => {
+      if (!t || typeof t !== 'object') return;
+      let id = String(t.id || '').trim() || (def.idPrefix + '_' + (i + 1));
+      let n = 1;
+      const baseId = id;
+      while (used[id]) { n++; id = baseId + '_' + n; }
+      used[id] = 1;
+      const tab = { id, name: normalizeWorkTabName(t.name, def.label + ' ' + (tabs.length + 1)), updatedAt: Number(t.updatedAt) || 0 };
+      if (kind === 'memo') tab.text = String(t.text == null ? '' : t.text);
+      else if (kind === 'todo') tab.items = normalizeWorkTodos(t.items);
+      else tab.items = normalizeWorkLinks(t.items);
+      tabs.push(tab);
+    });
+    if (!tabs.length) return legacyWorkBoard(kind);
+    let activeId = String(raw.activeId || '');
+    if (!tabs.some(t => t.id === activeId)) activeId = tabs[0].id;
+    return { v: 1, activeId, tabs };
+  }
+  function getWorkBoard(kind) {
+    const def = workBoardDef(kind);
+    const raw = hasStored(def.boardsKey) ? readKey(def.boardsKey, null) : null;
+    return normalizeWorkBoard(kind, raw);
+  }
+  function workBoardActiveTab(board) {
+    return board.tabs.find(t => String(t.id) === String(board.activeId)) || board.tabs[0];
+  }
+  // 보드 저장 = 탭 보드 키 + 지금 보고 있는 탭 내용을 예전 단일 키에도 비춤
+  function saveWorkBoard(kind, board) {
+    const def = workBoardDef(kind);
+    const clean = normalizeWorkBoard(kind, board);
+    writeKey(def.boardsKey, clean);
+    const cur = workBoardActiveTab(clean);
+    if (kind === 'memo') writeKey(WORK_MEMO_KEY, { text: String(cur.text || ''), updatedAt: Number(cur.updatedAt) || Date.now() });
+    else if (kind === 'todo') writeKey(WORK_TODOS_KEY, normalizeWorkTodos(cur.items));
+    else writeKey(WORK_LINKS_KEY, normalizeWorkLinks(cur.items));
+    return clean;
+  }
+  // 메모는 💾 저장 전에 탭을 바꾸거나 이름을 고쳐도 쓰던 글이 남아 있게, 화면의 글상자 내용을 보드로 옮긴다.
+  function captureMemoDraft(kind, board) {
+    if (kind !== 'memo') return false;
+    try {
+      const ta = document.getElementById('workMemoInput');
+      if (!ta) return false;
+      const cur = workBoardActiveTab(board);
+      if (!cur) return false;
+      const val = String(ta.value == null ? '' : ta.value);
+      if (val === String(cur.text || '')) return false;
+      cur.text = val;
+      cur.updatedAt = Date.now();
+      _lastWorkMemoRendered = val;
+      return true;
+    } catch (e) { return false; }
+  }
+  // 화면의 메모 글상자에 저장하지 않은 고친 글이 있는지(동기화로 다른 패드의 메모가 와도 쓰던 글은 지키고, 아니면 새 글을 보여 준다)
+  function workMemoTextareaDirty() {
+    try {
+      const ta = document.getElementById('workMemoInput');
+      if (!ta) return false;
+      return String(ta.value == null ? '' : ta.value) !== String(_lastWorkMemoRendered == null ? '' : _lastWorkMemoRendered);
+    } catch (e) { return false; }
+  }
   function getWorkTodos() {
-    const raw = hasStored(WORK_TODOS_KEY) ? readKey(WORK_TODOS_KEY, []) : [];
-    return Array.isArray(raw) ? raw.filter(t => t && typeof t === 'object') : [];
+    return normalizeWorkTodos(workBoardActiveTab(getWorkBoard('todo')).items);
   }
   function saveWorkTodos(list) {
-    writeKey(WORK_TODOS_KEY, (Array.isArray(list) ? list : []).map(t => ({
-      id: String(t.id || uid('todo')),
-      text: String(t.text || ''),
-      due: String(t.due || ''),
-      done: !!t.done,
-      createdAt: Number(t.createdAt) || Date.now(),
-    })));
+    const b = getWorkBoard('todo');
+    const clean = normalizeWorkTodos(list);
+    b.tabs = b.tabs.map(t => t.id === b.activeId ? { ...t, items: clean, updatedAt: Date.now() } : t);
+    saveWorkBoard('todo', b);
   }
   function workTodosLeft() { return getWorkTodos().filter(t => !t.done).length; }
   function getWorkMemo() {
-    const raw = hasStored(WORK_MEMO_KEY) ? readKey(WORK_MEMO_KEY, null) : null;
-    if (typeof raw === 'string') return { text: raw, updatedAt: 0 };
-    if (raw && typeof raw === 'object') return { text: String(raw.text || ''), updatedAt: Number(raw.updatedAt) || 0 };
-    return { text: '', updatedAt: 0 };
+    const t = workBoardActiveTab(getWorkBoard('memo'));
+    return { text: String(t.text || ''), updatedAt: Number(t.updatedAt) || 0 };
   }
   function saveWorkMemo(text) {
-    writeKey(WORK_MEMO_KEY, { text: String(text || ''), updatedAt: Date.now() });
+    const b = getWorkBoard('memo');
+    const now = Date.now();
+    b.tabs = b.tabs.map(t => t.id === b.activeId ? { ...t, text: String(text || ''), updatedAt: now } : t);
+    saveWorkBoard('memo', b);
+    try { _lastWorkMemoRendered = String(text || ''); } catch (e) {}
+  }
+  // ---- 탭 조작: 선택 · 추가(+) · 이름 바꾸기 · 삭제(확인 후) · 좌우 화살표 스크롤 ----
+  function nextWorkTabName(kind, tabs) {
+    const base = workBoardDef(kind).label;
+    const names = {};
+    (tabs || []).forEach(t => { names[String(t.name)] = 1; });
+    let n = (tabs || []).length + 1;
+    while (names[base + ' ' + n]) n++;
+    return base + ' ' + n;
+  }
+  function selectWorkTab(kind, id) {
+    const b = getWorkBoard(kind);
+    if (!b.tabs.some(t => String(t.id) === String(id))) return false;
+    if (String(b.activeId) === String(id)) { workTabRename = null; return false; }
+    captureMemoDraft(kind, b);
+    b.activeId = String(id);
+    workTabRename = null;
+    if (kind === 'links') { workLinkEditId = ''; workLinkFormMsg = { text: '', ok: true }; }
+    saveWorkBoard(kind, b);
+    render();
+    return true;
+  }
+  function addWorkTab(kind) {
+    const b = getWorkBoard(kind);
+    captureMemoDraft(kind, b);
+    const def = workBoardDef(kind);
+    const now = Date.now();
+    const id = uid(def.idPrefix);
+    const name = nextWorkTabName(kind, b.tabs);
+    b.tabs.push(kind === 'memo' ? { id, name, text: '', updatedAt: now } : { id, name, items: [], updatedAt: now });
+    b.activeId = id;
+    workTabRename = null;
+    if (kind === 'links') { workLinkEditId = ''; workLinkFormMsg = { text: '', ok: true }; }
+    saveWorkBoard(kind, b);
+    render();
+    return id;
+  }
+  function startWorkTabRename(kind, id) {
+    const b = getWorkBoard(kind);
+    if (!b.tabs.some(t => String(t.id) === String(id))) return false;
+    if (captureMemoDraft(kind, b)) saveWorkBoard(kind, b);
+    workTabRename = { kind, id: String(id) };
+    render();
+    return true;
+  }
+  function saveWorkTabName(kind, id, rawName) {
+    const b = getWorkBoard(kind);
+    const idx = b.tabs.findIndex(t => String(t.id) === String(id));
+    if (idx < 0) return false;
+    const name = normalizeWorkTabName(rawName, '');
+    if (!name) return false;   // 빈 이름은 저장하지 않고 입력칸을 그대로 둔다
+    captureMemoDraft(kind, b);
+    b.tabs[idx] = { ...b.tabs[idx], name };
+    workTabRename = null;
+    saveWorkBoard(kind, b);
+    render();
+    return true;
+  }
+  function deleteWorkTab(kind, id) {
+    const b = getWorkBoard(kind);
+    if (b.tabs.length <= 1) return false;   // 마지막 1개 탭은 삭제 불가
+    const idx = b.tabs.findIndex(t => String(t.id) === String(id));
+    if (idx < 0) return false;
+    captureMemoDraft(kind, b);
+    const wasActive = String(b.activeId) === String(id);
+    b.tabs.splice(idx, 1);
+    if (wasActive || !b.tabs.some(t => t.id === b.activeId)) b.activeId = b.tabs[Math.max(0, idx - 1)].id;
+    workTabRename = null;
+    if (kind === 'links') workLinkEditId = '';
+    saveWorkBoard(kind, b);
+    return true;
+  }
+  function askDeleteWorkTab(kind, id) {
+    const b = getWorkBoard(kind);
+    if (b.tabs.length <= 1) return false;   // 마지막 1개 탭은 삭제 불가
+    const t = b.tabs.find(x => String(x.id) === String(id));
+    if (!t) return false;
+    const what = kind === 'memo' ? '메모' : (kind === 'todo' ? '할 일' : '즐겨찾기');
+    const msg = `‘<b>${esc(t.name)}</b>’ 탭을 지울까요?<br>이 탭에 저장한 ${what}도 함께 지워져요.`;
+    if (typeof openConfirmModal === 'function') openConfirmModal('🗑️ 탭 지우기', msg, '🗑️ 탭 지우기', () => { deleteWorkTab(kind, id); render(); });
+    else { deleteWorkTab(kind, id); render(); }
+    return true;
+  }
+  function scrollWorkTabStrip(root, kind, dir) {
+    const strip = (root || document).querySelector('#workTabStrip_' + kind);
+    if (!strip) return false;
+    const cw = Number(strip.clientWidth) || 0;
+    const step = Math.max(120, Math.floor(cw * 0.6) || 180);
+    const cur = Number(strip.scrollLeft) || 0;
+    try { strip.scrollLeft = Math.max(0, cur + step * (dir < 0 ? -1 : 1)); } catch (e) {}
+    updateWorkTabArrows(root || document, kind);
+    return true;
+  }
+  function updateWorkTabArrows(root, kind) {
+    const sc = root || document;
+    if (!sc.querySelector) return;
+    const bar = sc.querySelector('.work-tabs[data-work-tabs="' + kind + '"]');
+    const strip = sc.querySelector('#workTabStrip_' + kind);
+    if (!bar || !strip) return;
+    const sw = Number(strip.scrollWidth) || 0;
+    const cw = Number(strip.clientWidth) || 0;
+    const overflow = sw > cw + 1;
+    try { bar.classList.toggle('has-overflow', overflow); } catch (e) {}
+    const sl = Number(strip.scrollLeft) || 0;
+    const left = bar.querySelector('[data-wtab-scroll="' + kind + '|-1"]');
+    const right = bar.querySelector('[data-wtab-scroll="' + kind + '|1"]');
+    if (left) left.disabled = !overflow || sl <= 1;
+    if (right) right.disabled = !overflow || (sl + cw >= sw - 1);
+  }
+  function refreshWorkTabArrows(root) {
+    ['memo', 'todo', 'links'].forEach(k => { try { updateWorkTabArrows(root || document, k); } catch (e) {} });
+  }
+  // ---- 알약형 탭 바 HTML (세 카드 공통) ----
+  function workTabBarHtml(kind) {
+    const def = workBoardDef(kind);
+    const b = getWorkBoard(kind);
+    const tabs = b.tabs;
+    const canDel = tabs.length > 1;
+    const items = tabs.map(t => {
+      const active = String(t.id) === String(b.activeId);
+      if (workTabRename && workTabRename.kind === kind && String(workTabRename.id) === String(t.id)) {
+        return `<span class="work-tab-renaming">
+          <input type="text" class="work-tab-name-input" id="workTabNameInput_${kind}" value="${esc(t.name)}" maxlength="24" placeholder="탭 이름" aria-label="탭 이름">
+          <button type="button" class="work-tab-mini ok" data-wtab-rename-save="${kind}|${esc(t.id)}" title="이름 저장" aria-label="탭 이름 저장">✓</button>
+          <button type="button" class="work-tab-mini" data-wtab-rename-cancel="${kind}" title="취소" aria-label="이름 바꾸기 취소">✕</button>
+        </span>`;
+      }
+      return `<span class="work-tab-wrap${active ? ' active' : ''}">
+        <button type="button" class="work-tab${active ? ' active' : ''}" role="tab" aria-selected="${active ? 'true' : 'false'}" data-wtab-select="${kind}|${esc(t.id)}" title="두 번 누르면 이름을 바꿔요">${esc(t.name)}</button>
+        ${active ? `<button type="button" class="work-tab-mini edit" data-wtab-rename="${kind}|${esc(t.id)}" title="탭 이름 바꾸기" aria-label="탭 이름 바꾸기">✎</button>` : ''}
+        ${active && canDel ? `<button type="button" class="work-tab-mini del" data-wtab-del="${kind}|${esc(t.id)}" title="이 탭 지우기" aria-label="탭 지우기">✕</button>` : ''}
+      </span>`;
+    }).join('');
+    return `<div class="work-tabs" data-work-tabs="${kind}">
+      <button type="button" class="work-tabs-arrow" data-wtab-scroll="${kind}|-1" title="탭 왼쪽으로" aria-label="탭 왼쪽으로">‹</button>
+      <div class="work-tab-strip" id="workTabStrip_${kind}" role="tablist" aria-label="${esc(def.label)} 탭">${items}</div>
+      <button type="button" class="work-tabs-arrow" data-wtab-scroll="${kind}|1" title="탭 오른쪽으로" aria-label="탭 오른쪽으로">›</button>
+      <button type="button" class="work-tab-add" data-wtab-add="${kind}" title="새 ${esc(def.label)} 탭 추가" aria-label="새 ${esc(def.label)} 탭 추가">＋</button>
+    </div>`;
+  }
+  function bindWorkTabs(container, kind) {
+    if (!container) return;
+    const bar = container.querySelector('.work-tabs[data-work-tabs="' + kind + '"]');
+    if (!bar) return;
+    const strip = container.querySelector('#workTabStrip_' + kind);
+    bar.querySelectorAll('[data-wtab-select]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = String(btn.dataset.wtabSelect || '').split('|');
+        if (p.length >= 2 && p[0] === kind) selectWorkTab(kind, p[1]);
+      });
+      btn.addEventListener('dblclick', e => {
+        if (e && e.preventDefault) e.preventDefault();
+        const p = String(btn.dataset.wtabSelect || '').split('|');
+        if (p.length >= 2 && p[0] === kind) startWorkTabRename(kind, p[1]);
+      });
+    });
+    bar.querySelectorAll('[data-wtab-rename]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if (e && e.stopPropagation) e.stopPropagation();
+        const p = String(btn.dataset.wtabRename || '').split('|');
+        if (p.length >= 2) startWorkTabRename(kind, p[1]);
+      });
+    });
+    bar.querySelectorAll('[data-wtab-rename-cancel]').forEach(btn => {
+      btn.addEventListener('click', () => { workTabRename = null; render(); });
+    });
+    bar.querySelectorAll('[data-wtab-rename-save]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (workTabRename && workTabRename.kind === kind) {
+          const inp = container.querySelector('#workTabNameInput_' + kind);
+          saveWorkTabName(kind, workTabRename.id, inp && inp.value);
+        }
+      });
+    });
+    const nameInput = container.querySelector('#workTabNameInput_' + kind);
+    if (nameInput) {
+      nameInput.addEventListener('keydown', e => {
+        if (!e) return;
+        if (e.key === 'Enter') {
+          if (e.preventDefault) e.preventDefault();
+          if (workTabRename && workTabRename.kind === kind) saveWorkTabName(kind, workTabRename.id, nameInput.value);
+        } else if (e.key === 'Escape') { workTabRename = null; render(); }
+      });
+      try { if (typeof nameInput.focus === 'function') nameInput.focus(); if (typeof nameInput.select === 'function') nameInput.select(); } catch (e) {}
+    }
+    bar.querySelectorAll('[data-wtab-add]').forEach(btn => {
+      btn.addEventListener('click', () => addWorkTab(kind));
+    });
+    bar.querySelectorAll('[data-wtab-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = String(btn.dataset.wtabDel || '').split('|');
+        if (p.length >= 2) askDeleteWorkTab(kind, p[1]);
+      });
+    });
+    bar.querySelectorAll('[data-wtab-scroll]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = String(btn.dataset.wtabScroll || '').split('|');
+        if (p.length >= 2) scrollWorkTabStrip(container, kind, Number(p[1]) || 1);
+      });
+    });
+    if (strip) strip.addEventListener('scroll', () => { try { updateWorkTabArrows(container, kind); } catch (e) {} });
+    // 활성 탭이 가로로 넘쳐 가려져 있으면 보이게 스크롤한다(실제 브라우저 레이아웃에서만 동작)
+    try {
+      const act = strip && strip.querySelector('.work-tab.active');
+      if (strip && act && typeof act.offsetLeft === 'number' && typeof act.offsetWidth === 'number') {
+        const sl = Number(strip.scrollLeft) || 0, cw = Number(strip.clientWidth) || 0;
+        if (act.offsetLeft + act.offsetWidth > sl + cw - 4) strip.scrollLeft = Math.max(0, act.offsetLeft - 8);
+        else if (act.offsetLeft < sl) strip.scrollLeft = Math.max(0, act.offsetLeft - 8);
+      }
+    } catch (e) {}
+    updateWorkTabArrows(container, kind);
+  }
+
+  // ===== v30.3: 🔖 업무 즐겨찾기 인터넷주소 (교사 전용 · 수업 링크와 완전 분리) =====
+  //  · 저장 키는 c21_work_link_boards(탭 보드) + c21_work_links(지금 탭 비춤) 뿐 —
+  //    수업 링크(c21_lesson_links·c21_lesson_link_items)와 읽기·쓰기·표시 어디에서도 섞이지 않는다.
+  //    업무 탭(교사 전용)에서만 보인다.
+  //  · 제목(필수) · 인터넷 주소(http/https만, https:// 없으면 자동 보정, 위험 스킴 차단)
+  //  · 파비콘은 외부 서버 요청 없이 제목 첫 글자 배지로 그리고, 누르면 새 창으로 연다.
+  const WORK_LINKS_KEY = 'c21_work_links';
+  let workLinkEditId = '';
+  let workLinkFormMsg = { text: '', ok: true };
+  function workLinkHost(url) {
+    const m = String(url || '').match(/^https?:\/\/([^\/?#]+)/i);
+    if (!m) return '';
+    let host = m[1].replace(/^[^@]*@/, '').replace(/:\d+$/, '').toLowerCase();
+    return host.replace(/^www\./i, '');
+  }
+  // 주소 다듬기: http/https만 허용. 스킴이 없으면 https://를 붙이고, javascript:·data: 같은 위험 스킴은 막는다.
+  function normalizeWorkLinkUrl(raw) {
+    let u = String(raw || '').trim();
+    if (!u || u.length > 2000) return '';
+    const compact = u.replace(/[\s\u0000-\u001f]+/g, '');
+    const sm = compact.match(/^([a-z][a-z0-9+.\-]*):/i);
+    if (sm && !/^https?$/i.test(sm[1])) return '';
+    if (/^\/\//.test(u)) u = 'https:' + u;
+    else if (/^https?:\/\//i.test(u)) { /* 그대로 */ }
+    else if (/^https?:\//i.test(u)) u = u.replace(/^(https?):\/+/i, '$1://');
+    else if (/^https?:/i.test(u)) u = u.replace(/^https?:/i, 'https://');
+    else u = 'https://' + u.replace(/^\/+/, '');
+    if (!/^https?:\/\/[^\s<>"']+$/i.test(u)) return '';
+    const host = workLinkHost(u);
+    if (!host || host.indexOf('.') < 0 || host.length > 253 || /^\.|\.\.|\.$/.test(host)) return '';
+    return u;
+  }
+  function shortWorkLinkUrl(url) {
+    let s = String(url || '').replace(/^https?:\/\//i, '').replace(/^www\./i, '');
+    if (s.length > 40) s = s.slice(0, 39) + '…';
+    return s;
+  }
+  function normalizeWorkLinkTitle(raw) {
+    return String(raw || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  }
+  function workLinkTitleOf(l) {
+    const t = String((l && l.title) || '').trim();
+    return t || workLinkHost(l && l.url) || '인터넷주소';
+  }
+  function workLinkBadgeChar(l) {
+    const t = String((l && l.title) || '').trim().replace(/\s+/g, '');
+    const src = t || workLinkHost(l && l.url) || '🔗';
+    const first = Array.from(src)[0] || '🔗';
+    return /[0-9a-zA-Z가-힣ㄱ-ㅎㅏ-ㅣ]/.test(first) ? first.toUpperCase() : first;
+  }
+  function workLinkHue(url) {
+    const h = String(url || '');
+    let n = 0;
+    for (let i = 0; i < h.length; i++) n = (n * 31 + h.charCodeAt(i)) >>> 0;
+    return n % 360;
+  }
+  function getWorkLinks() {
+    return normalizeWorkLinks(workBoardActiveTab(getWorkBoard('links')).items);
+  }
+  function saveWorkLinks(list) {
+    const b = getWorkBoard('links');
+    const clean = normalizeWorkLinks(Array.isArray(list) ? list : []);
+    b.tabs = b.tabs.map(t => t.id === b.activeId ? { ...t, items: clean, updatedAt: Date.now() } : t);
+    saveWorkBoard('links', b);
+    return clean;
+  }
+  function moveWorkLink(id, dir) {
+    const list = getWorkLinks();
+    const i = list.findIndex(l => String(l.id) === String(id));
+    if (i < 0) return false;
+    const j = i + (dir < 0 ? -1 : 1);
+    if (j < 0 || j >= list.length) return false;
+    const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+    saveWorkLinks(list);
+    return true;
+  }
+  function workLinkRowHtml(l, idx, total) {
+    const hue = workLinkHue(l.url);
+    const badgeStyle = `background:hsl(${hue} 75% 92%); color:hsl(${hue} 45% 28%); border-color:hsl(${hue} 50% 76%);`;
+    if (workLinkEditId && String(workLinkEditId) === String(l.id)) {
+      return `<div class="work-link-row editing" data-work-link-row="${esc(l.id)}">
+        <span class="work-link-badge" aria-hidden="true" style="${badgeStyle}">${esc(workLinkBadgeChar(l))}</span>
+        <span class="work-link-edit-fields">
+          <input type="text" id="workLinkEditTitle" value="${esc(l.title)}" maxlength="60" placeholder="제목 (필수)" aria-label="즐겨찾기 제목 고치기">
+          <input type="url" id="workLinkEditUrl" value="${esc(l.url)}" maxlength="2000" placeholder="인터넷 주소" aria-label="즐겨찾기 인터넷 주소 고치기">
+        </span>
+        <span class="work-link-actions">
+          <button type="button" class="btn btn-green btn-sm" data-wlink-edit-save="${esc(l.id)}">💾 저장</button>
+          <button type="button" class="btn btn-sm" data-wlink-edit-cancel="1">취소</button>
+        </span>
+      </div>`;
+    }
+    const url = l.url;
+    return `<div class="work-link-row" data-work-link-row="${esc(l.id)}">
+      <a class="work-link-main" href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-wlink-open="${esc(l.id)}" title="${esc(workLinkTitleOf(l))} — ${esc(url)}">
+        <span class="work-link-badge" aria-hidden="true" style="${badgeStyle}">${esc(workLinkBadgeChar(l))}</span>
+        <span class="work-link-text">
+          <span class="work-link-title">${esc(workLinkTitleOf(l))}</span>
+          <span class="work-link-url" title="${esc(url)}">${esc(shortWorkLinkUrl(url))}</span>
+        </span>
+        <span class="work-link-open-hint" aria-hidden="true">↗</span>
+      </a>
+      <span class="work-link-actions">
+        <button type="button" class="card-move-btn" data-wlink-move="${esc(l.id)}|-1" title="이 즐겨찾기를 위로" aria-label="즐겨찾기 위로 옮기기"${idx <= 0 ? ' disabled' : ''}>▲</button>
+        <button type="button" class="card-move-btn" data-wlink-move="${esc(l.id)}|1" title="이 즐겨찾기를 아래로" aria-label="즐겨찾기 아래로 옮기기"${idx >= total - 1 ? ' disabled' : ''}>▼</button>
+        <button type="button" class="btn btn-sm" data-wlink-edit="${esc(l.id)}" title="즐겨찾기 고치기" aria-label="즐겨찾기 고치기">✏️</button>
+        <button type="button" class="btn btn-sm" data-wlink-del="${esc(l.id)}" title="즐겨찾기 지우기" aria-label="즐겨찾기 지우기">🗑️</button>
+      </span>
+    </div>`;
+  }
+  function workLinksCardInnerHtml() {
+    const links = getWorkLinks();
+    const rows = links.length
+      ? links.map((l, i) => workLinkRowHtml(l, i, links.length)).join('')
+      : `<div class="work-link-empty" id="workLinkEmpty">아직 저장한 즐겨찾기가 없어요.<br>학교 포털, 나이스, 에듀넷 등 자주 가는 업무 사이트를 저장해 두세요.</div>`;
+    const msgColor = workLinkFormMsg.text ? ` color:${workLinkFormMsg.ok ? 'var(--green)' : 'var(--danger)'};` : '';
+    return `<div class="work-link-list" id="workLinkList">${rows}</div>
+      <div class="work-add work-link-add">
+        <input type="text" id="workLinkTitle" placeholder="제목 (예: 나이스)" maxlength="60" aria-label="즐겨찾기 제목">
+        <input type="url" id="workLinkUrl" placeholder="인터넷 주소 (예: neis.go.kr)" maxlength="2000" aria-label="즐겨찾기 인터넷 주소">
+        <button type="button" class="btn btn-primary btn-sm" id="btnWorkLinkAdd">+ 추가</button>
+      </div>
+      <div class="muted" id="workLinkFormMsg" style="font-size:11.5px; min-height:15px; margin-top:4px;${msgColor}">${esc(workLinkFormMsg.text || '누르면 새 창으로 열리고, 저장한 주소는 이 학급 패드와 함께 맞춰져요.')}</div>`;
+  }
+  function bindWorkLinksCard(container) {
+    if (!container) return;
+    const titleEl = container.querySelector('#workLinkTitle');
+    const urlEl = container.querySelector('#workLinkUrl');
+    const setMsg = (text, ok) => {
+      workLinkFormMsg = { text, ok: !!ok };
+      const st = container.querySelector('#workLinkFormMsg');
+      if (st) { st.textContent = text; st.style.color = ok ? 'var(--green)' : 'var(--danger)'; }
+    };
+    const submitAdd = () => {
+      const title = normalizeWorkLinkTitle(titleEl && titleEl.value);
+      const url = normalizeWorkLinkUrl(urlEl && urlEl.value);
+      if (!title) { setMsg('⚠️ 제목을 입력해 주세요. (예: 나이스)', false); return; }
+      if (!url) { setMsg('⚠️ 주소를 확인해 주세요. http·https 인터넷 주소만 저장할 수 있어요.', false); return; }
+      const list = getWorkLinks();
+      if (list.some(l => l.url === url)) { setMsg('이미 저장된 주소예요.', false); return; }
+      list.push({ id: uid('wlnk'), title, url, createdAt: Date.now() });
+      saveWorkLinks(list);
+      workLinkFormMsg = { text: `✅ '${title}' 즐겨찾기를 저장했어요.`, ok: true };
+      render();
+    };
+    container.querySelector('#btnWorkLinkAdd')?.addEventListener('click', submitAdd);
+    urlEl?.addEventListener('keydown', e => { if (e && e.key === 'Enter') { if (e.preventDefault) e.preventDefault(); submitAdd(); } });
+    titleEl?.addEventListener('keydown', e => {
+      if (e && e.key === 'Enter') {
+        if (e.preventDefault) e.preventDefault();
+        if (urlEl && !String(urlEl.value || '').trim()) { try { urlEl.focus(); } catch (err) {} } else submitAdd();
+      }
+    });
+    container.querySelectorAll('[data-wlink-move]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        const p = String(btn.dataset.wlinkMove || '').split('|');
+        if (p.length < 2) return;
+        if (moveWorkLink(p[0], Number(p[1]))) { workLinkFormMsg = { text: '', ok: true }; render(); }
+      });
+    });
+    container.querySelectorAll('[data-wlink-edit]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        workLinkEditId = String(btn.dataset.wlinkEdit || '');
+        workLinkFormMsg = { text: '', ok: true };
+        render();
+      });
+    });
+    container.querySelectorAll('[data-wlink-edit-cancel]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if (e && e.preventDefault) e.preventDefault();
+        workLinkEditId = '';
+        workLinkFormMsg = { text: '', ok: true };
+        render();
+      });
+    });
+    container.querySelectorAll('[data-wlink-edit-save]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if (e && e.preventDefault) e.preventDefault();
+        const id = String(btn.dataset.wlinkEditSave || '');
+        const tIn = container.querySelector('#workLinkEditTitle');
+        const uIn = container.querySelector('#workLinkEditUrl');
+        const title = normalizeWorkLinkTitle(tIn && tIn.value);
+        const url = normalizeWorkLinkUrl(uIn && uIn.value);
+        if (!title) { setMsg('⚠️ 제목을 입력해 주세요.', false); return; }
+        if (!url) { setMsg('⚠️ 주소를 확인해 주세요. http·https 인터넷 주소만 저장할 수 있어요.', false); return; }
+        const list = getWorkLinks();
+        if (list.some(l => String(l.id) !== id && l.url === url)) { setMsg('이미 저장된 주소예요.', false); return; }
+        saveWorkLinks(list.map(l => String(l.id) === id ? { ...l, title, url } : l));
+        workLinkEditId = '';
+        workLinkFormMsg = { text: `✅ '${title}' 즐겨찾기를 고쳤어요.`, ok: true };
+        render();
+      });
+    });
+    container.querySelectorAll('[data-wlink-del]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if (e && e.preventDefault) e.preventDefault();
+        const id = String(btn.dataset.wlinkDel || '');
+        const target = getWorkLinks().find(l => String(l.id) === id);
+        saveWorkLinks(getWorkLinks().filter(l => String(l.id) !== id));
+        if (workLinkEditId === id) workLinkEditId = '';
+        workLinkFormMsg = { text: target ? `🗑️ '${workLinkTitleOf(target)}' 즐겨찾기를 지웠어요.` : '즐겨찾기를 지웠어요.', ok: true };
+        render();
+      });
+    });
   }
   function workDateLabel(ymd) {
     const s = String(ymd || '');
@@ -8810,6 +9412,11 @@
   }
   // 팝업 안 버튼들은 페이지에 한 번만 붙인다(정적 HTML).
   function initWorkModals() {
+    // v30.3: 창 너비가 바뀌면 업무 탭 탭 바의 ‹/› 화살표 표시를 다시 맞춘다(한 번만 등록)
+    if (!window.__workTabResizeBound) {
+      window.__workTabResizeBound = 1;
+      window.addEventListener('resize', () => { try { refreshWorkTabArrows(document); } catch (e) {} });
+    }
     document.getElementById('btnWorkIcsFetch')?.addEventListener('click', runWorkIcsFetch);
     document.getElementById('btnWorkIcsFilePick')?.addEventListener('click', () => {
       const f = document.getElementById('workIcsFile');
@@ -8850,7 +9457,7 @@
   //  · c21_check_order = [...항목id]  (교사가 정한 우선순위 — 학생 화면·TV에도 같은 순서로 보인다)
   const UI_ORDER_KEY = 'c21_ui_order';
   const UI_CARD_DEFAULTS = {
-    work: ['notice', 'cal', 'todo', 'memo', 'school', 'dday', 'tt'],
+    work: ['notice', 'cal', 'todo', 'memo', 'school', 'dday', 'tt', 'links'],
     calendar: ['cal', 'bulk', 'dday', 'list'],
   };
   function getUiOrder(scope) {
@@ -9531,6 +10138,8 @@
     const todos = getWorkTodos();
     const left = todos.filter(t => !t.done).length;
     const memo = getWorkMemo();
+    _lastWorkMemoRendered = String(memo.text || '');   // v30.3: 메모 글상자에 저장 안 한 초안이 있는지 구분
+
     const upcoming = events.filter(e => String(e.date) >= today).slice(0, 15);
     const ddayList = activeDDayEvents();
     const ddayIds = new Set(getDDaySelection());
@@ -9543,6 +10152,7 @@
     const subjs = getSubjectsForGrade(cfg.grade);
     const supplies = getSupplyOptions();
     const days = ['월', '화', '수', '목', '금'];
+    const workLinks = getWorkLinks();
 
     container.innerHTML = `
       <div class="work-grid work-grid-v28" id="workGrid" data-card-scope="work">
@@ -9606,6 +10216,7 @@
                 ${uiCardMoveBarHtml('work', 'todo')}
               </span>
             </div>
+            ${workTabBarHtml('todo')}
             <div class="work-todo">
               ${todos.length ? todos.map(t => `
                 <div class="work-todo-row ${t.done ? 'done' : ''}">
@@ -9632,6 +10243,7 @@
                 ${uiCardMoveBarHtml('work', 'memo')}
               </span>
             </div>
+            ${workTabBarHtml('memo')}
             <textarea id="workMemoInput" placeholder="학급 운영·행사 준비 등 자유롭게 적어 두세요.">${esc(memo.text)}</textarea>
             <div class="muted" id="workMemoStatus" style="font-size:11.5px; margin-top:5px; min-height:15px;">
               ${memo.updatedAt ? `마지막 저장 ${icsPad2(new Date(memo.updatedAt).getHours())}:${icsPad2(new Date(memo.updatedAt).getMinutes())}` : '저장을 누르면 모든 패드에 함께 보여요.'}
@@ -9699,6 +10311,23 @@
               </div>
             </div>
             ${workTimetableTableHtml()}
+          </section>
+        </div>
+
+        <div class="work-item" data-work-item="links">
+          <section class="card work-card work-card-v28 work-links-card" id="workLinksCard" data-card-id="links">
+            <div class="wc-head">
+              <div style="min-width:0;">
+                <h3>🔖 즐겨찾기 인터넷주소</h3>
+                <div class="muted" style="font-size:11.5px;">학교 포털·나이스·에듀넷처럼 자주 가는 업무 사이트를 저장해 두세요. 누르면 새 창으로 열려요. <b>수업 링크와는 따로</b> 보관돼요.</div>
+              </div>
+              <span style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+                <span class="pill-tag" id="workLinksCount">${workLinks.length}개</span>
+                ${uiCardMoveBarHtml('work', 'links')}
+              </span>
+            </div>
+            ${workTabBarHtml('links')}
+            ${workLinksCardInnerHtml()}
           </section>
         </div>
       </div>
@@ -9780,6 +10409,14 @@
 
     // v28: 업무 카드 순서 이동(끌기 + ▲/▼)
     bindUiCardMove(container, 'work', '.work-grid-v28 .work-card');
+
+    // v30.3: 🔖 즐겨찾기 인터넷주소 카드(추가·수정·삭제·▲▼ 정렬)
+    bindWorkLinksCard(container);
+    // v30.3: 🗂️ 알약형 탭 바(메모·할일·즐겨찾기) 연결 + 화살표 표시 갱신
+    bindWorkTabs(container, 'memo');
+    bindWorkTabs(container, 'todo');
+    bindWorkTabs(container, 'links');
+    refreshWorkTabArrows(container);
 
     // ---- 할 일 ----
     container.querySelectorAll('[data-wtodo-toggle]').forEach(cb => {
@@ -20984,7 +21621,7 @@
   // 아이패드·태블릿은 화면을 꺼 두면 메모리에 있던 이전 페이지를 그대로 다시 보여 준다.
   // 그 상태에서는 예전 저장 방식(목록 통째로 덮어쓰기)이 계속 돌아 다른 친구 기록을 지운다.
   // 20분 넘게 가려져 있다가 다시 보이거나, 뒤로 가기로 되살아난 화면은 한 번 새로 읽는다.
-  const APP_VERSION = 'v30.2-2026-12-22';
+  const APP_VERSION = 'v30.3-2026-12-22';
   let _hiddenAtMs = 0;
   let _reloadingForFresh = false;
   let _uiDayKey = '';
@@ -23833,6 +24470,12 @@
   function applyDataToScreen() {
     applyTheme(getThemeId());   // v23: 🎨 동기화로 바뀐 테마도 모달이 열린 채로 반영
     const snap = snapshotFormValues(document);
+    // v30.3: 메모 글상자에 저장하지 않은 고친 글이 없으면 동기화로 받은 새 탭 메모를 그대로 보여 준다.
+    try {
+      if (typeof workMemoTextareaDirty === 'function' && !workMemoTextareaDirty()) {
+        for (let i = snap.length - 1; i >= 0; i--) if (snap[i].id === 'workMemoInput') snap.splice(i, 1);
+      }
+    } catch (e) {}
     let openEl = null;
     try { openEl = document.querySelector('.modal-backdrop.open'); } catch (e) { openEl = null; }
     if (openEl) {
