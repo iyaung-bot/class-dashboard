@@ -4726,6 +4726,7 @@
 <!-- v32.2 (2026-12-23): 🔐 로그인 기억하기(자동 로그인) — 로그인 창 체크박스(#stuLoginRemember) · 이 기기(localStorage c21l_login_remember · 30일)에만 저장 · 헤더 🔓 기기 기억 해제(#hdrBtnRememberOff) · 로그아웃/교사 모드 끄기 시 즉시 삭제 · 클라우드·백업 제외 -->
 <!-- v32.3 (2026-12-23): 📺 TV 제출·과제 미제출자 칩 이름 글자 크기를 1인 1역 현황 칩과 통일(clamp(11px, 0.95vw, 16px) — 1600px 15.2px · 1920px 16px) · 커진 높이는 칩 세로 패딩 0·줄 간격 0·항목 간격 축소로 상쇄해 1600×900 4개 항목 내부 스크롤 0 유지 -->
 <!-- v32.4 (2026-12-23): 📺 TV 모드 — ① 제출·과제 미제출자 칩을 1인 1역 현황과 1:1 통일(v32.3 압축 덮어쓰기 제거 · 4개 이상 항목은 카드 안쪽 자연 스크롤) ② 우측 묶음 카드를 4개 독립 이동 카드로 분리(우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머 · c21_tv_layout 의 기존 'fun' 자동 펼침 마이그레이션) ③ TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업(같은 MOOD_LIST · c21_moods_items 키 · Firebase 동기화 경로 · 선택 즉시 자동 닫힘) -->
+<!-- v33.0 (2026-12-23): 🔒 Firebase Auth(익명 로그인) 보안 강화 — ⚙️ 학급 설정에 Firebase 웹 API 키(AIza…) 입력란 + Auth 상태 배지(🔓 미설정 / 🔒 Auth 연결됨 / ⚠️ Auth 오류) · 키가 있을 때만 identitytoolkit 익명 signUp → 모든 RTDB(c21_data · c21_photo_blobs) 요청에 ?auth=<idToken> 자동 부착(fbAuthUrl 공통 헬퍼) · 만료 2분 전·HTTP 401 시 securetoken 자동 갱신 후 1회 재시도 · 키가 없으면 v32.4 와 100% 동일(무중단 fallback) · c21l_fb_api_key·c21l_fb_auth 는 이 기기 전용(클라우드·백업 제외) -->
 <body>
 <div id="entryLockOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:linear-gradient(135deg,#1e4d32,#2b6a46); color:#fff; align-items:center; justify-content:center; padding:20px;">
   <div style="background:#fff; color:#1f1b18; border-radius:24px; padding:24px 22px; max-width:360px; width:100%; box-shadow:0 16px 40px rgba(0,0,0,0.35); text-align:center;">
@@ -5525,6 +5526,223 @@
   }
   function isDefaultCloud() {
     return getCloudSyncUrl() === DEFAULT_CLOUD_URL;
+  }
+
+  // ===== 🔒 v33: Firebase Auth (익명 로그인) — RTDB 요청 자동 토큰 · 무중단 fallback =====
+  // 콘솔에서 Authentication → 익명(Anonymous)을 켜고 ⚙️ 학급 설정에 'Firebase 웹 API 키'(AIza…)를 저장하면,
+  // 교사·학생 로그인 흐름은 그대로 두고 뒤에서 익명 ID 토큰을 받아 모든 RTDB 요청(c21_data · c21_photo_blobs)에
+  // ?auth=<idToken> 을 자동으로 붙인다. 만료 2분 전 또는 HTTP 401 이면 securetoken 으로 자동 갱신 후 원래 요청 1회 재시도.
+  // API 키가 비어 있으면 v32.4 와 100% 동일(토큰 없음 · identitytoolkit 호출 0회) — 콘솔 설정 전에도 수업 무중단.
+  const DEFAULT_FB_API_KEY = '';                    // 배포용·기본값은 비어 있음(기기에 저장한 값만 사용)
+  const FB_API_KEY_STORE_KEY = 'c21l_fb_api_key';   // 이 기기 전용(c21l_ → 클라우드 동기화·전체 백업 제외)
+  const FB_AUTH_STORE_KEY = 'c21l_fb_auth';         // 이 기기 전용 익명 토큰 {key, idToken, refreshToken, expiresAt, localId}
+  const FB_AUTH_IDTOOLKIT_URL = 'https://identitytoolkit.googleapis.com/v1/accounts:signUp';
+  const FB_AUTH_SECURETOKEN_URL = 'https://securetoken.googleapis.com/v1/token';
+  const FB_AUTH_EARLY_REFRESH_MS = 2 * 60 * 1000;   // 만료 2분 전에 미리 갱신
+  const FB_AUTH_BADGE_OFF = '🔓 미설정(기존 공개 읽기 모드)';
+  const FB_AUTH_BADGE_ON = '🔒 Auth 연결됨(익명 토큰 자동 갱신)';
+  const FB_AUTH_BADGE_ERR = '⚠️ Auth 오류';
+  let _fbAuthStatus = 'off';                        // 'off' | 'connecting' | 'on' | 'error'
+  let _fbAuthError = '';
+  let _fbAuthErrorAt = 0;                           // 실패 직후 30초는 재시도하지 않는다(요청마다 signUp 반복 방지)
+  let _fbAuthBusy = null;
+  const _fbOrigFetch = (typeof window !== 'undefined' && typeof window.fetch === 'function') ? window.fetch.bind(window) : null;
+
+  function getFbApiKey() {
+    try { return String(localStorage.getItem(FB_API_KEY_STORE_KEY) || DEFAULT_FB_API_KEY || '').trim(); } catch (e) { return ''; }
+  }
+  function fbReadStoredAuth() {
+    try {
+      const raw = localStorage.getItem(FB_AUTH_STORE_KEY);
+      const o = raw ? JSON.parse(raw) : null;
+      if (!o || typeof o !== 'object') return null;
+      if (!o.idToken && !o.refreshToken) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+  function fbWriteStoredAuth(o) {
+    try {
+      if (!o) localStorage.removeItem(FB_AUTH_STORE_KEY);
+      else localStorage.setItem(FB_AUTH_STORE_KEY, JSON.stringify(o));
+    } catch (e) {}
+  }
+  function fbAuthStatusOf() {
+    if (!getFbApiKey()) return 'off';
+    if (_fbAuthStatus === 'error') return 'error';
+    if (_fbAuthStatus === 'on') return 'on';
+    const a = fbReadStoredAuth();
+    if (a && a.idToken && a.key === getFbApiKey() && Number(a.expiresAt || 0) - Date.now() > 0) return 'on';
+    return 'connecting';
+  }
+  function fbAuthBadgeText() {
+    const s = fbAuthStatusOf();
+    if (s === 'off') return FB_AUTH_BADGE_OFF;
+    if (s === 'error') return FB_AUTH_BADGE_ERR;
+    if (s === 'on') return FB_AUTH_BADGE_ON;
+    return '⏳ Auth 연결 중…';
+  }
+  function fbAuthNoteText() {
+    const s = fbAuthStatusOf();
+    if (s === 'off') return '지금은 예전처럼 공개 읽기 모드로 동작해요. 위에 웹 API 키를 넣으면 모든 Firebase 요청에 익명 토큰을 자동으로 붙여요.';
+    if (s === 'error') return ('⚠️ ' + (_fbAuthError ? (_fbAuthError + ' · ') : '') + '토큰을 받지 못했어요. 콘솔에서 Authentication → 익명(Anonymous) 사용 설정을 확인해 주세요. (요청은 예전처럼 토큰 없이 계속 나가요.)');
+    if (s === 'on') return '✅ 익명 토큰을 자동으로 갱신하며 모든 Firebase 요청에 키를 붙여요. 규칙을 게시하면 로그인한 기기만 읽고 쓸 수 있어요.';
+    return '토큰을 준비하는 중이에요…';
+  }
+  function renderFbAuthBadge() {
+    try {
+      const el = document.getElementById('fbAuthBadge');
+      if (el) { el.textContent = fbAuthBadgeText(); el.setAttribute('data-fb-auth-status', fbAuthStatusOf()); }
+      const note = document.getElementById('fbAuthStatusNote');
+      if (note) note.textContent = fbAuthNoteText();
+    } catch (e) {}
+  }
+  // v33: 모든 RTDB 요청(c21_data · c21_photo_blobs)에 ?auth=<idToken> 을 붙이는 공통 헬퍼
+  function fbIsRtdbUrl(url) {
+    const s = String(url || '');
+    if (!s) return false;
+    return (s.indexOf('/c21_data') >= 0) || (s.indexOf('/c21_photo_blobs') >= 0);
+  }
+  function fbAuthUrl(url) {
+    if (!fbIsRtdbUrl(url)) return url;
+    if (!getFbApiKey()) return url;
+    const a = fbReadStoredAuth();
+    const tok = (a && a.idToken) ? String(a.idToken) : '';
+    if (!tok) return url;
+    let s = String(url);
+    if (/([?&])auth=/.test(s)) return s;
+    return s + (s.indexOf('?') >= 0 ? '&' : '?') + 'auth=' + encodeURIComponent(tok);
+  }
+  function fbAuthStoreResponse(json, key, prev) {
+    const now = Date.now();
+    const idToken = String((json && (json.idToken || json.access_token || json.id_token)) || '');
+    if (!idToken) return null;
+    const refreshToken = String((json && (json.refreshToken || json.refresh_token)) || (prev && prev.refreshToken) || '');
+    const expiresIn = Number((json && (json.expiresIn || json.expires_in)) || 3600) || 3600;
+    const localId = String((json && (json.localId || json.user_id)) || (prev && prev.localId) || '');
+    const next = { key: key, idToken: idToken, refreshToken: refreshToken, expiresAt: now + expiresIn * 1000, localId: localId, updatedAt: now };
+    fbWriteStoredAuth(next);
+    return next;
+  }
+  async function fbAuthHttp(url, opt) {
+    if (!_fbOrigFetch) throw new Error('fetch unavailable');
+    const res = await _fbOrigFetch(url, opt);
+    let json = null;
+    try { json = await res.json(); } catch (e) { json = null; }
+    if (!res || !res.ok) {
+      const msg = (json && json.error && (json.error.message || json.error)) || ('HTTP ' + (res && res.status));
+      const err = new Error(String(msg));
+      err.code = String(msg);
+      throw err;
+    }
+    return json || {};
+  }
+  async function fbAuthSignUp(key) {
+    const json = await fbAuthHttp(FB_AUTH_IDTOOLKIT_URL + '?key=' + encodeURIComponent(key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ returnSecureToken: true })
+    });
+    return fbAuthStoreResponse(json, key, null);
+  }
+  async function fbAuthRefreshToken(key, refreshToken) {
+    const json = await fbAuthHttp(FB_AUTH_SECURETOKEN_URL + '?key=' + encodeURIComponent(key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(refreshToken)
+    });
+    return fbAuthStoreResponse(json, key, { refreshToken: refreshToken });
+  }
+  async function fbAuthConnect(force) {
+    const key = getFbApiKey();
+    if (!key) { _fbAuthStatus = 'off'; _fbAuthError = ''; renderFbAuthBadge(); return ''; }
+    let a = fbReadStoredAuth();
+    if (a && a.key && a.key !== key) { fbWriteStoredAuth(null); a = null; }   // 다른 키로 바뀜 → 새로 발급
+    const now = Date.now();
+    const fresh = !force && a && a.idToken && Number(a.expiresAt || 0) - now > FB_AUTH_EARLY_REFRESH_MS;
+    if (fresh) { _fbAuthStatus = 'on'; _fbAuthError = ''; renderFbAuthBadge(); return String(a.idToken); }
+    _fbAuthStatus = 'connecting'; renderFbAuthBadge();
+    try {
+      if (a && a.refreshToken) {
+        try {
+          const r = await fbAuthRefreshToken(key, a.refreshToken);
+          if (r && r.idToken) { _fbAuthStatus = 'on'; _fbAuthError = ''; renderFbAuthBadge(); fbAuthAfterRefresh(); return r.idToken; }
+        } catch (e) { /* refreshToken 만료·폐기 → 아래에서 새 익명 로그인 */ }
+      }
+      const n = await fbAuthSignUp(key);
+      if (n && n.idToken) { _fbAuthStatus = 'on'; _fbAuthError = ''; renderFbAuthBadge(); fbAuthAfterRefresh(); return n.idToken; }
+      throw new Error('empty token');
+    } catch (e) {
+      _fbAuthStatus = 'error';
+      _fbAuthErrorAt = Date.now();
+      _fbAuthError = String((e && e.message) || e || '').slice(0, 140);
+      renderFbAuthBadge();
+      return '';
+    }
+  }
+  function fbAuthEnsure(force) {
+    const key = getFbApiKey();
+    if (!key) return Promise.resolve('');
+    // 실패 직후 30초는 자동 재시도를 쉬고 예전처럼 토큰 없이 요청을 보낸다(설정에서 저장/다시 시도하면 force)
+    if (!force && _fbAuthStatus === 'error' && Date.now() - _fbAuthErrorAt < 30000) return Promise.resolve('');
+    const a = fbReadStoredAuth();
+    const now = Date.now();
+    if (!force && a && a.key === key && a.idToken && Number(a.expiresAt || 0) - now > FB_AUTH_EARLY_REFRESH_MS) {
+      if (_fbAuthStatus !== 'on') { _fbAuthStatus = 'on'; _fbAuthError = ''; renderFbAuthBadge(); }
+      return Promise.resolve(String(a.idToken));
+    }
+    if (_fbAuthBusy) return _fbAuthBusy;
+    _fbAuthBusy = fbAuthConnect(!!force).then(function (tok) { _fbAuthBusy = null; return tok; }, function () { _fbAuthBusy = null; return ''; });
+    return _fbAuthBusy;
+  }
+  function fbAuthAfterRefresh() {
+    // 토큰이 새로워지면 실패 중이던 meta SSE 연결을 새 토큰으로 다시 연다.
+    try {
+      if (_metaEs && !_metaSseOk && typeof connectMetaStream === 'function' && !_cloudPaused) connectMetaStream();
+    } catch (e) {}
+  }
+  // 키 저장(설정의 💾 API 키 저장 · 💾 저장하기) — 키가 바뀌면 이전 토큰을 버리고 새로 연결한다
+  function setFbApiKey(v) {
+    const nk = String(v || '').trim();
+    const prev = getFbApiKey();
+    try {
+      if (nk) localStorage.setItem(FB_API_KEY_STORE_KEY, nk);
+      else localStorage.removeItem(FB_API_KEY_STORE_KEY);
+    } catch (e) {}
+    if (nk !== prev) {
+      fbWriteStoredAuth(null);
+      _fbAuthStatus = nk ? 'connecting' : 'off';
+      _fbAuthError = '';
+      _fbAuthErrorAt = 0;
+    } else if (!nk) {
+      _fbAuthStatus = 'off'; _fbAuthError = '';
+    }
+    renderFbAuthBadge();
+    if (!nk) return Promise.resolve('');
+    return fbAuthEnsure(true);   // 저장 → 바로 익명 토큰 연결(확인) 시도
+  }
+  // fetch 래퍼: RTDB 요청이면 토큰을 보장한 뒤 fbAuthUrl(url) 로 보낸다. 401 이면 갱신 후 원 요청 1회 재시도.
+  function fbAuthFetch(input, init) {
+    if (!_fbOrigFetch) return Promise.reject(new Error('fetch unavailable'));
+    const url = (typeof input === 'string') ? input : ((input && input.url) ? String(input.url) : String(input || ''));
+    if (!getFbApiKey() || !fbIsRtdbUrl(url)) return _fbOrigFetch(input, init);
+    return fbAuthEnsure(false).then(function () {
+      const u1 = fbAuthUrl(url);
+      return _fbOrigFetch(u1, init).then(function (res) {
+        if (!res || res.status !== 401) return res;
+        return fbAuthEnsure(true).then(function () {
+          const u2 = fbAuthUrl(url);
+          if (!u2 || u2 === u1) return res;
+          return _fbOrigFetch(u2, init);   // 원래 요청 1회 자동 재시도
+        });
+      });
+    });
+  }
+  if (_fbOrigFetch && typeof window !== 'undefined') {
+    try {
+      window.fetch = function (input, init) { return fbAuthFetch(input, init); };
+      // window 와 전역 객체가 다른 환경(테스트 하네스 등)에서도 맨 fetch() 가 래퍼를 지나게
+      if (typeof globalThis !== 'undefined' && globalThis !== window) globalThis.fetch = window.fetch;
+    } catch (e) {}
   }
 
   // ===== 📚 책장 동시 저장 보호 =====
@@ -6437,7 +6655,7 @@
     closeMetaStream();
     if (typeof EventSource !== 'function') { _metaSseOk = false; return; }
     try {
-      const es = new EventSource(`${base}/c21_data/${META_VER_KEY}.json`);
+      const es = new EventSource(fbAuthUrl(`${base}/c21_data/${META_VER_KEY}.json`));   // v33: 규칙이 auth != null 이어도 SSE 연결되게
       _metaEs = es;
       es.onopen = () => { _metaSseOk = true; _metaEsFails = 0; };
       const onMsg = (ev) => { _metaSseOk = true; _metaEsFails = 0; handleMetaSseEvent(ev); };
@@ -9085,6 +9303,20 @@
             <label style="font-size:12px; display:inline-flex; align-items:center; gap:5px; margin-top:6px;">
               <input type="checkbox" id="cfgCloudOff" ${getCloudSyncUrl() ? '' : 'checked'}> 동기화 끄기 (이 기기에서만 쓰기)
             </label>
+            <!-- v33: 🔒 Firebase Auth(익명 로그인) 웹 API 키 · Auth 상태 배지 -->
+            <div id="fbAuthCard" style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
+              <div style="font-weight:800; font-size:12.5px; margin-bottom:4px;">🔒 Firebase Auth 보안 (익명 로그인 · 선택)</div>
+              <div class="muted" style="font-size:11.5px; margin-bottom:6px;">
+                Firebase 콘솔 → 프로젝트 설정의 <b>웹 API 키</b>(<code>AIza…</code>)를 여기에 넣고 저장하면, 이 기기가 뒤에서 <b>익명 로그인 토큰</b>을 자동으로 받아 모든 Firebase 요청에 붙여요. 비워 두면 지금처럼 예전 공개 읽기 모드로 동작해요. (3분 설정 안내: <code>firebase-auth-setup-v33.md</code>)
+              </div>
+              <input type="text" id="cfgFbApiKey" value="${esc(getFbApiKey())}" placeholder="AIza… (Firebase 웹 API 키)" style="width:100%;" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Firebase 웹 API 키">
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:6px;">
+                <button type="button" class="btn btn-primary btn-sm" id="btnSaveFbApiKey">💾 API 키 저장</button>
+                <span class="muted" id="fbAuthBadge" data-fb-auth-status="${esc(fbAuthStatusOf())}" style="font-size:11.5px; font-weight:700;">${esc(fbAuthBadgeText())}</span>
+              </div>
+              <div class="muted" id="fbAuthStatusNote" style="font-size:11.5px; margin-top:5px; min-height:15px;">${esc(fbAuthNoteText())}</div>
+              <div class="muted" style="font-size:11px; margin-top:4px;">※ 웹 API 키와 익명 토큰은 <b>이 기기에만</b> 저장돼요(<code>c21l_</code> → Firebase·전체 백업에 안 올라감).</div>
+            </div>
         </div>
         <div class="card" style="padding:12px; margin-bottom:12px;" id="qrUrlCard">
           <div style="font-weight:700; margin-bottom:4px;">🔳 접속 QR 코드 주소 (선택)</div>
@@ -9122,6 +9354,20 @@
       `;
 
       body.querySelector('#btnCancelCfg').addEventListener('click', () => closeModal('classSettingsModal'));
+      // ---- 🔒 v33: Firebase Auth(익명 로그인) 웹 API 키 저장 — 저장하면 바로 익명 토큰 연결을 시도한다 ----
+      body.querySelector('#btnSaveFbApiKey')?.addEventListener('click', async () => {
+        const inp = body.querySelector('#cfgFbApiKey');
+        const nk = String((inp && inp.value) || '').trim();
+        if (inp) inp.value = nk;
+        const note = body.querySelector('#fbAuthStatusNote');
+        if (note) note.textContent = nk ? '토큰을 받는 중이에요…' : '✅ API 키를 비웠어요. 예전 공개 읽기 모드로 돌아갑니다.';
+        const tok = nk ? await setFbApiKey(nk) : await setFbApiKey('');
+        renderFbAuthBadge();
+        const n2 = body.querySelector('#fbAuthStatusNote');
+        if (n2) n2.textContent = nk
+          ? (tok ? '✅ 익명 로그인 연결됨 — 이제 모든 Firebase 요청에 토큰이 붙어요.' : fbAuthNoteText())
+          : '✅ API 키를 비웠어요. 예전 공개 읽기 모드로 동작해요.';
+      });
       // ---- 🔳 QR 접속 주소 저장 (v28) ----
       body.querySelector('#btnSaveQrUrl')?.addEventListener('click', () => {
         const inp = body.querySelector('#cfgQrUrl');
@@ -9260,6 +9506,12 @@
         } else {
           localStorage.removeItem(CLOUD_OFF_KEY);
           localStorage.setItem('c21_cloud_url', cUrl);
+        }
+        // v33: Firebase 웹 API 키 — 바뀐 경우에만 저장·재연결(비어 있으면 기존 공개 읽기 모드 그대로)
+        const _fbKeyInp = body.querySelector('#cfgFbApiKey');
+        if (_fbKeyInp) {
+          const _fbKeyNew = String(_fbKeyInp.value || '').trim();
+          if (_fbKeyNew !== getFbApiKey()) { try { setFbApiKey(_fbKeyNew); } catch (e) {} }
         }
         const grade = Number(body.querySelector('#cfgGrade').value) || 2;
         const classNum = Number(body.querySelector('#cfgClassNum').value) || 1;
@@ -23565,7 +23817,7 @@
   // 아이패드·태블릿은 화면을 꺼 두면 메모리에 있던 이전 페이지를 그대로 다시 보여 준다.
   // 그 상태에서는 예전 저장 방식(목록 통째로 덮어쓰기)이 계속 돌아 다른 친구 기록을 지운다.
   // 20분 넘게 가려져 있다가 다시 보이거나, 뒤로 가기로 되살아난 화면은 한 번 새로 읽는다.
-  const APP_VERSION = 'v32.4-2026-12-23';
+  const APP_VERSION = 'v33.0-2026-12-23';
   let _hiddenAtMs = 0;
   let _reloadingForFresh = false;
   let _uiDayKey = '';
@@ -26951,6 +27203,7 @@
   try { v31Init(); } catch (e) {}
   // v32.2: 이 기기에 기억된 로그인이 있으면 세션이 없을 때만 자동으로 되살린다(세션·TV 모드 우선).
   try { restoreRememberedLoginOnBoot(); } catch (e) {}
+  try { if (getFbApiKey()) fbAuthEnsure(false); } catch (e) {}   // v33: 키가 있으면 부팅 때 익명 토큰 연결
   render();
   refreshMealIfNeeded(false);
   try { restoreOpenModalAfterReload(); } catch (e) {}
