@@ -4071,6 +4071,7 @@
   html[data-theme="default"] .card-drag-handle:hover { color: var(--accent-2); opacity: 1; }
   /* 보조 편집/이동/삭제 버튼 — 기본 숨김, hover·focus·편집 모드(v31-edit-on)에서 드러남 */
   html[data-theme="default"] .work-card .card-move-btn:not(.card-drag-handle),
+  html[data-theme="default"] .work-card [data-wtodo-edit],
   html[data-theme="default"] .work-card [data-wtodo-del],
   html[data-theme="default"] .work-card [data-wdday-del],
   html[data-theme="default"] .work-card [data-wedit-ev],
@@ -4084,6 +4085,8 @@
   }
   html[data-theme="default"] .work-card:hover .card-move-btn:not(.card-drag-handle),
   html[data-theme="default"] .work-card:focus-within .card-move-btn:not(.card-drag-handle),
+  html[data-theme="default"] .work-card:hover [data-wtodo-edit],
+  html[data-theme="default"] .work-card:focus-within [data-wtodo-edit],
   html[data-theme="default"] .work-card:hover [data-wtodo-del],
   html[data-theme="default"] .work-card:focus-within [data-wtodo-del],
   html[data-theme="default"] .work-card:hover [data-wdday-del],
@@ -4099,6 +4102,7 @@
   html[data-theme="default"] .work-card:hover [data-wtab-del],
   html[data-theme="default"] .work-card:focus-within [data-wtab-del],
   html[data-theme="default"] body.v31-edit-on .work-card .card-move-btn:not(.card-drag-handle),
+  html[data-theme="default"] body.v31-edit-on .work-card [data-wtodo-edit],
   html[data-theme="default"] body.v31-edit-on .work-card [data-wtodo-del],
   html[data-theme="default"] body.v31-edit-on .work-card [data-wdday-del],
   html[data-theme="default"] body.v31-edit-on .work-card [data-wedit-ev],
@@ -4580,40 +4584,134 @@
   .login-remember-chip { border-color: var(--accent); color: var(--accent); font-weight: 800; }
 
   /* ================================================================
-     v32.3 (2026-12-23): 📺 TV 제출·과제 미제출자 칩 — 학생 이름을 1인 1역 현황 칩과 같은 크기로
-       · 이름 글자 = 1인 1역 칩(.tv-chip)과 같은 clamp(11px, 0.95vw, 16px)
-         (1600px 15.2px · 1920px 16px — 이전 11.52px · 13.824px)
-       · 커진 이름 높이는 칩 세로 패딩 0 · 줄 간격 0 · 항목/목록 간격 축소로 상쇄해
-         1600×900 에서도 4개 항목이 내부 스크롤 없이 한눈에 보인다
-       · 진척도 2/5 배지(.note)는 0.82em 비율 그대로 함께 커진다
-       · 1인 1역 카드 · 일반 모드 레이아웃은 그대로
+     v32.4 (2026-12-23): 📺 TV 모드 —
+       ① 제출·과제 미제출자 칩을 1인 1역 현황(.tv-chip · .tv-chips)과 1:1 동일하게
+          (v32.3 의 압축 덮어쓰기 전부 제거 · 4개 이상 항목은 목록 내부 자연 스크롤)
+       ② 우측 묶음 카드를 4개 독립 이동 카드로 분리
+          (우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머)
+       ③ TV 우리반 마음온도 카드 클릭 → 우리반 캐릭터 기분 체크 팝업
      ================================================================ */
+  /* ---------- ① 제출·과제 미제출자 칩 = 1인 1역 현황과 1:1 ---------- */
+  .tv-check-list .tv-chips { gap: clamp(4px, 0.5vw, 8px); margin-top: 0; }
+  html[data-theme="default"] .tv-check-list .tv-chips { gap: clamp(3px, 0.32vw, 6px) clamp(6px, 0.6vw, 11px); }
   .tv-check-list .tv-chip {
     font-size: clamp(11px, 0.95vw, 16px);
-    padding-top: 0;
-    padding-bottom: 0;
-    line-height: 1.1;
+    padding: 1px clamp(6px, 0.55vw, 9px);
+    line-height: normal;
+    border-radius: 999px;
   }
   html[data-theme="default"] .tv-check-list .tv-chip.todo {
-    padding-top: 0;
-    padding-bottom: 0;
-    line-height: 1.1;
+    background: var(--surface-2);
+    color: var(--v31-ink-2);
+    font-weight: 650;
+    padding: 1px clamp(6px, 0.55vw, 9px);
   }
   .tv-check-list .tv-chip-check .note { line-height: 1.15; }
-  .tv-check-list .tv-chips { margin-top: 0; row-gap: 0; }
-  html[data-theme="default"] .tv-check-list .tv-chips { row-gap: 0; column-gap: clamp(4px, 0.3vw, 6px); }
-  .tv-check-list { gap: 0; }
-  html[data-theme="default"] .tv-check-list { gap: 0; }
-  .tv-check-list .tv-check-item { padding-top: 0; padding-bottom: 0; }
-  html[data-theme="default"] .tv-check-list .tv-check-item { padding-top: 0; padding-bottom: 0; }
-  /* 기본 테마: 커진 이름을 담도록 제출·과제 카드 안쪽 줄높이·여백만 촘촘히 */
-  html[data-theme="default"] .tv-check-list .tv-check-item .t { line-height: 1.18; }
-  html[data-theme="default"] .tv-card-check .tv-card-title { line-height: 1.18; }
-  html[data-theme="default"] .tv-card-check {
-    padding-top: clamp(8px, 0.7vw, 12px);
-    padding-bottom: clamp(8px, 0.7vw, 12px);
+  /* ---------- ② 우측 묶음 카드 4개 분리 ---------- */
+  .tv-col > .tv-card-mood, .tv-col > .tv-card-praise, .tv-col > .tv-card-handtimer { flex: 0 0 auto; min-height: 0; }
+  .tv-col > .tv-card-badge { flex: 1 1 auto; min-height: 0; }
+  .tv-card-badge .tv-badge-block { border-top: 0; padding-top: 0; flex: 1 1 auto; }
+  html[data-theme="default"] .tv-card-badge .tv-badge-block { border-top: 0; padding-top: 0; }
+  .tv-card-mood, .tv-card-praise, .tv-card-badge, .tv-card-handtimer { gap: clamp(2px, 0.22vw, 4px); }
+  .tv-mode .tv-card-mood,
+  .tv-mode .tv-card-praise,
+  .tv-mode .tv-card-badge,
+  .tv-mode .tv-card-handtimer {
+    padding-top: clamp(5px, 0.45vw, 9px);
+    padding-bottom: clamp(5px, 0.45vw, 9px);
     gap: clamp(2px, 0.22vw, 4px);
   }
+  html[data-theme="default"] .tv-card-mood,
+  html[data-theme="default"] .tv-card-praise,
+  html[data-theme="default"] .tv-card-badge,
+  html[data-theme="default"] .tv-card-handtimer {
+    padding-top: clamp(5px, 0.45vw, 9px);
+    padding-bottom: clamp(5px, 0.45vw, 9px);
+    gap: clamp(2px, 0.22vw, 4px);
+  }
+  .tv-card-mood .tv-card-title,
+  .tv-card-praise .tv-card-title,
+  .tv-card-badge .tv-card-title,
+  .tv-card-handtimer .tv-card-title { font-size: clamp(14px, 1.02vw, 18px); }
+  html[data-theme="default"] .tv-card-handtimer .tv-timer-big { font-size: clamp(30px, 3vw, 52px); }
+  html[data-theme="default"] .tv-card-mood .tv-card-title,
+  html[data-theme="default"] .tv-card-praise .tv-card-title,
+  html[data-theme="default"] .tv-card-badge .tv-card-title,
+  html[data-theme="default"] .tv-card-handtimer .tv-card-title { font-size: clamp(14px, 1.02vw, 18px); }
+  #tvCardMood { cursor: pointer; transition: box-shadow .12s ease, transform .08s ease; }
+  #tvCardMood:hover { box-shadow: 0 0 0 2px var(--accent-soft); }
+  #tvCardMood:active { transform: scale(0.995); }
+  #tvModeView.tv-edit-on #tvCardMood { cursor: default; }
+  #tvModeView.tv-edit-on #tvCardMood:hover { box-shadow: none; }
+  .tv-mood-open-hint { font-weight: 700; }
+  .tv-card-handtimer .tv-fun-sec + .tv-fun-sec { margin-top: 0; }
+  /* ---------- ③ TV 우리반 캐릭터 기분 체크 팝업 ---------- */
+  .tv-mood-pop { position: fixed; inset: 0; z-index: 960; display: flex; align-items: center; justify-content: center; padding: clamp(10px, 1.6vw, 28px); background: rgba(20, 26, 22, .48); }
+  .tv-mood-pop[hidden] { display: none !important; }
+  .tv-mood-pop-card {
+    display: flex; flex-direction: column; gap: clamp(8px, 0.8vw, 14px);
+    width: min(1280px, 96vw); max-height: 94vh; overflow: hidden;
+    background: var(--surface); color: var(--text);
+    border: 1.5px solid var(--border); border-radius: clamp(18px, 1.5vw, 26px);
+    padding: clamp(14px, 1.3vw, 24px) clamp(16px, 1.5vw, 28px);
+    box-shadow: 0 26px 70px rgba(0, 0, 0, .35);
+  }
+  .tv-mood-pop-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tv-mood-pop-title { flex: 1 1 auto; min-width: 0; margin: 0; font-size: clamp(17px, 1.5vw, 26px); font-weight: 800; letter-spacing: -.01em; }
+  .tv-mood-pop-close, .tv-mood-back {
+    border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+    font: inherit; font-weight: 800; font-size: clamp(12px, 1vw, 17px);
+    padding: 6px 14px; border-radius: 999px; cursor: pointer; min-height: 40px; white-space: nowrap;
+  }
+  .tv-mood-pop-close:hover, .tv-mood-back:hover { border-color: var(--accent); color: var(--accent); }
+  .tv-mood-pop-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 2px; }
+  .tv-mood-pop-info { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; font-size: clamp(12px, 1vw, 16px); font-weight: 700; color: var(--muted); margin-bottom: clamp(6px, 0.6vw, 10px); }
+  .tv-mood-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 0.6vw, 11px); }
+  @media (max-width: 900px) { .tv-mood-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .tv-mood-stu {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+    font: inherit; border-radius: clamp(12px, 1vw, 18px); padding: clamp(8px, 0.7vw, 12px) 6px;
+    cursor: pointer; min-height: 44px; transition: transform .08s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .tv-mood-stu:hover { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .tv-mood-stu:active { transform: scale(0.97); }
+  .tv-mood-stu.done { border-color: var(--accent); background: var(--accent-soft); }
+  .tv-mood-stu img { width: clamp(44px, 3.6vw, 64px); height: clamp(44px, 3.6vw, 64px); border-radius: 50%; object-fit: cover; background: var(--surface); }
+  .tv-mood-stu-name { font-size: clamp(12px, 1.02vw, 17px); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .tv-mood-stu-mood { font-size: clamp(10.5px, 0.86vw, 14px); font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .tv-mood-stu.done .tv-mood-stu-mood { color: var(--accent-2, var(--accent)); }
+  .tv-mood-pick-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 0.6vw, 11px); }
+  @media (max-width: 900px) { .tv-mood-pick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tv-mood-pick {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+    font: inherit; border-radius: clamp(12px, 1vw, 18px); padding: clamp(8px, 0.8vw, 14px) 6px;
+    cursor: pointer; min-height: 64px; transition: transform .08s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .tv-mood-pick:hover { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .tv-mood-pick:active { transform: scale(0.97); }
+  .tv-mood-pick.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
+  .tv-mood-pick-emoji { font-size: clamp(26px, 2.2vw, 40px); line-height: 1.05; }
+  .tv-mood-pick-label { font-size: clamp(12px, 1vw, 17px); font-weight: 800; }
+  .tv-mood-who { display: flex; align-items: center; gap: clamp(8px, 0.8vw, 14px); margin-bottom: clamp(8px, 0.8vw, 14px); flex-wrap: wrap; }
+  .tv-mood-who img { width: clamp(54px, 4.4vw, 84px); height: clamp(54px, 4.4vw, 84px); border-radius: 50%; object-fit: cover; background: var(--surface-2); border: 1.5px solid var(--border); }
+  .tv-mood-who-name { font-size: clamp(18px, 1.6vw, 28px); font-weight: 800; }
+  .tv-mood-who-sub { font-size: clamp(12px, 1vw, 16px); font-weight: 700; color: var(--muted); }
+  /* v32.4: 업무 탭 할일 체크리스트 — 삭제 옆 ✏️ 수정(인라인 편집 행) */
+  .work-todo-row.editing { background: var(--surface-2); flex-wrap: wrap; }
+  .work-todo-row .wt-edit-input {
+    flex: 1 1 140px; min-width: 0; font: inherit; font-size: 13px; font-weight: 700;
+    padding: 4px 8px; border: 1.5px solid var(--accent); border-radius: 8px;
+    background: var(--surface); color: var(--text);
+  }
+  .work-todo-row .wt-edit-due {
+    flex: 0 0 auto; font: inherit; font-size: 11.5px; font-weight: 700;
+    padding: 3px 6px; border: 1.5px solid var(--border); border-radius: 8px;
+    background: var(--surface); color: var(--text);
+  }
+  .work-todo-row.editing .btn { white-space: nowrap; }
+  html[data-theme="default"] .work-todo-row .wt-edit-input { font-size: 14px; font-weight: 600; }
 
 </style>
 </head>
@@ -4627,6 +4725,7 @@
 <!-- v32.1 (2026-12-23): 📺 TV 제출·과제 미제출자 칩을 1인 1역 칩과 같은 알약 디자인으로 통일(진척도 2/5 작은 회색 배지 · 완료 보기 팝오버 칩도 통일) · 학습자상 배지 소인원(4·10명) 세로 늘어짐(계란 모양) 수정(grid-auto-rows max-content·align-content start·height auto+max-height) -->
 <!-- v32.2 (2026-12-23): 🔐 로그인 기억하기(자동 로그인) — 로그인 창 체크박스(#stuLoginRemember) · 이 기기(localStorage c21l_login_remember · 30일)에만 저장 · 헤더 🔓 기기 기억 해제(#hdrBtnRememberOff) · 로그아웃/교사 모드 끄기 시 즉시 삭제 · 클라우드·백업 제외 -->
 <!-- v32.3 (2026-12-23): 📺 TV 제출·과제 미제출자 칩 이름 글자 크기를 1인 1역 현황 칩과 통일(clamp(11px, 0.95vw, 16px) — 1600px 15.2px · 1920px 16px) · 커진 높이는 칩 세로 패딩 0·줄 간격 0·항목 간격 축소로 상쇄해 1600×900 4개 항목 내부 스크롤 0 유지 -->
+<!-- v32.4 (2026-12-23): 📺 TV 모드 — ① 제출·과제 미제출자 칩을 1인 1역 현황과 1:1 통일(v32.3 압축 덮어쓰기 제거 · 4개 이상 항목은 카드 안쪽 자연 스크롤) ② 우측 묶음 카드를 4개 독립 이동 카드로 분리(우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머 · c21_tv_layout 의 기존 'fun' 자동 펼침 마이그레이션) ③ TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업(같은 MOOD_LIST · c21_moods_items 키 · Firebase 동기화 경로 · 선택 즉시 자동 닫힘) -->
 <body>
 <div id="entryLockOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:linear-gradient(135deg,#1e4d32,#2b6a46); color:#fff; align-items:center; justify-content:center; padding:20px;">
   <div style="background:#fff; color:#1f1b18; border-radius:24px; padding:24px 22px; max-width:360px; width:100%; box-shadow:0 16px 40px rgba(0,0,0,0.35); text-align:center;">
@@ -4724,6 +4823,15 @@
   <div class="tv-grid" id="tvGrid"></div>
   <div class="tv-toast" id="tvToast" role="status" aria-live="polite" hidden><span id="tvToastMsg"></span><button type="button" class="tv-toast-act" id="tvToastAct" hidden></button></div>
   <div class="tv-undo-pop" id="tvUndoPop" hidden></div>
+  <div class="tv-mood-pop" id="tvMoodPop" hidden role="dialog" aria-modal="true" aria-labelledby="tvMoodPopTitle">
+    <div class="tv-mood-pop-card">
+      <div class="tv-mood-pop-head">
+        <h2 class="tv-mood-pop-title" id="tvMoodPopTitle">🌡️ 오늘 우리반 마음 온도</h2>
+        <button type="button" class="tv-mood-pop-close" id="tvMoodPopClose" aria-label="팝업 닫기">✕ 닫기</button>
+      </div>
+      <div class="tv-mood-pop-body" id="tvMoodPopBody"></div>
+    </div>
+  </div>
 </div>
 
 <!-- 1. 🔐 통합 로그인 모달 (v24: 학생 아이디 또는 교사 아이디 하나로 자동 로그인) -->
@@ -9335,6 +9443,7 @@
   let workCalMonth = new Date().getMonth() + 1;
   let workSelectedYmd = '';
   let workEditEvId = '';   // 업무 일정 이름을 고치는 중인 일정 id (v18)
+  let workTodoEditId = '';   // v32.4: 업무 할 일 내용(·마감일)을 고치는 중인 할 일 id
 
   // ===== v30.3: 🗂️ 업무 카드 공통 알약형 탭 보드 (메모 · 할일 · 즐겨찾기) =====
   //  · 카드마다 { v:1, activeId, tabs:[{ id, name, text|items, updatedAt }] } 하나를 저장한다.
@@ -11387,13 +11496,20 @@
             </div>
             ${workTabBarHtml('todo')}
             <div class="work-todo">
-              ${todos.length ? todos.map(t => `
-                <div class="work-todo-row ${t.done ? 'done' : ''}">
+              ${todos.length ? todos.map(t => (workTodoEditId && String(workTodoEditId) === String(t.id)
+                ? `<div class="work-todo-row editing" data-wtodo-edit-row="${esc(t.id)}">
+                  <input type="text" class="wt-edit-input" id="workTodoEditInput" value="${esc(t.text)}" maxlength="120" placeholder="할 일 내용" aria-label="할 일 내용 고치기">
+                  <input type="date" class="wt-edit-due" id="workTodoEditDue" value="${esc(t.due || '')}" aria-label="마감일 고치기">
+                  <button type="button" class="btn btn-green btn-sm" data-wtodo-edit-save="${esc(t.id)}" title="할 일 저장">💾 저장</button>
+                  <button type="button" class="btn btn-sm" data-wtodo-edit-cancel="1" title="수정 취소">취소</button>
+                </div>`
+                : `<div class="work-todo-row ${t.done ? 'done' : ''}" data-wtodo-row="${esc(t.id)}">
                   <input type="checkbox" data-wtodo-toggle="${esc(t.id)}" ${t.done ? 'checked' : ''} aria-label="${esc(t.text)} 완료">
                   <span class="wt-title">${esc(t.text)}</span>
                   <span class="wt-due ${!t.done && t.due && t.due < today ? 'over' : ''}">${t.due ? esc(workDateLabel(t.due)) : ''}</span>
-                  <button type="button" class="btn btn-sm" data-wtodo-del="${esc(t.id)}" title="할 일 지우기">🗑️</button>
-                </div>`).join('') : '<div class="muted" style="font-size:12.5px;">아직 적어 둔 할 일이 없어요.</div>'}
+                  <button type="button" class="btn btn-sm" data-wtodo-edit="${esc(t.id)}" title="할 일 수정" aria-label="할 일 수정">✏️</button>
+                  <button type="button" class="btn btn-sm" data-wtodo-del="${esc(t.id)}" title="할 일 지우기" aria-label="할 일 지우기">🗑️</button>
+                </div>`)).join('') : '<div class="muted" style="font-size:12.5px;">아직 적어 둔 할 일이 없어요.</div>'}
             </div>
             <div class="work-add">
               <input type="text" id="workTodoInput" placeholder="할 일 (예: 가정통신문 발송)">
@@ -11595,9 +11711,40 @@
         render();
       });
     });
+    // v32.4: 할 일 ✏️ 수정 — 삭제 옆 버튼을 누르면 그 행이 인라인 편집 행(내용·마감일)으로 바뀐다
+    container.querySelectorAll('[data-wtodo-edit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        workTodoEditId = String(btn.dataset.wtodoEdit || '');
+        render();
+        const inp = document.getElementById('workTodoEditInput');
+        if (inp) { try { inp.focus(); inp.select(); } catch (e) {} }
+      });
+    });
+    container.querySelectorAll('[data-wtodo-edit-cancel]').forEach(btn => {
+      btn.addEventListener('click', () => { workTodoEditId = ''; render(); });
+    });
+    container.querySelectorAll('[data-wtodo-edit-save]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = String(btn.dataset.wtodoEditSave || '');
+        const textEl = container.querySelector('#workTodoEditInput');
+        const dueEl = container.querySelector('#workTodoEditDue');
+        const text = ((textEl && textEl.value) || '').trim();
+        if (!text) { if (textEl) { try { textEl.focus(); } catch (e) {} } return; }
+        const due = ((dueEl && dueEl.value) || '').trim();
+        saveWorkTodos(getWorkTodos().map(t => String(t.id) === id ? { ...t, text: text, due: due } : t));
+        workTodoEditId = '';
+        render();
+      });
+    });
+    container.querySelector('#workTodoEditInput')?.addEventListener('keydown', e => {
+      if (!e) return;
+      if (e.key === 'Enter') { if (e.preventDefault) e.preventDefault(); container.querySelector('[data-wtodo-edit-save]')?.click(); }
+      else if (e.key === 'Escape') { workTodoEditId = ''; render(); }
+    });
     container.querySelectorAll('[data-wtodo-del]').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = String(btn.dataset.wtodoDel);
+        if (workTodoEditId && String(workTodoEditId) === id) workTodoEditId = '';
         saveWorkTodos(getWorkTodos().filter(t => String(t.id) !== id));
         render();
       });
@@ -14540,39 +14687,50 @@
       </div>
     </section>`;
   }
-  function tvFunCardHtml() {
-    const hands = getHands();
-    const handsHtml = hands.length ? hands.map((h, i) => {
-      const td = handTypeDef(h.type);
-      return `<span class="tv-chip hand">${i + 1}. ${esc(h.num)}번 ${esc(h.name)} · ${td.emoji} ${esc(td.label)}</span>`;
-    }).join('') : '<span class="tv-empty">지금 손든 친구가 없어요.</span>';
+  function tvMoodCardHtml() {
     const t = calcClassTemp();
     const pct = Math.round(((t.temp - 32.0) / 8.0) * 100);
     const color = t.temp >= 37.5 ? 'var(--temp-hot, #ef6c35)' : (t.temp >= 36.0 ? 'var(--temp-mid, #2f8f5b)' : 'var(--temp-low, #4a8fe7)');
-    const p = getPraise();
-    const ppct = Math.max(0, Math.min(100, Math.round((p.stickers / p.goal) * 100)));
-    const remainSec = timerState.running ? Math.max(0, Math.ceil((timerState.endAt - Date.now()) / 1000)) : Math.max(0, Math.ceil(timerState.remain));
-    const presets = [60, 180, 300, 600, 900];
-    // v32: 카드 안부도 ① 마음온도 → ② 칭찬스티커 → ③ 학습자상 → ④ 손든 친구 → ⑤ 타이머 순서.
-    return `<section class="tv-card tv-card-fun" id="tvCardFun" data-card-id="fun">
+    return `<section class="tv-card tv-card-mood" id="tvCardMood" data-card-id="mood" tabindex="0" aria-label="오늘 우리반 마음 온도 ${t.temp.toFixed(1)}도 — 눌러서 우리반 캐릭터로 기분 체크" title="눌러서 우리반 캐릭터로 기분 체크">
       <div class="tv-fun-sec" id="tvSecTemp" data-tv-sec="temp">
-        <h2 class="tv-card-title">🌡️ 오늘 우리반 마음 온도 <b style="color:${color};">${t.temp.toFixed(1)}°C</b>${tvDragHandleHtml('fun')}</h2>
+        <h2 class="tv-card-title">🌡️ 오늘 우리반 마음 온도 <b style="color:${color};">${t.temp.toFixed(1)}°C</b> <span class="tv-pill blue tv-mood-open-hint">👆 눌러서 기분 체크</span>${tvDragHandleHtml('mood')}</h2>
         <div class="tv-temp-row">
           <div class="tv-temp-bar"><div class="tv-temp-fill" style="width:${pct}%; background:${color};"></div></div>
           <span class="tv-chip">😊 ${t.pos}</span><span class="tv-chip">😐 ${t.neu}</span><span class="tv-chip">😢 ${t.neg}</span>
           <span class="tv-chip">${t.joined}/${t.total}명 체크</span>
         </div>
       </div>
+    </section>`;
+  }
+  function tvPraiseCardHtml() {
+    const p = getPraise();
+    const ppct = Math.max(0, Math.min(100, Math.round((p.stickers / p.goal) * 100)));
+    return `<section class="tv-card tv-card-praise" id="tvCardPraise" data-card-id="praise">
       <div class="tv-fun-sec" id="tvSecPraise" data-tv-sec="praise">
-        <h2 class="tv-card-title">🌟 우리반 칭찬스티커 <b>${p.stickers} / ${p.goal}</b></h2>
+        <h2 class="tv-card-title">🌟 우리반 칭찬스티커 <b>${p.stickers} / ${p.goal}</b>${tvDragHandleHtml('praise')}</h2>
         <div class="tv-praise-row">
           <div class="tv-praise-bar"><div class="tv-praise-fill" style="width:${ppct}%;"></div></div>
           <span class="tv-chip gold">🎁 ${esc(p.reward || '학급보상')}</span>
         </div>
       </div>
+    </section>`;
+  }
+  function tvBadgeCardHtml() {
+    return `<section class="tv-card tv-card-badge" id="tvCardBadge" data-card-id="badge">
       ${tvBadgeBlockHtml()}
+    </section>`;
+  }
+  function tvHandTimerCardHtml() {
+    const hands = getHands();
+    const handsHtml = hands.length ? hands.map((h, i) => {
+      const td = handTypeDef(h.type);
+      return `<span class="tv-chip hand">${i + 1}. ${esc(h.num)}번 ${esc(h.name)} · ${td.emoji} ${esc(td.label)}</span>`;
+    }).join('') : '<span class="tv-empty">지금 손든 친구가 없어요.</span>';
+    const remainSec = timerState.running ? Math.max(0, Math.ceil((timerState.endAt - Date.now()) / 1000)) : Math.max(0, Math.ceil(timerState.remain));
+    const presets = [60, 180, 300, 600, 900];
+    return `<section class="tv-card tv-card-handtimer" id="tvCardHandTimer" data-card-id="handtimer">
       <div class="tv-fun-sec" id="tvSecHand" data-tv-sec="hand">
-        <h2 class="tv-card-title">🙋 손든 친구 <span class="tv-pill ${hands.length ? 'red' : ''}">${hands.length}명</span></h2>
+        <h2 class="tv-card-title">🙋 손든 친구 <span class="tv-pill ${hands.length ? 'red' : ''}">${hands.length}명</span>${tvDragHandleHtml('handtimer')}</h2>
         <div class="tv-chips" id="tvHandChips">${handsHtml}</div>
       </div>
       <div class="tv-fun-sec" id="tvSecTimer" data-tv-sec="timer">
@@ -14721,6 +14879,7 @@
     return `<div class="tv-badge-block" id="tvBadgeBlock" data-tv-sec="badge">
       <div class="tv-badge-head" id="tvBadgeHead">
         <h2 class="tv-card-title">🏅 학습자상 배지 <span class="tv-pill gold" id="tvBadgeTotal">우리반 모두 ${total}개</span> <span class="tv-pill" id="tvBadgeModePill">${esc(modeDef.short)}</span></h2>
+        ${tvDragHandleHtml('badge')}
         <button type="button" class="tv-badge-refresh" id="btnTvBadgeRefresh" title="새로고침 · 학습자상 보기 바꾸기" aria-label="학습자상 새로고침 및 보기 선택" aria-haspopup="true" aria-expanded="${menuOpen ? 'true' : 'false'}">↻</button>
       </div>
       <div class="tv-badge-menu" id="tvBadgeMenu" role="menu" aria-label="학습자상 보기 선택"${menuOpen ? '' : ' hidden'}>
@@ -14729,6 +14888,90 @@
       </div>
       <div class="tv-badge-body" id="tvBadgeBody">${body}</div>
     </div>`;
+  }
+  // ===== v32.4: 📺 TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업 =====
+  let tvMoodStep = 'list';     // 'list' = 친구 캐릭터 고르기 · 'mood' = 기분 고르기
+  let tvMoodStuId = '';
+  function tvMoodPopOpen() {
+    const pop = document.getElementById('tvMoodPop');
+    return !!(pop && !pop.hidden);
+  }
+  function openTvMoodPop() {
+    if (!tvModeOn || tvEditOn) return false;
+    tvMoodStep = 'list';
+    tvMoodStuId = '';
+    const pop = document.getElementById('tvMoodPop');
+    if (!pop) return false;
+    renderTvMoodPop();
+    pop.hidden = false;
+    return true;
+  }
+  function closeTvMoodPop() {
+    const pop = document.getElementById('tvMoodPop');
+    if (pop) pop.hidden = true;
+    tvMoodStep = 'list';
+    tvMoodStuId = '';
+  }
+  function renderTvMoodPop() {
+    const body = document.getElementById('tvMoodPopBody');
+    const titleEl = document.getElementById('tvMoodPopTitle');
+    if (!body) return;
+    const students = getStudents();
+    const today = moodDayMap();
+    const t = calcClassTemp();
+    if (tvMoodStep === 'mood' && tvMoodStuId) {
+      const stu = students.find(s => s.id === tvMoodStuId);
+      if (!stu) { tvMoodStep = 'list'; tvMoodStuId = ''; }
+      else {
+        const cur = today[stu.id] || '';
+        const curDef = moodDef(cur);
+        if (titleEl) titleEl.textContent = '😊 기분을 골라요';
+        body.innerHTML = `
+          <div class="tv-mood-who">
+            <img src="${avatarSrc(stu)}" alt="">
+            <div style="min-width:0;">
+              <div class="tv-mood-who-name">${esc(stu.num)}번 ${esc(stu.name)}</div>
+              <div class="tv-mood-who-sub">${curDef ? `지금 기분: ${curDef.emoji} ${esc(curDef.label)} — 다른 기분을 누르면 바뀌어요` : '오늘 기분을 아직 안 골랐어요 — 누르면 바로 저장되고 창이 닫혀요'}</div>
+            </div>
+            <button type="button" class="tv-mood-back" id="tvMoodBack" style="margin-left:auto;">← 친구 다시 고르기</button>
+          </div>
+          <div class="tv-mood-pick-grid">
+            ${MOOD_LIST.map(m => `<button type="button" class="tv-mood-pick${cur === m.key ? ' active' : ''}" data-tv-mood-pick="${esc(m.key)}"><span class="tv-mood-pick-emoji">${m.emoji}</span><span class="tv-mood-pick-label">${esc(m.label)}</span></button>`).join('')}
+          </div>
+          <div class="tv-mood-pop-info" style="margin:10px 0 0;">같은 기분을 한 번 더 누르면 체크가 취소돼요.</div>
+        `;
+        return;
+      }
+    }
+    if (titleEl) titleEl.textContent = '🌡️ 오늘 우리반 마음 온도 — 친구 캐릭터를 눌러 기분을 골라요';
+    body.innerHTML = `
+      <div class="tv-mood-pop-info">
+        <span class="tv-pill green">✅ 체크 ${t.joined}/${t.total}명</span>
+        <span class="tv-pill gold">🌡️ ${t.temp.toFixed(1)}°C</span>
+        <span class="tv-pill">😊 ${t.pos} · 😐 ${t.neu} · 😢 ${t.neg}</span>
+      </div>
+      <div class="tv-mood-grid">
+        ${students.length ? students.map(s => {
+          const md = moodDef(today[s.id]);
+          return `<button type="button" class="tv-mood-stu${md ? ' done' : ''}" data-tv-mood-stu="${esc(s.id)}" title="${esc(s.num)}번 ${esc(s.name)} · 눌러서 기분 고르기">
+            <img src="${avatarSrc(s)}" alt="">
+            <span class="tv-mood-stu-name">${esc(s.num)}번 ${esc(s.name)}</span>
+            <span class="tv-mood-stu-mood">${md ? md.emoji + ' ' + esc(md.label) : '⏳ 아직'}</span>
+          </button>`;
+        }).join('') : '<div class="tv-empty">등록된 학생이 없어요.</div>'}
+      </div>
+    `;
+  }
+  function tvMoodPick(stuId, key) {
+    const stu = getStudents().find(s => s.id === stuId) || null;
+    const next = setMoodOf(stuId, key);
+    const md = moodDef(next);
+    closeTvMoodPop();
+    try { renderTvMode(); } catch (e) {}
+    try { renderClassTempBanner(); } catch (e) {}
+    try { renderMoodQuick(); } catch (e) {}
+    tvToast(next && md ? `${md.emoji} ${stu ? (stu.num + '번 ' + stu.name) : ''} · ${md.label} 체크 완료!` : `↩ ${stu ? (stu.num + '번 ' + stu.name) : ''} · 기분 체크를 취소했어요`);
+    return next;
   }
   function bindTvModeGrid(grid) {
     grid.querySelectorAll('[data-tv-timer-preset]').forEach(btn => {
@@ -14850,6 +15093,25 @@
         tvToast(`🏅 학습자상 보기 · ${tvBadgeModeDef(key).label}`);
       });
     });
+
+    // ===== v32.4: TV 우리반 마음온도 카드 클릭 → 캐릭터 기분 체크 팝업 (편집 중에는 이동 우선) =====
+    const moodCardEl = grid.querySelector('#tvCardMood');
+    if (moodCardEl) {
+      moodCardEl.addEventListener('click', e => {
+        if (tvEditOn) return;
+        if (e && e.target && e.target.closest && e.target.closest('.tv-drag-handle')) return;
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        openTvMoodPop();
+      });
+      moodCardEl.addEventListener('keydown', e => {
+        if (tvEditOn || !e) return;
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        if (e.target && e.target.closest && e.target.closest('.tv-drag-handle')) return;
+        e.preventDefault();
+        openTvMoodPop();
+      });
+    }
 
     // ===== v32: TV 카드 이동 — ⋮⋮ 핸들을 길게 눌러(0.35초) 끌어서 열 안/열 사이 어디든 · ↑↓ 키 =====
     grid.querySelectorAll('[data-tv-drag]').forEach(h => {
@@ -15023,8 +15285,9 @@
   // ===== v32: TV 카드 배치(열·순서) · 이동 핸들 · 편집 모드 · 토스트 · 완료 되돌리기 · 학습자상 3가지 보기 =====
   const TV_LAYOUT_KEY = 'c21_tv_layout';
   const TV_BADGE_MODE_KEY = 'c21_tv_badge_mode';
-  const TV_LAYOUT_DEF = { left: ['today', 'memo', 'check'], right: ['fun', 'role'] };
-  const TV_CARD_IDS = ['today', 'memo', 'check', 'fun', 'role'];
+  const TV_LAYOUT_DEF = { left: ['today', 'memo', 'check'], right: ['mood', 'praise', 'badge', 'handtimer', 'role'] };
+  const TV_CARD_IDS = ['today', 'memo', 'check', 'mood', 'praise', 'badge', 'handtimer', 'role'];
+  const TV_LEGACY_FUN_IDS = ['mood', 'praise', 'badge', 'handtimer'];   // v32.4: 예전 묶음 카드 'fun' → 4개 카드로 펼침
   const TV_BADGE_MODES = [
     { key: 'badge', label: '학습자상 뱃지 현황', short: '뱃지 현황' },
     { key: 'class', label: '우리반 학습자상 랭킹', short: '우리반 랭킹' },
@@ -15039,12 +15302,18 @@
     const raw = readKey(TV_LAYOUT_KEY, null);
     const out = { left: [], right: [] };
     const used = {};
+    const add = (col, id) => {
+      if (TV_CARD_IDS.indexOf(id) < 0 || used[id]) return;
+      used[id] = 1; out[col].push(id);
+    };
     if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
       ['left', 'right'].forEach(col => {
         const arr = Array.isArray(raw[col]) ? raw[col] : [];
         arr.forEach(x => {
           const id = String(x || '');
-          if (TV_CARD_IDS.indexOf(id) >= 0 && !used[id]) { used[id] = 1; out[col].push(id); }
+          // v32.4: 예전 한 장이던 우측 묶음 카드 'fun' 은 그 자리에서 4개 카드로 펼친다.
+          if (id === 'fun') TV_LEGACY_FUN_IDS.forEach(f => add(col, f));
+          else add(col, id);
         });
       });
     }
@@ -15059,7 +15328,10 @@
       ['left', 'right'].forEach(col => {
         (Array.isArray(layout[col]) ? layout[col] : []).forEach(x => {
           const id = String(x || '');
-          if (TV_CARD_IDS.indexOf(id) >= 0 && out.left.indexOf(id) < 0 && out.right.indexOf(id) < 0) out[col].push(id);
+          const ids = id === 'fun' ? TV_LEGACY_FUN_IDS : [id];
+          ids.forEach(cid => {
+            if (TV_CARD_IDS.indexOf(cid) >= 0 && out.left.indexOf(cid) < 0 && out.right.indexOf(cid) < 0) out[col].push(cid);
+          });
         });
       });
     }
@@ -15277,7 +15549,10 @@
         today: tvTimetableCardHtml(),
         memo: tvMemoCardHtml(),
         check: tvCheckCardHtml(),
-        fun: tvFunCardHtml(),
+        mood: tvMoodCardHtml(),
+        praise: tvPraiseCardHtml(),
+        badge: tvBadgeCardHtml(),
+        handtimer: tvHandTimerCardHtml(),
         role: tvRoleCardHtml(),
       };
       const colHtml = col => layout[col].map(id => cards[id] || '').join('');
@@ -15399,6 +15674,7 @@
     try { updateTvFullscreenButton(); } catch (e) {}
   }
   function exitTvMode() {
+    try { closeTvMoodPop(); } catch (e) {}
     tvModeOn = false;
     tvMemoEditing = false;
     tvMemoNotice = '';
@@ -15428,6 +15704,7 @@
     try { tvEditOn = sessionStorage.getItem('c21_tv_edit') === '1'; } catch (e) { tvEditOn = false; }
     document.getElementById('btnTvEdit')?.addEventListener('click', () => {
       tvEditOn = !tvEditOn;
+      if (tvEditOn) { try { closeTvMoodPop(); } catch (e) {} }
       try { sessionStorage.setItem('c21_tv_edit', tvEditOn ? '1' : '0'); } catch (e) {}
       renderTvMode();
       tvToast(tvEditOn ? '✏️ 편집 모드 — 카드의 ⋮⋮를 길게 눌러 끌어서 옮기세요.' : '편집 모드를 껐어요.');
@@ -15452,6 +15729,38 @@
         renderTvMode();
       }
     }, true);
+    // v32.4: TV 마음온도 캐릭터 기분 체크 팝업 — 친구 선택 → 기분 선택 → 저장 · TV 즉시 갱신 · 자동 닫힘
+    const moodPopEl = document.getElementById('tvMoodPop');
+    if (moodPopEl && !moodPopEl.getAttribute('data-bound')) {
+      moodPopEl.setAttribute('data-bound', '1');
+      moodPopEl.addEventListener('click', e => {
+        const t = e && e.target;
+        if (!t) return;
+        if (t === moodPopEl) { closeTvMoodPop(); return; }   // 어두운 바깥을 누르면 닫기
+        if (t.closest && t.closest('#tvMoodPopClose')) { if (e.preventDefault) e.preventDefault(); closeTvMoodPop(); return; }
+        if (t.closest && t.closest('#tvMoodBack')) { if (e.preventDefault) e.preventDefault(); tvMoodStep = 'list'; tvMoodStuId = ''; renderTvMoodPop(); return; }
+        const stuBtn = t.closest && t.closest('[data-tv-mood-stu]');
+        if (stuBtn) {
+          if (e.preventDefault) e.preventDefault();
+          tvMoodStuId = String(stuBtn.getAttribute('data-tv-mood-stu') || '');
+          tvMoodStep = 'mood';
+          renderTvMoodPop();
+          return;
+        }
+        const pickBtn = t.closest && t.closest('[data-tv-mood-pick]');
+        if (pickBtn) {
+          if (e.preventDefault) e.preventDefault();
+          const key = String(pickBtn.getAttribute('data-tv-mood-pick') || '');
+          if (tvMoodStuId && key) tvMoodPick(tvMoodStuId, key);
+          return;
+        }
+      });
+      try {
+        document.addEventListener('keydown', e => {
+          if (e && e.key === 'Escape' && tvMoodPopOpen()) { e.preventDefault(); closeTvMoodPop(); }
+        });
+      } catch (e) {}
+    }
     // v30.1: 주소 뒤에 ?tv=1 을 붙여 열면 저장 상태와 상관없이 바로 TV 모드로 시작(자동 전체화면이 막히면 헤더 버튼을 한 번 톡)
     let tvUrlOn = false, tvUrlOff = false;
     try {
@@ -23256,7 +23565,7 @@
   // 아이패드·태블릿은 화면을 꺼 두면 메모리에 있던 이전 페이지를 그대로 다시 보여 준다.
   // 그 상태에서는 예전 저장 방식(목록 통째로 덮어쓰기)이 계속 돌아 다른 친구 기록을 지운다.
   // 20분 넘게 가려져 있다가 다시 보이거나, 뒤로 가기로 되살아난 화면은 한 번 새로 읽는다.
-  const APP_VERSION = 'v32.3-2026-12-23';
+  const APP_VERSION = 'v32.4-2026-12-23';
   let _hiddenAtMs = 0;
   let _reloadingForFresh = false;
   let _uiDayKey = '';
