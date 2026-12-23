@@ -3564,6 +3564,944 @@
     .work-link-actions .card-move-btn, .work-link-actions .btn-sm { min-width: 30px; min-height: 30px; }
   }
 
+  /* ================================================================
+     v31.0 (2026-12-22): 🎨 디자인 다이어트 — 기본 테마(default) 리뉴얼
+     웜그레이 캔버스(#F3F2EE) · 테두리 없는 화이트 카드 · 포레스트 그린 1색(#1E6B4F)
+     + 절제된 테라코타 경고(#B14E36). 다른 5개 테마는 이 블록의 영향을 받지 않는다.
+     ================================================================ */
+  html[data-theme="default"] {
+    --v31-font: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif;
+    --bg: #F3F2EE;
+    --bg-pattern: #F3F2EE;
+    --surface: #FFFFFF;
+    --surface-2: #F6F5F1;
+    --board: #1E6B4F;
+    --board-border: #1E6B4F;
+    --text: #1B2420;
+    --muted: #5F6A64;
+    --border: #ECEAE4;
+    --accent: #1E6B4F;
+    --accent-2: #16553E;
+    --accent-soft: #E7F1EC;
+    --accent-tint: #F1F7F4;
+    --green: #1E6B4F;
+    --green-soft: #E7F1EC;
+    --blue: #33689C;
+    --blue-soft: #EAF1F8;
+    --gold: #8C5A0E;
+    --gold-soft: #FBF1DF;
+    --pink: #A64662;
+    --pink-soft: #F9EBEF;
+    --danger: #B14E36;
+    --danger-soft: #FBF0EB;
+    --shadow: 0 1px 2px rgba(25, 35, 30, .04), 0 16px 40px -22px rgba(25, 35, 30, .16);
+    --radius: 22px;
+    --temp-hot: #B14E36;
+    --temp-mid: #1E6B4F;
+    --temp-low: #33689C;
+    --v31-ink-2: #46524C;
+    --v31-soft-2: #ECEBE5;
+    --v31-faint: #8A948E;
+    --v31-line: #ECEAE4;
+    --v31-alert: #B14E36;
+    --v31-alert-soft: #FBF0EB;
+  }
+  @media (prefers-color-scheme: dark) {
+    html[data-theme="default"] {
+      --bg: #141815;
+      --bg-pattern: #141815;
+      --surface: #1E2320;
+      --surface-2: #272D29;
+      --board: #2A7F60;
+      --board-border: #2A7F60;
+      --text: #EDF1EE;
+      --muted: #A6AFA9;
+      --border: #343B36;
+      --accent: #2A7F60;
+      --accent-2: #3FA27E;
+      --accent-soft: #1D3A2E;
+      --accent-tint: #1A2E25;
+      --green: #2A7F60;
+      --green-soft: #1D3A2E;
+      --blue: #8FB8E6;
+      --blue-soft: #1C2A38;
+      --gold: #E4B765;
+      --gold-soft: #33290F;
+      --pink: #E79AB1;
+      --pink-soft: #35202A;
+      --danger: #E08A72;
+      --danger-soft: #3A221C;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 16px 40px -22px rgba(0, 0, 0, .6);
+      --v31-ink-2: #B9C2BC;
+      --v31-soft-2: #303733;
+      --v31-faint: #8F9993;
+      --v31-line: #343B36;
+      --v31-alert: #E08A72;
+      --v31-alert-soft: #3A221C;
+    }
+  }
+  /* ---------- 캔버스 · 타이포 ---------- */
+  html[data-theme="default"],
+  html[data-theme="default"] body {
+    background-color: var(--bg);
+    background-image: none;
+    color: var(--text);
+    font-family: var(--v31-font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  html[data-theme="default"] body { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+  html[data-theme="default"] .wrap { max-width: 1440px; padding: 2px clamp(14px, 2.2vw, 32px) 24px; }
+  html[data-theme="default"] .font-title,
+  html[data-theme="default"] .font-pixel { font-family: var(--v31-font); }
+  html[data-theme="default"] button,
+  html[data-theme="default"] input,
+  html[data-theme="default"] select,
+  html[data-theme="default"] textarea { font-family: var(--v31-font); }
+  html[data-theme="default"] .muted { color: var(--muted); font-weight: 600; }
+  html[data-theme="default"] .section-title { font-weight: 750; letter-spacing: -.01em; }
+  html[data-theme="default"] .section-head { margin-bottom: 10px; }
+  html[data-theme="default"] ::placeholder { color: var(--v31-faint); }
+
+  /* ---------- 카드 ---------- */
+  html[data-theme="default"] .card,
+  html[data-theme="default"] .meal-banner,
+  html[data-theme="default"] .tt-banner,
+  html[data-theme="default"] .temp-banner,
+  html[data-theme="default"] .weather-card,
+  html[data-theme="default"] .mood-quick,
+  html[data-theme="default"] .praise-card,
+  html[data-theme="default"] .hand-banner,
+  html[data-theme="default"] .random-quote-box,
+  html[data-theme="default"] .book-tile,
+  html[data-theme="default"] .tv-card {
+    background: var(--surface);
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  html[data-theme="default"] .card { padding: 16px 20px; }
+  html[data-theme="default"] .meal-banner,
+  html[data-theme="default"] .tt-banner,
+  html[data-theme="default"] .temp-banner,
+  html[data-theme="default"] .praise-card { border-radius: 20px; padding: 12px 18px; }
+  html[data-theme="default"] .praise-bar { border: 0; background: var(--surface-2); }
+  html[data-theme="default"] .praise-fill { background: linear-gradient(90deg, var(--accent), #2E8A68); }
+  html[data-theme="default"] .praise-fill.full { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  html[data-theme="default"] .meal-icon { background: var(--surface-2); border-radius: 12px; }
+  html[data-theme="default"] .dish-chip { background: var(--surface-2); border: 0; font-weight: 600; color: var(--v31-ink-2); }
+  html[data-theme="default"] .pill-tag { background: var(--surface-2); color: var(--muted); border: 0; font-weight: 650; }
+  html[data-theme="default"] .split-grid { gap: 16px; }
+
+  /* ---------- 버튼 · 입력 ---------- */
+  html[data-theme="default"] .btn {
+    background: var(--surface-2);
+    border: 0;
+    color: var(--v31-ink-2);
+    border-radius: 11px;
+    font-weight: 650;
+    box-shadow: none;
+    transition: background .14s ease, color .14s ease;
+  }
+  html[data-theme="default"] .btn:hover { background: var(--v31-soft-2); color: var(--text); }
+  html[data-theme="default"] .btn:active { transform: scale(.98); }
+  html[data-theme="default"] .btn { min-height: 36px; }
+  html[data-theme="default"] .btn-sm { border-radius: 9px; min-height: 29px; }
+  html[data-theme="default"] .btn-primary { background: var(--accent); color: #fff; }
+  html[data-theme="default"] .btn-primary:hover { background: var(--accent-2); color: #fff; }
+  html[data-theme="default"] .btn-green { background: var(--accent-soft); color: var(--accent-2); }
+  html[data-theme="default"] .btn-green:hover { background: var(--accent); color: #fff; }
+  html[data-theme="default"] .btn-blue { background: var(--blue-soft); color: var(--blue); }
+  html[data-theme="default"] .btn-blue:hover { background: var(--blue); color: #fff; }
+  html[data-theme="default"] .btn-gold { background: var(--gold-soft); color: var(--gold); }
+  html[data-theme="default"] .btn-gold:hover { background: var(--gold); color: #fff; }
+  html[data-theme="default"] .btn-danger { background: var(--danger); color: #fff; }
+  html[data-theme="default"] .tab-btn {
+    border: 0;
+    background: var(--surface-2);
+    color: var(--v31-ink-2);
+    border-radius: 999px;
+    font-weight: 650;
+    box-shadow: none;
+  }
+  html[data-theme="default"] .tab-btn.active { background: var(--accent-soft); color: var(--accent-2); }
+  html[data-theme="default"] .tab-btn.active .tab-count { background: rgba(30, 107, 79, .16); }
+  html[data-theme="default"] input[type="text"],
+  html[data-theme="default"] input[type="url"],
+  html[data-theme="default"] input[type="number"],
+  html[data-theme="default"] input[type="password"],
+  html[data-theme="default"] input[type="search"],
+  html[data-theme="default"] input[type="date"],
+  html[data-theme="default"] select,
+  html[data-theme="default"] textarea {
+    background: var(--surface-2);
+    border: 0;
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 9px 12px;
+    box-shadow: inset 0 0 0 1.5px transparent;
+  }
+  html[data-theme="default"] input[type="text"]:focus,
+  html[data-theme="default"] input[type="url"]:focus,
+  html[data-theme="default"] input[type="number"]:focus,
+  html[data-theme="default"] input[type="password"]:focus,
+  html[data-theme="default"] input[type="search"]:focus,
+  html[data-theme="default"] input[type="date"]:focus,
+  html[data-theme="default"] select:focus,
+  html[data-theme="default"] textarea:focus {
+    outline: none;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+  html[data-theme="default"] input[type="checkbox"],
+  html[data-theme="default"] input[type="radio"] { accent-color: var(--accent); }
+  html[data-theme="default"] .modal {
+    background: var(--surface);
+    border: 0;
+    border-radius: 24px;
+    box-shadow: 0 24px 60px -20px rgba(20, 26, 22, .38);
+  }
+  html[data-theme="default"] .modal-backdrop { background: rgba(20, 26, 22, .44); }
+
+  /* ---------- 칠판 헤더 → 화이트 톱 바 ---------- */
+  html[data-theme="default"] .board-header {
+    background: transparent;
+    color: var(--text);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 14px 2px 10px;
+    margin-bottom: 2px;
+    gap: 10px;
+    align-items: center;
+  }
+  html[data-theme="default"] .board-badge {
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 11px;
+    padding: 6px 10px;
+    font-family: var(--v31-font);
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: .02em;
+  }
+  html[data-theme="default"] .board-title {
+    font-family: var(--v31-font);
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: -.01em;
+    color: var(--text);
+  }
+  html[data-theme="default"] .board-sub { color: var(--muted); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  html[data-theme="default"] .hdr-clock {
+    font-family: var(--v31-font);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--v31-ink-2);
+    background: var(--surface);
+    border: 0;
+    border-radius: 999px;
+    padding: 5px 12px;
+    min-width: 0;
+    letter-spacing: 0;
+    box-shadow: 0 1px 2px rgba(25, 35, 30, .05);
+  }
+  html[data-theme="default"] .hdr-qr-btn {
+    border: 0;
+    border-radius: 12px;
+    background: var(--surface);
+    padding: 5px;
+    box-shadow: 0 1px 2px rgba(25, 35, 30, .05), 0 8px 22px -12px rgba(25, 35, 30, .18);
+  }
+  html[data-theme="default"] .hdr-qr-btn:hover { box-shadow: 0 0 0 2px var(--accent-soft), 0 8px 22px -12px rgba(25, 35, 30, .2); }
+  html[data-theme="default"] .hdr-qr-btn svg { width: 48px; height: 48px; }
+  html[data-theme="default"] .board-btn {
+    background: transparent;
+    color: var(--v31-ink-2);
+    border: 0;
+    border-radius: 10px;
+    font-weight: 650;
+    font-size: 13px;
+    padding: 8px 11px;
+    white-space: nowrap;
+  }
+  html[data-theme="default"] .board-btn:hover { background: var(--surface); color: var(--text); }
+  html[data-theme="default"] .board-btn.primary { background: transparent; color: var(--v31-ink-2); }
+  html[data-theme="default"] .board-btn.primary:hover { background: var(--surface); color: var(--text); }
+  html[data-theme="default"] #hdrBtnTvMode {
+    background: var(--accent);
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+  }
+  html[data-theme="default"] #hdrBtnTvMode:hover { background: var(--accent-2); color: #fff; }
+  html[data-theme="default"] #hdrBtnRoleCheck.primary { background: var(--accent); color: #fff; }
+  html[data-theme="default"] #hdrBtnRoleCheck.primary:hover { background: var(--accent-2); color: #fff; }
+  html[data-theme="default"] .board-btn.admin-on { background: var(--v31-alert-soft); color: var(--v31-alert); }
+  html[data-theme="default"] .board-btn.admin-on:hover { background: var(--v31-alert); color: #fff; }
+  html[data-theme="default"] .board-btn.student-on { background: var(--accent); color: #fff; }
+  html[data-theme="default"] .board-btn.phase-on { background: var(--accent-soft); color: var(--accent-2); box-shadow: inset 0 0 0 1.5px rgba(30, 107, 79, .35); }
+  html[data-theme="default"] #hdrPhaseAuto { background: var(--accent-soft); color: var(--accent-2); border-radius: 999px; padding: 6px 12px; }
+  html[data-theme="default"] .session-pill {
+    background: var(--surface);
+    color: var(--text);
+    border: 0 !important;
+    border-radius: 999px;
+    box-shadow: 0 1px 2px rgba(25, 35, 30, .05);
+    font-weight: 650;
+  }
+  html[data-theme="default"] .hdr-sum-bar { color: var(--text); }
+  html[data-theme="default"] .hdr-sum-chip { background: var(--surface); border: 0; border-radius: 999px; box-shadow: 0 1px 2px rgba(25, 35, 30, .05); }
+
+  /* ---------- 하단 내비게이션 (플로팅 알약 · 두 그룹 구분선 · 모바일 가로 스크롤) ---------- */
+  html[data-theme="default"] .bottom-nav {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    width: max-content;
+    max-width: calc(100vw - 20px);
+    margin: 0;
+    background: var(--surface);
+    border: 0;
+    border-radius: 24px;
+    box-shadow: 0 8px 30px -10px rgba(25, 35, 30, .22), 0 1px 2px rgba(25, 35, 30, .05);
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  html[data-theme="default"] .bottom-nav::-webkit-scrollbar { display: none; }
+  html[data-theme="default"] .bottom-nav .bnav-btn {
+    flex: 0 0 auto;
+    min-width: 72px;
+    height: 52px;
+    padding: 5px 8px;
+    border-radius: 17px;
+    gap: 3px;
+    transition: background .14s ease, color .14s ease;
+  }
+  html[data-theme="default"] .bottom-nav .bnav-btn:hover { background: var(--surface-2); color: var(--v31-ink-2); }
+  html[data-theme="default"] .bottom-nav .bnav-btn.active { background: var(--accent-soft); color: var(--accent-2); }
+  html[data-theme="default"] .bottom-nav .bnav-ico { font-size: 19px; }
+  html[data-theme="default"] .bottom-nav .bnav-lbl { font-size: 11.5px; font-weight: 650; letter-spacing: -.01em; }
+  html[data-theme="default"] .bottom-nav .bnav-btn.active .bnav-lbl { font-weight: 750; }
+  html[data-theme="default"] .bottom-nav .bnav-badge { top: 3px; right: 8px; font-size: 9.5px; font-weight: 750; background: var(--surface-2); color: var(--muted); padding: 1px 5px; }
+  html[data-theme="default"] .bottom-nav .bnav-btn.active .bnav-badge { background: var(--accent); color: #fff; }
+  .bnav-sep { display: none; }
+  html[data-theme="default"] .bnav-sep {
+    display: block;
+    flex: 0 0 auto;
+    width: 1px;
+    height: 28px;
+    background: var(--v31-line);
+    margin: 0 7px;
+    align-self: center;
+  }
+  @media (max-width: 430px) {
+    html[data-theme="default"] .bottom-nav { bottom: calc(10px + env(safe-area-inset-bottom)); padding: 5px 6px; }
+    html[data-theme="default"] .bottom-nav .bnav-btn { min-width: 68px; height: 50px; }
+  }
+
+  /* ---------- 업무 탭 도구 줄 · 편집 토글 (모든 테마 공용) ---------- */
+  .v31-work-tools { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; padding: 2px 2px 10px; }
+  .v31-work-heading { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
+  .v31-work-heading b { font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: var(--text); }
+  .v31-work-heading span { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .v31-work-editbox { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-left: auto; }
+  .v31-work-lead { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .v31-edit-toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--v31-ink-2, var(--text)); user-select: none; }
+  .v31-edit-toggle input { position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0; }
+  .v31-edit-toggle .v31-switch { width: 36px; height: 22px; border-radius: 999px; background: #D6D5CF; position: relative; transition: background .18s ease; flex: none; }
+  .v31-edit-toggle .v31-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); transition: transform .18s ease; }
+  .v31-edit-toggle input:checked + .v31-switch { background: var(--accent); }
+  .v31-edit-toggle input:checked + .v31-switch::after { transform: translateX(14px); }
+  .v31-edit-toggle input:focus-visible + .v31-switch { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 720px) {
+    .v31-work-heading b { font-size: 21px; }
+    .v31-work-lead { display: none; }
+  }
+
+  /* ---------- 한국식 날짜 표기 (input[type=date] 위에 덧씌우는 표시 · 모든 테마) ---------- */
+  .v31-date { position: relative; display: inline-flex; align-items: stretch; min-width: 0; flex: 1 1 120px; }
+  .v31-date > input[type="date"] {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+  }
+  .v31-date > input[type="date"]::-webkit-datetime-edit,
+  .v31-date > input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+  .v31-date > input[type="date"]::-webkit-datetime-edit-text { color: transparent; }
+  .v31-date > input[type="date"]::-webkit-calendar-picker-indicator { opacity: .6; cursor: pointer; margin-left: 0; }
+  .v31-date > .v31-date-view {
+    position: absolute;
+    left: 12px;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+  .v31-date > .v31-date-view.empty { color: var(--muted); font-weight: 600; }
+  .work-add > .v31-date { flex: 0 0 152px; }
+  .lesson-form-row > .v31-date { flex: 1 1 0; min-width: 0; }
+  .mn-enddate-row .v31-date { flex: 0 0 auto; width: 152px; }
+  .chk-role-teacher-row > .v31-date { flex: 0 0 152px; }
+  @media (max-width: 600px) {
+    .work-add > .v31-date { flex: 1 1 100%; }
+  }
+
+  /* ================================================================
+     v31.0: 업무 탭 — 카드 여백 · 탭 · 달력 · 시간표 · 즐겨찾기 · 보조 버튼 정리
+     ================================================================ */
+  html[data-theme="default"] .work-grid.work-grid-v28 { column-gap: 16px; margin-bottom: 16px; }
+  html[data-theme="default"] .work-grid.work-grid-v28 > .work-item { margin: 0 0 16px; }
+  html[data-theme="default"] .work-card { padding: 16px 20px 14px; border-radius: var(--radius); }
+  html[data-theme="default"] .work-card .wc-head { margin-bottom: 10px; gap: 8px; }
+  html[data-theme="default"] .work-card .wc-head h3 { font-size: 16.5px; font-weight: 750; letter-spacing: -.01em; }
+  html[data-theme="default"] .work-card .wc-head > div > .muted { font-size: 11.5px; font-weight: 600; line-height: 1.45; }
+  html[data-theme="default"] .work-todo { gap: 2px; }
+  html[data-theme="default"] .work-todo-row {
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    padding: 7px 6px;
+    gap: 9px;
+    transition: background .14s ease;
+  }
+  html[data-theme="default"] .work-todo-row:hover { background: var(--surface-2); }
+  html[data-theme="default"] .work-todo-row .wt-title { font-size: 14px; font-weight: 600; }
+  html[data-theme="default"] .work-todo-row.done .wt-title { color: var(--v31-faint); }
+  html[data-theme="default"] .work-todo-row .wt-due { font-size: 11.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  html[data-theme="default"] .work-todo-row .wt-due.over { color: var(--danger); font-weight: 700; }
+  html[data-theme="default"] .work-todo-row input[type="checkbox"] { width: 18px; height: 18px; }
+  html[data-theme="default"] .work-add { gap: 8px; margin-top: 6px; align-items: center; }
+  html[data-theme="default"] .work-add > input[type="text"],
+  html[data-theme="default"] .work-add > select { height: 38px; }
+  html[data-theme="default"] .work-add > .btn { height: 38px; border-radius: 10px; }
+  html[data-theme="default"] .work-memo textarea { min-height: 104px; line-height: 1.55; font-size: 14px; }
+  html[data-theme="default"] .work-cal { gap: 1px; }
+  html[data-theme="default"] .work-cal .cal-dow { color: var(--v31-faint); font-weight: 650; font-size: 11px; padding: 2px 0 6px; }
+  html[data-theme="default"] .work-cal .wcell { border: 0; border-radius: 10px; min-height: 36px; font-size: 12px; font-weight: 600; color: var(--v31-ink-2); transition: background .14s ease; }
+  html[data-theme="default"] .work-cal .wcell:hover { background: var(--surface-2); }
+  html[data-theme="default"] .work-cal .wcell.today { background: var(--accent); color: #fff; font-weight: 750; box-shadow: 0 4px 10px -4px rgba(30, 107, 79, .55); }
+  html[data-theme="default"] .work-cal .wcell.today .wdot { background: #fff; }
+  html[data-theme="default"] .work-cal .wcell.selected { box-shadow: inset 0 0 0 1.5px var(--accent); background: var(--accent-soft); color: var(--accent-2); font-weight: 750; }
+  html[data-theme="default"] .work-cal .wcell.sun { color: var(--danger); }
+  html[data-theme="default"] .work-cal .wcell.sat { color: var(--blue); }
+  html[data-theme="default"] .work-cal .wcell.today.sun, html[data-theme="default"] .work-cal .wcell.today.sat { color: #fff; }
+  html[data-theme="default"] .work-list { gap: 2px; }
+  html[data-theme="default"] .work-list-row {
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    padding: 7px 6px;
+    font-size: 13px;
+    transition: background .14s ease;
+  }
+  html[data-theme="default"] .work-list-row:hover { background: var(--surface-2); }
+  html[data-theme="default"] .work-list-row .wl-date { color: var(--accent-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+  html[data-theme="default"] .work-list-row .wl-title { font-weight: 600; }
+  html[data-theme="default"] .work-list-row .wl-src { color: var(--blue); font-weight: 650; }
+  html[data-theme="default"] .work-dday-row { background: transparent; border: 0; border-radius: 10px; padding: 7px 6px; }
+  html[data-theme="default"] .work-dday-row:hover { background: var(--surface-2); }
+  html[data-theme="default"] .work-dday-badge { background: var(--accent-soft); color: var(--accent-2); font-weight: 750; }
+  html[data-theme="default"] #workDayBox { border-top: 1px solid var(--v31-line) !important; }
+  /* 업무 주간 시간표: 테두리 없는 표 · 오늘 칸 강조 */
+  html[data-theme="default"] .work-tt-table { border-spacing: 3px; }
+  html[data-theme="default"] .work-tt-table thead th { background: transparent; border: 0; color: var(--muted); font-weight: 650; font-size: 12px; }
+  html[data-theme="default"] .work-tt-table thead th.wtt-corner { background: transparent; color: var(--v31-faint); }
+  html[data-theme="default"] .work-tt-table tbody th { background: transparent; border: 0; color: var(--v31-faint); font-weight: 600; font-size: 11.5px; }
+  html[data-theme="default"] .work-tt-table td.wtt-td { background: var(--surface-2); border: 0; border-radius: 10px; font-weight: 650; color: var(--text); }
+  html[data-theme="default"] .work-tt-table td.wtt-empty { color: var(--v31-faint); }
+  html[data-theme="default"] .work-tt-table td.wtt-ib { background: var(--accent-soft); }
+  html[data-theme="default"] .work-tt-table .wtt-sup { background: var(--accent-soft); color: var(--accent-2); font-weight: 700; }
+  html[data-theme="default"] .work-tt-table td.wtt-today { box-shadow: none; background: var(--accent-tint); }
+  html[data-theme="default"] .work-tt-table thead th.wtt-today { background: var(--accent); color: #fff; border-radius: 9px; font-weight: 750; }
+  html[data-theme="default"] .work-tt-table tr.wtt-lunch-row th { background: transparent; border: 0; color: var(--v31-faint); }
+  html[data-theme="default"] .work-tt-table td.wtt-lunch { background: var(--surface-2); border: 0; color: var(--muted); }
+  html[data-theme="default"] .work-tt-table .wtt-lunch-pl { color: var(--v31-ink-2); font-weight: 650; }
+  /* 알약형 탭 바(v30.3) — 더 가볍게 */
+  html[data-theme="default"] .work-tab-wrap.active { background: transparent; }
+  html[data-theme="default"] .work-tab { background: transparent; color: var(--muted); border: 0; height: 30px; font-weight: 650; }
+  html[data-theme="default"] .work-tab:hover { border: 0; background: var(--surface-2); color: var(--text); }
+  html[data-theme="default"] .work-tab.active { background: var(--accent-soft); color: var(--accent-2); border: 0; font-weight: 750; }
+  html[data-theme="default"] .work-tab-add { border: 0; background: var(--surface-2); color: var(--v31-ink-2); }
+  html[data-theme="default"] .work-tab-add:hover { background: var(--accent-soft); color: var(--accent-2); }
+  html[data-theme="default"] .work-tab-mini:hover { background: var(--surface-2); color: var(--text); }
+  html[data-theme="default"] .work-tab-mini.del:hover { background: var(--v31-alert-soft); color: var(--alert, var(--danger)); }
+  html[data-theme="default"] .work-tabs-arrow { border: 0; background: var(--surface-2); }
+  /* 즐겨찾기 카드 */
+  html[data-theme="default"] .work-link-list { gap: 2px; }
+  html[data-theme="default"] .work-link-row { background: transparent; border: 0; border-radius: 12px; padding: 6px 6px 6px 4px; transition: background .14s ease; }
+  html[data-theme="default"] .work-link-row:hover { background: var(--surface-2); border: 0; }
+  html[data-theme="default"] .work-link-badge { background: var(--surface-2); color: var(--v31-ink-2); border: 0; border-radius: 10px; }
+  html[data-theme="default"] .work-link-row:hover .work-link-badge { background: var(--accent-soft); color: var(--accent-2); }
+  html[data-theme="default"] .work-link-title { font-size: 14.5px; font-weight: 650; letter-spacing: -.01em; }
+  html[data-theme="default"] .work-link-main:hover .work-link-title { color: var(--accent-2); }
+  html[data-theme="default"] .work-link-url { font-size: 12px; font-weight: 600; color: var(--muted); }
+  html[data-theme="default"] .work-link-empty { background: var(--surface-2); border: 0; color: var(--muted); border-radius: 12px; }
+  html[data-theme="default"] .work-link-actions .btn { background: transparent; }
+  html[data-theme="default"] .card-move-btn { border: 0; background: transparent; color: var(--v31-faint); border-radius: 8px; }
+  html[data-theme="default"] .card-move-btn:hover { background: var(--surface-2); color: var(--text); border: 0; }
+  html[data-theme="default"] .card-drag-handle { color: var(--v31-faint); opacity: .85; }
+  html[data-theme="default"] .card-drag-handle:hover { color: var(--accent-2); opacity: 1; }
+  /* 보조 편집/이동/삭제 버튼 — 기본 숨김, hover·focus·편집 모드(v31-edit-on)에서 드러남 */
+  html[data-theme="default"] .work-card .card-move-btn:not(.card-drag-handle),
+  html[data-theme="default"] .work-card [data-wtodo-del],
+  html[data-theme="default"] .work-card [data-wdday-del],
+  html[data-theme="default"] .work-card [data-wedit-ev],
+  html[data-theme="default"] .work-card [data-wdel-ev],
+  html[data-theme="default"] .work-card .work-link-actions,
+  html[data-theme="default"] .work-card [data-wtab-rename],
+  html[data-theme="default"] .work-card [data-wtab-del] {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s ease;
+  }
+  html[data-theme="default"] .work-card:hover .card-move-btn:not(.card-drag-handle),
+  html[data-theme="default"] .work-card:focus-within .card-move-btn:not(.card-drag-handle),
+  html[data-theme="default"] .work-card:hover [data-wtodo-del],
+  html[data-theme="default"] .work-card:focus-within [data-wtodo-del],
+  html[data-theme="default"] .work-card:hover [data-wdday-del],
+  html[data-theme="default"] .work-card:focus-within [data-wdday-del],
+  html[data-theme="default"] .work-card:hover [data-wedit-ev],
+  html[data-theme="default"] .work-card:focus-within [data-wedit-ev],
+  html[data-theme="default"] .work-card:hover [data-wdel-ev],
+  html[data-theme="default"] .work-card:focus-within [data-wdel-ev],
+  html[data-theme="default"] .work-card:hover .work-link-actions,
+  html[data-theme="default"] .work-card:focus-within .work-link-actions,
+  html[data-theme="default"] .work-card:hover [data-wtab-rename],
+  html[data-theme="default"] .work-card:focus-within [data-wtab-rename],
+  html[data-theme="default"] .work-card:hover [data-wtab-del],
+  html[data-theme="default"] .work-card:focus-within [data-wtab-del],
+  html[data-theme="default"] body.v31-edit-on .work-card .card-move-btn:not(.card-drag-handle),
+  html[data-theme="default"] body.v31-edit-on .work-card [data-wtodo-del],
+  html[data-theme="default"] body.v31-edit-on .work-card [data-wdday-del],
+  html[data-theme="default"] body.v31-edit-on .work-card [data-wedit-ev],
+  html[data-theme="default"] body.v31-edit-on .work-card [data-wdel-ev],
+  html[data-theme="default"] body.v31-edit-on .work-card .work-link-actions,
+  html[data-theme="default"] body.v31-edit-on .work-card [data-wtab-rename],
+  html[data-theme="default"] body.v31-edit-on .work-card [data-wtab-del] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  /* 마우스(호버 가능) 화면에서는 일정·제출과제 카드의 보조 버튼도 hover·편집 모드에서만 */
+  @media (hover: hover) {
+    html[data-theme="default"] #calCardStack .card-move-btn:not(.card-drag-handle),
+    html[data-theme="default"] #checkSplit .item-row .card-move-btn:not(.card-drag-handle),
+    html[data-theme="default"] #checkSplit .item-row .item-row-del {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .15s ease;
+    }
+    html[data-theme="default"] #calCardStack .cal-card:hover .card-move-btn:not(.card-drag-handle),
+    html[data-theme="default"] #calCardStack .cal-card:focus-within .card-move-btn:not(.card-drag-handle),
+    html[data-theme="default"] #checkSplit .item-row:hover .card-move-btn:not(.card-drag-handle),
+    html[data-theme="default"] #checkSplit .item-row:focus-within .card-move-btn:not(.card-drag-handle),
+    html[data-theme="default"] #checkSplit .item-row:hover .item-row-del,
+    html[data-theme="default"] #checkSplit .item-row:focus-within .item-row-del,
+    html[data-theme="default"] body.v31-edit-on #calCardStack .card-move-btn:not(.card-drag-handle),
+    html[data-theme="default"] body.v31-edit-on #calCardStack .item-row-del,
+    html[data-theme="default"] body.v31-edit-on #checkSplit .item-row .card-move-btn:not(.card-drag-handle),
+    html[data-theme="default"] body.v31-edit-on #checkSplit .item-row .item-row-del {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  /* ---------- 제출·과제 카드의 목록 행 ---------- */
+  html[data-theme="default"] .item-row {
+    background: var(--surface-2);
+    border: 0;
+    border-radius: 14px;
+    padding: 7px 12px;
+    transition: background .14s ease, box-shadow .14s ease;
+  }
+  html[data-theme="default"] .item-row:hover { background: var(--v31-soft-2); }
+  html[data-theme="default"] .item-row.active { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px rgba(30, 107, 79, .45); }
+  html[data-theme="default"] .item-row .btn, html[data-theme="default"] .item-row .btn-sm { min-height: 24px; }
+  html[data-theme="default"] .item-row-title { font-weight: 750; letter-spacing: -.01em; }
+  html[data-theme="default"] .chk-link-open { border: 0; background: var(--surface); color: var(--accent-2); font-weight: 750; }
+  html[data-theme="default"] .chk-link-open:hover { background: var(--accent); color: #fff; }
+  html[data-theme="default"] .stu-chip {
+    border: 0;
+    background: var(--surface-2);
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1.5px transparent;
+  }
+  html[data-theme="default"] .stu-chip:hover { background: var(--v31-soft-2); }
+  html[data-theme="default"] .stu-chip.done { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px rgba(30, 107, 79, .4); }
+  html[data-theme="default"] .stu-chip.me-chip { box-shadow: inset 0 0 0 2px var(--accent); }
+  html[data-theme="default"] .progress-bar { background: var(--surface-2); }
+  html[data-theme="default"] .progress-fill { background: var(--accent); }
+  html[data-theme="default"] .chk-block, html[data-theme="default"] .done-month { border-radius: 16px; }
+  html[data-theme="default"] .chk-group-pick { background: var(--surface-2); border: 0; }
+  html[data-theme="default"] .chk-group-btn { background: var(--surface); border: 0; font-weight: 700; }
+  html[data-theme="default"] .chk-group-btn:hover { background: var(--accent-soft); color: var(--accent-2); }
+  html[data-theme="default"] .chk-group-btn.picked { background: var(--accent-soft); color: var(--accent-2); box-shadow: inset 0 0 0 1.5px var(--accent); }
+
+  /* ---------- TV 모드: 1초 위계 (현재 교시 · 큰 타이머 · 과제 제목/버튼 잘림 0 · 0개 배지 차분 회색) ---------- */
+  html[data-theme="default"] .tv-mode {
+    background-color: var(--bg);
+    background-image: none;
+    padding: clamp(10px, 1.15vw, 20px) clamp(14px, 1.45vw, 24px);
+    gap: clamp(8px, 0.8vw, 14px);
+  }
+  html[data-theme="default"] .tv-head { min-height: 52px; gap: 10px; }
+  html[data-theme="default"] .tv-badge {
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--v31-font);
+    font-size: clamp(13px, 0.98vw, 18px);
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 9px;
+    letter-spacing: .02em;
+  }
+  html[data-theme="default"] .tv-title {
+    font-family: var(--v31-font);
+    font-size: clamp(19px, 1.7vw, 30px);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--text);
+  }
+  html[data-theme="default"] .tv-date { color: var(--v31-ink-2); font-size: clamp(13px, 1.1vw, 20px); font-weight: 650; }
+  html[data-theme="default"] .tv-clock {
+    font-family: var(--v31-font);
+    font-weight: 750;
+    font-size: clamp(14px, 1.2vw, 22px);
+    background: transparent;
+    border: 0;
+    padding: 0 2px;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  html[data-theme="default"] .tv-exit {
+    border: 0;
+    background: transparent;
+    color: var(--v31-ink-2);
+    font-weight: 650;
+    font-size: clamp(12px, 0.95vw, 16px);
+    padding: 8px 11px;
+    border-radius: 10px;
+    min-height: 40px;
+  }
+  html[data-theme="default"] .tv-exit:hover { background: var(--surface); color: var(--text); border: 0; }
+  html[data-theme="default"] .tv-exit.on { background: var(--accent-soft); color: var(--accent-2); }
+  html[data-theme="default"] .tv-qr { border: 0; border-radius: 12px; padding: 4px; box-shadow: var(--shadow); background: #fff; }
+  html[data-theme="default"] .tv-qr svg { width: clamp(44px, 3.3vw, 60px); height: clamp(44px, 3.3vw, 60px); }
+  html[data-theme="default"] .tv-card {
+    border: 0;
+    border-radius: clamp(16px, 1.3vw, 22px);
+    padding: clamp(10px, 0.95vw, 16px) clamp(12px, 1.15vw, 20px);
+  }
+  html[data-theme="default"] .tv-card-title {
+    font-family: var(--v31-font);
+    font-size: clamp(14px, 1.12vw, 20px);
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+  html[data-theme="default"] .tv-pill {
+    border: 0;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-weight: 700;
+    font-size: clamp(10px, 0.82vw, 14px);
+    padding: 2px 8px;
+  }
+  html[data-theme="default"] .tv-pill.green { background: var(--accent-soft); color: var(--accent-2); }
+  html[data-theme="default"] .tv-pill.gold { background: var(--gold-soft); color: var(--gold); }
+  html[data-theme="default"] .tv-pill.red { background: var(--v31-alert-soft); color: var(--v31-alert); }
+  html[data-theme="default"] .tv-pill.blue { background: var(--blue-soft); color: var(--blue); }
+  html[data-theme="default"] .tv-period {
+    background: var(--surface-2);
+    border: 0;
+    border-radius: 11px;
+    position: relative;
+  }
+  html[data-theme="default"] .tv-period .p { color: var(--v31-faint); font-weight: 650; }
+  html[data-theme="default"] .tv-period .s { font-weight: 750; }
+  html[data-theme="default"] .tv-period .g { color: var(--accent-2); font-weight: 650; }
+  html[data-theme="default"] .tv-period.lunch { background: var(--surface-2); border: 0; }
+  html[data-theme="default"] .tv-period.ib { background: var(--accent-soft); border: 0; }
+  html[data-theme="default"] .tv-period.now { background: var(--accent); color: #fff; box-shadow: 0 6px 16px -8px rgba(30, 107, 79, .7); }
+  html[data-theme="default"] .tv-period.now .p { color: rgba(255, 255, 255, .8); }
+  html[data-theme="default"] .tv-period.now .s { color: #fff; font-weight: 800; }
+  html[data-theme="default"] .tv-period.now .g { color: rgba(255, 255, 255, .9); }
+  html[data-theme="default"] .tv-period .now-tag {
+    display: inline-block;
+    margin-left: 3px;
+    font-size: clamp(8.5px, 0.66vw, 11.5px);
+    font-weight: 800;
+    background: #fff;
+    color: var(--accent-2);
+    padding: 1px 5px;
+    border-radius: 6px;
+    vertical-align: 2px;
+    line-height: 1.25;
+  }
+  /* TV 제출·과제 히어로 */
+  html[data-theme="default"] .tv-card-check .tv-card-title { font-size: clamp(17px, 1.42vw, 26px); font-weight: 800; letter-spacing: -.015em; }
+  html[data-theme="default"] .tv-check-list .tv-check-item {
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--v31-line);
+    border-radius: 0;
+    padding: clamp(2px, 0.3vw, 5px) 0;
+  }
+  html[data-theme="default"] .tv-check-list .tv-check-item:first-child { border-top: 0; }
+  html[data-theme="default"] .tv-check-item .h { align-items: center; flex-wrap: nowrap; gap: 4px 10px; }
+  html[data-theme="default"] .tv-check-item .t {
+    font-size: clamp(13.5px, 1.24vw, 22px);
+    font-weight: 750;
+    letter-spacing: -.012em;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    overflow: visible;
+    flex: 0 1 auto;
+  }
+  html[data-theme="default"] .tv-check-item .t .tv-pill { flex: 0 0 auto; font-size: clamp(9.5px, 0.76vw, 13px); }
+  html[data-theme="default"] .tv-check-item .c {
+    margin-left: auto;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    font-size: clamp(10px, 0.84vw, 14px);
+    font-weight: 650;
+    color: var(--muted);
+  }
+  html[data-theme="default"] .tv-check-item .c .tv-pill { font-size: clamp(10px, 0.82vw, 13.5px); }
+  html[data-theme="default"] .tv-check-item .c .tv-pill.red { color: var(--v31-alert); font-weight: 750; }
+  html[data-theme="default"] .tv-check-item.all-done .c { color: var(--accent-2); }
+  html[data-theme="default"] .tv-chips { gap: clamp(3px, 0.32vw, 6px) clamp(6px, 0.6vw, 11px); }
+  html[data-theme="default"] .tv-check-list .tv-chips { row-gap: 1px; }
+  html[data-theme="default"] .tv-chip {
+    border: 0;
+    background: var(--surface-2);
+    color: var(--v31-ink-2);
+    font-weight: 650;
+  }
+  html[data-theme="default"] .tv-check-list .tv-chip.todo {
+    background: transparent;
+    color: var(--text);
+    font-weight: 650;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  html[data-theme="default"] .tv-chip.done { background: var(--accent-soft); color: var(--accent-2); font-weight: 700; }
+  html[data-theme="default"] .tv-chip.todo { background: var(--surface-2); color: var(--v31-ink-2); }
+  html[data-theme="default"] .tv-chip.hand { background: var(--v31-alert-soft); color: var(--v31-alert); }
+  html[data-theme="default"] .tv-chip .note { opacity: .72; }
+  html[data-theme="default"] .tv-temp-bar, html[data-theme="default"] .tv-praise-bar { background: var(--surface-2); border: 0; }
+  html[data-theme="default"] .tv-praise-fill { background: var(--accent); }
+  html[data-theme="default"] .tv-timer-big {
+    font-family: var(--v31-font);
+    font-size: clamp(40px, 4vw, 68px);
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    min-width: 3.4em;
+    text-align: left;
+    color: var(--text);
+  }
+  html[data-theme="default"] .tv-timer-big.done { color: var(--v31-alert); }
+  html[data-theme="default"] .tv-timer-box { gap: clamp(4px, 0.5vw, 9px); align-items: center; }
+  html[data-theme="default"] .tv-timer-btn { border: 0; background: var(--surface-2); color: var(--v31-ink-2); font-weight: 700; padding: 4px 9px; border-radius: 9px; }
+  html[data-theme="default"] .tv-timer-btn:hover { background: var(--v31-soft-2); color: var(--text); }
+  html[data-theme="default"] .tv-timer-btn.on { background: var(--accent-soft); color: var(--accent-2); }
+  html[data-theme="default"] .tv-timer-btn.primary { background: var(--accent); color: #fff; }
+  html[data-theme="default"] .tv-timer-btn.primary:hover { background: var(--accent-2); color: #fff; }
+  html[data-theme="default"] .tv-memo-box, html[data-theme="default"] .tv-badge-block { border-top: 1px solid var(--v31-line); }
+  html[data-theme="default"] .tv-memo-display { background: var(--surface-2); border: 0; border-radius: 12px; }
+  html[data-theme="default"] .tv-memo-input { border: 0; background: var(--surface-2); border-radius: 12px; }
+  html[data-theme="default"] .tv-memo-edit, html[data-theme="default"] .tv-memo-clear, html[data-theme="default"] .tv-memo-cancel { border: 0; background: var(--surface-2); color: var(--v31-ink-2); border-radius: 9px; }
+  html[data-theme="default"] .tv-memo-edit { background: var(--accent-soft); color: var(--accent-2); }
+  html[data-theme="default"] .tv-memo-save { border: 0; background: var(--accent); border-radius: 10px; }
+  html[data-theme="default"] .tv-memo-status { color: var(--muted); }
+  html[data-theme="default"] .tv-empty { color: var(--v31-faint); font-weight: 600; }
+  /* 학습자상 배지: 칭찬 0개는 차분한 회색, 1개 이상(has)만 강조 */
+  html[data-theme="default"] #tvBadgeGrid .tv-badge-chip {
+    border: 0;
+    background: transparent;
+    color: var(--v31-faint);
+    font-weight: 600;
+  }
+  html[data-theme="default"] #tvBadgeGrid .tv-badge-chip img { background: #EEEDE8; }
+  html[data-theme="default"] #tvBadgeGrid .tv-badge-chip .tv-badge-name { color: #7C857F; }
+  html[data-theme="default"] #tvBadgeGrid .tv-badge-chip .tv-badge-n {
+    background: transparent;
+    color: #A2AAA4;
+    font-weight: 650;
+  }
+  html[data-theme="default"] #tvBadgeGrid .tv-badge-chip.has { background: var(--accent-soft); }
+  html[data-theme="default"] #tvBadgeGrid .tv-badge-chip.has img { background: #fff; }
+  html[data-theme="default"] #tvBadgeGrid .tv-badge-chip.has .tv-badge-name { color: var(--text); font-weight: 750; }
+  html[data-theme="default"] #tvBadgeGrid .tv-badge-chip.has .tv-badge-n { color: var(--accent-2); font-weight: 800; }
+  html[data-theme="default"] #tvBadgeGrid .tv-badge-chip.has { box-shadow: inset 0 0 0 1.5px rgba(30, 107, 79, .22); }
+
+  /* ---------- 좁은 화면(390px) 다듬기 ---------- */
+  @media (max-width: 720px) {
+    html[data-theme="default"] .card { padding: 14px 16px; }
+    html[data-theme="default"] .board-header { padding: 10px 2px 8px; }
+    html[data-theme="default"] .board-title { font-size: 15.5px; }
+    html[data-theme="default"] .hdr-clock { font-size: 12px; padding: 4px 9px; }
+    html[data-theme="default"] .hdr-qr-btn svg { width: 40px; height: 40px; }
+  }
+
+  /* ================================================================
+     v32.0 (2026-12-23): 📺 TV 모드 — 누를 수 있는 체크 칩 · 오늘의 메모 전용 카드 ·
+       기본 배치(왼쪽 시간표→메모→제출·과제 / 오른쪽 마음온도→칭찬스티커→학습자상→손든친구→타이머 → 1인1역) ·
+       카드 이동(⋮⋮ 핸들 · 편집 토글 · 초기화) · 학습자상 3가지 보기(↻)
+     ================================================================ */
+  /* ---------- TV 2열: 열 안에서 카드가 위아래로 쌓인다 ---------- */
+  .tv-grid { grid-template-rows: minmax(0, 1fr); align-content: stretch; align-items: stretch; min-height: 0; }
+  .tv-col { display: flex; flex-direction: column; gap: clamp(6px, 0.62vw, 12px); min-width: 0; min-height: 0; }
+  .tv-col > .tv-card { flex: 0 0 auto; min-width: 0; }
+  .tv-col > .tv-card-check, .tv-col > .tv-card-fun { flex: 1 1 auto; min-height: 0; }
+  .tv-fun-sec { display: flex; flex-direction: column; gap: clamp(1px, 0.16vw, 3px); min-width: 0; }
+  /* ---------- v32: 카드 이동 핸들(⋮⋮) · 편집 모드 ---------- */
+  .tv-drag-handle {
+    margin-left: auto; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-size: clamp(13px, 0.95vw, 17px); font-weight: 800; letter-spacing: 1px; line-height: 1;
+    min-width: 30px; min-height: 28px; padding: 2px 6px; border-radius: 8px; cursor: grab;
+    opacity: .45; touch-action: none; -webkit-user-select: none; user-select: none;
+    transition: opacity .12s ease, background .12s ease, color .12s ease;
+  }
+  .tv-card:hover .tv-drag-handle, .tv-drag-handle:focus-visible { opacity: 1; }
+  .tv-drag-handle:hover { background: var(--surface-2); color: var(--accent); }
+  .tv-drag-handle.lp-pressing, .tv-drag-handle.lp-source { opacity: 1; background: var(--accent-soft); color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  #tvModeView.tv-edit-on .tv-card { outline: 2px dashed var(--accent); outline-offset: -2px; }
+  #tvModeView.tv-edit-on .tv-drag-handle { opacity: 1; background: var(--accent-soft); color: var(--accent); }
+  .tv-reset-btn[hidden] { display: none !important; }
+  /* ---------- v32: TV 토스트 · 완료 되돌리기 팝오버 ---------- */
+  .tv-toast {
+    position: fixed; left: 50%; bottom: clamp(14px, 2.4vh, 30px); transform: translateX(-50%);
+    z-index: 900; display: flex; align-items: center; gap: 10px;
+    background: #1B2420; color: #fff; font-weight: 800; font-size: clamp(13px, 1vw, 17px);
+    padding: 9px 16px; border-radius: 999px; box-shadow: 0 14px 34px rgba(0, 0, 0, .3);
+    max-width: min(94vw, 820px); pointer-events: auto;
+  }
+  .tv-toast[hidden] { display: none !important; }
+  .tv-toast-act { border: 0; background: rgba(255, 255, 255, .18); color: #fff; font: inherit; font-weight: 800; padding: 4px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .tv-toast-act:hover { background: rgba(255, 255, 255, .3); }
+  .tv-toast-act[hidden] { display: none !important; }
+  .tv-undo-pop {
+    position: fixed; z-index: 890; background: var(--surface); color: var(--text);
+    border: 1.5px solid var(--border); border-radius: 14px; box-shadow: 0 18px 44px rgba(0, 0, 0, .25);
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; max-height: 60vh; overflow: auto;
+  }
+  .tv-undo-pop[hidden] { display: none !important; }
+  .tv-undo-title { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: clamp(12px, 0.9vw, 15px); flex-wrap: wrap; }
+  .tv-undo-close { margin-left: auto; border: 0; background: var(--surface-2); color: var(--muted); font: inherit; font-weight: 800; border-radius: 8px; padding: 2px 9px; cursor: pointer; }
+  .tv-undo-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tv-undo-chip { border: 0; background: var(--accent-soft); color: var(--accent-2, var(--accent)); font: inherit; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .tv-undo-chip:hover { background: var(--accent); color: #fff; }
+  /* ---------- v32: 칩 = 누를 수 있는 버튼(체크·해제) ---------- */
+  button.tv-chip { font-family: inherit; cursor: pointer; -webkit-user-select: none; user-select: none; transition: transform .08s ease, box-shadow .12s ease, background .12s ease; }
+  button.tv-chip:hover { box-shadow: 0 0 0 2px var(--accent-soft); }
+  button.tv-chip:active { transform: scale(0.94); }
+  button.tv-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tv-chip-check:hover { background: var(--accent-soft) !important; color: var(--accent-2, var(--accent)) !important; }
+  .tv-chip-toggle.todo:hover { background: var(--accent-soft) !important; color: var(--accent-2, var(--accent)) !important; }
+  .tv-chip-toggle.done:hover { box-shadow: 0 0 0 2px var(--accent); }
+  .tv-click-hint { font-size: clamp(9.5px, 0.72vw, 12px); color: var(--muted); font-weight: 700; }
+  .tv-done-more { border: 0; background: transparent; color: var(--accent); font: inherit; font-weight: 800; font-size: clamp(9.5px, 0.76vw, 12.5px); padding: 1px 6px; border-radius: 999px; cursor: pointer; }
+  .tv-done-more:hover { background: var(--accent-soft); }
+  /* ---------- v32: 오늘의 메모 카드 — 수정·지우기를 '오늘 저장 시간' 옆 헤더로 ---------- */
+  .tv-memo-head { display: flex; align-items: center; gap: 5px 8px; flex-wrap: wrap; min-width: 0; }
+  .tv-memo-head .tv-memo-status { margin-left: auto; }
+  .tv-card-memo { gap: clamp(3px, 0.4vw, 6px); }
+  .tv-card-memo .tv-memo-box { border-top: 0; padding-top: 0; }
+  html[data-theme="default"] .tv-card-memo .tv-memo-box { border-top: 0; }
+  .tv-memo-view { display: block; }
+  .tv-memo-display { width: 100%; }
+  /* ---------- v32: 학습자상 3가지 보기 + ↻ 새로고침 ---------- */
+  .tv-badge-block { position: relative; }
+  .tv-badge-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .tv-badge-head .tv-card-title { flex: 1 1 auto; min-width: 0; }
+  .tv-badge-refresh {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    width: clamp(26px, 1.9vw, 34px); height: clamp(26px, 1.9vw, 34px); border-radius: 10px;
+    border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+    font: inherit; font-size: clamp(14px, 1.15vw, 20px); font-weight: 800; line-height: 1; cursor: pointer;
+  }
+  .tv-badge-refresh:hover { border-color: var(--accent); color: var(--accent); }
+  .tv-badge-refresh:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tv-badge-menu {
+    position: absolute; right: 0; top: clamp(28px, 2.1vw, 40px); z-index: 70;
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, .24); padding: 6px; display: flex; flex-direction: column; gap: 3px; min-width: 218px;
+  }
+  .tv-badge-menu[hidden] { display: none !important; }
+  .tv-badge-menu-title { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 800; color: var(--muted); padding: 3px 8px 4px; }
+  .tv-badge-menu-item { border: 0; background: transparent; color: var(--text); font: inherit; font-weight: 700; font-size: clamp(12px, 0.9vw, 15px); padding: 8px 10px; border-radius: 9px; text-align: left; cursor: pointer; white-space: nowrap; }
+  .tv-badge-menu-item:hover { background: var(--surface-2); }
+  .tv-badge-menu-item.on { background: var(--accent-soft); color: var(--accent-2, var(--accent)); font-weight: 800; }
+  .tv-badge-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .tv-badge-body > .tv-badge-grid { flex: 1 1 auto; min-height: 0; }
+  .tv-rank-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2px, 0.25vw, 5px) clamp(6px, 0.7vw, 12px); align-content: start; padding-right: 2px; }
+  .tv-rank-row { display: flex; align-items: center; gap: clamp(4px, 0.45vw, 8px); min-width: 0; padding: clamp(1px, 0.18vw, 3px) clamp(5px, 0.5vw, 9px); border-radius: 10px; background: var(--surface-2); color: var(--muted); font-size: clamp(11px, 0.86vw, 14px); font-weight: 700; line-height: 1.25; }
+  .tv-rank-row img { width: clamp(17px, 1.3vw, 23px); height: clamp(17px, 1.3vw, 23px); border-radius: 7px; flex: 0 0 auto; background: #EEEDE8; }
+  .tv-rank-medal { flex: 0 0 auto; min-width: 2.1em; text-align: center; font-weight: 800; color: var(--muted); }
+  .tv-rank-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tv-rank-n { flex: 0 0 auto; font-weight: 800; }
+  .tv-rank-row.has { color: var(--text); }
+  .tv-rank-row.has .tv-rank-n { color: var(--accent-2, var(--accent)); }
+  .tv-rank-row.top { background: var(--accent-soft); }
+  .tv-rank-row.top .tv-rank-medal { color: var(--accent-2, var(--accent)); }
+  .tv-attr-grid { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(3px, 0.3vw, 6px) clamp(6px, 0.6vw, 10px); align-content: start; padding-right: 2px; }
+  .tv-attr-card { background: var(--surface-2); border-radius: 11px; padding: clamp(3px, 0.28vw, 6px) clamp(6px, 0.5vw, 10px); min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .tv-attr-card.has { box-shadow: inset 0 0 0 1.5px rgba(30, 107, 79, .22); }
+  .tv-attr-head { display: flex; align-items: center; gap: 5px; font-size: clamp(10.5px, 0.84vw, 14px); font-weight: 750; min-width: 0; }
+  .tv-attr-label { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tv-attr-head .tv-pill { flex: 0 0 auto; }
+  .tv-attr-list { display: flex; flex-wrap: wrap; gap: 3px 4px; }
+  .tv-attr-chip { font-size: clamp(9.5px, 0.76vw, 12.5px); font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--surface); color: var(--muted); white-space: nowrap; }
+  .tv-attr-chip.top { background: var(--accent-soft); color: var(--accent-2, var(--accent)); font-weight: 800; }
+  .tv-attr-more { font-size: clamp(9.5px, 0.72vw, 12px); color: var(--muted); font-weight: 700; }
+  /* v32: 오늘의 메모 카드가 왼쪽 열에 들어오며 좁아진 제출·과제 목록 — 항목 여백을 살짝 줄여 4개 항목이 1600×900에 온전히 보이게 */
+  html[data-theme="default"] .tv-check-list .tv-check-item { padding-top: clamp(1px, 0.12vw, 2px); padding-bottom: clamp(1px, 0.12vw, 2px); }
+  html[data-theme="default"] .tv-check-list { gap: clamp(1px, 0.12vw, 2px); }
+  html[data-theme="default"] .tv-card-check { gap: clamp(3px, 0.32vw, 6px); }
+  html[data-theme="default"] .tv-card-memo { padding-top: clamp(7px, 0.6vw, 11px); padding-bottom: clamp(7px, 0.6vw, 11px); }
+  @media (max-width: 720px) {
+    .tv-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .tv-col > .tv-card-check, .tv-col > .tv-card-fun { flex: 0 0 auto; }
+    .tv-rank-list, .tv-attr-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
 </style>
 </head>
 <!-- v28 (2026-12-21): 업무·일정 카드 순서 이동 · 제출·과제 항목 순서 · 한마디 학생 삭제/리포트 검색·정렬·구분 · 자체 QR 코드 · TV 메모 5줄 -->
@@ -3571,6 +4509,8 @@
 <!-- v30 (2026-12-21): 제출·과제 제목 가로 표시 · 과제 링크(수업 링크 드롭다운) · 사진첩 수정 · TV 학습자상 배지 확대 · 학생 명단 10명×2줄/완료 아래로 -->
 <!-- v30.1 (2026-12-21): TV 학습자상 배지 이름 잘림(…) 해결 — 학생 수·이름 길이·화면에 맞춘 스마트 자동 맞춤(3~5열·폰트·아바타·여백) -->
 <!-- v30.3 (2026-12-22): 💼 업무 탭 🔖 즐겨찾기 인터넷주소 카드(교사 전용 · 롱프레스 드래그 이동 · 수업 링크와 완전 분리) + 메모·할일·즐겨찾기 알약형 탭 보드(+/이름/삭제/‹›) -->
+<!-- v31.0 (2026-12-22): 🎨 디자인 다이어트 — 기본 테마 리뉴얼(웜그레이 캔버스 · 테두리 없는 화이트 카드 22px · 포레스트 그린 1색 + 절제된 테라코타 경고) · 업무 탭 편집 모드(보조 버튼 hover/편집에서만) · 한국식 날짜 표기 · 하단 메뉴 두 그룹 구분선(교사·수업 | 학급·학생) · TV 현재 교시 강조·큰 타이머·과제 제목 잘림 0·배지 0개 차분한 회색 -->
+<!-- v32.0 (2026-12-23): 📺 TV 모드에서 제출·과제 미제출자·1인 1역 칩을 눌러 바로 체크(토스트·완료 되돌리기) · 오늘의 메모를 전용 카드로 분리(수정·지우기를 오늘 저장 시간 옆으로) · 기본 배치 왼쪽 [시간표→메모→제출·과제] / 오른쪽 [마음온도→칭찬스티커→학습자상→손든 친구→타이머 → 1인 1역] · TV 카드 ⋮⋮ 끌기 이동(c21_tv_layout·편집 토글·초기화) · 학습자상 3가지 보기(뱃지 현황/우리반 랭킹/학습자상별 랭킹 · ↻ · c21_tv_badge_mode) -->
 <body>
 <div id="entryLockOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:linear-gradient(135deg,#1e4d32,#2b6a46); color:#fff; align-items:center; justify-content:center; padding:20px;">
   <div style="background:#fff; color:#1f1b18; border-radius:24px; padding:24px 22px; max-width:360px; width:100%; box-shadow:0 16px 40px rgba(0,0,0,0.35); text-align:center;">
@@ -3659,11 +4599,15 @@
       <span class="tv-clock" id="tvClock" role="timer" aria-label="지금 시각">오전 00:00:00</span>
     </div>
     <div class="tv-head-right">
+      <button type="button" class="tv-exit tv-edit-btn" id="btnTvEdit" aria-pressed="false" title="TV 카드 이동 핸들을 강조하고 배치 초기화 버튼을 보여 줘요">✏️ 편집</button>
+      <button type="button" class="tv-exit tv-reset-btn" id="btnTvLayoutReset" hidden title="TV 카드 배치를 기본 순서로 되돌려요">↺ 배치 초기화</button>
       <button type="button" class="tv-exit tv-fullscreen-btn" id="btnTvFullscreen" aria-pressed="false" title="주소창 없는 전체화면으로 전환">🖥️ 전체화면</button>
       <button type="button" class="tv-exit" id="btnTvModeExit">📺 TV 모드 나가기</button>
     </div>
   </header>
   <div class="tv-grid" id="tvGrid"></div>
+  <div class="tv-toast" id="tvToast" role="status" aria-live="polite" hidden><span id="tvToastMsg"></span><button type="button" class="tv-toast-act" id="tvToastAct" hidden></button></div>
+  <div class="tv-undo-pop" id="tvUndoPop" hidden></div>
 </div>
 
 <!-- 1. 🔐 통합 로그인 모달 (v24: 학생 아이디 또는 교사 아이디 하나로 자동 로그인) -->
@@ -4273,7 +5217,7 @@
   // html/body[data-theme="..."] 에 붙여 CSS가 화면 전체(TV 모드·학생 화면·모달·하단 메뉴)를 바꾼다.
   const THEME_KEY = 'c21_theme';
   const THEMES = [
-    { id: 'default', name: '기본 (지금 버전)', desc: '따뜻한 크림·오렌지·칠판 테마', swatch: ['#fdf8ef', '#234d3a', '#e86f3a', '#2c8a56'] },
+    { id: 'default', name: '기본 (디자인 다이어트)', desc: '웜그레이 캔버스 · 화이트 카드 · 포레스트 그린', swatch: ['#F3F2EE', '#1E6B4F', '#E7F1EC', '#B14E36'] },
     { id: 'apple_bento', name: '1. Apple Bento & Liquid Glass', desc: '파스텔 글래스 카드 · 애플 블루 #007AFF', swatch: ['#EEF4FF', '#007AFF', '#64D2FF', '#FFD9A0'] },
     { id: 'notion_editorial', name: '3. Notion Editorial Paper', desc: '오프화이트 종이 · 세리프 · 포레스트 그린', swatch: ['#FBFBFA', '#2F6B4F', '#C99A2E', '#E3DFD6'] },
     { id: 'duolingo_playful', name: '6. Duolingo Playful Toy', desc: '3D 입체 버튼 · 그린·골드·스카이', swatch: ['#58CC02', '#FFC800', '#1CB0F6', '#FFFFFF'] },
@@ -7401,6 +8345,13 @@
     MODAL_OPENED_AT[id] = Date.now();
     try { clearModalDraft(); } catch (e) {}
     el.classList.add('open');
+    // v31.0: 모달을 열면 안에 든 날짜 입력칸(한국식 표시)을 실제 값에 맞춘다(값을 스크립트로 채운 뒤여도)
+    try {
+      if (typeof v31RefreshDateViews === 'function') {
+        v31RefreshDateViews(document);
+        setTimeout(() => { try { v31RefreshDateViews(document); } catch (e) {} }, 0);
+      }
+    } catch (e) {}
   }
   function closeModal(id) {
     const el = modalEl(id);
@@ -8747,7 +9698,7 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return s || '기한 없음';
     const d = new Date(s + 'T00:00:00');
     const dow = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
-    return `${Number(s.slice(5, 7))}/${Number(s.slice(8, 10))}(${dow})`;
+    return `${Number(s.slice(5, 7))}월 ${Number(s.slice(8, 10))}일 (${dow})`;
   }
 
   // ---------- 📅 구글 캘린더(.ics) 학사일정 가져오기 ----------
@@ -10155,6 +11106,13 @@
     const workLinks = getWorkLinks();
 
     container.innerHTML = `
+      <div class="v31-work-tools" id="v31WorkTools">
+        <div class="v31-work-heading"><b>업무</b><span>학교 전체 달력 · 할 일 · 메모 · 즐겨찾기 · 주간 시간표</span></div>
+        <div class="v31-work-editbox">
+          <span class="v31-work-lead" id="v31EditHint">편집을 켜면 이동·삭제 아이콘이 보여요 · ⠿ 길게 눌러 카드도 옮길 수 있어요</span>
+          <label class="v31-edit-toggle" for="v31EditToggle"><span>편집</span><input type="checkbox" id="v31EditToggle" aria-label="편집 모드"><span class="v31-switch" aria-hidden="true"></span></label>
+        </div>
+      </div>
       <div class="work-grid work-grid-v28" id="workGrid" data-card-scope="work">
         ${noticeCardHtml()}
         <div class="work-item" data-work-item="cal">
@@ -13261,16 +14219,23 @@
     const supSlots = (getTimetableSupplies() || {})[showDay] || [];
     const lunchPlace = (getLunchPlaces() || {})[showDay] || LUNCH_DEFAULT_PLACE;
     const morning = mAct[showDay] || '아침 독서 및 1인 1역';
+    // v31.0: 지금 수업 중인 교시를 1초에 알아보게 강조(초록 채움 + '지금' 태그)
+    let nowPeriodTv = 0;
+    try {
+      const nowInfoTv = (typeof currentClassPeriodInfo === 'function') ? currentClassPeriodInfo() : null;
+      if (nowInfoTv && nowInfoTv.kind === 'now') nowPeriodTv = Number(nowInfoTv.period) || 0;
+    } catch (e) {}
     const cellsHtml = [0,1,2,3,4,5].map(i => {
       const supList = normSlotSupplies(supSlots[i]);
       const isIB = /^ib$/i.test(String(slots[i] || '').trim());
+      const isNowTv = nowPeriodTv === i + 1;
       const lunch = i === 4 ? `<div class="tv-period lunch"><div class="p">🍽️ 점심시간</div><div class="s">${esc(lunchPlace)}</div></div>` : '';
-      return `${lunch}<div class="tv-period${isIB ? ' ib' : ''}"><div class="p">${i + 1}교시</div><div class="s">${esc(slots[i] || '—')}</div>${isIB ? '<div class="g">🌐 IB 수업</div>' : ''}${supList.map(sup => `<div class="g">🎒 ${esc(sup)}</div>`).join('')}</div>`;
+      return `${lunch}<div class="tv-period${isIB ? ' ib' : ''}${isNowTv ? ' now' : ''}"><div class="p">${i + 1}교시</div><div class="s">${esc(slots[i] || '—')}${isNowTv ? ' <span class="now-tag">지금</span>' : ''}</div>${isIB ? '<div class="g">🌐 IB 수업</div>' : ''}${supList.map(sup => `<div class="g">🎒 ${esc(sup)}</div>`).join('')}</div>`;
     }).join('');
     const prep = [];
     supSlots.forEach(s => { normSlotSupplies(s).forEach(t => { if (prep.indexOf(t) < 0) prep.push(t); }); });
-    return `<section class="tv-card tv-card-today" id="tvCardToday">
-      <h2 class="tv-card-title">🗓️ 오늘 시간표 · 준비물 · 아침활동 <span class="tv-pill ${isWeekend ? 'gold' : 'green'}">${isWeekend ? esc(todayName) + '요일 · ' + esc(showDay) + '요일 미리보기' : '오늘 ' + esc(showDay) + '요일'}</span></h2>
+    return `<section class="tv-card tv-card-today" id="tvCardToday" data-card-id="today">
+      <h2 class="tv-card-title">🗓️ 오늘 시간표 · 준비물 · 아침활동 <span class="tv-pill ${isWeekend ? 'gold' : 'green'}">${isWeekend ? esc(todayName) + '요일 · ' + esc(showDay) + '요일 미리보기' : '오늘 ' + esc(showDay) + '요일'}</span>${tvDragHandleHtml('today')}</h2>
       <div class="tv-line"><span class="tv-pill gold">🌅 아침활동</span><b>${esc(morning)}</b></div>
       <div class="tv-line"><span class="tv-pill">🎒 준비물</span><b>${prep.length ? esc(prep.join(', ')) : '없음'}</b></div>
       <div class="tv-period-list">${cellsHtml}</div>
@@ -13286,11 +14251,12 @@
     const done = students.filter(s => doneIds.has(s.id));
     const todo = students.filter(s => !doneIds.has(s.id));
     const schoolDay = (typeof isSchoolDayYmd === 'function') ? isSchoolDayYmd(today) : true;
-    const doneChips = done.map(s => `<span class="tv-chip done">${esc(s.num)}번 ${esc(s.name)} <span class="note">${esc(getRoleName(s))}</span></span>`).join('');
-    const todoChips = todo.map(s => `<span class="tv-chip todo">${esc(s.num)}번 ${esc(s.name)} <span class="note">${esc(getRoleName(s))}</span></span>`).join('');
-    return `<section class="tv-card tv-card-role" id="tvCardRole">
-      <h2 class="tv-card-title">🧹 오늘 1인 1역 현황 <span class="tv-pill green">완료 ${done.length} / ${students.length}명</span>${!schoolDay ? '<span class="tv-pill gold">오늘은 등교일이 아니에요</span>' : ''}</h2>
-      <div class="tv-line"><span class="tv-pill green">✅ 완료 ${done.length}명</span></div>
+    // v32: TV에서도 완료·미완료 칩을 눌러 바로 체크/해제한다(c21_role_items 날짜+학생 칸에 저장 · toggleRoleCheck).
+    const doneChips = done.map(s => `<button type="button" class="tv-chip done tv-chip-toggle" data-tv-role-toggle="${esc(s.id)}" data-tv-role-on="1" title="${esc(s.num)}번 ${esc(s.name)} · 눌러서 완료 해제">${esc(s.num)}번 ${esc(s.name)} <span class="note">${esc(getRoleName(s))}</span></button>`).join('');
+    const todoChips = todo.map(s => `<button type="button" class="tv-chip todo tv-chip-toggle" data-tv-role-toggle="${esc(s.id)}" data-tv-role-on="0" title="${esc(s.num)}번 ${esc(s.name)} · 눌러서 완료 체크">${esc(s.num)}번 ${esc(s.name)} <span class="note">${esc(getRoleName(s))}</span></button>`).join('');
+    return `<section class="tv-card tv-card-role" id="tvCardRole" data-card-id="role">
+      <h2 class="tv-card-title">🧹 오늘 1인 1역 현황 <span class="tv-pill green">완료 ${done.length} / ${students.length}명</span>${!schoolDay ? '<span class="tv-pill gold">오늘은 등교일이 아니에요</span>' : ''}${tvDragHandleHtml('role')}</h2>
+      <div class="tv-line"><span class="tv-pill green">✅ 완료 ${done.length}명</span><span class="tv-click-hint">칩을 누르면 바로 체크·해제돼요</span></div>
       <div class="tv-chips" id="tvRoleDoneChips">${doneChips || '<span class="tv-empty">아직 완료한 친구가 없어요.</span>'}</div>
       <div class="tv-line" style="margin-top:2px;"><span class="tv-pill red">⏳ 아직 안 한 친구 ${todo.length}명</span>${todo.length === 0 && students.length ? '<span class="tv-chip done">🎉 전원 완료!</span>' : ''}</div>
       <div class="tv-chips" id="tvRoleTodoChips">${todoChips || (students.length ? '' : '<span class="tv-empty">등록된 학생이 없어요.</span>')}</div>
@@ -13342,18 +14308,25 @@
       const todo = students.filter(s => !isItemDoneForStu(it, s.id));
       const badge = getCheckKindBadge(it);
       const dueInfo = tvCheckDueInfo(it, today);
-      const chips = todo.map(s => `<span class="tv-chip todo">${esc(s.num)}번 ${esc(s.name)}</span>`).join('');
+      const isProg = it._kind === 'prog';
+      const maxStep = isProg ? progMaxStep(it) : 0;
+      // v32: 미제출자 칩을 누르면 그 학생을 바로 완료로 체크한다(진척도는 누를 때마다 다음 단계 → 마지막 단계면 완료).
+      const chips = todo.map(s => {
+        const step = isProg ? Math.max(0, Math.min(maxStep, Number(it.steps?.[s.id] || 0))) : 0;
+        const stepTxt = isProg ? ` <span class="note">${step}/${maxStep}</span>` : '';
+        return `<button type="button" class="tv-chip todo tv-chip-check" data-tv-check-stu="${esc(it.id)}|${esc(s.id)}" title="${esc(s.num)}번 ${esc(s.name)} · 눌러서 ${isProg ? '다음 단계로' : '완료 체크'}">${esc(s.num)}번 ${esc(s.name)}${stepTxt}</button>`;
+      }).join('');
+      const doneMore = doneCnt > 0 ? ` <button type="button" class="tv-done-more" data-tv-done-list="${esc(it.id)}" title="완료한 친구 보기 · 눌러서 완료 해제">완료 보기</button>` : '';
       return `<div class="tv-check-item${todo.length === 0 && students.length ? ' all-done' : ''}" data-tv-check="${esc(it.id)}">
-        <div class="h"><span class="t"><span class="tv-pill">${badge}</span> ${esc(it.title)}</span><span class="c"><span class="tv-pill ${dueInfo.cls}">📅 ${esc(dueInfo.txt)}</span> ${todo.length === 0 && students.length ? '🎉 전원 완료' : `미제출 ${todo.length}명 · 완료 ${doneCnt}/${students.length}명`}</span></div>
+        <div class="h"><span class="t"><span class="tv-pill">${badge}</span> ${esc(it.title)}</span><span class="c"><span class="tv-pill ${dueInfo.cls}">📅 ${esc(dueInfo.txt)}</span> ${todo.length === 0 && students.length ? '🎉 전원 완료' : `미제출 ${todo.length}명 · 완료 ${doneCnt}/${students.length}명`}${doneMore}</span></div>
         ${todo.length ? `<div class="tv-chips">${chips}</div>` : ''}
       </div>`;
     }).join('');
-    return `<section class="tv-card tv-card-check" id="tvCardCheck">
-      <h2 class="tv-card-title">📋 제출·과제 미제출자 <span class="tv-pill ${items.length ? 'gold' : ''}">${items.length}개 항목</span></h2>
+    return `<section class="tv-card tv-card-check" id="tvCardCheck" data-card-id="check">
+      <h2 class="tv-card-title">📋 제출·과제 미제출자 <span class="tv-pill ${items.length ? 'gold' : ''}">${items.length}개 항목</span>${tvDragHandleHtml('check')}</h2>
       <div class="tv-check-list" id="tvCheckList">
       ${rows || '<div class="tv-empty">등록된 제출·과제가 없어요. 🎉</div>'}
       </div>
-      ${tvMemoBoxHtml()}
     </section>`;
   }
   function tvFunCardHtml() {
@@ -13369,28 +14342,37 @@
     const ppct = Math.max(0, Math.min(100, Math.round((p.stickers / p.goal) * 100)));
     const remainSec = timerState.running ? Math.max(0, Math.ceil((timerState.endAt - Date.now()) / 1000)) : Math.max(0, Math.ceil(timerState.remain));
     const presets = [60, 180, 300, 600, 900];
-    return `<section class="tv-card tv-card-fun" id="tvCardFun">
-      <h2 class="tv-card-title">🙋 손든 친구 <span class="tv-pill ${hands.length ? 'red' : ''}">${hands.length}명</span></h2>
-      <div class="tv-chips" id="tvHandChips">${handsHtml}</div>
-      <h2 class="tv-card-title" style="margin-top:1px;">🌡️ 오늘 우리반 마음 온도 <b style="color:${color};">${t.temp.toFixed(1)}°C</b></h2>
-      <div class="tv-temp-row">
-        <div class="tv-temp-bar"><div class="tv-temp-fill" style="width:${pct}%; background:${color};"></div></div>
-        <span class="tv-chip">😊 ${t.pos}</span><span class="tv-chip">😐 ${t.neu}</span><span class="tv-chip">😢 ${t.neg}</span>
-        <span class="tv-chip">${t.joined}/${t.total}명 체크</span>
+    // v32: 카드 안부도 ① 마음온도 → ② 칭찬스티커 → ③ 학습자상 → ④ 손든 친구 → ⑤ 타이머 순서.
+    return `<section class="tv-card tv-card-fun" id="tvCardFun" data-card-id="fun">
+      <div class="tv-fun-sec" id="tvSecTemp" data-tv-sec="temp">
+        <h2 class="tv-card-title">🌡️ 오늘 우리반 마음 온도 <b style="color:${color};">${t.temp.toFixed(1)}°C</b>${tvDragHandleHtml('fun')}</h2>
+        <div class="tv-temp-row">
+          <div class="tv-temp-bar"><div class="tv-temp-fill" style="width:${pct}%; background:${color};"></div></div>
+          <span class="tv-chip">😊 ${t.pos}</span><span class="tv-chip">😐 ${t.neu}</span><span class="tv-chip">😢 ${t.neg}</span>
+          <span class="tv-chip">${t.joined}/${t.total}명 체크</span>
+        </div>
       </div>
-      <h2 class="tv-card-title" style="margin-top:1px;">🌟 우리반 칭찬스티커 <b>${p.stickers} / ${p.goal}</b></h2>
-      <div class="tv-praise-row">
-        <div class="tv-praise-bar"><div class="tv-praise-fill" style="width:${ppct}%;"></div></div>
-        <span class="tv-chip gold">🎁 ${esc(p.reward || '학급보상')}</span>
-      </div>
-      <h2 class="tv-card-title" style="margin-top:1px;">⏱️ 타이머</h2>
-      <div class="tv-timer-box" id="tvTimerBox">
-        <span class="tv-timer-big${timerState.done ? ' done' : ''}" id="tvTimerBig">${fmtClock(remainSec)}</span>
-        ${presets.map(sec => `<button type="button" class="tv-timer-btn${timerState.total === sec && !timerState.running ? ' on' : ''}" data-tv-timer-preset="${sec}">${sec / 60}분</button>`).join('')}
-        <button type="button" class="tv-timer-btn primary" id="btnTvTimerToggle" ${timerState.total <= 0 ? 'disabled' : ''}>${timerState.running ? '⏸️ 일시정지' : (timerState.done ? '🔁 다시 시작' : '▶️ 시작')}</button>
-        <button type="button" class="tv-timer-btn" id="btnTvTimerReset">↺ 초기화</button>
+      <div class="tv-fun-sec" id="tvSecPraise" data-tv-sec="praise">
+        <h2 class="tv-card-title">🌟 우리반 칭찬스티커 <b>${p.stickers} / ${p.goal}</b></h2>
+        <div class="tv-praise-row">
+          <div class="tv-praise-bar"><div class="tv-praise-fill" style="width:${ppct}%;"></div></div>
+          <span class="tv-chip gold">🎁 ${esc(p.reward || '학급보상')}</span>
+        </div>
       </div>
       ${tvBadgeBlockHtml()}
+      <div class="tv-fun-sec" id="tvSecHand" data-tv-sec="hand">
+        <h2 class="tv-card-title">🙋 손든 친구 <span class="tv-pill ${hands.length ? 'red' : ''}">${hands.length}명</span></h2>
+        <div class="tv-chips" id="tvHandChips">${handsHtml}</div>
+      </div>
+      <div class="tv-fun-sec" id="tvSecTimer" data-tv-sec="timer">
+        <h2 class="tv-card-title">⏱️ 타이머</h2>
+        <div class="tv-timer-box" id="tvTimerBox">
+          <span class="tv-timer-big${timerState.done ? ' done' : ''}" id="tvTimerBig">${fmtClock(remainSec)}</span>
+          ${presets.map(sec => `<button type="button" class="tv-timer-btn${timerState.total === sec && !timerState.running ? ' on' : ''}" data-tv-timer-preset="${sec}">${sec / 60}분</button>`).join('')}
+          <button type="button" class="tv-timer-btn primary" id="btnTvTimerToggle" ${timerState.total <= 0 ? 'disabled' : ''}>${timerState.running ? '⏸️ 일시정지' : (timerState.done ? '🔁 다시 시작' : '▶️ 시작')}</button>
+          <button type="button" class="tv-timer-btn" id="btnTvTimerReset">↺ 초기화</button>
+        </div>
+      </div>
     </section>`;
   }
   // ===== v24: 📺 TV 모드 — 과제 아래 오늘의 메모(하루 1건 덮어쓰기) · 타이머 아래 학습자상 배지 =====
@@ -13420,6 +14402,12 @@
   //        메모가 비어 있을 때는 입력칸이 바로 열려 있다.
   let tvMemoEditing = false;
   let tvMemoNotice = '';   // 저장·수정·취소·지우기 결과 안내 — 다음 동작 전까지(자동 새로고침에도) 유지한다.
+  // v32: 오늘의 메모가 제출·과제 카드에서 나와 자기 카드가 된다(기본 왼쪽 열 2번째 · 다른 카드처럼 끌어서 옮길 수 있다).
+  function tvMemoCardHtml() {
+    return `<section class="tv-card tv-card-memo" id="tvCardMemo" data-card-id="memo">
+      ${tvMemoBoxHtml()}
+    </section>`;
+  }
   function tvMemoBoxHtml() {
     const m = getTvMemo();
     const today = todayYmdStr();
@@ -13433,8 +14421,17 @@
       ? (editing ? '고치는 중 — 💾 저장하거나 ✕ 취소를 눌러요.' : (isToday ? '✏️ 수정을 누르면 고칠 수 있어요.' : `${esc(m.date)}에 저장한 메모예요. ✏️ 수정을 누르면 오늘 메모로 바뀌어요.`))
       : '저장하면 오늘 메모 1건으로 남고, 모든 패드의 TV 화면에 함께 보여요. (여러 줄·줄바꿈 그대로)';
     const statusTxt = tvMemoNotice || defaultStatus;
+    // v32: ✏️ 수정 · 🧹 지우기를 '오늘 저장 시간' 배지 바로 옆(같은 헤더 줄)으로 옮겨 메모 본문을 카드 전체 너비로 보여 준다.
+    const memoActions = (admin && !editing && m.text)
+      ? `<span class="tv-memo-actions" id="tvMemoActions"><button type="button" class="tv-memo-edit" id="btnTvMemoEdit" title="메모 고치기">✏️ 수정</button><button type="button" class="tv-memo-clear" id="btnTvMemoClear" title="메모를 지우고 저장">🧹 지우기</button></span>`
+      : '';
     return `<div class="tv-memo-box" id="tvMemoBox">
-      <h2 class="tv-card-title">📝 오늘의 메모 <span class="tv-pill ${m.text ? 'gold' : ''}" id="tvMemoPill">${esc(pill)}</span>${admin ? `<span class="tv-memo-status" id="tvMemoStatus">${statusTxt}</span>` : ''}</h2>
+      <div class="tv-memo-head" id="tvMemoHead">
+        <h2 class="tv-card-title">📝 오늘의 메모 <span class="tv-pill ${m.text ? 'gold' : ''}" id="tvMemoPill">${esc(pill)}</span></h2>
+        ${memoActions}
+        ${admin ? `<span class="tv-memo-status" id="tvMemoStatus">${statusTxt}</span>` : ''}
+        ${admin ? tvDragHandleHtml('memo') : ''}
+      </div>
       ${!admin ? `<div class="tv-memo-text" id="tvMemoDisplay">${m.text ? esc(m.text) : '<span class="tv-empty">아직 적어 둔 메모가 없어요.</span>'}</div>`
         : (editing ? `<div class="tv-memo-row" id="tvMemoEditor">
         <textarea class="tv-memo-input" id="tvMemoInput" rows="5" maxlength="500" placeholder="오늘 준비물·안내 등 아이들에게 보여 줄 메모 (여러 줄로 쓸 수 있어요 · 저장하면 오늘 1건으로 덮어써요)" aria-label="TV 오늘의 메모">${esc(m.text)}</textarea>
@@ -13442,28 +14439,84 @@
         ${m.text ? '<button type="button" class="tv-memo-cancel" id="btnTvMemoCancel" title="고치던 내용을 버리고 저장된 메모로 돌아가기">✕ 취소</button>' : ''}
       </div>` : `<div class="tv-memo-view" id="tvMemoView">
         <div class="tv-memo-display" id="tvMemoDisplay" aria-live="polite">${esc(m.text)}</div>
-        <div class="tv-memo-actions">
-          <button type="button" class="tv-memo-edit" id="btnTvMemoEdit" title="메모 고치기">✏️ 수정</button>
-          <button type="button" class="tv-memo-clear" id="btnTvMemoClear" title="메모를 지우고 저장">🧹 지우기</button>
-        </div>
       </div>`)}
     </div>`;
   }
-  function tvBadgeBlockHtml() {
+  // ===== v32: TV 학습자상 3가지 보기 — ① 뱃지 현황 ② 우리반 학습자상 랭킹 ③ 학습자상별 랭킹 =====
+  function tvRankSorted(students, counts) {
+    const arr = (students || []).map(s => ({ stu: s, n: Number((counts || {})[s.id] || 0) }));
+    arr.sort((a, b) => (b.n - a.n) || ((Number(a.stu.num) || 0) - (Number(b.stu.num) || 0)));
+    let prevN = null, prevRank = 0;
+    arr.forEach((x, i) => {
+      if (prevN !== null && x.n === prevN) x.rank = prevRank;
+      else { x.rank = i + 1; prevRank = x.rank; prevN = x.n; }
+    });
+    return arr;
+  }
+  function tvBadgeStats() {
     const students = getStudents().slice().sort((a, b) => (Number(a.num) || 0) - (Number(b.num) || 0));
     const counts = {};
+    const byKey = {};
+    const extraKeys = [];
     let total = 0;
     try {
       getBadgeStore().awards.forEach(a => {
-        if (a && a.stuId) { counts[a.stuId] = (counts[a.stuId] || 0) + 1; total++; }
+        if (a && a.stuId) {
+          counts[a.stuId] = (counts[a.stuId] || 0) + 1; total++;
+          const k = String(a.key || '');
+          if (k) {
+            if (!byKey[k]) byKey[k] = {};
+            byKey[k][a.stuId] = (byKey[k][a.stuId] || 0) + 1;
+            if (!BADGE_DEFAULTS.some(b => b.key === k) && extraKeys.indexOf(k) < 0) extraKeys.push(k);
+          }
+        }
       });
     } catch (e) {}
-    return `<div class="tv-badge-block" id="tvBadgeBlock">
-      <h2 class="tv-card-title">🏅 학습자상 배지 <span class="tv-pill gold">우리반 모두 ${total}개</span></h2>
-      <div class="tv-badge-grid" id="tvBadgeGrid">
-        ${students.length ? students.map(s => `<span class="tv-badge-chip" data-tv-badge-stu="${esc(s.id)}" title="${esc(s.num)}번 ${esc(s.name)} · 칭찬 배지 ${counts[s.id] || 0}개"><img src="${avatarSrc(s)}" alt=""><span class="tv-badge-name">${esc(s.num)} ${esc(s.name)}</span><span class="tv-badge-n">🏅 ${counts[s.id] || 0}개</span></span>`).join('')
+    return { students, counts, byKey, extraKeys, total };
+  }
+  function tvBadgeBlockHtml() {
+    const st = tvBadgeStats();
+    const students = st.students, counts = st.counts, byKey = st.byKey, total = st.total;
+    const modeDef = tvBadgeModeDef(getTvBadgeMode());
+    const mode = modeDef.key;
+    const menuOpen = !!tvBadgeMenuOpen;
+    let body = '';
+    if (mode === 'class') {
+      // ② 우리반 학습자상 랭킹 — 총 배지 수 기준(동점은 같은 등수 · 0개는 '–')
+      const ranked = tvRankSorted(students, counts);
+      body = `<div class="tv-rank-list" id="tvBadgeClassRank">${ranked.map(x => {
+        const medal = x.n > 0 ? (x.rank === 1 ? '🥇' : x.rank === 2 ? '🥈' : x.rank === 3 ? '🥉' : x.rank + '위') : '–';
+        return `<div class="tv-rank-row${x.n > 0 ? ' has' : ''}${x.n > 0 && x.rank <= 3 ? ' top' : ''}" data-tv-rank-stu="${esc(x.stu.id)}" data-rank="${x.n > 0 ? x.rank : ''}" data-count="${x.n}"><span class="tv-rank-medal">${medal}</span><img src="${avatarSrc(x.stu)}" alt=""><span class="tv-rank-name">${esc(x.stu.num)} ${esc(x.stu.name)}</span><span class="tv-rank-n">🏅 ${x.n}개</span></div>`;
+      }).join('')}</div>`;
+    } else if (mode === 'attr') {
+      // ③ 학습자상별 랭킹 — IB 10가지 학습자상마다 배지 수 랭킹(동점은 같은 등수)
+      const defs = BADGE_DEFAULTS.concat(st.extraKeys.map(k => ({ key: k, emoji: '🏅', label: k })));
+      body = `<div class="tv-attr-grid" id="tvBadgeAttrRank">${defs.map(def => {
+        const map = byKey[def.key] || {};
+        const list = tvRankSorted(students, map).filter(x => x.n > 0);
+        const sum = list.reduce((s, x) => s + x.n, 0);
+        const chips = list.length
+          ? list.slice(0, 4).map(x => `<span class="tv-attr-chip${x.rank === 1 ? ' top' : ''}" data-tv-attr-stu="${esc(x.stu.id)}" data-rank="${x.rank}">${x.rank === 1 ? '🥇' : x.rank + '위'} ${esc(x.stu.num)} ${esc(x.stu.name)} <b>${x.n}</b></span>`).join('') + (list.length > 4 ? `<span class="tv-attr-more">외 ${list.length - 4}명</span>` : '')
+          : '<span class="tv-empty">아직 없음</span>';
+        return `<div class="tv-attr-card${sum ? ' has' : ''}" data-tv-attr="${esc(def.key)}" data-attr-total="${sum}"><div class="tv-attr-head"><span class="tv-attr-label">${def.emoji} <b>${esc(def.label)}</b></span><span class="tv-pill">${sum}개</span></div><div class="tv-attr-list">${chips}</div></div>`;
+      }).join('')}</div>`;
+    } else {
+      // ① 학습자상 뱃지 현황 — 기존 배지 수 자동 맞춤 그리드(0개는 차분한 회색)
+      body = `<div class="tv-badge-grid" id="tvBadgeGrid">
+        ${students.length ? students.map(s => `<span class="tv-badge-chip${(counts[s.id] || 0) > 0 ? ' has' : ''}" data-tv-badge-stu="${esc(s.id)}" title="${esc(s.num)}번 ${esc(s.name)} · 칭찬 배지 ${counts[s.id] || 0}개"><img src="${avatarSrc(s)}" alt=""><span class="tv-badge-name">${esc(s.num)} ${esc(s.name)}</span><span class="tv-badge-n">🏅 ${counts[s.id] || 0}개</span></span>`).join('')
           : '<span class="tv-empty">등록된 학생이 없어요.</span>'}
+      </div>`;
+    }
+    return `<div class="tv-badge-block" id="tvBadgeBlock" data-tv-sec="badge">
+      <div class="tv-badge-head" id="tvBadgeHead">
+        <h2 class="tv-card-title">🏅 학습자상 배지 <span class="tv-pill gold" id="tvBadgeTotal">우리반 모두 ${total}개</span> <span class="tv-pill" id="tvBadgeModePill">${esc(modeDef.short)}</span></h2>
+        <button type="button" class="tv-badge-refresh" id="btnTvBadgeRefresh" title="새로고침 · 학습자상 보기 바꾸기" aria-label="학습자상 새로고침 및 보기 선택" aria-haspopup="true" aria-expanded="${menuOpen ? 'true' : 'false'}">↻</button>
       </div>
+      <div class="tv-badge-menu" id="tvBadgeMenu" role="menu" aria-label="학습자상 보기 선택"${menuOpen ? '' : ' hidden'}>
+        <div class="tv-badge-menu-title">학습자상 보기 <span>3가지</span></div>
+        ${TV_BADGE_MODES.map(m => `<button type="button" class="tv-badge-menu-item${m.key === mode ? ' on' : ''}" data-tv-badge-mode="${m.key}" role="menuitemradio" aria-checked="${m.key === mode ? 'true' : 'false'}">${m.key === 'badge' ? '🏅' : (m.key === 'class' ? '🏆' : '📊')} ${esc(m.label)}${m.key === mode ? ' ✓' : ''}</button>`).join('')}
+      </div>
+      <div class="tv-badge-body" id="tvBadgeBody">${body}</div>
     </div>`;
   }
   function bindTvModeGrid(grid) {
@@ -13525,6 +14578,83 @@
     grid.querySelector('#tvMemoInput')?.addEventListener('keydown', e => {
       // v25: 여러 줄 메모(textarea)라 Enter는 줄바꿈! 저장은 Ctrl(⌘)+Enter 로만 한다.
       if (e && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); grid.querySelector('#btnTvMemoSave')?.click(); }
+    });
+
+    // ===== v32: TV에서 바로 체크 — 제출·과제 미제출자 칩(완료/다음 단계) · 1인 1역 칩(완료↔해제) =====
+    grid.querySelectorAll('[data-tv-check-stu]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        if (!isAdmin()) return;
+        const parts = String(btn.dataset.tvCheckStu || '').split('|');
+        const itemId = parts[0], stuId = parts[1];
+        if (!itemId || !stuId) return;
+        const r = tvClickCheckStudent(itemId, stuId);
+        if (!r || !r.ok) return;
+        renderTvMode();
+        const who = r.stu ? `${r.stu.num}번 ${r.stu.name}` : '';
+        if (r.isProg) {
+          tvToast(`${r.done ? '✅' : '📊'} ${who} · ${r.title} ${r.step}/${r.max}단계${r.done ? ' (완료!)' : ''}`);
+        } else {
+          tvToast(`✅ ${who} · ${r.title} 완료 체크됨`, { actLabel: '↩ 되돌리기', onAct: () => { if (tvUndoCheckStudent(itemId, stuId)) { renderTvMode(); tvToast(`↩ ${who} · 완료 해제됨`); } } });
+        }
+      });
+    });
+    grid.querySelectorAll('[data-tv-done-list]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        openTvUndoPop(btn, String(btn.dataset.tvDoneList || ''));
+      });
+    });
+    grid.querySelectorAll('[data-tv-role-toggle]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        if (!isAdmin()) return;
+        const stuId = String(btn.dataset.tvRoleToggle || '');
+        const stu = getStudents().find(s => s.id === stuId);
+        if (!stuId) return;
+        const on = toggleRoleCheck(stuId, todayYmdStr());
+        renderTvMode();
+        tvToast(`${on ? '✅' : '↩️'} ${stu ? (stu.num + '번 ' + stu.name) : ''} · 1인 1역 ${on ? '완료 체크됨' : '체크 해제됨'}`);
+      });
+    });
+
+    // ===== v32: 학습자상 ↻ 새로고침 · 3가지 보기 선택 =====
+    grid.querySelector('#btnTvBadgeRefresh')?.addEventListener('click', e => {
+      if (e && e.preventDefault) e.preventDefault();
+      if (e && e.stopPropagation) e.stopPropagation();
+      tvBadgeMenuOpen = !tvBadgeMenuOpen;
+      renderTvMode();
+    });
+    grid.querySelectorAll('[data-tv-badge-mode]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        const key = String(btn.dataset.tvBadgeMode || '');
+        setTvBadgeMode(key);
+        tvBadgeMenuOpen = false;
+        renderTvMode();
+        tvToast(`🏅 학습자상 보기 · ${tvBadgeModeDef(key).label}`);
+      });
+    });
+
+    // ===== v32: TV 카드 이동 — ⋮⋮ 핸들을 길게 눌러(0.35초) 끌어서 열 안/열 사이 어디든 · ↑↓ 키 =====
+    grid.querySelectorAll('[data-tv-drag]').forEach(h => {
+      const sid = String(h.dataset.tvDrag || '');
+      if (!sid) return;
+      bindLongPressDrag(h, {
+        targetSelector: '.tv-card[data-card-id]',
+        canDrag: () => isAdmin(),
+        getSourceEl: () => (h.closest ? h.closest('.tv-card[data-card-id]') : null),
+        onDrop: (srcId, targetId, after) => {
+          const tEl = grid.querySelector('.tv-card[data-card-id="' + targetId + '"]');
+          const col = tEl ? String(tEl.getAttribute('data-tv-col') || '') : '';
+          if (tvMoveCard(srcId, targetId, after, col)) { renderTvMode(); tvToast('카드 위치를 옮겼어요 · 저장했어요'); }
+        },
+        onKeyMove: (dir) => { if (tvMoveCardInCol(sid, dir)) { renderTvMode(); tvToast('카드 위치를 옮겼어요 · 저장했어요'); } },
+      });
     });
   }
   // ===== 📺 v30.1: TV 학습자상 배지 스마트 자동 맞춤 — 이름 잘림(…) 0 · 3~5열 · 가변 인원/긴 이름 =====
@@ -13679,11 +14809,238 @@
     }
     tvBadgeFitMemo = { key: key, cfg: cfg };
   }
+  // ===== v32: TV 카드 배치(열·순서) · 이동 핸들 · 편집 모드 · 토스트 · 완료 되돌리기 · 학습자상 3가지 보기 =====
+  const TV_LAYOUT_KEY = 'c21_tv_layout';
+  const TV_BADGE_MODE_KEY = 'c21_tv_badge_mode';
+  const TV_LAYOUT_DEF = { left: ['today', 'memo', 'check'], right: ['fun', 'role'] };
+  const TV_CARD_IDS = ['today', 'memo', 'check', 'fun', 'role'];
+  const TV_BADGE_MODES = [
+    { key: 'badge', label: '학습자상 뱃지 현황', short: '뱃지 현황' },
+    { key: 'class', label: '우리반 학습자상 랭킹', short: '우리반 랭킹' },
+    { key: 'attr', label: '학습자상별 랭킹', short: '학습자상별 랭킹' },
+  ];
+  let tvEditOn = false;
+  let tvBadgeMenuOpen = false;
+  let tvToastTimer = 0;
+  let tvToastActFn = null;
+
+  function getTvLayout() {
+    const raw = readKey(TV_LAYOUT_KEY, null);
+    const out = { left: [], right: [] };
+    const used = {};
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+      ['left', 'right'].forEach(col => {
+        const arr = Array.isArray(raw[col]) ? raw[col] : [];
+        arr.forEach(x => {
+          const id = String(x || '');
+          if (TV_CARD_IDS.indexOf(id) >= 0 && !used[id]) { used[id] = 1; out[col].push(id); }
+        });
+      });
+    }
+    // 저장 전이거나 새 카드가 생겨 빠진 경우 → 기본 열에 채운다.
+    TV_LAYOUT_DEF.left.forEach(id => { if (!used[id]) { used[id] = 1; out.left.push(id); } });
+    TV_LAYOUT_DEF.right.forEach(id => { if (!used[id]) { used[id] = 1; out.right.push(id); } });
+    return out;
+  }
+  function setTvLayout(layout) {
+    const out = { left: [], right: [] };
+    if (layout && typeof layout === 'object') {
+      ['left', 'right'].forEach(col => {
+        (Array.isArray(layout[col]) ? layout[col] : []).forEach(x => {
+          const id = String(x || '');
+          if (TV_CARD_IDS.indexOf(id) >= 0 && out.left.indexOf(id) < 0 && out.right.indexOf(id) < 0) out[col].push(id);
+        });
+      });
+    }
+    writeKey(TV_LAYOUT_KEY, out);
+    return out;
+  }
+  function resetTvLayout() {
+    return setTvLayout({ left: TV_LAYOUT_DEF.left.slice(), right: TV_LAYOUT_DEF.right.slice() });
+  }
+  function tvMoveCard(srcId, targetId, after, targetCol) {
+    srcId = String(srcId || ''); targetId = String(targetId || '');
+    if (!srcId || !targetId || srcId === targetId) return false;
+    if (TV_CARD_IDS.indexOf(srcId) < 0 || TV_CARD_IDS.indexOf(targetId) < 0) return false;
+    const lay = getTvLayout();
+    lay.left = lay.left.filter(x => x !== srcId);
+    lay.right = lay.right.filter(x => x !== srcId);
+    let col = (targetCol === 'left' || targetCol === 'right') ? targetCol : (lay.left.indexOf(targetId) >= 0 ? 'left' : (lay.right.indexOf(targetId) >= 0 ? 'right' : ''));
+    if (!col) return false;
+    const arr = lay[col];
+    const idx = arr.indexOf(targetId);
+    if (idx < 0) return false;
+    arr.splice(after ? idx + 1 : idx, 0, srcId);
+    setTvLayout(lay);
+    return true;
+  }
+  function tvMoveCardInCol(id, dir) {
+    id = String(id || '');
+    if (TV_CARD_IDS.indexOf(id) < 0) return false;
+    const lay = getTvLayout();
+    const cur = lay.left.indexOf(id) >= 0 ? 'left' : (lay.right.indexOf(id) >= 0 ? 'right' : '');
+    if (!cur) return false;
+    const other = cur === 'left' ? 'right' : 'left';
+    const arr = lay[cur];
+    const i = arr.indexOf(id);
+    const j = i + (dir < 0 ? -1 : 1);
+    if (j >= 0 && j < arr.length) {
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    } else {
+      // 맨 위에서 ↑ / 맨 아래에서 ↓ → 옆 열 끝으로 옮긴다(열 간 이동).
+      arr.splice(i, 1);
+      if (dir < 0) lay[other].unshift(id); else lay[other].push(id);
+    }
+    setTvLayout(lay);
+    return true;
+  }
+  function getTvBadgeMode() {
+    // 동기화가 문자열 값을 JSON 따옴표 없이 그대로 저장할 때가 있어(예: class) 둘 다 읽는다.
+    let key = '';
+    try {
+      const rawStr = localStorage.getItem(TV_BADGE_MODE_KEY);
+      if (rawStr) {
+        let raw = rawStr;
+        try { raw = JSON.parse(rawStr); } catch (e) { raw = rawStr; }
+        if (typeof raw === 'string') key = raw;
+        else if (raw && typeof raw === 'object') key = String(raw.mode || raw.key || '');
+        if (!key) key = String(rawStr).replace(/^"|"$/g, '').trim();
+      }
+    } catch (e) { key = ''; }
+    return TV_BADGE_MODES.some(m => m.key === key) ? key : 'badge';
+  }
+  function tvBadgeModeDef(key) {
+    return TV_BADGE_MODES.find(m => m.key === key) || TV_BADGE_MODES[0];
+  }
+  function setTvBadgeMode(key) {
+    const d = tvBadgeModeDef(key);
+    writeKey(TV_BADGE_MODE_KEY, d.key);
+    return d.key;
+  }
+  function tvDragHandleHtml(id) {
+    return `<button type="button" class="tv-drag-handle" data-tv-drag="${esc(id)}" title="길게 눌러(0.35초) 끌어서 카드 위치를 옮겨요 (키보드 ↑↓)" aria-label="끌어서 카드 옮기기">⋮⋮</button>`;
+  }
+  function tvToast(msg, opt) {
+    const el = document.getElementById('tvToast');
+    if (!el) return;
+    const msgEl = document.getElementById('tvToastMsg');
+    const actEl = document.getElementById('tvToastAct');
+    if (msgEl) msgEl.textContent = String(msg || '');
+    tvToastActFn = (opt && typeof opt.onAct === 'function') ? opt.onAct : null;
+    if (actEl) {
+      const label = (opt && opt.actLabel && tvToastActFn) ? String(opt.actLabel) : '';
+      actEl.textContent = label;
+      actEl.hidden = !label;
+    }
+    el.hidden = false;
+    try { clearTimeout(tvToastTimer); } catch (e) {}
+    tvToastTimer = setTimeout(function () { tvToastHide(); }, (opt && opt.ms) || 3400);
+  }
+  function tvToastHide() {
+    try { clearTimeout(tvToastTimer); } catch (e) {}
+    tvToastTimer = 0;
+    const el = document.getElementById('tvToast');
+    if (el) el.hidden = true;
+  }
+  function tvClickCheckStudent(itemId, stuId) {
+    const item = findCheckItemById(itemId);
+    if (!item || !stuId) return null;
+    const kind = checkItemKindOf(item);
+    const isProg = kind === 'prog';
+    const skey = checkItemStoreKey(item);
+    const stu = getStudents().find(s => s.id === stuId) || null;
+    const res = { ok: false, isProg: isProg, done: false, step: 0, max: 0, title: String(item.title || ''), stu: stu };
+    const list = getList(skey, kind === 'sub' ? SAMPLES.submissions : SAMPLES.tasks);
+    const next = list.map(it => {
+      if (it.id !== itemId) return it;
+      if (isProg) {
+        const maxStep = progMaxStep(it);
+        const prev = Math.max(0, Math.min(maxStep, Number(it.steps?.[stuId] || 0)));
+        const nxt = Math.min(maxStep, prev + 1);
+        res.ok = true; res.step = nxt; res.max = maxStep; res.done = nxt >= maxStep;
+        return { ...it, steps: { ...(it.steps || {}), [stuId]: nxt } };
+      }
+      const ids = new Set(Array.isArray(it.doneIds) ? it.doneIds : []);
+      ids.add(stuId);
+      res.ok = true; res.done = true;
+      return { ...it, doneIds: Array.from(ids) };
+    });
+    if (res.ok) writeKey(skey, next);
+    return res;
+  }
+  function tvUndoCheckStudent(itemId, stuId) {
+    const item = findCheckItemById(itemId);
+    if (!item || !stuId) return false;
+    const kind = checkItemKindOf(item);
+    const skey = checkItemStoreKey(item);
+    let changed = false;
+    const list = getList(skey, kind === 'sub' ? SAMPLES.submissions : SAMPLES.tasks);
+    const next = list.map(it => {
+      if (it.id !== itemId) return it;
+      if (kind === 'prog') {
+        if (!(Number(it.steps?.[stuId] || 0) > 0)) return it;
+        changed = true;
+        const steps = { ...(it.steps || {}) };
+        steps[stuId] = 0;
+        return { ...it, steps: steps };
+      }
+      if (!Array.isArray(it.doneIds) || it.doneIds.indexOf(stuId) < 0) return it;
+      changed = true;
+      return { ...it, doneIds: it.doneIds.filter(x => x !== stuId) };
+    });
+    if (changed) writeKey(skey, next);
+    return changed;
+  }
+  function openTvUndoPop(anchorEl, itemId) {
+    const pop = document.getElementById('tvUndoPop');
+    if (!pop) return;
+    const item = findCheckItemById(itemId);
+    if (!item) return;
+    const students = getStudents();
+    const done = students.filter(s => isItemDoneForStu(item, s.id));
+    pop.innerHTML = `<div class="tv-undo-title">↩ ${esc(item.title)} · 완료한 친구 <span class="tv-pill">${done.length}명</span> <button type="button" class="tv-undo-close" id="btnTvUndoClose" aria-label="닫기">✕</button></div><div class="tv-undo-chips">${done.length ? done.map(s => `<button type="button" class="tv-undo-chip" data-tv-undo-stu="${esc(itemId)}|${esc(s.id)}" title="${esc(s.num)}번 ${esc(s.name)} · 누르면 완료 해제">${esc(s.num)}번 ${esc(s.name)}</button>`).join('') : '<span class="tv-empty">완료한 친구가 없어요.</span>'}</div>`;
+    pop.hidden = false;
+    try {
+      const r = anchorEl.getBoundingClientRect();
+      const pw = Math.min(460, window.innerWidth - 24);
+      pop.style.width = pw + 'px';
+      const left = Math.min(Math.max(12, r.left), Math.max(12, window.innerWidth - pw - 12));
+      pop.style.left = left + 'px';
+      pop.style.top = (r.bottom + 6) + 'px';
+    } catch (e) {}
+    pop.querySelector('#btnTvUndoClose')?.addEventListener('click', e => {
+      if (e && e.preventDefault) e.preventDefault();
+      if (e && e.stopPropagation) e.stopPropagation();
+      pop.hidden = true;
+    });
+    pop.querySelectorAll('[data-tv-undo-stu]').forEach(b => {
+      b.addEventListener('click', e => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (e && e.stopPropagation) e.stopPropagation();
+        const parts = String(b.dataset.tvUndoStu || '').split('|');
+        const itId = parts[0], stuId = parts[1];
+        const stu = getStudents().find(s => s.id === stuId);
+        if (tvUndoCheckStudent(itId, stuId)) {
+          pop.hidden = true;
+          renderTvMode();
+          tvToast(`↩ ${stu ? (stu.num + '번 ' + stu.name) : ''} · 완료 해제됨`);
+        }
+      });
+    });
+  }
+
   function renderTvMode() {
     const view = document.getElementById('tvModeView');
     if (!view) return;
     view.hidden = !tvModeOn;
     try { document.body.classList.toggle('tv-mode-on', !!tvModeOn); } catch (e) {}
+    try { view.classList.toggle('tv-edit-on', !!tvEditOn); } catch (e) {}
+    try {
+      const eb = document.getElementById('btnTvEdit');
+      if (eb) { eb.textContent = tvEditOn ? '✏️ 편집 중' : '✏️ 편집'; eb.setAttribute('aria-pressed', tvEditOn ? 'true' : 'false'); if (eb.classList) eb.classList.toggle('on', !!tvEditOn); }
+      const rb = document.getElementById('btnTvLayoutReset');
+      if (rb) rb.hidden = !tvEditOn;
+    } catch (e) {}
     if (!tvModeOn) return;
     try { renderTvQrBox(); } catch (e) {}   // v28: TV 헤더 QR
     const cfg = getClassSettings();
@@ -13702,7 +15059,25 @@
       // 안 쓰고 있던 메모 입력 글(포커스·커서 위치 포함)은 다시 그려도 그대로 둔다.
       const draftEl = document.getElementById('tvMemoInput');
       const draft = draftEl ? { v: draftEl.value, f: document.activeElement === draftEl, a: draftEl.selectionStart, b: draftEl.selectionEnd } : null;
-      grid.innerHTML = tvTimetableCardHtml() + tvRoleCardHtml() + tvCheckCardHtml() + tvFunCardHtml();
+      // v32: 두 열로 나눠 쌓는다 — 기본 왼쪽 [시간표 → 오늘의 메모 → 제출·과제 미제출자] / 오른쪽 [마음온도·칭찬스티커·학습자상·손든 친구·타이머 → 1인 1역].
+      //      카드 순서는 c21_tv_layout 에 저장(⋮⋮ 끌기 이동 · 편집 모드의 ↺ 배치 초기화로 기본 순서).
+      const layout = getTvLayout();
+      const cards = {
+        today: tvTimetableCardHtml(),
+        memo: tvMemoCardHtml(),
+        check: tvCheckCardHtml(),
+        fun: tvFunCardHtml(),
+        role: tvRoleCardHtml(),
+      };
+      const colHtml = col => layout[col].map(id => cards[id] || '').join('');
+      grid.innerHTML = `<div class="tv-col tv-col-left" id="tvColLeft" data-tv-col="left">${colHtml('left')}</div><div class="tv-col tv-col-right" id="tvColRight" data-tv-col="right">${colHtml('right')}</div>`;
+      // 끌어 옮긴 뒤에도 어느 열에 있는지 data-tv-col 이 실제 열과 맞게 한다.
+      Array.prototype.forEach.call(grid.querySelectorAll('.tv-col'), colEl => {
+        const c = colEl.getAttribute('data-tv-col') || '';
+        Array.prototype.forEach.call(colEl.children || [], ch => {
+          if (ch && ch.getAttribute && ch.getAttribute('data-card-id')) ch.setAttribute('data-tv-col', c);
+        });
+      });
       bindTvModeGrid(grid);
       try { fitTvBadgeGrid(); } catch (e) {}
       const memo2 = document.getElementById('tvMemoInput');
@@ -13712,6 +15087,7 @@
       }
     }
   }
+
   // ===== 📺 v30.1: 전자칠판(안드로이드 크롬) TV 모드 전체화면 + PWA(display: fullscreen) 인라인 매니페스트 =====
   function tvFullscreenEl() {
     try {
@@ -13837,6 +15213,34 @@
       try { document.addEventListener(evn, updateTvFullscreenButton); } catch (e) {}
     });
     try { setupTvPwaManifest(); } catch (e) {}
+    // v32: TV 헤더 ✏️ 편집 토글(sessionStorage c21_tv_edit) · ↺ 배치 초기화 · 토스트 되돌리기 버튼 · 바깥 클릭 시 닫기
+    try { tvEditOn = sessionStorage.getItem('c21_tv_edit') === '1'; } catch (e) { tvEditOn = false; }
+    document.getElementById('btnTvEdit')?.addEventListener('click', () => {
+      tvEditOn = !tvEditOn;
+      try { sessionStorage.setItem('c21_tv_edit', tvEditOn ? '1' : '0'); } catch (e) {}
+      renderTvMode();
+      tvToast(tvEditOn ? '✏️ 편집 모드 — 카드의 ⋮⋮를 길게 눌러 끌어서 옮기세요.' : '편집 모드를 껐어요.');
+    });
+    document.getElementById('btnTvLayoutReset')?.addEventListener('click', () => {
+      resetTvLayout();
+      renderTvMode();
+      tvToast('↺ TV 카드 배치를 기본 순서로 되돌렸어요.');
+    });
+    document.getElementById('tvToastAct')?.addEventListener('click', e => {
+      if (e && e.preventDefault) e.preventDefault();
+      const fn = tvToastActFn;
+      tvToastHide();
+      if (typeof fn === 'function') fn();
+    });
+    document.getElementById('tvModeView')?.addEventListener('click', e => {
+      const t = e && e.target;
+      const pop = document.getElementById('tvUndoPop');
+      if (pop && !pop.hidden && !(t && t.closest && t.closest('#tvUndoPop'))) pop.hidden = true;
+      if (tvBadgeMenuOpen && !(t && t.closest && (t.closest('#tvBadgeMenu') || t.closest('#btnTvBadgeRefresh')))) {
+        tvBadgeMenuOpen = false;
+        renderTvMode();
+      }
+    }, true);
     // v30.1: 주소 뒤에 ?tv=1 을 붙여 열면 저장 상태와 상관없이 바로 TV 모드로 시작(자동 전체화면이 막히면 헤더 버튼을 한 번 톡)
     let tvUrlOn = false, tvUrlOff = false;
     try {
@@ -14075,10 +15479,14 @@
     if (!bar) return;
     try { bar.style.setProperty('--nav-cols', String(tabs.length)); bar.setAttribute('data-nav-cols', String(tabs.length)); } catch (e) {}
     const stuLocked = (typeof studentClassLocked === 'function') ? studentClassLocked() : false;
-    bar.innerHTML = tabs.map(t => {
+    // v31.0: 하단 메뉴 두 그룹 구분선 — 교사·수업(업무·일정·수업·제출·과제) | 학급·학생(책장·경제·음악·한마디·사진첩)
+    const V31_SECOND_GROUP = ['books', 'economy', 'playlist', 'messages', 'photos'];
+    bar.innerHTML = tabs.map((t, idx) => {
       // v24: 수업중인 학생은 수업·제출·과제 탭만 열려 있고 나머지는 🔒 잠금
       const locked = stuLocked && STUDENT_CLASS_TABS.indexOf(t.id) < 0;
-      return `
+      const sep = (idx > 0 && V31_SECOND_GROUP.indexOf(t.id) >= 0 && V31_SECOND_GROUP.indexOf(tabs[idx - 1].id) < 0)
+        ? '<span class="bnav-sep" aria-hidden="true"></span>' : '';
+      return `${sep}
       <button class="bnav-btn ${activeTab === t.id ? 'active' : ''}${locked ? ' locked' : ''}" data-tab="${t.id}" data-locked="${locked ? '1' : '0'}"${locked ? ' aria-disabled="true" title="지금은 수업 시간이라 잠겨 있어요"' : ''}>
         <span class="bnav-badge">${locked ? '🔒' : t.count}</span>
         <span class="bnav-ico">${t.ico}</span>
@@ -21621,7 +23029,7 @@
   // 아이패드·태블릿은 화면을 꺼 두면 메모리에 있던 이전 페이지를 그대로 다시 보여 준다.
   // 그 상태에서는 예전 저장 방식(목록 통째로 덮어쓰기)이 계속 돌아 다른 친구 기록을 지운다.
   // 20분 넘게 가려져 있다가 다시 보이거나, 뒤로 가기로 되살아난 화면은 한 번 새로 읽는다.
-  const APP_VERSION = 'v30.3-2026-12-22';
+  const APP_VERSION = 'v32.0-2026-12-23';
   let _hiddenAtMs = 0;
   let _reloadingForFresh = false;
   let _uiDayKey = '';
@@ -24395,6 +25803,8 @@
     try { renderTvMode(); } catch (e) {}
     // v24: 📚 수업중 안내 막대(학생 화면)
     try { renderClassPhaseBar(); } catch (e) {}
+    // v31.0: 🎨 디자인 다이어트 — 편집 토글 상태 · 날짜 입력칸 한국식 표기 갱신
+    try { v31AfterRender(); } catch (e) {}
   }
 
   // ===== 입력 보존 렌더 (5초 동기화가 쓰던 글을 지우지 않게) =====
@@ -24884,6 +26294,125 @@
       }
     } catch (e) {}
   }, 10000);
+  // ===== v31.0 (2026-12-22): 🎨 디자인 다이어트 도우미 =====
+  function v31EditOn() {
+    try { return !!(document.body && document.body.classList && document.body.classList.contains('v31-edit-on')); } catch (e) { return false; }
+  }
+  function v31SetEdit(on) {
+    try {
+      if (document.body && document.body.classList) document.body.classList.toggle('v31-edit-on', !!on);
+      if (on) sessionStorage.setItem('v31_edit_on', '1');
+      else sessionStorage.removeItem('v31_edit_on');
+    } catch (e) {}
+  }
+  function v31KoDate(ymd, opt) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || '').trim());
+    if (!m) return '';
+    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    const wd = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    const core = `${Number(m[2])}월 ${Number(m[3])}일 (${wd})`;
+    const withYear = (opt && opt.year) || d.getFullYear() !== new Date().getFullYear();
+    return withYear ? `${Number(m[1])}년 ${core}` : core;
+  }
+  function v31SyncDateView(inp, view) {
+    if (!inp || !view) return;
+    const shortTxt = v31KoDate(inp.value);
+    const fullTxt = v31KoDate(inp.value, { year: true });
+    view.textContent = shortTxt || '날짜 선택';
+    try { view.classList.toggle('empty', !shortTxt); } catch (e) {}
+    try { inp.setAttribute('title', fullTxt || '날짜 선택'); } catch (e) {}
+  }
+  function v31RefreshDateViews(root) {
+    if (!root || !root.querySelectorAll) return;
+    try {
+      Array.prototype.slice.call(root.querySelectorAll('.v31-date')).forEach(w => {
+        const inp = w.querySelector('input');
+        const view = w.querySelector('.v31-date-view');
+        if (inp && view) v31SyncDateView(inp, view);
+      });
+    } catch (e) {}
+  }
+  function v31EnhanceDates(root) {
+    if (!root || !root.querySelectorAll) return;
+    let list = [];
+    try { list = Array.prototype.slice.call(root.querySelectorAll('input[type="date"]')); } catch (e) { return; }
+    list.forEach(inp => {
+      try {
+        if (!inp || !inp.parentNode) return;
+        if (inp.getAttribute && inp.getAttribute('data-v31-date') === '1') return;
+        const par = inp.parentNode;
+        if (par.classList && par.classList.contains('v31-date')) return;
+        const wrap = document.createElement('span');
+        wrap.setAttribute('class', 'v31-date');
+        wrap.setAttribute('data-v31-date', '1');
+        par.insertBefore(wrap, inp);
+        wrap.appendChild(inp);
+        const view = document.createElement('span');
+        view.setAttribute('class', 'v31-date-view');
+        view.setAttribute('aria-hidden', 'true');
+        wrap.appendChild(view);
+        try { inp.setAttribute('data-v31-date', '1'); } catch (e) {}
+        const sync = () => v31SyncDateView(inp, view);
+        inp.addEventListener('input', sync);
+        inp.addEventListener('change', sync);
+        inp.addEventListener('blur', sync);
+        sync();
+      } catch (e) {}
+    });
+  }
+  function v31AfterRender() {
+    try {
+      const cb = document.getElementById('v31EditToggle');
+      if (cb) cb.checked = v31EditOn();
+    } catch (e) {}
+    try { v31EnhanceDates(document); } catch (e) {}
+    try { v31RefreshDateViews(document); } catch (e) {}
+  }
+  function v31Init() {
+    try {
+      if (sessionStorage.getItem('v31_edit_on') === '1' && document.body && document.body.classList) document.body.classList.add('v31-edit-on');
+    } catch (e) {}
+    try {
+      document.addEventListener('change', e => {
+        const t = e && e.target;
+        if (t && t.id === 'v31EditToggle') v31SetEdit(!!t.checked);
+      });
+    } catch (e) {}
+    try { v31AfterRender(); } catch (e) {}
+    try {
+      // 날짜 입력칸이 언제 바뀌든(값을 스크립트로 채워도) 한국식 표시를 다시 맞춘다
+      const v31OnDateEvent = e => {
+        const t = e && e.target;
+        if (!t || !t.getAttribute || String(t.getAttribute('type') || '').toLowerCase() !== 'date') return;
+        const w = t.parentNode;
+        if (w && w.classList && w.classList.contains('v31-date')) {
+          const v = w.querySelector('.v31-date-view');
+          if (v) v31SyncDateView(t, v);
+        }
+      };
+      document.addEventListener('input', v31OnDateEvent, true);
+      document.addEventListener('change', v31OnDateEvent, true);
+      document.addEventListener('focusin', () => { try { v31RefreshDateViews(document); } catch (e) {} }, true);
+    } catch (e) {}
+    try {
+      if (typeof MutationObserver !== 'undefined' && document.body && !window.__v31DateObs) {
+        window.__v31DateObs = new MutationObserver(muts => {
+          let need = false;
+          for (let i = 0; i < muts.length; i++) {
+            const m = muts[i];
+            if (!m || !m.addedNodes || !m.addedNodes.length) continue;
+            for (let j = 0; j < m.addedNodes.length; j++) {
+              if (m.addedNodes[j] && m.addedNodes[j].nodeType === 1) { need = true; break; }
+            }
+            if (need) break;
+          }
+          if (need) { try { v31EnhanceDates(document); v31RefreshDateViews(document); } catch (e) {} }
+        });
+        window.__v31DateObs.observe(document.body, { childList: true, subtree: true });
+      }
+    } catch (e) {}
+  }
+  try { v31Init(); } catch (e) {}
   render();
   refreshMealIfNeeded(false);
   try { restoreOpenModalAfterReload(); } catch (e) {}
