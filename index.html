@@ -4579,6 +4579,42 @@
   .login-remember-hint { font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.45; }
   .login-remember-chip { border-color: var(--accent); color: var(--accent); font-weight: 800; }
 
+  /* ================================================================
+     v32.3 (2026-12-23): 📺 TV 제출·과제 미제출자 칩 — 학생 이름을 1인 1역 현황 칩과 같은 크기로
+       · 이름 글자 = 1인 1역 칩(.tv-chip)과 같은 clamp(11px, 0.95vw, 16px)
+         (1600px 15.2px · 1920px 16px — 이전 11.52px · 13.824px)
+       · 커진 이름 높이는 칩 세로 패딩 0 · 줄 간격 0 · 항목/목록 간격 축소로 상쇄해
+         1600×900 에서도 4개 항목이 내부 스크롤 없이 한눈에 보인다
+       · 진척도 2/5 배지(.note)는 0.82em 비율 그대로 함께 커진다
+       · 1인 1역 카드 · 일반 모드 레이아웃은 그대로
+     ================================================================ */
+  .tv-check-list .tv-chip {
+    font-size: clamp(11px, 0.95vw, 16px);
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1.1;
+  }
+  html[data-theme="default"] .tv-check-list .tv-chip.todo {
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1.1;
+  }
+  .tv-check-list .tv-chip-check .note { line-height: 1.15; }
+  .tv-check-list .tv-chips { margin-top: 0; row-gap: 0; }
+  html[data-theme="default"] .tv-check-list .tv-chips { row-gap: 0; column-gap: clamp(4px, 0.3vw, 6px); }
+  .tv-check-list { gap: 0; }
+  html[data-theme="default"] .tv-check-list { gap: 0; }
+  .tv-check-list .tv-check-item { padding-top: 0; padding-bottom: 0; }
+  html[data-theme="default"] .tv-check-list .tv-check-item { padding-top: 0; padding-bottom: 0; }
+  /* 기본 테마: 커진 이름을 담도록 제출·과제 카드 안쪽 줄높이·여백만 촘촘히 */
+  html[data-theme="default"] .tv-check-list .tv-check-item .t { line-height: 1.18; }
+  html[data-theme="default"] .tv-card-check .tv-card-title { line-height: 1.18; }
+  html[data-theme="default"] .tv-card-check {
+    padding-top: clamp(8px, 0.7vw, 12px);
+    padding-bottom: clamp(8px, 0.7vw, 12px);
+    gap: clamp(2px, 0.22vw, 4px);
+  }
+
 </style>
 </head>
 <!-- v28 (2026-12-21): 업무·일정 카드 순서 이동 · 제출·과제 항목 순서 · 한마디 학생 삭제/리포트 검색·정렬·구분 · 자체 QR 코드 · TV 메모 5줄 -->
@@ -4590,6 +4626,7 @@
 <!-- v32.0 (2026-12-23): 📺 TV 모드에서 제출·과제 미제출자·1인 1역 칩을 눌러 바로 체크(토스트·완료 되돌리기) · 오늘의 메모를 전용 카드로 분리(수정·지우기를 오늘 저장 시간 옆으로) · 기본 배치 왼쪽 [시간표→메모→제출·과제] / 오른쪽 [마음온도→칭찬스티커→학습자상→손든 친구→타이머 → 1인 1역] · TV 카드 ⋮⋮ 끌기 이동(c21_tv_layout·편집 토글·초기화) · 학습자상 3가지 보기(뱃지 현황/우리반 랭킹/학습자상별 랭킹 · ↻ · c21_tv_badge_mode) -->
 <!-- v32.1 (2026-12-23): 📺 TV 제출·과제 미제출자 칩을 1인 1역 칩과 같은 알약 디자인으로 통일(진척도 2/5 작은 회색 배지 · 완료 보기 팝오버 칩도 통일) · 학습자상 배지 소인원(4·10명) 세로 늘어짐(계란 모양) 수정(grid-auto-rows max-content·align-content start·height auto+max-height) -->
 <!-- v32.2 (2026-12-23): 🔐 로그인 기억하기(자동 로그인) — 로그인 창 체크박스(#stuLoginRemember) · 이 기기(localStorage c21l_login_remember · 30일)에만 저장 · 헤더 🔓 기기 기억 해제(#hdrBtnRememberOff) · 로그아웃/교사 모드 끄기 시 즉시 삭제 · 클라우드·백업 제외 -->
+<!-- v32.3 (2026-12-23): 📺 TV 제출·과제 미제출자 칩 이름 글자 크기를 1인 1역 현황 칩과 통일(clamp(11px, 0.95vw, 16px) — 1600px 15.2px · 1920px 16px) · 커진 높이는 칩 세로 패딩 0·줄 간격 0·항목 간격 축소로 상쇄해 1600×900 4개 항목 내부 스크롤 0 유지 -->
 <body>
 <div id="entryLockOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:linear-gradient(135deg,#1e4d32,#2b6a46); color:#fff; align-items:center; justify-content:center; padding:20px;">
   <div style="background:#fff; color:#1f1b18; border-radius:24px; padding:24px 22px; max-width:360px; width:100%; box-shadow:0 16px 40px rgba(0,0,0,0.35); text-align:center;">
@@ -23219,7 +23256,7 @@
   // 아이패드·태블릿은 화면을 꺼 두면 메모리에 있던 이전 페이지를 그대로 다시 보여 준다.
   // 그 상태에서는 예전 저장 방식(목록 통째로 덮어쓰기)이 계속 돌아 다른 친구 기록을 지운다.
   // 20분 넘게 가려져 있다가 다시 보이거나, 뒤로 가기로 되살아난 화면은 한 번 새로 읽는다.
-  const APP_VERSION = 'v32.2-2026-12-23';
+  const APP_VERSION = 'v32.3-2026-12-23';
   let _hiddenAtMs = 0;
   let _reloadingForFresh = false;
   let _uiDayKey = '';
