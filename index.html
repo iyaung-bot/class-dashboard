@@ -4727,6 +4727,7 @@
 <!-- v32.3 (2026-12-23): 📺 TV 제출·과제 미제출자 칩 이름 글자 크기를 1인 1역 현황 칩과 통일(clamp(11px, 0.95vw, 16px) — 1600px 15.2px · 1920px 16px) · 커진 높이는 칩 세로 패딩 0·줄 간격 0·항목 간격 축소로 상쇄해 1600×900 4개 항목 내부 스크롤 0 유지 -->
 <!-- v32.4 (2026-12-23): 📺 TV 모드 — ① 제출·과제 미제출자 칩을 1인 1역 현황과 1:1 통일(v32.3 압축 덮어쓰기 제거 · 4개 이상 항목은 카드 안쪽 자연 스크롤) ② 우측 묶음 카드를 4개 독립 이동 카드로 분리(우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머 · c21_tv_layout 의 기존 'fun' 자동 펼침 마이그레이션) ③ TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업(같은 MOOD_LIST · c21_moods_items 키 · Firebase 동기화 경로 · 선택 즉시 자동 닫힘) -->
 <!-- v33.0 (2026-12-23): 🔒 Firebase Auth(익명 로그인) 보안 강화 — ⚙️ 학급 설정에 Firebase 웹 API 키(AIza…) 입력란 + Auth 상태 배지(🔓 미설정 / 🔒 Auth 연결됨 / ⚠️ Auth 오류) · 키가 있을 때만 identitytoolkit 익명 signUp → 모든 RTDB(c21_data · c21_photo_blobs) 요청에 ?auth=<idToken> 자동 부착(fbAuthUrl 공통 헬퍼) · 만료 2분 전·HTTP 401 시 securetoken 자동 갱신 후 1회 재시도 · 키가 없으면 v32.4 와 100% 동일(무중단 fallback) · c21l_fb_api_key·c21l_fb_auth 는 이 기기 전용(클라우드·백업 제외) -->
+<!-- v33.1 (2026-12-24): 🔑 Firebase 웹 API 키 기본 내장 — classdash-469dd 웹 앱(classdash) 공식 웹 API 키를 DEFAULT_FB_API_KEY 에 내장(공개 식별자 · 잠금은 Auth+규칙) · 기기 localStorage(c21l_fb_api_key)에 따로 저장한 키가 없으면 자동 사용(기기별 입력 0 · c21l_ 저장 안 함) · 설정에서 다른 키를 직접 넣으면 그 키가 우선, 비우고 저장하면 기본 내장 키로 자동 복귀 · 설정 카드에 키 상태 문구(#fbKeySource: "✅ 기본 내장됨 (변경 필요 시에만 입력)" / 직접 입력 / 미설정) · 배포용은 정책상 DEFAULT_FB_API_KEY='' 유지 -->
 <body>
 <div id="entryLockOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:linear-gradient(135deg,#1e4d32,#2b6a46); color:#fff; align-items:center; justify-content:center; padding:20px;">
   <div style="background:#fff; color:#1f1b18; border-radius:24px; padding:24px 22px; max-width:360px; width:100%; box-shadow:0 16px 40px rgba(0,0,0,0.35); text-align:center;">
@@ -5533,7 +5534,7 @@
   // 교사·학생 로그인 흐름은 그대로 두고 뒤에서 익명 ID 토큰을 받아 모든 RTDB 요청(c21_data · c21_photo_blobs)에
   // ?auth=<idToken> 을 자동으로 붙인다. 만료 2분 전 또는 HTTP 401 이면 securetoken 으로 자동 갱신 후 원래 요청 1회 재시도.
   // API 키가 비어 있으면 v32.4 와 100% 동일(토큰 없음 · identitytoolkit 호출 0회) — 콘솔 설정 전에도 수업 무중단.
-  const DEFAULT_FB_API_KEY = '';                    // 배포용·기본값은 비어 있음(기기에 저장한 값만 사용)
+  const DEFAULT_FB_API_KEY = 'AIzaSyC2VxnWCu2O2nUsRffjtHPOP7zw5Sb2yLA';   // v33.1: 우리반(classdash-469dd) 웹 앱 'classdash' 공식 웹 API 키 — 공개 식별자(실제 잠금은 Auth+규칙) · 기기에 저장한 키가 없으면 이 값 자동 사용
   const FB_API_KEY_STORE_KEY = 'c21l_fb_api_key';   // 이 기기 전용(c21l_ → 클라우드 동기화·전체 백업 제외)
   const FB_AUTH_STORE_KEY = 'c21l_fb_auth';         // 이 기기 전용 익명 토큰 {key, idToken, refreshToken, expiresAt, localId}
   const FB_AUTH_IDTOOLKIT_URL = 'https://identitytoolkit.googleapis.com/v1/accounts:signUp';
@@ -5548,8 +5549,28 @@
   let _fbAuthBusy = null;
   const _fbOrigFetch = (typeof window !== 'undefined' && typeof window.fetch === 'function') ? window.fetch.bind(window) : null;
 
-  function getFbApiKey() {
-    try { return String(localStorage.getItem(FB_API_KEY_STORE_KEY) || DEFAULT_FB_API_KEY || '').trim(); } catch (e) { return ''; }
+  // v33.1: 이 기기에 직접 저장한 키(c21l_fb_api_key)가 우선 · 없으면 기본 내장 키(DEFAULT_FB_API_KEY) 자동 사용 · 둘 다 없으면 ''
+  function getFbStoredApiKey() {
+    try { return String(localStorage.getItem(FB_API_KEY_STORE_KEY) || '').trim(); } catch (e) { return ''; }
+  }
+  function fbHasBuiltinApiKey() { return String(DEFAULT_FB_API_KEY || '').trim() !== ''; }
+  function getFbApiKey() { return getFbStoredApiKey() || String(DEFAULT_FB_API_KEY || '').trim(); }
+  // 입력값 정규화: 빈 값이거나 기본 내장 키와 같은 값이면 '기본 내장 키 사용'('' 로 저장)으로 본다
+  function fbNormalizeApiKeyInput(v) {
+    const raw = String(v || '').trim();
+    const builtin = String(DEFAULT_FB_API_KEY || '').trim();
+    return (raw && raw !== builtin) ? raw : '';
+  }
+  function fbKeySourceOf() {
+    if (getFbStoredApiKey()) return 'manual';
+    if (fbHasBuiltinApiKey()) return 'builtin';
+    return 'none';
+  }
+  function fbKeySourceText() {
+    const s = fbKeySourceOf();
+    if (s === 'manual') return fbHasBuiltinApiKey() ? '✏️ 직접 입력한 키 사용 중 (비우고 저장하면 기본 내장 키로 돌아가요)' : '✏️ 직접 입력한 키 사용 중 (비우고 저장하면 미설정 상태로 돌아가요)';
+    if (s === 'builtin') return '✅ 기본 내장됨 (변경 필요 시에만 입력)';
+    return '⬜ 미설정 — Firebase 웹 API 키를 입력하세요';
   }
   function fbReadStoredAuth() {
     try {
@@ -5585,7 +5606,7 @@
     const s = fbAuthStatusOf();
     if (s === 'off') return '지금은 예전처럼 공개 읽기 모드로 동작해요. 위에 웹 API 키를 넣으면 모든 Firebase 요청에 익명 토큰을 자동으로 붙여요.';
     if (s === 'error') return ('⚠️ ' + (_fbAuthError ? (_fbAuthError + ' · ') : '') + '토큰을 받지 못했어요. 콘솔에서 Authentication → 익명(Anonymous) 사용 설정을 확인해 주세요. (요청은 예전처럼 토큰 없이 계속 나가요.)');
-    if (s === 'on') return '✅ 익명 토큰을 자동으로 갱신하며 모든 Firebase 요청에 키를 붙여요. 규칙을 게시하면 로그인한 기기만 읽고 쓸 수 있어요.';
+    if (s === 'on') return (fbKeySourceOf() === 'builtin' ? '✅ 기본 내장 키로 익명 토큰을 자동 갱신하며 모든 Firebase 요청에 토큰을 붙여요. 규칙을 게시하면 로그인한 기기만 읽고 쓸 수 있어요.' : '✅ 익명 토큰을 자동으로 갱신하며 모든 Firebase 요청에 키를 붙여요. 규칙을 게시하면 로그인한 기기만 읽고 쓸 수 있어요.');
     return '토큰을 준비하는 중이에요…';
   }
   function renderFbAuthBadge() {
@@ -5594,6 +5615,9 @@
       if (el) { el.textContent = fbAuthBadgeText(); el.setAttribute('data-fb-auth-status', fbAuthStatusOf()); }
       const note = document.getElementById('fbAuthStatusNote');
       if (note) note.textContent = fbAuthNoteText();
+      // v33.1: 키 상태 문구(기본 내장 / 직접 입력 / 미설정)
+      const ks = document.getElementById('fbKeySource');
+      if (ks) { ks.textContent = fbKeySourceText(); ks.setAttribute('data-fb-key-source', fbKeySourceOf()); }
     } catch (e) {}
   }
   // v33: 모든 RTDB 요청(c21_data · c21_photo_blobs)에 ?auth=<idToken> 을 붙이는 공통 헬퍼
@@ -5701,23 +5725,25 @@
     } catch (e) {}
   }
   // 키 저장(설정의 💾 API 키 저장 · 💾 저장하기) — 키가 바뀌면 이전 토큰을 버리고 새로 연결한다
+  // v33.1: 빈 값(또는 기본 내장 키와 같은 값)을 저장하면 저장값을 지워 '기본 내장 키'로 자동 복귀한다.
   function setFbApiKey(v) {
-    const nk = String(v || '').trim();
+    const storeVal = fbNormalizeApiKeyInput(v);
     const prev = getFbApiKey();
     try {
-      if (nk) localStorage.setItem(FB_API_KEY_STORE_KEY, nk);
+      if (storeVal) localStorage.setItem(FB_API_KEY_STORE_KEY, storeVal);
       else localStorage.removeItem(FB_API_KEY_STORE_KEY);
     } catch (e) {}
-    if (nk !== prev) {
+    const next = getFbApiKey();
+    if (next !== prev) {
       fbWriteStoredAuth(null);
-      _fbAuthStatus = nk ? 'connecting' : 'off';
+      _fbAuthStatus = next ? 'connecting' : 'off';
       _fbAuthError = '';
       _fbAuthErrorAt = 0;
-    } else if (!nk) {
+    } else if (!next) {
       _fbAuthStatus = 'off'; _fbAuthError = '';
     }
     renderFbAuthBadge();
-    if (!nk) return Promise.resolve('');
+    if (!next) return Promise.resolve('');
     return fbAuthEnsure(true);   // 저장 → 바로 익명 토큰 연결(확인) 시도
   }
   // fetch 래퍼: RTDB 요청이면 토큰을 보장한 뒤 fbAuthUrl(url) 로 보낸다. 401 이면 갱신 후 원 요청 1회 재시도.
@@ -5727,12 +5753,12 @@
     if (!getFbApiKey() || !fbIsRtdbUrl(url)) return _fbOrigFetch(input, init);
     return fbAuthEnsure(false).then(function () {
       const u1 = fbAuthUrl(url);
-      return _fbOrigFetch(u1, init).then(function (res) {
+      return Promise.resolve(_fbOrigFetch(u1, init)).then(function (res) {   // v33.1: fetch 구현이 Promise 가 아닌 환경(테스트 하네스)도 안전
         if (!res || res.status !== 401) return res;
         return fbAuthEnsure(true).then(function () {
           const u2 = fbAuthUrl(url);
           if (!u2 || u2 === u1) return res;
-          return _fbOrigFetch(u2, init);   // 원래 요청 1회 자동 재시도
+          return Promise.resolve(_fbOrigFetch(u2, init));   // 원래 요청 1회 자동 재시도
         });
       });
     });
@@ -9305,17 +9331,20 @@
             </label>
             <!-- v33: 🔒 Firebase Auth(익명 로그인) 웹 API 키 · Auth 상태 배지 -->
             <div id="fbAuthCard" style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--border);">
-              <div style="font-weight:800; font-size:12.5px; margin-bottom:4px;">🔒 Firebase Auth 보안 (익명 로그인 · 선택)</div>
+              <div style="font-weight:800; font-size:12.5px; margin-bottom:4px;">🔒 Firebase Auth 보안 (익명 로그인 · ${fbHasBuiltinApiKey() ? '기본 내장' : '선택'})</div>
               <div class="muted" style="font-size:11.5px; margin-bottom:6px;">
-                Firebase 콘솔 → 프로젝트 설정의 <b>웹 API 키</b>(<code>AIza…</code>)를 여기에 넣고 저장하면, 이 기기가 뒤에서 <b>익명 로그인 토큰</b>을 자동으로 받아 모든 Firebase 요청에 붙여요. 비워 두면 지금처럼 예전 공개 읽기 모드로 동작해요. (3분 설정 안내: <code>firebase-auth-setup-v33.md</code>)
+                ${fbHasBuiltinApiKey()
+                  ? '우리반 기본 <b>웹 API 키가 이미 내장</b>돼 있어 기기마다 입력할 필요가 없어요. 이 기기가 뒤에서 <b>익명 로그인 토큰</b>을 자동으로 받아 모든 Firebase 요청에 붙여요. 다른 Firebase를 쓸 때만 아래에 키를 직접 넣으세요. (비우고 저장하면 기본 내장 키로 돌아와요 · 안내: <code>firebase-auth-setup-v33.md</code>)'
+                  : 'Firebase 콘솔 → 프로젝트 설정의 <b>웹 API 키</b>(<code>AIza…</code>)를 여기에 넣고 저장하면, 이 기기가 뒤에서 <b>익명 로그인 토큰</b>을 자동으로 받아 모든 Firebase 요청에 붙여요. 비워 두면 지금처럼 예전 공개 읽기 모드로 동작해요. (3분 설정 안내: <code>firebase-auth-setup-v33.md</code>)'}
               </div>
-              <input type="text" id="cfgFbApiKey" value="${esc(getFbApiKey())}" placeholder="AIza… (Firebase 웹 API 키)" style="width:100%;" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Firebase 웹 API 키">
+              <div style="font-size:12px; margin-bottom:5px;">키 상태: <span id="fbKeySource" data-fb-key-source="${esc(fbKeySourceOf())}" style="font-weight:800;">${esc(fbKeySourceText())}</span></div>
+              <input type="text" id="cfgFbApiKey" value="${esc(getFbStoredApiKey())}" placeholder="${fbHasBuiltinApiKey() ? '기본 내장됨 (변경 필요 시에만 입력) — 다른 키를 쓸 때만 붙여넣기' : 'AIza… (Firebase 웹 API 키)'}" style="width:100%;" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Firebase 웹 API 키">
               <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:6px;">
                 <button type="button" class="btn btn-primary btn-sm" id="btnSaveFbApiKey">💾 API 키 저장</button>
                 <span class="muted" id="fbAuthBadge" data-fb-auth-status="${esc(fbAuthStatusOf())}" style="font-size:11.5px; font-weight:700;">${esc(fbAuthBadgeText())}</span>
               </div>
               <div class="muted" id="fbAuthStatusNote" style="font-size:11.5px; margin-top:5px; min-height:15px;">${esc(fbAuthNoteText())}</div>
-              <div class="muted" style="font-size:11px; margin-top:4px;">※ 웹 API 키와 익명 토큰은 <b>이 기기에만</b> 저장돼요(<code>c21l_</code> → Firebase·전체 백업에 안 올라감).</div>
+              <div class="muted" style="font-size:11px; margin-top:4px;">※ <b>익명 토큰</b>과 위에 직접 입력한 키는 <b>이 기기에만</b> 저장돼요(<code>c21l_</code> → Firebase·전체 백업에 안 올라감).</div>
             </div>
         </div>
         <div class="card" style="padding:12px; margin-bottom:12px;" id="qrUrlCard">
@@ -9355,18 +9384,20 @@
 
       body.querySelector('#btnCancelCfg').addEventListener('click', () => closeModal('classSettingsModal'));
       // ---- 🔒 v33: Firebase Auth(익명 로그인) 웹 API 키 저장 — 저장하면 바로 익명 토큰 연결을 시도한다 ----
+      // v33.1: 비우고 저장하면 기본 내장 키로 자동 복귀(기본 내장 키가 없는 배포용은 예전 공개 읽기 모드로 복귀)
       body.querySelector('#btnSaveFbApiKey')?.addEventListener('click', async () => {
         const inp = body.querySelector('#cfgFbApiKey');
         const nk = String((inp && inp.value) || '').trim();
         if (inp) inp.value = nk;
         const note = body.querySelector('#fbAuthStatusNote');
-        if (note) note.textContent = nk ? '토큰을 받는 중이에요…' : '✅ API 키를 비웠어요. 예전 공개 읽기 모드로 돌아갑니다.';
-        const tok = nk ? await setFbApiKey(nk) : await setFbApiKey('');
+        if (note) note.textContent = nk ? '토큰을 받는 중이에요…'
+          : (fbHasBuiltinApiKey() ? '기본 내장 키로 연결하는 중이에요…' : '✅ API 키를 비웠어요. 예전 공개 읽기 모드로 돌아갑니다.');
+        const tok = await setFbApiKey(nk);
         renderFbAuthBadge();
         const n2 = body.querySelector('#fbAuthStatusNote');
-        if (n2) n2.textContent = nk
-          ? (tok ? '✅ 익명 로그인 연결됨 — 이제 모든 Firebase 요청에 토큰이 붙어요.' : fbAuthNoteText())
-          : '✅ API 키를 비웠어요. 예전 공개 읽기 모드로 동작해요.';
+        if (n2) n2.textContent = tok
+          ? (nk ? '✅ 익명 로그인 연결됨 — 이제 모든 Firebase 요청에 토큰이 붙어요.' : '✅ 기본 내장 키로 연결됨 — 이제 모든 Firebase 요청에 토큰이 붙어요.')
+          : (fbHasBuiltinApiKey() ? fbAuthNoteText() : '✅ API 키를 비웠어요. 예전 공개 읽기 모드로 동작해요.');
       });
       // ---- 🔳 QR 접속 주소 저장 (v28) ----
       body.querySelector('#btnSaveQrUrl')?.addEventListener('click', () => {
@@ -9507,11 +9538,11 @@
           localStorage.removeItem(CLOUD_OFF_KEY);
           localStorage.setItem('c21_cloud_url', cUrl);
         }
-        // v33: Firebase 웹 API 키 — 바뀐 경우에만 저장·재연결(비어 있으면 기존 공개 읽기 모드 그대로)
+        // v33: Firebase 웹 API 키 — 바뀐 경우에만 저장·재연결(v33.1: 비어 있으면 기본 내장 키로 자동 복귀)
         const _fbKeyInp = body.querySelector('#cfgFbApiKey');
         if (_fbKeyInp) {
           const _fbKeyNew = String(_fbKeyInp.value || '').trim();
-          if (_fbKeyNew !== getFbApiKey()) { try { setFbApiKey(_fbKeyNew); } catch (e) {} }
+          if (fbNormalizeApiKeyInput(_fbKeyNew) !== getFbStoredApiKey()) { try { setFbApiKey(_fbKeyNew); } catch (e) {} }
         }
         const grade = Number(body.querySelector('#cfgGrade').value) || 2;
         const classNum = Number(body.querySelector('#cfgClassNum').value) || 1;
@@ -23817,7 +23848,7 @@
   // 아이패드·태블릿은 화면을 꺼 두면 메모리에 있던 이전 페이지를 그대로 다시 보여 준다.
   // 그 상태에서는 예전 저장 방식(목록 통째로 덮어쓰기)이 계속 돌아 다른 친구 기록을 지운다.
   // 20분 넘게 가려져 있다가 다시 보이거나, 뒤로 가기로 되살아난 화면은 한 번 새로 읽는다.
-  const APP_VERSION = 'v33.0-2026-12-23';
+  const APP_VERSION = 'v33.1-2026-12-24';
   let _hiddenAtMs = 0;
   let _reloadingForFresh = false;
   let _uiDayKey = '';
@@ -27203,7 +27234,7 @@
   try { v31Init(); } catch (e) {}
   // v32.2: 이 기기에 기억된 로그인이 있으면 세션이 없을 때만 자동으로 되살린다(세션·TV 모드 우선).
   try { restoreRememberedLoginOnBoot(); } catch (e) {}
-  try { if (getFbApiKey()) fbAuthEnsure(false); } catch (e) {}   // v33: 키가 있으면 부팅 때 익명 토큰 연결
+  try { if (getFbApiKey()) fbAuthEnsure(false); } catch (e) {}   // v33: 키가 있으면(기본 내장 키 포함) 부팅 때 익명 토큰 연결
   render();
   refreshMealIfNeeded(false);
   try { restoreOpenModalAfterReload(); } catch (e) {}
