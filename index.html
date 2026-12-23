@@ -4502,6 +4502,58 @@
     .tv-rank-list, .tv-attr-grid { grid-template-columns: minmax(0, 1fr); }
   }
 
+  /* ================================================================
+     v32.1 (2026-12-23): 📺 TV 모드 다듬기 —
+       ① 제출·과제 미제출자 칩을 1인 1역 칩과 같은 알약(둥근 배경·여백·또렷한 글자) 디자인으로 통일
+          (진척도 2/5 는 작은 회색 배지 · 완료 보기 팝오버 칩도 같은 알약)
+       ② 학습자상 배지 — 학생이 적어도(4·10명) 세로로 늘어난 계란 모양이 되지 않게
+          행은 내용 높이만큼만(top 정렬) · 칩 height:auto + max-height
+     ================================================================ */
+  /* ---------- ① 제출·과제 미제출자 칩 = 1인 1역 칩 알약 디자인 ---------- */
+  .tv-check-list .tv-chips { gap: clamp(2px, 0.18vw, 4px) clamp(4px, 0.3vw, 6px); }
+  .tv-check-list .tv-chip {
+    font-size: clamp(10.5px, 0.72vw, 14.5px);
+    padding: 1px clamp(4px, 0.3vw, 6px);
+    line-height: 1.13;
+    border-radius: 999px;
+  }
+  html[data-theme="default"] .tv-check-list .tv-chips { column-gap: clamp(4px, 0.3vw, 6px); row-gap: 1px; }
+  html[data-theme="default"] .tv-check-list .tv-chip.todo {
+    background: var(--surface-2);
+    color: var(--v31-ink-2);
+    font-weight: 650;
+    padding: 1px clamp(4px, 0.3vw, 6px);
+  }
+  .tv-check-list .tv-chip-check .note {
+    display: inline-block;
+    margin-left: 3px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: rgba(127, 127, 127, .14);
+    color: var(--muted);
+    font-size: 0.82em;
+    font-weight: 800;
+    line-height: 1.25;
+    opacity: 1;
+  }
+  html[data-theme="default"] .tv-check-list .tv-chip-check .note {
+    background: var(--surface);
+    color: var(--muted);
+    opacity: 1;
+  }
+  .tv-undo-chips { gap: clamp(4px, 0.38vw, 8px); }
+  .tv-undo-chip {
+    font-size: clamp(11px, 0.86vw, 15px);
+    font-weight: 700;
+    padding: 1px clamp(6px, 0.5vw, 9px);
+    line-height: 1.28;
+  }
+  /* ---------- ② 학습자상 배지 — 인원이 적어도 세로로 늘어나지 않게(슬림한 가로 알약 유지) ---------- */
+  .tv-badge-grid { grid-auto-rows: max-content; align-content: start; align-items: stretch; }
+  .tv-badge-chip { height: auto; max-height: clamp(34px, 2.6vw, 50px); }
+  #tvBadgeGrid.tv-badge-fit { grid-auto-rows: max-content; align-content: start; align-items: stretch; }
+  #tvBadgeGrid.tv-badge-fit .tv-badge-chip { height: auto; max-height: clamp(34px, 2.6vw, 50px); }
+
 </style>
 </head>
 <!-- v28 (2026-12-21): 업무·일정 카드 순서 이동 · 제출·과제 항목 순서 · 한마디 학생 삭제/리포트 검색·정렬·구분 · 자체 QR 코드 · TV 메모 5줄 -->
@@ -4511,6 +4563,7 @@
 <!-- v30.3 (2026-12-22): 💼 업무 탭 🔖 즐겨찾기 인터넷주소 카드(교사 전용 · 롱프레스 드래그 이동 · 수업 링크와 완전 분리) + 메모·할일·즐겨찾기 알약형 탭 보드(+/이름/삭제/‹›) -->
 <!-- v31.0 (2026-12-22): 🎨 디자인 다이어트 — 기본 테마 리뉴얼(웜그레이 캔버스 · 테두리 없는 화이트 카드 22px · 포레스트 그린 1색 + 절제된 테라코타 경고) · 업무 탭 편집 모드(보조 버튼 hover/편집에서만) · 한국식 날짜 표기 · 하단 메뉴 두 그룹 구분선(교사·수업 | 학급·학생) · TV 현재 교시 강조·큰 타이머·과제 제목 잘림 0·배지 0개 차분한 회색 -->
 <!-- v32.0 (2026-12-23): 📺 TV 모드에서 제출·과제 미제출자·1인 1역 칩을 눌러 바로 체크(토스트·완료 되돌리기) · 오늘의 메모를 전용 카드로 분리(수정·지우기를 오늘 저장 시간 옆으로) · 기본 배치 왼쪽 [시간표→메모→제출·과제] / 오른쪽 [마음온도→칭찬스티커→학습자상→손든 친구→타이머 → 1인 1역] · TV 카드 ⋮⋮ 끌기 이동(c21_tv_layout·편집 토글·초기화) · 학습자상 3가지 보기(뱃지 현황/우리반 랭킹/학습자상별 랭킹 · ↻ · c21_tv_badge_mode) -->
+<!-- v32.1 (2026-12-23): 📺 TV 제출·과제 미제출자 칩을 1인 1역 칩과 같은 알약 디자인으로 통일(진척도 2/5 작은 회색 배지 · 완료 보기 팝오버 칩도 통일) · 학습자상 배지 소인원(4·10명) 세로 늘어짐(계란 모양) 수정(grid-auto-rows max-content·align-content start·height auto+max-height) -->
 <body>
 <div id="entryLockOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:linear-gradient(135deg,#1e4d32,#2b6a46); color:#fff; align-items:center; justify-content:center; padding:20px;">
   <div style="background:#fff; color:#1f1b18; border-radius:24px; padding:24px 22px; max-width:360px; width:100%; box-shadow:0 16px 40px rgba(0,0,0,0.35); text-align:center;">
@@ -23029,7 +23082,7 @@
   // 아이패드·태블릿은 화면을 꺼 두면 메모리에 있던 이전 페이지를 그대로 다시 보여 준다.
   // 그 상태에서는 예전 저장 방식(목록 통째로 덮어쓰기)이 계속 돌아 다른 친구 기록을 지운다.
   // 20분 넘게 가려져 있다가 다시 보이거나, 뒤로 가기로 되살아난 화면은 한 번 새로 읽는다.
-  const APP_VERSION = 'v32.0-2026-12-23';
+  const APP_VERSION = 'v32.1-2026-12-23';
   let _hiddenAtMs = 0;
   let _reloadingForFresh = false;
   let _uiDayKey = '';
