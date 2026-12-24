@@ -4777,6 +4777,107 @@
     #rpPrintRoot .rp-page { break-after: page; }
     #rpPrintRoot .rp-page:last-child { break-after: auto; }
   }
+  /* ===== v34.1: 업무 탭 색 구분·탭 정리 · 수업 도구 빼기 · 월별 앨범 ===== */
+  .wtc-0 { --wt-soft: #dff0e6; --wt-ink: #1d5a3f; --wt-deep: #1e6b4f; }
+  .wtc-1 { --wt-soft: #dfeafa; --wt-ink: #1f4a80; --wt-deep: #245a9c; }
+  .wtc-2 { --wt-soft: #fdeccb; --wt-ink: #714a05; --wt-deep: #8f5c00; }
+  .wtc-3 { --wt-soft: #fbe0e6; --wt-ink: #8a2946; --wt-deep: #ad3359; }
+  .wtc-4 { --wt-soft: #ebe3f8; --wt-ink: #573689; --wt-deep: #6b45a5; }
+  .wtc-5 { --wt-soft: #d9f0f1; --wt-ink: #17585f; --wt-deep: #1b6a73; }
+  .wtc-6 { --wt-soft: #fbe3d6; --wt-ink: #83391a; --wt-deep: #a64a21; }
+  .wtc-7 { --wt-soft: #e6e8eb; --wt-ink: #3d4854; --wt-deep: #4a5766; }
+  html .work-tabs .work-tab-wrap.wtc { background: transparent; }
+  html .work-tabs .wtc .work-tab { background: var(--wt-soft); color: var(--wt-ink); border: 1.5px solid transparent; font-weight: 700; }
+  html .work-tabs .wtc .work-tab:hover { background: var(--wt-soft); color: var(--wt-ink); border-color: var(--wt-deep); }
+  html .work-tabs .wtc .work-tab.active { background: var(--wt-deep); color: #fff; border-color: var(--wt-deep); font-weight: 800; }
+  html .work-tabs.editing .work-tab-wrap.wtc { background: var(--wt-soft); padding-right: 3px; }
+  html .work-tabs.editing .wtc .work-tab-mini { color: var(--wt-ink); }
+  .work-tab-edit { flex: 0 0 auto; height: 30px; padding: 0 11px; border-radius: 999px; border: 0; background: var(--surface-2); color: var(--text); font: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
+  .work-tab-edit[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+  .subj-tool-box { position: relative; min-width: 0; }
+  .subj-tool-box .subj-tool { width: 100%; cursor: default; padding-right: 50px; }
+  .subj-tool-off { position: absolute; top: 50%; right: 9px; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 999px; border: 0; background: #fde8e4; color: #8a2412; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .subj-off-list { margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 12.5px; }
+
+  .album-shelf { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 12px; margin-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .album-cover { position: relative; flex: 0 0 104px; height: 132px; padding: 11px 10px 10px 18px; border: 0; border-radius: 6px 13px 13px 6px; background: var(--al-soft); color: var(--al-ink); font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; box-shadow: 0 2px 7px rgba(0,0,0,.13); touch-action: manipulation; }
+  .album-cover::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 9px; border-radius: 6px 0 0 6px; background: var(--al-deep); }
+  .album-cover small { font-size: 11px; font-weight: 700; }
+  .album-cover b { font-size: 21px; font-weight: 800; line-height: 1.25; }
+  .album-cover .al-ico { margin-top: auto; font-size: 31px; line-height: 1; }
+  .album-cover .al-n { position: absolute; right: 9px; bottom: 10px; font-size: 11.5px; font-weight: 800; }
+  .album-cover.active { background: var(--al-deep); color: #fff; }
+  .album-page { padding: 14px; border-radius: 20px; background: var(--al-soft); }
+  .album-title { display: flex; align-items: center; gap: 13px; margin: 2px 4px 16px; color: var(--al-ink); }
+  .album-title .al-ico { font-size: 44px; line-height: 1; }
+  .album-title h3 { margin: 0; font-size: 25px; font-weight: 800; line-height: 1.25; color: inherit; }
+  .album-title p { margin: 2px 0 0; font-size: 13px; font-weight: 600; }
+  .album-page + .album-page { margin-top: 14px; }
+  html .album-page .photo-card { overflow: visible; position: relative; border: 0; border-radius: 6px; box-shadow: 0 3px 11px rgba(0,0,0,.13); }
+  html .album-page .photo-card::before { content: ""; position: absolute; z-index: 1; top: -9px; left: 50%; width: 74px; height: 19px; transform: translateX(-50%) rotate(-2deg); background: var(--al-deep); opacity: .5; }
+  html .album-page .photo-thumb-btn { width: calc(100% - 18px); margin: 9px 9px 0; border-radius: 3px; }
+  .album-page .photo-grid { gap: 20px 14px; }
+  .al-m1 { --al-soft: #e2edf8; --al-ink: #22466e; --al-deep: #2f639c; }
+  .al-m2 { --al-soft: #ece6f7; --al-ink: #4f3a7d; --al-deep: #6a4fa3; }
+  .al-m3 { --al-soft: #e6f3d9; --al-ink: #38561b; --al-deep: #4c7524; }
+  .al-m4 { --al-soft: #fde6ee; --al-ink: #83304f; --al-deep: #b04470; }
+  .al-m5 { --al-soft: #ffe5df; --al-ink: #83301f; --al-deep: #b1442e; }
+  .al-m6 { --al-soft: #d9f1ea; --al-ink: #175a4a; --al-deep: #1d7360; }
+  .al-m7 { --al-soft: #d8eefa; --al-ink: #17506f; --al-deep: #1d6a94; }
+  .al-m8 { --al-soft: #fff0c4; --al-ink: #6d4c00; --al-deep: #8d6200; }
+  .al-m9 { --al-soft: #f6e8d3; --al-ink: #694317; --al-deep: #8b5a20; }
+  .al-m10 { --al-soft: #fde3cc; --al-ink: #7d3a0c; --al-deep: #a84f12; }
+  .al-m11 { --al-soft: #f0e2d8; --al-ink: #653a22; --al-deep: #85502f; }
+  .al-m12 { --al-soft: #e0efe4; --al-ink: #1f523a; --al-deep: #286a4b; }
+  .al-m0 { --al-soft: #e9eae6; --al-ink: #40453f; --al-deep: #555c54; }
+  .mood-daily-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .mood-daily-scroll .svg-trend-chart { min-width: 620px; }
+  .svg-trend-pt[data-tr-mood-date] { cursor: pointer; }
+  .svg-trend-pt[data-tr-mood-date]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .mood-score-legend { margin: 4px 0 8px; font-size: 12px; }
+  .mood-score-legend summary { cursor: pointer; padding: 4px 0; font-weight: 700; }
+  .mood-score-legend div { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 4px 0; }
+  .mood-count-row { display: flex; flex-wrap: nowrap; overflow-x: auto; margin: 9px 0 4px; border: 1px solid var(--border); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+  .mood-count-row span { flex: 1 0 52px; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 3px; white-space: nowrap; }
+  .mood-count-row span + span { border-left: 1px solid var(--border); }
+  .mood-count-row i { font-style: normal; font-size: 19px; line-height: 1.2; }
+  .mood-count-row small { font-size: 10.5px; color: var(--muted); }
+  .mood-count-row b { font-size: 13.5px; }
+  .mood-zoom { display: flex; align-items: center; gap: 16px; margin-top: 8px; padding: 10px 18px; border-radius: 16px; background: var(--accent-soft); }
+  .mz-emoji { font-size: 58px; line-height: 1; }
+  .mz-date { font-size: 15px; font-weight: 700; }
+  .mz-label { font-size: 27px; font-weight: 800; line-height: 1.3; }
+  .mz-score { margin-left: auto; font-size: 19px; font-weight: 800; }
+  .mz-score b { font-size: 46px; line-height: 1; }
+  .mz-score small { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .role-board { display: grid; gap: 5px; margin-top: 8px; }
+  .rb-row { display: grid; grid-template-columns: minmax(78px, 1.2fr) repeat(5, minmax(34px, 1fr)) minmax(82px, 1.5fr); gap: 5px; align-items: center; font-size: 12.5px; }
+  .rb-head { font-weight: 700; color: var(--muted); text-align: center; font-size: 12px; }
+  .rb-week { font-size: 12px; line-height: 1.35; }
+  .rb-week b { display: block; color: var(--accent); }
+  .rb-day { display: flex; align-items: center; justify-content: center; height: 36px; border-radius: 10px; border: 1.5px solid transparent; font-size: 11.5px; font-weight: 700; font-style: normal; color: var(--muted); }
+  .rb-day.done { background: #1e6b4f; color: #fff; font-size: 18px; font-weight: 800; }
+  .rb-day.miss { border-color: #d9705a; background: #fdf1ee; }
+  .rb-day.off { background: var(--surface-2); }
+  .rb-day.today { border: 1.5px dashed var(--accent); color: var(--accent); }
+  .rb-day.later { border-color: var(--border); opacity: .45; }
+  .rb-sum { display: flex; flex-direction: column; gap: 4px; padding-left: 6px; }
+  .rb-sum b { font-size: 14px; }
+  .rb-sum small { color: var(--muted); font-size: 11.5px; }
+  .rb-sum i { display: block; height: 7px; border-radius: 9px; background: var(--border); overflow: hidden; }
+  .rb-sum u { display: block; height: 100%; background: #1e6b4f; }
+  .rb-legend { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+  .rb-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .rb-legend .rb-day { width: 24px; height: 20px; border-radius: 6px; font-size: 10px; }
+  @media (max-width: 560px) {
+    .rb-row { grid-template-columns: 60px repeat(5, minmax(0, 1fr)) 54px; gap: 3px; }
+    .rb-week { font-size: 10.5px; }
+    .rb-day { height: 32px; border-radius: 8px; font-size: 10px; }
+    .rb-sum { padding-left: 2px; }
+    .rb-sum b { font-size: 12px; }
+    .rb-sum small { font-size: 10px; }
+  }
 </style>
 </head>
 <!-- v28 (2026-12-21): 업무·일정 카드 순서 이동 · 제출·과제 항목 순서 · 한마디 학생 삭제/리포트 검색·정렬·구분 · 자체 QR 코드 · TV 메모 5줄 -->
@@ -4792,6 +4893,7 @@
 <!-- v32.4 (2026-12-23): 📺 TV 모드 — ① 제출·과제 미제출자 칩을 1인 1역 현황과 1:1 통일(v32.3 압축 덮어쓰기 제거 · 4개 이상 항목은 카드 안쪽 자연 스크롤) ② 우측 묶음 카드를 4개 독립 이동 카드로 분리(우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머 · c21_tv_layout 의 기존 'fun' 자동 펼침 마이그레이션) ③ TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업(같은 MOOD_LIST · c21_moods_items 키 · Firebase 동기화 경로 · 선택 즉시 자동 닫힘) -->
 <!-- v33.0 (2026-12-23): 🔒 Firebase Auth(익명 로그인) 보안 강화 — ⚙️ 학급 설정에 Firebase 웹 API 키(AIza…) 입력란 + Auth 상태 배지(🔓 미설정 / 🔒 Auth 연결됨 / ⚠️ Auth 오류) · 키가 있을 때만 identitytoolkit 익명 signUp → 모든 RTDB(c21_data · c21_photo_blobs) 요청에 ?auth=<idToken> 자동 부착(fbAuthUrl 공통 헬퍼) · 만료 2분 전·HTTP 401 시 securetoken 자동 갱신 후 1회 재시도 · 키가 없으면 v32.4 와 100% 동일(무중단 fallback) · c21l_fb_api_key·c21l_fb_auth 는 이 기기 전용(클라우드·백업 제외) -->
 <!-- v33.1 (2026-12-24): 🔑 Firebase 웹 API 키 기본 내장 — classdash-469dd 웹 앱(classdash) 공식 웹 API 키를 DEFAULT_FB_API_KEY 에 내장(공개 식별자 · 잠금은 Auth+규칙) · 기기 localStorage(c21l_fb_api_key)에 따로 저장한 키가 없으면 자동 사용(기기별 입력 0 · c21l_ 저장 안 함) · 설정에서 다른 키를 직접 넣으면 그 키가 우선, 비우고 저장하면 기본 내장 키로 자동 복귀 · 설정 카드에 키 상태 문구(#fbKeySource: "✅ 기본 내장됨 (변경 필요 시에만 입력)" / 직접 입력 / 미설정) · 배포용은 정책상 DEFAULT_FB_API_KEY='' 유지 -->
+<!-- v34.1 (2026-12-24): 업무 탭 색 구분·✏️ 수정 버튼으로만 이름 수정/삭제 · 수업 도구 빼기(학생 화면에서 숨김) · 우리반 사진첩 월별 앨범 · 학생 리포트 날짜별 기분 꺾은선·1인 1역 주간 도장판 -->
 <!-- v34.0 (2026-12-24): ① 제출·과제 체크를 학생별 칸(c21_check_items)으로 저장해 동시 체크 유실 해결 ② 저장 대기함(c21l_ob:) — 오프라인 기록 자동 재전송·저장 실패 안내 ③ 학생 기기에 교사 자료·남의 한마디·평문 비밀번호를 남기지 않음 · 상담 메모는 선생님 전용 보관함(c21_teacher)으로 분리 · 백업 알림 · 오늘 챙길 아이 · 급식 알레르기 · 학생별 한 장 리포트 인쇄 -->
 <body>
 <div id="entryLockOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:linear-gradient(135deg,#1e4d32,#2b6a46); color:#fff; align-items:center; justify-content:center; padding:20px;">
@@ -10919,10 +11021,55 @@
   function setMenuOn(id, on) {
     if (REQUIRED_MENUS.indexOf(id) >= 0) return;
     if (OPTIONAL_MENUS.every(m => m.id !== id)) return;
-    const cur = getMenuSettings();
+    const cur = { ...rawMenuSettings(), ...getMenuSettings() };   // v34.1: 뺀 수업 도구 설정도 지킨다
     cur[id] = !!on;
     writeKey(MENU_KEY, cur);
   }
+  // ===== 🧰 v34.1: 수업 도구 빼기 — 선생님이 뺀 도구는 학생·교사 화면에서 모두 사라진다(자리표·투표 기록은 그대로) =====
+  // 저장은 메뉴 설정(c21_menus)에 tool_{id}: false 로 함께 둔다 → 모든 패드가 같은 값을 본다.
+  const CLASS_TOOLS = [
+    { id: 'picker', btn: 'btnSubjTools', ico: '🎲', label: '랜덤 발표' },
+    { id: 'timer', btn: 'btnSubjTimer', ico: '⏱️', label: '타이머' },
+    { id: 'dice', btn: 'btnSubjDice', ico: '🎲', label: '주사위' },
+    { id: 'scoreboard', btn: 'btnSubjScoreboard', ico: '🏆', label: '점수판' },
+    { id: 'seating', btn: 'btnSubjSeating', ico: '🪑', label: '자리 배치' },
+    { id: 'polls', btn: 'btnSubjPolls', ico: '🗳️', label: '우리반 투표' },
+  ];
+  let classToolsEdit = false;
+  function rawMenuSettings() {
+    const raw = hasStored(MENU_KEY) ? readKey(MENU_KEY, {}) : {};
+    return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+  }
+  function isClassToolOn(id) { return rawMenuSettings()['tool_' + id] !== false; }
+  function setClassToolOn(id, on) {
+    if (!isAdmin() || !CLASS_TOOLS.some(t => t.id === id)) return;
+    writeKey(MENU_KEY, { ...rawMenuSettings(), ['tool_' + id]: !!on });
+  }
+  function classToolsHtml(admin, subs, pollBadge) {
+    const edit = admin && classToolsEdit;
+    const on = CLASS_TOOLS.filter(t => isClassToolOn(t.id));
+    const off = CLASS_TOOLS.filter(t => !isClassToolOn(t.id));
+    const inner = t => `<span class="st-ico">${t.ico}</span><span class="st-txt"><b class="st-title">${t.label}</b><span class="st-sub">${subs[t.id]}</span></span>`;
+    const grid = on.length ? `<div class="subj-hero-grid">${on.map(t => edit
+      ? `<div class="subj-tool-box"><div class="subj-tool">${inner(t)}</div><button type="button" class="subj-tool-off" data-tool-off="${t.id}" title="${t.label} 빼기" aria-label="${t.label} 빼기">✕</button></div>`
+      : `<button type="button" class="subj-tool" id="${t.btn}" data-tool-focus="${t.id}">${inner(t)}${t.id === 'polls' && pollBadge ? `<span class="st-badge">${pollBadge}</span>` : ''}</button>`).join('')}</div>`
+      : (admin ? '<div class="muted" style="font-size:13px;">수업 도구를 모두 뺐어요. ✏️ 도구 정리에서 다시 넣을 수 있어요.</div>' : '');
+    return grid + (edit ? `<div class="subj-off-list">${off.length
+      ? `<b>뺀 도구</b>${off.map(t => `<button type="button" class="btn btn-sm" data-tool-on="${t.id}">＋ ${t.ico} ${t.label}</button>`).join('')}`
+      : '<span class="muted">✕를 누르면 학생 화면에서도 사라져요. 자리표와 투표 기록은 지워지지 않고, 언제든 다시 넣을 수 있어요.</span>'}</div>` : '');
+  }
+  // 학생이 열어 둔 도구를 선생님이 빼면 그 창도 닫는다.
+  function closeRemovedTools() {
+    if (isAdmin()) return;
+    const isOpen = id => { const el = document.getElementById(id); return !!el && el.classList.contains('open'); };
+    if (!isClassToolOn('seating') && isOpen('seatingModal')) closeModal('seatingModal');
+    if (!isClassToolOn('polls') && isOpen('pollsModal')) closeModal('pollsModal');
+    if (isOpen('classToolsModal')) {
+      const cur = Object.keys(CLASS_TOOL_META).find(k => { const b = document.getElementById(CLASS_TOOL_META[k].block); return b && !b.classList.contains('hidden'); });
+      if (cur && !isClassToolOn(cur)) closeModal('classToolsModal');
+    }
+  }
+
   // 끈 기능을 보고 있었다면 일정 탭으로 안전하게 돌아온다.
   function normalizeActiveTab() {
     if (activeTab === 'work' && !isAdmin()) activeTab = 'calendar';
@@ -11058,6 +11205,8 @@
     todo: { boardsKey: 'c21_work_todo_boards', legacyKey: WORK_TODOS_KEY, label: '할일', idPrefix: 'wtb' },
     links: { boardsKey: 'c21_work_link_boards', legacyKey: 'c21_work_links', label: '즐겨찾기', idPrefix: 'wlb' },
   };
+  const WORK_TAB_COLORS = 8;
+  const workTabEdit = {};     // v34.1: { memo: true } — ✏️ 수정을 켠 카드(이 화면에서만)
   let workTabRename = null;   // { kind, id } — 이름을 고치는 중인 탭
   let _lastWorkMemoRendered = '';   // 마지막으로 화면에 그린 메모 글(저장 안 한 초안 구분용)
   function workBoardDef(kind) { return WORK_BOARD_DEFS[kind] || WORK_BOARD_DEFS.memo; }
@@ -11121,12 +11270,17 @@
       while (used[id]) { n++; id = baseId + '_' + n; }
       used[id] = 1;
       const tab = { id, name: normalizeWorkTabName(t.name, def.label + ' ' + (tabs.length + 1)), updatedAt: Number(t.updatedAt) || 0 };
+      if (Number.isInteger(t.color) && t.color >= 0 && t.color < WORK_TAB_COLORS) tab.color = t.color;
       if (kind === 'memo') tab.text = String(t.text == null ? '' : t.text);
       else if (kind === 'todo') tab.items = normalizeWorkTodos(t.items);
       else tab.items = normalizeWorkLinks(t.items);
       tabs.push(tab);
     });
     if (!tabs.length) return legacyWorkBoard(kind);
+    // v34.1: 색이 없는 탭에는 가장 적게 쓴 색을 준다(한 번 정한 색은 다른 탭을 지워도 그대로).
+    const colorUse = Array(WORK_TAB_COLORS).fill(0);
+    tabs.forEach(t => { if (t.color !== undefined) colorUse[t.color]++; });
+    tabs.forEach(t => { if (t.color === undefined) { t.color = colorUse.indexOf(Math.min(...colorUse)); colorUse[t.color]++; } });
     let activeId = String(raw.activeId || '');
     if (!tabs.some(t => t.id === activeId)) activeId = tabs[0].id;
     return { v: 1, activeId, tabs };
@@ -11312,6 +11466,7 @@
     const b = getWorkBoard(kind);
     const tabs = b.tabs;
     const canDel = tabs.length > 1;
+    const editing = !!workTabEdit[kind];
     const items = tabs.map(t => {
       const active = String(t.id) === String(b.activeId);
       if (workTabRename && workTabRename.kind === kind && String(workTabRename.id) === String(t.id)) {
@@ -11321,17 +11476,18 @@
           <button type="button" class="work-tab-mini" data-wtab-rename-cancel="${kind}" title="취소" aria-label="이름 바꾸기 취소">✕</button>
         </span>`;
       }
-      return `<span class="work-tab-wrap${active ? ' active' : ''}">
-        <button type="button" class="work-tab${active ? ' active' : ''}" role="tab" aria-selected="${active ? 'true' : 'false'}" data-wtab-select="${kind}|${esc(t.id)}" title="두 번 누르면 이름을 바꿔요">${esc(t.name)}</button>
-        ${active ? `<button type="button" class="work-tab-mini edit" data-wtab-rename="${kind}|${esc(t.id)}" title="탭 이름 바꾸기" aria-label="탭 이름 바꾸기">✎</button>` : ''}
-        ${active && canDel ? `<button type="button" class="work-tab-mini del" data-wtab-del="${kind}|${esc(t.id)}" title="이 탭 지우기" aria-label="탭 지우기">✕</button>` : ''}
+      return `<span class="work-tab-wrap wtc wtc-${t.color || 0}${active ? ' active' : ''}">
+        <button type="button" class="work-tab${active ? ' active' : ''}" role="tab" aria-selected="${active ? 'true' : 'false'}" data-wtab-select="${kind}|${esc(t.id)}">${esc(t.name)}</button>
+        ${editing ? `<button type="button" class="work-tab-mini edit" data-wtab-rename="${kind}|${esc(t.id)}" title="탭 이름 바꾸기" aria-label="탭 이름 바꾸기">✎</button>` : ''}
+        ${editing && canDel ? `<button type="button" class="work-tab-mini del" data-wtab-del="${kind}|${esc(t.id)}" title="이 탭 지우기" aria-label="탭 지우기">✕</button>` : ''}
       </span>`;
     }).join('');
-    return `<div class="work-tabs" data-work-tabs="${kind}">
+    return `<div class="work-tabs${editing ? ' editing' : ''}" data-work-tabs="${kind}">
       <button type="button" class="work-tabs-arrow" data-wtab-scroll="${kind}|-1" title="탭 왼쪽으로" aria-label="탭 왼쪽으로">‹</button>
       <div class="work-tab-strip" id="workTabStrip_${kind}" role="tablist" aria-label="${esc(def.label)} 탭">${items}</div>
       <button type="button" class="work-tabs-arrow" data-wtab-scroll="${kind}|1" title="탭 오른쪽으로" aria-label="탭 오른쪽으로">›</button>
       <button type="button" class="work-tab-add" data-wtab-add="${kind}" title="새 ${esc(def.label)} 탭 추가" aria-label="새 ${esc(def.label)} 탭 추가">＋</button>
+      <button type="button" class="work-tab-edit" data-wtab-edit="${kind}" aria-pressed="${editing}" title="${editing ? '탭 수정 마치기' : '탭 이름 바꾸기·지우기'}">${editing ? '완료' : '✏️ 수정'}</button>
     </div>`;
   }
   function bindWorkTabs(container, kind) {
@@ -11343,11 +11499,6 @@
       btn.addEventListener('click', () => {
         const p = String(btn.dataset.wtabSelect || '').split('|');
         if (p.length >= 2 && p[0] === kind) selectWorkTab(kind, p[1]);
-      });
-      btn.addEventListener('dblclick', e => {
-        if (e && e.preventDefault) e.preventDefault();
-        const p = String(btn.dataset.wtabSelect || '').split('|');
-        if (p.length >= 2 && p[0] === kind) startWorkTabRename(kind, p[1]);
       });
     });
     bar.querySelectorAll('[data-wtab-rename]').forEach(btn => {
@@ -11379,6 +11530,13 @@
       });
       try { if (typeof nameInput.focus === 'function') nameInput.focus(); if (typeof nameInput.select === 'function') nameInput.select(); } catch (e) {}
     }
+    bar.querySelector('[data-wtab-edit]')?.addEventListener('click', () => {
+      const b = getWorkBoard(kind);
+      if (captureMemoDraft(kind, b)) saveWorkBoard(kind, b);   // 쓰던 메모를 지킨다
+      workTabEdit[kind] = !workTabEdit[kind];
+      workTabRename = null;
+      render();
+    });
     bar.querySelectorAll('[data-wtab-add]').forEach(btn => {
       btn.addEventListener('click', () => addWorkTab(kind));
     });
@@ -15290,6 +15448,32 @@
       </div>
     </div>`;
   }
+  // ===== 📔 v34.1: 월별 앨범 — 사진의 날짜(day)로 달을 나누고, 달마다 다른 표지·색으로 보여 준다 =====
+  const ALBUM_LOOK = [['📷', '모두 보기'], ['⛄', '새해 첫 달'], ['🎓', '한 해 마무리'], ['🌱', '새 학기'], ['🌸', '꽃 피는 봄'], ['🎈', '가정의 달'], ['🍃', '초록 여름'], ['🌊', '여름 방학'], ['🌻', '여름 끝자락'], ['🌾', '가을의 시작'], ['🍁', '단풍 가을'], ['🍂', '늦가을'], ['🎄', '겨울 이야기']];
+  let photoMonthSel = '';      // 'YYYY-MM' · 'all' · ''(가장 최근 달)
+  let albumShelfLeft = 0;
+  function photoAlbumMonth(p) {
+    const m = String((p && (p.day || p.album)) || '').match(/^(\d{4}-(?:0[1-9]|1[0-2]))/);
+    if (m) return m[1];
+    const t = Number(p && p.createdAt) || 0;
+    return t ? new Date(t + 9 * 3600000).toISOString().slice(0, 7) : todayYmdStr().slice(0, 7);
+  }
+  function photoAlbums(photos) {
+    const by = {};
+    photos.forEach(p => { const k = photoAlbumMonth(p); (by[k] = by[k] || []).push(p); });
+    return Object.keys(by).sort().reverse().map(k => ({ key: k, y: Number(k.slice(0, 4)), m: Number(k.slice(5)), photos: by[k].sort((a, b) => String(b.day).localeCompare(String(a.day)) || (b.createdAt - a.createdAt)) }));
+  }
+  function albumShelfHtml(albums, sel, total) {
+    const cover = (key, m, year, name, n) => `<button type="button" class="album-cover al-m${m}${sel === key ? ' active' : ''}" data-album="${key}" aria-pressed="${sel === key}" aria-label="${year ? year + '년 ' : ''}${name} 앨범 ${n}장"><small>${year ? year + '년' : '우리반'}</small><b>${name}</b><span class="al-ico" aria-hidden="true">${ALBUM_LOOK[m][0]}</span><span class="al-n">${n}장</span></button>`;
+    return `<div class="album-shelf" id="albumShelf">${albums.map(a => cover(a.key, a.m, a.y, a.m + '월', a.photos.length)).join('')}${albums.length > 1 ? cover('all', 0, '', '전체', total) : ''}</div>`;
+  }
+  function albumPageHtml(a, shown, admin, me) {
+    return `<section class="album-page al-m${a.m}" data-album-page="${a.key}">
+      <header class="album-title"><span class="al-ico" aria-hidden="true">${ALBUM_LOOK[a.m][0]}</span><div><h3>${a.m}월 앨범</h3><p>${a.y}년 · ${ALBUM_LOOK[a.m][1]} · 사진 ${a.photos.length}장</p></div></header>
+      <div class="photo-grid">${shown.map(p => photoCardHtml(p, admin, me)).join('')}</div>
+    </section>`;
+  }
+
   function renderPhotosTab(container) {
     if (!container) return;
     const admin = isAdmin();
@@ -15300,8 +15484,13 @@
     const webhook = getDriveWebhookUrl();
     // v22: 12장씩 보기 — 40장이 넘어도 한 번에 다 그리지 않아 5초 동기화가 멈추지 않는다.
     const total = photos.length;
+    const albums = photoAlbums(photos);
+    const sel = photoMonthSel === 'all' && albums.length > 1 ? 'all' : (albums.some(a => a.key === photoMonthSel) ? photoMonthSel : (albums[0] ? albums[0].key : ''));
+    const picked = albums.filter(a => sel === 'all' || a.key === sel);
+    const pickedPhotos = [].concat(...picked.map(a => a.photos));
     const limit = Math.max(PHOTO_PAGE_SIZE, photoPageLimit);
-    const visible = photos.slice(0, limit);
+    const visible = pickedPhotos.slice(0, limit);
+    const visibleIds = new Set(visible.map(p => p.id));
     container.innerHTML = `
       <section class="card" id="photoUploadCard" style="padding:13px; margin-bottom:14px;">
         <div class="section-head" style="margin-bottom:6px; align-items:flex-start;">
@@ -15324,10 +15513,11 @@
         <div class="photo-body-notice" id="photoBodyNotice">${photoBodyNoticeHtml()}</div>
       </section>
       ${total
-        ? `<div class="photo-grid" id="photoGrid">${visible.map(p => photoCardHtml(p, admin, me)).join('')}</div>
+        ? `${albumShelfHtml(albums, sel, total)}
+           <div id="photoGrid">${picked.map(a => ({ a, shown: a.photos.filter(p => visibleIds.has(p.id)) })).filter(x => x.shown.length).map(x => albumPageHtml(x.a, x.shown, admin, me)).join('')}</div>
            <div class="photo-more-row" id="photoMoreRow">
-             ${total > visible.length ? `<button type="button" class="btn btn-primary" id="btnPhotoMore">⬇️ 더 보기 (${total - visible.length}장 남음)</button>` : ''}
-             <span class="muted">전체 ${total}장 중 ${visible.length}장 보는 중</span>
+             ${pickedPhotos.length > visible.length ? `<button type="button" class="btn btn-primary" id="btnPhotoMore">⬇️ 더 보기 (${pickedPhotos.length - visible.length}장 남음)</button>` : ''}
+             <span class="muted">${sel === 'all' ? '전체' : `${Number(sel.slice(5))}월`} ${pickedPhotos.length}장 중 ${visible.length}장 보는 중</span>
            </div>`
         : `<section class="card photo-empty" id="photoEmpty">아직 올린 사진이 없어요. 첫 사진으로 우리반의 한 컷을 남겨 보세요! 📷</section>`}
     `;
@@ -15339,9 +15529,17 @@
       render();
     });
     container.querySelector('#btnPhotoMore')?.addEventListener('click', () => {
-      photoPageLimit = Math.min(total, limit + PHOTO_PAGE_SIZE);
+      photoPageLimit = Math.min(pickedPhotos.length, limit + PHOTO_PAGE_SIZE);
       render();
     });
+    const shelf = container.querySelector('#albumShelf');
+    if (shelf) {
+      shelf.scrollLeft = albumShelfLeft;   // 5초 동기화로 다시 그려도 보던 자리를 지킨다
+      shelf.addEventListener('scroll', () => { albumShelfLeft = shelf.scrollLeft; }, { passive: true });
+      shelf.querySelectorAll('[data-album]').forEach(b => b.addEventListener('click', () => {
+        photoMonthSel = b.dataset.album; photoPageLimit = PHOTO_PAGE_SIZE; photoDeleteArmId = ''; render();
+      }));
+    }
     container.querySelectorAll('[data-photo-open]').forEach(btn => btn.addEventListener('click', () => openPhotoView(btn.dataset.photoOpen)));
     container.querySelectorAll('[data-photo-del]').forEach(btn => btn.addEventListener('click', () => { photoDeleteArmId = btn.dataset.photoDel; render(); }));
     container.querySelectorAll('[data-photo-del-cancel]').forEach(btn => btn.addEventListener('click', () => { photoDeleteArmId = ''; render(); }));
@@ -15398,6 +15596,7 @@
       }
     }
     addPhotoItem(fields);
+    photoMonthSel = todayYmdStr().slice(0, 7); albumShelfLeft = 0;   // 방금 올린 사진이 있는 달을 펼친다
     photoDeleteArmId = '';
     render();
     const st2 = document.getElementById('photoUploadStatus');
@@ -15553,6 +15752,7 @@
     cells[p.id] = nextCell;
     writeCells(PHOTO_ITEMS_KEY, cells);
     pushCellToCloud(PHOTO_ITEMS_KEY, p.id, nextCell);
+    if (photoMonthSel !== 'all') photoMonthSel = photoAlbumMonth(nextCell);   // 날짜를 바꾸면 옮겨 간 달을 펼친다
     photoEditBusy = false;
     photoEditId = '';
     try { closeModal('photoEditModal'); } catch (e) {}
@@ -20195,7 +20395,7 @@
       const x = n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
       const v = (it.value == null || isNaN(Number(it.value))) ? null : Number(it.value);
       const y = v == null ? null : padT + (1 - (Math.max(yMin, Math.min(yMax, v)) - yMin) / span) * plotH;
-      return { label: it.label || '', value: v, tip: it.tip || '', valText: it.valText != null ? it.valText : null,
+      return { label: it.label || '', value: v, tip: it.tip || '', valText: it.valText != null ? it.valText : null, date: it.date || '', on: !!it.on,
                dotColor: it.dotColor || o.dotColor || 'var(--accent)', x: Math.round(x), y: y == null ? null : Math.round(y) };
     });
     const ticks = Array.isArray(o.yTicks) ? o.yTicks : [yMin, (yMin + yMax) / 2, yMax];
@@ -20209,6 +20409,7 @@
     const segs = [];
     let cur = [];
     coords.forEach(function (c) {
+      if (c.y == null && o.connect) return;   // 주말·결석처럼 빈 날은 건너 잇는다
       if (c.y == null) { if (cur.length) { segs.push(cur); cur = []; } }
       else cur.push(c);
     });
@@ -20221,21 +20422,55 @@
     const dots = coords.map(function (c, i) {
       if (c.y == null) return '<g class="svg-trend-pt empty" data-pt-idx="' + i + '" data-pt-label="' + esc(String(c.label)) + '"></g>';
       const txt = c.valText != null ? String(c.valText) : (typeof o.valueFmt === 'function' ? String(o.valueFmt(c.value)) : '');
-      return '<g class="svg-trend-pt" data-pt-idx="' + i + '" data-pt-label="' + esc(String(c.label)) + '" data-pt-value="' + esc(String(c.value)) + '">'
+      return '<g class="svg-trend-pt"' + (c.date ? ' data-tr-mood-date="' + esc(c.date) + '" role="button" tabindex="0" aria-label="' + esc(String(c.tip)) + '"' : '') + ' data-pt-idx="' + i + '" data-pt-label="' + esc(String(c.label)) + '" data-pt-value="' + esc(String(c.value)) + '">'
         + (c.tip ? '<title>' + esc(String(c.tip)) + '</title>' : '')
-        + '<circle class="svg-trend-dot" cx="' + c.x + '" cy="' + c.y + '" r="4.2" fill="' + c.dotColor + '" stroke="var(--surface)" stroke-width="1.6"/>'
+        + (c.date ? '<rect x="' + (c.x - 11) + '" y="' + (padT - 22) + '" width="22" height="' + (plotH + 26) + '" rx="6" fill="transparent"/>' : '')
+        + '<circle class="svg-trend-dot" cx="' + c.x + '" cy="' + c.y + '" r="' + (c.on ? 6 : 4.2) + '" fill="' + c.dotColor + '" stroke="var(--surface)" stroke-width="1.6"/>'
         + (txt ? '<text x="' + c.x + '" y="' + Math.max(11, c.y - 8) + '" text-anchor="middle" font-size="' + (o.pointFont || 10) + '" font-weight="800" fill="var(--text)">' + esc(txt) + '</text>' : '')
         + '</g>';
     }).join('');
-    const step = n > 12 ? Math.ceil(n / 12) : 1;
+    const step = n > 12 && !o.everyLabel ? Math.ceil(n / 12) : 1;
     const xlabels = coords.map(function (c, i) {
       if (i % step !== 0 && i !== n - 1) return '';
       return '<text x="' + c.x + '" y="' + (height - 8) + '" text-anchor="middle" font-size="9.5" fill="var(--muted)">' + esc(String(c.label)) + '</text>';
     }).join('');
     const cls = 'svg-trend-chart' + (o.cls ? ' ' + o.cls : '');
     return '<svg class="' + cls + '" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + esc(o.aria || '꺾은선 그래프') + '"' + (o.dataAttr ? ' ' + o.dataAttr : '') + '>'
-      + grid + lines + dots + xlabels + '</svg>';
+      + grid + coords.filter(function (c) { return c.on; }).map(function (c) { return '<rect x="' + (c.x - 11) + '" y="' + (padT - 24) + '" width="22" height="' + (plotH + 46) + '" rx="7" fill="var(--accent)" fill-opacity=".16"/>'; }).join('') + lines + dots + xlabels + '</svg>';
   }
+  // ===== 📈 v34.1: 학생 리포트 — 한 달 기분을 날짜마다 한 점씩 찍는 꺾은선 =====
+  // 기분별 점수(10점 만점). 우리반 마음 온도·행복지수는 예전처럼 긍정/보통/부정(valence)으로 계산한다.
+  const MOOD_SCORE = { best: 10, love: 9, fun: 9, excited: 8, fire: 8, sunny: 7, soso: 5, sleepy: 4, bored: 4, worry: 3, sad: 2, angry: 1 };
+  function moodScoreAvg(entries) { return entries.reduce((n, e) => n + MOOD_SCORE[e.key], 0) / Math.max(1, entries.length); }
+  // 고른 달에 기분마다 몇 번이었는지 한 줄로
+  function moodCountRowHtml(entries) {
+    const n = {};
+    entries.forEach(e => { n[e.key] = (n[e.key] || 0) + 1; });
+    return `<div class="mood-count-row" role="list" aria-label="기분별 횟수">${MOOD_LIST.filter(d => n[d.key]).sort((a, b) => MOOD_SCORE[b.key] - MOOD_SCORE[a.key]).map(d => `<span role="listitem"><i aria-hidden="true">${d.emoji}</i><small>${esc(d.label)}</small><b>${n[d.key]}번</b></span>`).join('')}</div>`;
+  }
+  function moodDailyLineHtml(stu, month, entries, selYmd) {
+    const y = Number(month.slice(0, 4)), m = Number(month.slice(5, 7));
+    const by = {};
+    entries.forEach(e => { by[e.ymd] = e; });
+    const items = Array.from({ length: new Date(y, m, 0).getDate() }, (_, i) => {
+      const ymd = `${month}-${String(i + 1).padStart(2, '0')}`;
+      const e = by[ymd];
+      if (!e) return { label: String(i + 1), value: null };
+      return {
+        label: String(i + 1), value: MOOD_SCORE[e.key], valText: e.emoji, date: ymd, on: ymd === selYmd,
+        tip: `${m}월 ${i + 1}일 (${WEEK_KO[new Date(y, m - 1, i + 1).getDay()]}) · ${e.label} ${MOOD_SCORE[e.key]}점`,
+        dotColor: e.valence > 0 ? 'var(--green)' : (e.valence < 0 ? 'var(--danger)' : 'var(--gold)'),
+      };
+    });
+    const svg = svgTrendChartHtml({
+      cls: 'mood-daily-line', dataAttr: 'data-trend-chart="daily-mood"', aria: `${stu.num}번 ${stu.name} ${m}월 날짜별 기분 점수 꺾은선 그래프`,
+      items, width: 760, height: 230, padL: 38, padT: 30, yMin: 0, yMax: 10, yTicks: [10, 5, 1], yFmt: v => `${v}점`,
+      color: 'var(--green)', pointFont: 15, connect: true, everyLabel: true,
+    });
+    const legend = MOOD_LIST.slice().sort((a, b) => MOOD_SCORE[b.key] - MOOD_SCORE[a.key]).map(d => `<span>${d.emoji} ${esc(d.label)} <b>${MOOD_SCORE[d.key]}</b></span>`).join('');
+    return `<div class="mood-daily-scroll">${svg}</div><details class="mood-score-legend"><summary>기분별 점수 보기 (10점 만점)</summary><div>${legend}</div></details>`;
+  }
+
   function moodMonthStats(stuId) {
     const all = getMoodData();
     const byMonth = {};
@@ -20479,50 +20714,69 @@
       const u = list.length - p - n;
       return `<button type="button" class="tr-mood-month ${mk === trMoodMonth ? 'active' : ''}" data-tr-mood-month="${esc(mk)}" title="${esc(formatMonthLabel(mk))} · 😊 ${p} 😐 ${u} 😢 ${n}">
         <span>${Number(mk.slice(5, 7))}월</span>
-        <span class="mmm-line">😊${p} 😐${u} 😢${n}</span>
-        <span class="muted" style="font-size:9px;">${list.length}일</span>
+        <span class="muted" style="font-size:10px;">${list.length}일 · 평균 ${moodScoreAvg(list).toFixed(1)}점</span>
       </button>`;
     }).join('');
-    const monthLineHtml = moodMonthLineHtml(stu.id, { aria: `${stu.num}번 ${stu.name} 월별 기분 꺾은선 그래프` });
-    const bars = monthEntries.map((e, idx) => {
-      const p = e.ymd.split('-').map(Number);
-      const cls = e.valence > 0 ? 'pos' : (e.valence < 0 ? 'neg' : 'neu');
-      const color = e.valence > 0 ? 'var(--green)' : (e.valence < 0 ? 'var(--danger)' : 'var(--gold)');
-      const showDate = idx % 5 === 0 || idx === monthEntries.length - 1;
-      return `
-        <button type="button" class="tr-mood-node${e.ymd === sel.ymd ? ' active' : ''}" data-tr-mood-date="${esc(e.ymd)}" title="${esc(e.ymd)} · ${esc(e.label)}">
-          <span class="tr-mood-emoji">${e.emoji}</span>
-          <span class="tr-mood-track"><span class="tr-mood-bar ${cls}" style="background:${color};"></span></span>
-          <span class="tr-mood-date">${showDate ? `${p[1]}/${p[2]}` : ''}</span>
-        </button>
-      `;
-    }).join('');
+    const selDate = new Date(sel.ymd + 'T12:00:00');
+    const monthLineHtml = moodDailyLineHtml(stu, trMoodMonth, monthEntries, sel.ymd);
     return `
       <div class="card" style="padding:12px; margin:0 0 10px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-          <div style="font-weight:800; font-size:14px;">📈 월별 기분 추이 (꺾은선 · ${entries.length}일)</div>
-          <span class="pill-tag" style="font-size:11px;">긍정 ${pos} · 보통 ${neu} · 부정 ${neg}</span>
+          <div style="font-weight:800; font-size:14px;">📈 ${esc(formatMonthLabel(trMoodMonth))} 기분 추이</div>
+          <span class="pill-tag" style="font-size:11px;">${monthEntries.length}일 기록 · 평균 ${moodScoreAvg(monthEntries).toFixed(1)}점</span>
         </div>
-        <div class="muted" style="font-size:11.5px; margin-top:3px;">달별 평균 기분 점수(긍정 +1 · 보통 0 · 부정 -1)를 꺾은선으로 보여 줘요. 달을 누르면 그 달의 날짜별 기분이 아래에 펼쳐져요.</div>
+        <div class="tr-mood-months" style="margin-top:8px;">${monthChips}</div>
+        ${moodCountRowHtml(monthEntries)}
+        <div class="mood-zoom" id="trMoodDetail" aria-live="polite">
+          <span class="mz-emoji" aria-hidden="true">${sel.emoji}</span>
+          <div><div class="mz-date">${selDate.getFullYear()}년 ${selDate.getMonth() + 1}월 ${selDate.getDate()}일 (${WEEK_KO[selDate.getDay()]})</div><div class="mz-label">${esc(sel.label)}</div></div>
+          <div class="mz-score"><b>${MOOD_SCORE[sel.key]}</b>점<small>10점 만점</small></div>
+        </div>
         ${monthLineHtml}
-        <div class="tr-mood-months">${monthChips}</div>
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-top:2px;">
-          <div style="font-weight:800; font-size:12.5px;">${esc(formatMonthLabel(trMoodMonth))} · ${monthEntries.length}일</div>
-          <div class="muted" style="font-size:11px;">날짜를 누르면 아래에 크게 보여 줘요</div>
-        </div>
-        <div class="tr-mood-chart compact">${bars}</div>
-      </div>
-      <div class="card tr-mood-detail" id="trMoodDetail" style="padding:14px; margin:0; border:2px solid var(--accent); background:var(--accent-soft);">
-        <div class="muted" style="font-size:11.5px; font-weight:700;">선택한 날의 기분</div>
-        <div style="display:flex; align-items:center; gap:14px; margin-top:6px; flex-wrap:wrap;">
-          <div style="font-size:54px; line-height:1;">${sel.emoji}</div>
-          <div>
-            <div style="font-size:21px; font-weight:800;">${esc(sel.label)}</div>
-            <div style="font-size:13px; margin-top:3px;">점수 <b>${sel.valence > 0 ? '+' : ''}${sel.valence}점</b> · 날짜 <b>${esc(sel.ymd)}</b></div>
-          </div>
-        </div>
+        <div class="muted" style="font-size:11.5px; margin-top:7px;">그래프의 날짜를 누르면 그날의 기분을 크게 보여 줘요. 지금까지 전체 ${entries.length}일: 긍정 ${pos} · 보통 ${neu} · 부정 ${neg}</div>
       </div>
     `;
+  }
+
+  // ===== 🧹 v34.1: 1인 1역 주간 도장판 — 한 주 = 한 줄(월~금) =====
+  // 우리 반에서 아무도 체크하지 않은 등교일은 '기록 없음'으로 두고 횟수에서 뺀다(수행률 계산과 같은 기준).
+  const ROLE_WEEKS_SHOWN = 8;
+  let trRoleWeeksAll = false;
+  function roleWeekRows(stuId, checks) {
+    const today = todayYmdStr();
+    const used = Object.keys(checks).filter(d => isYmdStr(d) && d <= today && Array.isArray(checks[d]) && checks[d].length).sort();
+    if (!used.length) return [];
+    const rows = [];
+    const first = mondayOf(used[0]);
+    for (let mon = mondayOf(today), guard = 0; mon >= first && guard < 120; mon = ymdShift(mon, -7), guard++) {
+      const days = [0, 1, 2, 3, 4].map(i => {
+        const ymd = ymdShift(mon, i);
+        const list = Array.isArray(checks[ymd]) ? checks[ymd] : [];
+        const st = list.includes(stuId) ? 'done' : ymd > today ? 'later' : !isSchoolDayYmd(ymd) ? 'off' : ymd === today ? 'today' : list.length ? 'miss' : 'none';
+        return { ymd, st };
+      });
+      const done = days.filter(d => d.st === 'done').length;
+      rows.push({ mon, days, done, total: done + days.filter(d => d.st === 'miss').length });
+    }
+    return rows;
+  }
+  function roleStampBoardHtml(stu, checks) {
+    const rows = roleWeekRows(stu.id, checks);
+    if (!rows.length) return '<div class="muted" style="font-size:12.5px;">아직 1인 1역 기록이 없어요.</div>';
+    const ko = { done: '했어요', miss: '안 했어요', off: '쉬는 날', none: '우리 반 기록 없음', today: '오늘 아직', later: '아직 오지 않은 날' };
+    const mark = { done: '✓', miss: '', off: '쉼', none: '–', today: '오늘', later: '' };
+    const md = d => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
+    const shown = trRoleWeeksAll ? rows : rows.slice(0, ROLE_WEEKS_SHOWN);
+    return `<div class="role-board" role="table" aria-label="${esc(stu.num)}번 ${esc(stu.name)} 1인 1역 주간 도장판">
+      <div class="rb-row rb-head" role="row"><span role="columnheader">주</span>${['월', '화', '수', '목', '금'].map(x => `<span role="columnheader">${x}</span>`).join('')}<span role="columnheader">한 횟수</span></div>
+      ${shown.map((r, i) => `<div class="rb-row" role="row" data-role-week="${r.mon}">
+        <span class="rb-week" role="rowheader">${i === 0 ? '<b>이번 주</b>' : ''}${md(r.mon)}~${md(r.days[4].ymd)}</span>
+        ${r.days.map(d => `<span class="rb-day ${d.st}" role="cell" title="${md(d.ymd)} ${ko[d.st]}" aria-label="${md(d.ymd)} ${ko[d.st]}">${mark[d.st]}</span>`).join('')}
+        <span class="rb-sum" role="cell">${r.total ? `<b>${r.done}/${r.total}번</b><i><u style="width:${Math.round(r.done / r.total * 100)}%"></u></i>` : '<small>기록 없음</small>'}</span>
+      </div>`).join('')}
+    </div>
+    <div class="rb-legend"><span><i class="rb-day done">✓</i>한 날</span><span><i class="rb-day miss"></i>안 한 날</span><span><i class="rb-day off">쉼</i>쉬는 날</span><span><i class="rb-day none">–</i>우리 반 모두 기록이 없는 날(세지 않아요)</span></div>
+    ${rows.length > ROLE_WEEKS_SHOWN ? `<div style="text-align:center; margin-top:8px;"><button type="button" class="btn btn-sm" data-role-weeks-toggle="1">${trRoleWeeksAll ? `최근 ${ROLE_WEEKS_SHOWN}주만 보기` : `지난 주 더 보기 (${rows.length - ROLE_WEEKS_SHOWN}주)`}</button></div>` : ''}`;
   }
 
   function trRoleTabHtml(stu) {
@@ -20562,17 +20816,14 @@
     const doneDates = allDates.filter(d => checks[d].includes(stu.id));
     const n = doneDates.length, m = allDates.length;
     const rate = m ? Math.round((n / m) * 100) : 0;
-    const dateChips = doneDates.length
-      ? `<div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">${doneDates.map(dayStr => {
-          const p = dayStr.split('-').map(Number);
-          const dow = WEEK_KO[new Date(p[0], p[1] - 1, p[2]).getDay()];
-          return `<span class="pill-tag" style="background:var(--green-soft); color:var(--green);">${esc(dayStr)} (${dow})</span>`;
-        }).join('')}</div>`
-      : `<div class="muted" style="font-size:12.5px; margin-top:6px;">아직 완료 기록이 없어요.</div>`;
     const payStat = calcRolePayStatus(stu.id);
     const payRec = getRolePayLogRecord(payStat.period.periodKey);
     const payPaid = payRec && payRec.items ? payRec.items[stu.id] : null;
     return `
+      <div class="card" style="padding:12px; margin:0 0 10px;" id="trRoleBoardCard">
+        <div style="font-weight:800; font-size:14px;">🧹 매주 1인 1역 도장판</div>
+        ${roleStampBoardHtml(stu, checks)}
+      </div>
       <div class="card" style="padding:12px; margin:0 0 10px;" id="trRolePayCard">
         <div style="font-weight:800; font-size:14px;">💰 1인 1역 급여 현황 (${payStat.modeLabel} 기준)</div>
         <div class="muted" style="font-size:12px; margin-top:2px;">역할 <b>${esc(payStat.roleName)}</b> · 기준 금액 <b>${fmtMoney(payStat.baseAmount)}</b>${payStat.baseAmount <= 0 ? ' · <span style="color:var(--danger);">역할 금액 미정이라 0원</span>' : ''} <span style="font-size:11px;">(소수점 올림)</span></div>
@@ -20590,8 +20841,6 @@
         <div style="font-weight:800; font-size:14px;">✅ 1인 1역 수행률</div>
         <div style="font-size:20px; font-weight:800; margin-top:4px;">${n} / ${m}회 · 달성률 ${rate}%</div>
         <div class="muted" style="font-size:11.5px; margin-top:2px;">기록된 전체 ${m}일 중 ${n}일 완료</div>
-        <div style="font-weight:700; font-size:12.5px; margin-top:9px;">완료 날짜</div>
-        ${dateChips}
       </div>
     `;
   }
@@ -21488,6 +21737,7 @@
         renderTeacherReport();
       });
     });
+    body.querySelector('[data-role-weeks-toggle]')?.addEventListener('click', () => { trRoleWeeksAll = !trRoleWeeksAll; renderTeacherReport(); });
     body.querySelectorAll('[data-tr-mood-month]').forEach(el => {
       el.addEventListener('click', () => {
         trMoodMonth = el.dataset.trMoodMonth || trMoodMonth;
@@ -21496,6 +21746,7 @@
       });
     });
     body.querySelectorAll('[data-tr-mood-date]').forEach(el => {
+      el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); el.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
       el.addEventListener('click', () => {
         trMoodDate = el.dataset.trMoodDate || '';
         renderTeacherReport();
@@ -27383,34 +27634,13 @@
         <div class="section-head" style="margin-bottom:10px;">
           <h2 class="section-title font-title">🧑‍🏫 오늘의 수업</h2>
           <span class="pill-tag" id="classNowPeriodPill" data-period="${nowInfo.period}" data-kind="${esc(nowInfo.kind)}">${esc(nowInfo.label)}</span>
+          ${admin ? `<button type="button" class="btn btn-sm" id="btnClassToolsEdit" aria-pressed="${classToolsEdit}" style="margin-left:auto;">${classToolsEdit ? '완료' : '✏️ 도구 정리'}</button>` : ''}
         </div>
-        <div class="subj-hero-grid">
-          <button type="button" class="subj-tool" id="btnSubjTools" data-tool-focus="picker">
-            <span class="st-ico">🎲</span>
-            <span class="st-txt"><b class="st-title">랜덤 발표</b><span class="st-sub">발표자 뽑기</span></span>
-          </button>
-          <button type="button" class="subj-tool" id="btnSubjTimer" data-tool-focus="timer">
-            <span class="st-ico">⏱️</span>
-            <span class="st-txt"><b class="st-title">타이머</b><span class="st-sub">큰 화면 타이머</span></span>
-          </button>
-          <button type="button" class="subj-tool" id="btnSubjDice" data-tool-focus="dice">
-            <span class="st-ico">🎲</span>
-            <span class="st-txt"><b class="st-title">주사위</b><span class="st-sub">1~6 눈금 주사위</span></span>
-          </button>
-          <button type="button" class="subj-tool" id="btnSubjScoreboard" data-tool-focus="scoreboard">
-            <span class="st-ico">🏆</span>
-            <span class="st-txt"><b class="st-title">점수판</b><span class="st-sub">최대 5명 점수 세기</span></span>
-          </button>
-          <button type="button" class="subj-tool" id="btnSubjSeating">
-            <span class="st-ico">🪑</span>
-            <span class="st-txt"><b class="st-title">자리 배치</b><span class="st-sub">${admin ? '바꾸고 저장하기' : '우리반 자리표 보기'}</span></span>
-          </button>
-          <button type="button" class="subj-tool" id="btnSubjPolls">
-            <span class="st-ico">🗳️</span>
-            <span class="st-txt"><b class="st-title">우리반 투표</b><span class="st-sub">${openPolls.length ? `${openPolls.length}개 진행 중${me ? ` · ${myVoted}/${openPolls.length} 참여` : ''}` : '진행 중인 투표 없음'}</span></span>
-            ${pollBadge ? `<span class="st-badge">${pollBadge}</span>` : ''}
-          </button>
-        </div>
+        ${classToolsHtml(admin, {
+          picker: '발표자 뽑기', timer: '큰 화면 타이머', dice: '1~6 눈금 주사위', scoreboard: '최대 5명 점수 세기',
+          seating: admin ? '바꾸고 저장하기' : '우리반 자리표 보기',
+          polls: openPolls.length ? `${openPolls.length}개 진행 중${me ? ` · ${myVoted}/${openPolls.length} 참여` : ''}` : '진행 중인 투표 없음',
+        }, pollBadge)}
       </section>
 
       ${handClassSectionHtml(admin, me)}
@@ -27434,6 +27664,10 @@
 
       ${admin ? lessonArchiveHtml(links, now) : ''}
     `;
+    container.querySelector('#btnClassToolsEdit')?.addEventListener('click', () => { classToolsEdit = !classToolsEdit; render(); });
+    container.querySelectorAll('[data-tool-off],[data-tool-on]').forEach(b => b.addEventListener('click', () => {
+      setClassToolOn(b.dataset.toolOff || b.dataset.toolOn, !!b.dataset.toolOn); render();
+    }));
     container.querySelector('#btnSubjTools')?.addEventListener('click', () => openClassToolsModal('picker'));
     container.querySelector('#btnSubjTimer')?.addEventListener('click', () => openClassToolsModal('timer'));
     container.querySelector('#btnSubjDice')?.addEventListener('click', () => openClassToolsModal('dice'));
@@ -28036,6 +28270,7 @@
     } catch (e) {}
   }
   function applyDataToScreen() {
+    try { closeRemovedTools(); } catch (e) {}
     applyTheme(getThemeId());   // v23: 🎨 동기화로 바뀐 테마도 모달이 열린 채로 반영
     const snap = snapshotFormValues(document);
     // v30.3: 메모 글상자에 저장하지 않은 고친 글이 없으면 동기화로 받은 새 탭 메모를 그대로 보여 준다.
