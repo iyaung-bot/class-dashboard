@@ -4713,6 +4713,70 @@
   .work-todo-row.editing .btn { white-space: nowrap; }
   html[data-theme="default"] .work-todo-row .wt-edit-input { font-size: 14px; font-weight: 600; }
 
+  /* ===== v34: 저장 대기 알림 · 백업 알림 · 챙길 아이 · 급식 알레르기 · 한 장 리포트 ===== */
+  .sync-pill { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 9500; max-width: calc(100vw - 24px);
+    padding: 9px 16px; border-radius: 999px; border: 1.5px solid #d9a93a; background: #fff6da; color: #5c4300; font: inherit; font-size: 13px; font-weight: 700; line-height: 1.35; box-shadow: 0 6px 20px rgba(0,0,0,.18); cursor: pointer; }
+  .sync-pill[hidden] { display: none; }
+  .sync-pill[data-mode="deny"] { background: #fde8e4; border-color: #d9705a; color: #7c1f0e; }
+  .sync-pill[data-mode="done"] { background: #e6f5ec; border-color: #58a67c; color: #14512f; }
+  body.tv-mode-on .sync-pill { bottom: 14px; }
+  .backup-nag { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 10px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--surface-2); font-size: 13px; }
+  .backup-nag[hidden] { display: none; }
+  .backup-nag-btns { display: flex; gap: 6px; }
+  .v34-note { margin: 0 0 10px; padding: 9px 11px; border: 1.5px dashed var(--border); border-radius: 12px; background: var(--surface-2); font-size: 12.5px; line-height: 1.5; }
+  .meal-side { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .meal-side [hidden] { display: none; }
+  html .meal-side .meal-alg-btn.warn { background: #fde8e4 !important; border: 1.5px solid #d9705a !important; color: #7c1f0e !important; }
+  .dish-num { opacity: .65; font-size: .82em; font-weight: 500; }
+  .alg-stus { display: flex; flex-wrap: wrap; gap: 6px; }
+  .alg-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px 10px; font-size: 13.5px; }
+  .alg-checks label { display: flex; align-items: center; gap: 5px; min-height: 28px; }
+  .alg-row { padding: 7px 0; border-top: 1px solid var(--border); font-size: 13.5px; line-height: 1.6; }
+  .alg-food { display: inline-block; padding: 1px 8px; margin: 1px 2px; border-radius: 8px; background: #fde8e4; color: #7c1f0e; }
+  .alg-food i { font-style: normal; font-weight: 800; }
+  .alg-warn { padding: 8px 10px; border-radius: 10px; background: #fff6da; color: #5c4300; font-size: 13px; font-weight: 700; }
+  .alg-memo { margin-top: 6px; font-size: 12.5px; }
+  .care-list { display: flex; flex-direction: column; gap: 6px; }
+  .care-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%; padding: 8px 11px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--surface); color: inherit; font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; }
+  .care-why { display: flex; gap: 4px; flex-wrap: wrap; }
+  #reportPrintModal, #allergyModal { z-index: 960; }   /* 학생 리포트 창(940) 위에 뜬다 */
+  .rp-tools { display: flex; gap: 8px 16px; flex-wrap: wrap; align-items: center; font-size: 13px; margin-bottom: 10px; }
+  .rp-secs { display: flex; gap: 4px 12px; flex-wrap: wrap; }
+  .rp-secs label { display: inline-flex; align-items: center; gap: 4px; }
+  .rp-nav { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 14px; }
+  #rpComment { width: 100%; margin-bottom: 10px; }
+  .rp-preview { overflow: auto; padding: 14px; border-radius: 12px; background: #8a8f8c33; }
+  .rp-page { box-sizing: border-box; width: 186mm; height: 269mm; overflow: hidden; display: flex; flex-direction: column; gap: 5mm; background: #fff; color: #1c1c1a; font-size: 11pt; line-height: 1.5; text-align: left; }
+  .rp-preview .rp-page { width: 210mm; height: 297mm; padding: 14mm 12mm; margin: 0 auto; zoom: .62; box-shadow: 0 4px 24px rgba(0,0,0,.2); }
+  .rp-head { display: flex; align-items: center; gap: 5mm; padding-bottom: 4mm; border-bottom: .6mm solid #1e6b4f; }
+  .rp-head img { width: 20mm; height: 20mm; image-rendering: pixelated; border-radius: 3mm; }
+  .rp-head h1 { margin: 0; font-size: 22pt; line-height: 1.2; color: #1c1c1a; }
+  .rp-head h1 small { margin-left: 3mm; font-size: 12pt; font-weight: 500; color: #555; }
+  .rp-head p { margin: 1mm 0 0; color: #555; }
+  .rp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .rp-page section { border: .3mm solid #c9cbc6; border-radius: 3mm; padding: 4mm 5mm; break-inside: avoid; min-width: 0; }
+  .rp-page h2 { margin: 0 0 2mm; font-size: 12pt; color: #1e6b4f; }
+  .rp-big { font-size: 20pt; font-weight: 800; line-height: 1.2; }
+  .rp-big small { margin-left: 1.5mm; font-size: 11pt; font-weight: 500; color: #555; }
+  .rp-bar { height: 2.6mm; margin: 2mm 0; border-radius: 2mm; background: #e4e6e1; overflow: hidden; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .rp-bar i { display: block; height: 100%; background: #1e6b4f; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .rp-tags { display: flex; flex-wrap: wrap; gap: 1.5mm 4mm; margin-top: 2mm; font-size: 10.5pt; }
+  .rp-list { margin: 2mm 0 0; padding-left: 5mm; font-size: 10.5pt; }
+  .rp-list li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rp-line, .rp-none { margin: 0; }
+  .rp-none { color: #6b6b66; }
+  .rp-comment { flex: 1; min-height: 30mm; }
+  .rp-comment p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #rpPrintRoot { display: none; }
+  @media print {
+    @page { size: A4; margin: 14mm 12mm; }
+    body.rp-printing { background: #fff !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; }
+    body.rp-printing > *:not(#rpPrintRoot) { display: none !important; }
+    body.rp-printing::before, body.rp-printing::after { display: none !important; }
+    body.rp-printing > #rpPrintRoot { display: block; }
+    #rpPrintRoot .rp-page { break-after: page; }
+    #rpPrintRoot .rp-page:last-child { break-after: auto; }
+  }
 </style>
 </head>
 <!-- v28 (2026-12-21): 업무·일정 카드 순서 이동 · 제출·과제 항목 순서 · 한마디 학생 삭제/리포트 검색·정렬·구분 · 자체 QR 코드 · TV 메모 5줄 -->
@@ -4728,6 +4792,7 @@
 <!-- v32.4 (2026-12-23): 📺 TV 모드 — ① 제출·과제 미제출자 칩을 1인 1역 현황과 1:1 통일(v32.3 압축 덮어쓰기 제거 · 4개 이상 항목은 카드 안쪽 자연 스크롤) ② 우측 묶음 카드를 4개 독립 이동 카드로 분리(우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머 · c21_tv_layout 의 기존 'fun' 자동 펼침 마이그레이션) ③ TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업(같은 MOOD_LIST · c21_moods_items 키 · Firebase 동기화 경로 · 선택 즉시 자동 닫힘) -->
 <!-- v33.0 (2026-12-23): 🔒 Firebase Auth(익명 로그인) 보안 강화 — ⚙️ 학급 설정에 Firebase 웹 API 키(AIza…) 입력란 + Auth 상태 배지(🔓 미설정 / 🔒 Auth 연결됨 / ⚠️ Auth 오류) · 키가 있을 때만 identitytoolkit 익명 signUp → 모든 RTDB(c21_data · c21_photo_blobs) 요청에 ?auth=<idToken> 자동 부착(fbAuthUrl 공통 헬퍼) · 만료 2분 전·HTTP 401 시 securetoken 자동 갱신 후 1회 재시도 · 키가 없으면 v32.4 와 100% 동일(무중단 fallback) · c21l_fb_api_key·c21l_fb_auth 는 이 기기 전용(클라우드·백업 제외) -->
 <!-- v33.1 (2026-12-24): 🔑 Firebase 웹 API 키 기본 내장 — classdash-469dd 웹 앱(classdash) 공식 웹 API 키를 DEFAULT_FB_API_KEY 에 내장(공개 식별자 · 잠금은 Auth+규칙) · 기기 localStorage(c21l_fb_api_key)에 따로 저장한 키가 없으면 자동 사용(기기별 입력 0 · c21l_ 저장 안 함) · 설정에서 다른 키를 직접 넣으면 그 키가 우선, 비우고 저장하면 기본 내장 키로 자동 복귀 · 설정 카드에 키 상태 문구(#fbKeySource: "✅ 기본 내장됨 (변경 필요 시에만 입력)" / 직접 입력 / 미설정) · 배포용은 정책상 DEFAULT_FB_API_KEY='' 유지 -->
+<!-- v34.0 (2026-12-24): ① 제출·과제 체크를 학생별 칸(c21_check_items)으로 저장해 동시 체크 유실 해결 ② 저장 대기함(c21l_ob:) — 오프라인 기록 자동 재전송·저장 실패 안내 ③ 학생 기기에 교사 자료·남의 한마디·평문 비밀번호를 남기지 않음 · 상담 메모는 선생님 전용 보관함(c21_teacher)으로 분리 · 백업 알림 · 오늘 챙길 아이 · 급식 알레르기 · 학생별 한 장 리포트 인쇄 -->
 <body>
 <div id="entryLockOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:linear-gradient(135deg,#1e4d32,#2b6a46); color:#fff; align-items:center; justify-content:center; padding:20px;">
   <div style="background:#fff; color:#1f1b18; border-radius:24px; padding:24px 22px; max-width:360px; width:100%; box-shadow:0 16px 40px rgba(0,0,0,0.35); text-align:center;">
@@ -4755,6 +4820,9 @@
     <div class="board-actions" id="headerActions"></div>
   </header>
 
+  <!-- v34: 💾 백업 알림 (교사 화면에만) -->
+  <section class="backup-nag" id="backupNag" hidden></section>
+
   <!-- 모바일 1줄 요약 (누르면 위 배너 전체가 펼쳐짐) -->
   <section class="hdr-sum-bar" id="hdrSummaryBar"></section>
 
@@ -4773,7 +4841,7 @@
         </div>
       </div>
     </div>
-    <button class="btn btn-sm" id="btnOpenWeekMeal">📅 이번 주 식단</button>
+    <div class="meal-side"><span id="mealAllergyBox" hidden></span><button class="btn btn-sm" id="btnOpenWeekMeal">📅 이번 주 식단</button></div>
   </section>
 
   <!-- 오늘의 시간표 (1교시~6교시 가로) -->
@@ -5023,6 +5091,27 @@
       <button class="btn" data-close-modal="bookEditModal">취소</button>
       <button class="btn btn-green" id="btnSaveBookEdit">💾 저장</button>
     </div>
+  </div>
+</div>
+
+<!-- v34: 🥜 급식 알레르기 · 🖨️ 한 장 리포트 (교사 전용) -->
+<div class="modal-backdrop" id="allergyModal">
+  <div class="modal">
+    <div class="section-head">
+      <h2 class="section-title font-title">🥜 급식 알레르기</h2>
+      <button class="btn btn-sm" data-close-modal="allergyModal">닫기</button>
+    </div>
+    <div id="allergyBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="reportPrintModal">
+  <div class="modal" style="max-width:860px;">
+    <div class="section-head">
+      <h2 class="section-title font-title">🖨️ 학생별 한 장 리포트</h2>
+      <button class="btn btn-sm" data-close-modal="reportPrintModal">닫기</button>
+    </div>
+    <div id="reportPrintBody"></div>
   </div>
 </div>
 
@@ -5802,8 +5891,8 @@
     role: ['c21_role_items'],
     want: ['c21_want_items', 'c21_want_joins'],
     hand: ['c21_hand_items'],
-    msg: ['c21_msg_items', 'c21_msg_replies_items', 'c21_secret_notes'],
-    task: ['c21_tasks', 'c21_submissions', 'c21_submissions_v1'],
+    msg: ['c21_msg_items', 'c21_msg_replies_items', 'c21_secret_notes', 'c21_secret_note_items'],
+    task: ['c21_tasks', 'c21_submissions', 'c21_submissions_v1', 'c21_check_items'],
     link: ['c21_lesson_links', 'c21_lesson_link_items'],
     notice: ['c21_notices'],
     class: ['c21_class_mode', 'c21_tv_memo', 'c21_timetable', 'c21_tt_supplies', 'c21_custom_subjects', 'c21_morning',
@@ -5817,7 +5906,7 @@
     roster: ['c21_students', 'c21_student_items', 'c21_avatar_items', 'c21_birthdays_items'],
     photo: ['c21_photo_items', 'c21_photo_reply_items', 'c21_teacher_notes_items'],
     misc: ['c21_admin_id', 'c21_admin_pw', 'c21_entry_code_hash', 'c21_deleted_ids', 'c21_cleared', 'c21_cleared_local',
-           'c21_drive_webhook_url', 'c21_seeded_defaults', 'c21_badges', 'c21_supplies'],
+           'c21_drive_webhook_url', 'c21_seeded_defaults', 'c21_badges', 'c21_supplies', 'c21_last_backup', 'c21_vault_state'],
     books: ['c21_books_items', 'c21_books_deleted'],
     legacy: ['c21_moods', 'c21_role_checks', 'c21_messages', 'c21_msg_replies', 'c21_books'],
   };
@@ -5829,7 +5918,7 @@
     c21_want_items: 1, c21_want_joins: 1, c21_hand_items: 1, c21_poll_items: 1, c21_poll_votes: 1,
     c21_manitto_choices: 1, c21_manitto_history_items: 1, c21_birthdays_items: 1,
     c21_photo_items: 1, c21_photo_reply_items: 1, c21_teacher_notes_items: 1, c21_shop_requests_items: 1,
-    c21_student_items: 1, c21_econ_tx_items: 1, c21_avatar_items: 1,
+    c21_student_items: 1, c21_econ_tx_items: 1, c21_avatar_items: 1, c21_check_items: 1, c21_secret_note_items: 1,
   };
   // 쓰기 URL(.../c21_data/{top}/{child}.json)에서 '한 칸' 경로(top/child)를 뽑는다. 아니면 ''.
   function cellPathOfCloudUrl(url) {
@@ -6101,23 +6190,837 @@
       return { ...b, updatedAt: bookStampOf(b) || (now + i) };
     });
   }
+  // ===== 📮 v34: 저장 대기함 (인터넷이 끊겨도 기록이 사라지지 않게) =====
+  // 클라우드에 올리는 모든 쓰기는 보내기 전에 이 기기의 대기함(c21l_ob:…)에 적어 두고, 저장이 확인되면 지운다.
+  // 인터넷이 끊겼거나 화면을 닫아 못 보낸 기록은 연결되면(또는 다음에 열면) 자동으로 다시 보낸다.
+  // · 칸 하나짜리 기록: 그 사이 더 새로운 기록이 올라와 있으면 덮어쓰지 않고 버린다(최신이 이김).
+  // · 목록 통째 기록: 지금 클라우드 목록을 먼저 읽어 '내가 바꾼 것만' 합친 뒤 올린다.
+  const OUTBOX_PREFIX = 'c21l_ob:';
+  const OUTBOX_KEEP_MS = 7 * 24 * 60 * 60 * 1000;
+  const _ob = {};
+  const _obInflight = {};
+  let _obSeq = Date.now();
+  let _obBusy = false;
+  let _obTimer = null;
+  let _obHadTrouble = false;
+  let _obDoneUntil = 0;
+  (function loadOutbox() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || k.indexOf(OUTBOX_PREFIX) !== 0) continue;
+        try {
+          const e = JSON.parse(localStorage.getItem(k));
+          if (e && e.u) { e.nx = 0; _ob[k.slice(OUTBOX_PREFIX.length)] = e; }
+        } catch (err) {}
+      }
+    } catch (e) {}
+  })();
+  function obSave(id) {
+    try {
+      if (_ob[id]) localStorage.setItem(OUTBOX_PREFIX + id, JSON.stringify(_ob[id]));
+      else localStorage.removeItem(OUTBOX_PREFIX + id);
+    } catch (e) {}   // 저장 공간이 부족해도 화면이 열려 있는 동안은 메모리에 남는다
+  }
+  function obIdOf(url) {
+    const s = String(url || '');
+    const i = s.indexOf('/c21_data/');
+    if (i < 0) return '';
+    const segs = s.slice(i + '/c21_data/'.length).split('?')[0].replace(/\.json$/, '').split('/').filter(Boolean)
+      .map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } });
+    if (!segs.length || segs[0] === META_VER_KEY) return '';
+    return segs.join('/');
+  }
+  // 이 자료를 통째로 올리는 중(또는 대기 중)인가 → 그동안은 클라우드의 옛 값으로 덮어쓰지 않는다.
+  function obHoldsKey(key) { const e = _ob[key]; return !!(e && !e.dn && obIsMine(e)); }
+  function obIsMine(e) { const base = getCloudSyncUrl(); return !!(base && e && String(e.u).indexOf(base + '/') === 0); }
+  function forgetSyncEtags(keys) {
+    try {
+      const base = getCloudSyncUrl();
+      const cur = readSyncEtags();
+      let hit = false;
+      (keys || []).forEach(k => { const ek = base + '|c21_data/' + encodeURIComponent(k); if (cur[ek]) { delete cur[ek]; hit = true; } });
+      if (hit) saveSyncEtags(cur);
+    } catch (e) {}
+  }
+  function obIsDenied(res) {
+    const st = Number(res && res.status) || 0;
+    if (st === 400) return true;
+    if (st !== 401 && st !== 403) return false;
+    return !getFbApiKey() || _fbAuthStatus === 'on';   // 토큰을 아직 못 받은 401 은 잠깐의 문제로 본다
+  }
+  function obSettle(id, seq, res) {
+    if (_obInflight[id] === seq) delete _obInflight[id];
+    const e = _ob[id];
+    if (!e || e.s !== seq) return;
+    if (!res || res.ok !== false) { delete _ob[id]; obSave(id); obPaint(); return; }
+    e.n = (Number(e.n) || 0) + 1;
+    if (obIsDenied(res)) { e.dn = (Number(e.dn) || 0) + 1; e.nx = Date.now() + 60000; }
+    else e.nx = Date.now() + Math.min(60000, 3000 * e.n);
+    obSave(id); obKick(); obPaint();
+  }
+  function obFail(id, seq) {
+    if (_obInflight[id] === seq) delete _obInflight[id];
+    const e = _ob[id];
+    if (!e || e.s !== seq) return;
+    e.n = (Number(e.n) || 0) + 1;
+    e.nx = Date.now() + Math.min(60000, 3000 * e.n);
+    obSave(id); obKick(); obPaint();
+  }
+  // 모든 c21_data 쓰기가 지나는 문. baseVal = 바꾸기 직전 값(목록 통째 저장일 때 합치기에 쓴다).
+  function sendToCloud(url, method, val, baseVal) {
+    const opt = { method };
+    if (method !== 'DELETE') {
+      opt.headers = { 'Content-Type': 'application/json' };
+      opt.body = JSON.stringify(val);
+    }
+    const id = obIdOf(url);
+    if (!id) return fetch(url, opt);
+    const prev = _ob[id];
+    const e = { u: url, m: method, v: method === 'DELETE' ? null : val, t: Date.now(), s: ++_obSeq };
+    const whole = id.indexOf('/') < 0;
+    if (whole) {
+      if (prev && prev.b !== undefined) e.b = prev.b;
+      else if (!prev && baseVal !== undefined && baseVal !== null) e.b = baseVal;
+    }
+    _ob[id] = e; obSave(id);
+    // 못 보낸 목록이 남아 있으면 그냥 덮어쓰지 않고, 지금 클라우드와 합쳐서 보낸다.
+    if (whole && prev && prev.n) { e.n = prev.n; obKick(80); return Promise.resolve(null); }
+    _obInflight[id] = e.s;
+    const p = fetch(url, opt);
+    if (!p || typeof p.then !== 'function') { obSettle(id, e.s, p); return p; }
+    const q = p.then(res => { obSettle(id, e.s, res); return res; }, err => { obFail(id, e.s); throw err; });
+    q.catch(() => {});
+    return q;
+  }
+  function obKick(ms) {
+    if (_obTimer) return;
+    _obTimer = setTimeout(() => { _obTimer = null; flushOutbox(); }, ms || 3000);
+  }
+  function obStampOf(v) { return (v && typeof v === 'object') ? (Number(v.t || v.updatedAt || v.econT || v.ts) || 0) : 0; }
+  // 비교용: Firebase 가 저장하지 않는 빈 배열·빈 객체·null 과 키 순서를 무시한다.
+  function obCanon(v) {
+    if (Array.isArray(v)) return v.map(obCanon);
+    if (v && typeof v === 'object') {
+      const o = {};
+      Object.keys(v).sort().forEach(k => {
+        const c = obCanon(v[k]);
+        if (c === null || c === undefined) return;
+        if (typeof c === 'object' && !Object.keys(c).length) return;
+        o[k] = c;
+      });
+      return o;
+    }
+    return v;
+  }
+  function obSame(a, b) { return JSON.stringify(obCanon(a === undefined ? null : a)) === JSON.stringify(obCanon(b === undefined ? null : b)); }
+  function obAsList(v) {
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      const ks = Object.keys(v);
+      if (ks.length && ks.every(k => /^\d+$/.test(k))) return ks.sort((a, b) => a - b).map(k => v[k]);
+    }
+    return v;
+  }
+  // 세 갈래 합치기: b=바꾸기 전, m=이 기기, c=지금 클라우드
+  function obMerge3(b, m, c) {
+    b = obAsList(b); m = obAsList(m); c = obAsList(c);
+    if (c === null || c === undefined || obSame(b, c)) return m;
+    if (obSame(b, m)) return c;
+    const hasIds = a => Array.isArray(a) && a.every(x => x && typeof x === 'object' && x.id !== undefined && x.id !== null);
+    if (hasIds(m) && hasIds(c)) {
+      const mapOf = a => { const o = new Map(); (hasIds(a) ? a : []).forEach(x => o.set(String(x.id), x)); return o; };
+      const bm = mapOf(b), mm = mapOf(m), cm = mapOf(c);
+      const out = [];
+      m.forEach(x => {
+        const id = String(x.id);
+        if (cm.has(id)) { out.push(obMerge3(bm.get(id), x, cm.get(id))); return; }
+        if (bm.has(id) && obSame(bm.get(id), x)) return;   // 다른 기기가 지웠고 나는 안 고쳤다
+        out.push(x);
+      });
+      c.forEach(x => { const id = String(x.id); if (!mm.has(id) && !bm.has(id)) out.push(x); });   // 다른 기기가 새로 넣은 것
+      return out;
+    }
+    const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+    if (isObj(m) && isObj(c)) {
+      const bo = isObj(b) ? b : {};
+      const out = {};
+      Array.from(new Set([...Object.keys(m), ...Object.keys(c)])).forEach(k => {
+        const inB = Object.prototype.hasOwnProperty.call(bo, k);
+        const inM = Object.prototype.hasOwnProperty.call(m, k);
+        const inC = Object.prototype.hasOwnProperty.call(c, k);
+        if (inM && inC) out[k] = obMerge3(bo[k], m[k], c[k]);
+        else if (inM) { if (!inB || !obSame(bo[k], m[k]) || obSame(m[k], null) || !Object.keys(Object(m[k])).length) out[k] = m[k]; }
+        else if (!inB || !obSame(bo[k], c[k])) out[k] = c[k];
+      });
+      return out;
+    }
+    return m;
+  }
+  async function obReplay(id) {
+    const e = _ob[id];
+    if (!e) return 'gone';
+    const seq = e.s;
+    _obInflight[id] = seq;
+    const whole = id.indexOf('/') < 0;
+    try {
+      for (let turn = 0; turn < 4; turn++) {
+        let val = e.v;
+        let tag = '';
+        if (whole ? (e.m === 'PUT') : true) {
+          const g = await fetch(e.u, { headers: { 'X-Firebase-ETag': 'true' } });
+          if (!g.ok) { obSettle(id, seq, g); return 'fail'; }
+          const cur = await g.json();
+          if (whole) {
+            tag = (g.headers && g.headers.get('ETag')) || '';
+            val = stripDeletedItems(id, obMerge3(e.b, e.v, cur));
+          } else if (obStampOf(cur) && obStampOf(cur) > (obStampOf(e.v) || Number(e.t) || 0)) {
+            // 그 사이 다른 기기가 더 새로운 기록을 남겼다 → 내 옛 기록은 버리고 새 기록을 받는다.
+            obSettle(id, seq, null);
+            const segs = id.split('/');
+            if (segs.length === 2 && CELL_SAFE_TOPS[segs[0]]) applyCloudData({ [segs[0]]: { [segs[1]]: cur } }, { fullSnapshot: false, cells: true });
+            return 'stale';
+          }
+        }
+        const opt = { method: e.m };
+        if (e.m !== 'DELETE') { opt.headers = { 'Content-Type': 'application/json' }; opt.body = JSON.stringify(val); }
+        let res = null;
+        if (tag) {
+          try { res = await fetch(e.u, { ...opt, headers: { ...opt.headers, 'if-match': tag } }); }
+          catch (err) { res = null; }        // 조건부 쓰기를 막는 환경이면 아래에서 보통 쓰기로 한 번 더
+        }
+        if (!res) res = await fetch(e.u, opt);
+        if (res.status === 412) continue;   // 읽고 쓰는 사이에 또 바뀜 → 다시 합친다
+        const latest = _ob[id] && _ob[id].s === seq;
+        obSettle(id, seq, res);
+        if (!res.ok) return 'fail';
+        if (whole && latest && e.m === 'PUT' && !obSame(val, e.v)) applyCloudData({ [id]: val }, { fullSnapshot: false });
+        if (whole) forgetSyncEtags([id]);
+        return 'ok';
+      }
+      obFail(id, seq);
+      return 'fail';
+    } catch (err) {
+      obFail(id, seq);
+      return 'offline';
+    }
+  }
+  async function flushOutbox(force) {
+    if (_obBusy || !getCloudSyncUrl()) return;
+    const now = Date.now();
+    Object.keys(_ob).forEach(id => { if (now - Number(_ob[id].t || 0) > OUTBOX_KEEP_MS && _ob[id].dn) { delete _ob[id]; obSave(id); } });
+    const ids = Object.keys(_ob)
+      .filter(id => obIsMine(_ob[id]) && _obInflight[id] === undefined && (force || Number(_ob[id].nx || 0) <= now))
+      .sort((a, b) => _ob[a].t - _ob[b].t);
+    if (!ids.length) { if (Object.keys(_ob).some(id => obIsMine(_ob[id]))) obKick(5000); obPaint(); return; }
+    _obBusy = true;
+    const areas = {};
+    let sawData = false;
+    try {
+      for (let i = 0; i < ids.length; i += 4) {
+        const part = ids.slice(i, i + 4);
+        const rs = await Promise.all(part.map(obReplay));
+        rs.forEach((r, n) => { if (r === 'ok') areas[areaOfCloudKey(part[n].split('/')[0])] = 1; if (r === 'ok' || r === 'stale') sawData = true; });
+        if (rs.indexOf('offline') >= 0) break;
+      }
+    } finally { _obBusy = false; }
+    Object.keys(areas).forEach(a => { if (a !== 'legacy') bumpMetaArea(a); });
+    if (sawData) { try { renderAfterSync(); } catch (e) {} }
+    if (Object.keys(_ob).some(id => obIsMine(_ob[id]))) obKick(5000);
+    obPaint();
+  }
+  // 화면 아래 작은 알림: 못 보낸 기록이 있을 때만 보인다.
+  function obPaint() {
+    try {
+      const now = Date.now();
+      const all = Object.keys(_ob).map(id => _ob[id]).filter(obIsMine);
+      const denied = all.filter(e => e.dn);
+      const waiting = all.filter(e => !e.dn && (e.n || now - e.t > 4000));
+      let el = document.getElementById('syncPill');
+      const show = waiting.length ? 'wait' : (denied.length ? 'deny' : '');
+      if (show) _obHadTrouble = true;
+      else if (_obHadTrouble && !all.length) { _obHadTrouble = false; _obDoneUntil = now + 3000; setTimeout(obPaint, 3100); }
+      const mode = show || (now < _obDoneUntil ? 'done' : '');
+      if (!mode) { if (el) el.hidden = true; return; }
+      if (!el) {
+        el = document.createElement('button');
+        el.type = 'button'; el.id = 'syncPill'; el.className = 'sync-pill';
+        el.setAttribute('role', 'status');
+        el.addEventListener('click', () => flushOutbox(true));
+        document.body.appendChild(el);
+      }
+      el.hidden = false;
+      el.dataset.mode = mode;
+      el.textContent = mode === 'wait' ? '📡 저장 대기 중 · 인터넷이 연결되면 자동으로 올려요'
+        : mode === 'deny' ? (isAdmin() ? '⚠️ 저장이 거부됐어요 · Firebase 규칙을 새 파일로 바꿨는지 확인해 주세요' : '⚠️ 아직 저장되지 않았어요 · 선생님께 알려 주세요')
+        : '✅ 모두 저장했어요';
+    } catch (e) {}
+  }
+  setInterval(() => { if (Object.keys(_ob).length) { obPaint(); obKick(200); } }, 5000);
+  window.addEventListener('online', () => { Object.keys(_ob).forEach(id => { if (!_ob[id].dn) _ob[id].nx = 0; }); flushOutbox(); });
+  window.addEventListener('offline', () => obPaint());
+
+  // ===== ✅ v34: 제출·과제 체크 = 학생 한 명당 한 칸 (동시에 눌러도 서로 지우지 않게) =====
+  // 예전에는 체크 한 번에 과제 목록 전체를 올려서, 여러 명이 같이 누르면 마지막 한 명 것만 남았다.
+  // 이제 체크는 c21_check_items/{항목id}__{학생id} = { d:0|1 또는 s:단계, t } 칸 하나만 올린다.
+  // 화면 코드는 그대로 doneIds·steps 를 쓴다: getList 가 칸을 목록에 얹어 주고, writeKey 가 바뀐 칸만 골라 올린다.
+  const CHECK_ITEMS_KEY = 'c21_check_items';
+  let _ckRaw = null;
+  let _ckIdx = {};
+  function isCheckListKey(key) { return key === K.TASKS || key === K.SUBMISSIONS; }
+  function checkCellIndex() {
+    const raw = localStorage.getItem(CHECK_ITEMS_KEY) || '';
+    if (raw === _ckRaw) return _ckIdx;
+    const idx = {};
+    const cells = readCells(CHECK_ITEMS_KEY);
+    Object.keys(cells).forEach(k => {
+      const p = cellParts(k);
+      if (!p || !cells[k] || typeof cells[k] !== 'object') return;
+      (idx[p[0]] = idx[p[0]] || {})[p[1]] = cells[k];
+    });
+    _ckRaw = raw; _ckIdx = idx;
+    return idx;
+  }
+  function overlayCheckCells(list, useIdx) {
+    const idx = useIdx || checkCellIndex();
+    return list.map(it => {
+      const cells = it && it.id !== undefined ? idx[String(it.id)] : null;
+      if (!cells) return it;
+      const out = { ...it };
+      if (it.kind === 'prog') {
+        out.steps = { ...(it.steps || {}) };
+        Object.keys(cells).forEach(sid => { if (cells[sid].s !== undefined) out.steps[sid] = Number(cells[sid].s) || 0; });
+      } else {
+        const done = new Set(Array.isArray(it.doneIds) ? it.doneIds : []);
+        Object.keys(cells).forEach(sid => { if (cells[sid].d === undefined) return; if (cells[sid].d) done.add(sid); else done.delete(sid); });
+        out.doneIds = Array.from(done);
+      }
+      return out;
+    });
+  }
+  function checkValOf(it, sid) {
+    if (!it) return 0;
+    if (it.kind === 'prog') return Number((it.steps || {})[sid]) || 0;
+    return Array.isArray(it.doneIds) && it.doneIds.indexOf(sid) >= 0 ? 1 : 0;
+  }
+  function checkStructOf(list) {
+    return JSON.stringify((Array.isArray(list) ? list : []).map(it => {
+      if (!it || typeof it !== 'object') return it;
+      const o = obCanon(it); delete o.doneIds; delete o.steps; return o;
+    }));
+  }
+  // 바뀐 체크 칸만 저장·전송한다. 반환 true = 목록 자체(제목·순서·추가·삭제)도 바뀌었으니 목록도 올려야 한다.
+  function saveCheckCells(key, next) {
+    const stored = hasStored(key) ? readKey(key, []) : [];
+    const prevRaw = Array.isArray(stored) ? stored : [];
+    const prevById = {};
+    overlayCheckCells(prevRaw).forEach(it => { if (it && it.id !== undefined) prevById[String(it.id)] = it; });
+    const cells = readCells(CHECK_ITEMS_KEY);
+    const shown = overlayCheckCells(next);
+    const touched = [];
+    next.forEach((it, i) => {
+      if (!it || it.id === undefined) return;
+      const id = String(it.id);
+      const prev = prevById[id];
+      const ids = new Set();
+      [prev, shown[i], it].forEach(x => {
+        if (!x) return;
+        (Array.isArray(x.doneIds) ? x.doneIds : []).forEach(s => ids.add(String(s)));
+        Object.keys(x.steps || {}).forEach(s => ids.add(s));
+      });
+      ids.forEach(sid => {
+        const want = checkValOf(it, sid);
+        const now = checkValOf(shown[i], sid);           // 지금 칸을 얹었을 때 보이는 값
+        const before = prev && (prev.kind === 'prog') === (it.kind === 'prog') ? checkValOf(prev, sid) : want;
+        if (want === now && want === before) return;
+        const ck = cellKey(id, sid);
+        const t = Math.max(Date.now(), Number((cells[ck] || {}).t || 0) + 1);
+        cells[ck] = it.kind === 'prog' ? { s: want, t } : { d: want ? 1 : 0, t };
+        touched.push(ck);
+      });
+    });
+    if (touched.length) {
+      writeCells(CHECK_ITEMS_KEY, cells);
+      touched.forEach(ck => pushCellToCloud(CHECK_ITEMS_KEY, ck, cells[ck]));
+    }
+    return !hasStored(key) || checkStructOf(prevRaw) !== checkStructOf(next);
+  }
+  function mergeCheckCells(cloudCells, partial) {
+    if (!cloudCells || typeof cloudCells !== 'object' || Array.isArray(cloudCells)) return false;
+    const local = readCells(CHECK_ITEMS_KEY);
+    let changed = false;
+    Object.keys(cloudCells).forEach(ck => {
+      const c = cloudCells[ck];
+      if (!c || typeof c !== 'object') return;
+      if (local[ck] && Number(local[ck].t || 0) >= Number(c.t || 0)) return;
+      local[ck] = c; changed = true;
+    });
+    if (!partial) {
+      // 정리되어 클라우드에서 사라진 옛 칸은 이 기기에서도 비운다(방금 누른 것·대기 중인 것은 지킨다).
+      Object.keys(local).forEach(ck => {
+        if (cloudCells[ck] || _ob[CHECK_ITEMS_KEY + '/' + ck] || Date.now() - Number(local[ck].t || 0) < 60 * 60 * 1000) return;
+        delete local[ck]; changed = true;
+      });
+    }
+    if (changed) writeCells(CHECK_ITEMS_KEY, local);
+    return changed;
+  }
+  // 학기 내내 칸이 쌓이지 않게: 교사 기기가 하루 한 번, 완료·삭제된 항목의 묵은 칸을 목록에 접어 넣고 지운다.
+  async function compactCheckCells() {
+    const base = getCloudSyncUrl();
+    if (!base || !isAdmin() || Object.keys(_ob).length) return;
+    const today = todayYmdStr();
+    try { if (localStorage.getItem('c21l_check_compact') === today) return; localStorage.setItem('c21l_check_compact', today); } catch (e) { return; }
+    const idx = checkCellIndex();
+    const old = Date.now() - 2 * 24 * 60 * 60 * 1000;
+    const settled = id => Object.keys(idx[id]).every(s => Number(idx[id][s].t || 0) < old);
+    const byId = {};
+    [K.TASKS, K.SUBMISSIONS].forEach(key => getList(key, []).forEach(it => { byId[String(it.id)] = { key, it }; }));
+    const drop = [];
+    const fold = {};
+    Object.keys(idx).forEach(id => {
+      if (!settled(id)) return;
+      if (!byId[id]) drop.push(id);
+      else if (byId[id].it.completed) { drop.push(id); fold[byId[id].key] = 1; }
+    });
+    if (!drop.length) return;
+    for (const key of Object.keys(fold)) {
+      const list = getList(key, []);
+      if (!(await pushKeyToCloud(key, list, list))) return;
+      localStorage.setItem(key, JSON.stringify(list));
+    }
+    const body = {};
+    drop.forEach(id => Object.keys(idx[id]).forEach(sid => { body[cellKey(id, sid)] = null; }));
+    try {
+      const res = await fetch(`${base}/c21_data/${CHECK_ITEMS_KEY}.json`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (!res.ok) return;
+      const cells = readCells(CHECK_ITEMS_KEY);
+      Object.keys(body).forEach(ck => { delete cells[ck]; });
+      writeCells(CHECK_ITEMS_KEY, cells);
+      bumpMetaArea('task');
+    } catch (e) {}
+  }
+
+  // ===== 🙈 v34: 학생 기기에는 학생이 볼 것만 저장한다 =====
+  // 교사로 로그인하지 않은 기기는 교사 전용 자료를 받지도, 남겨 두지도 않는다.
+  // (동기화를 쓰지 않는 '한 대로만 쓰기' 상태에서는 이 기기가 유일한 원본이므로 아무것도 지우지 않는다)
+  const SECRET_ITEMS_KEY = 'c21_secret_note_items';
+  const LEGACY_NOTES_KEY = 'c21_teacher_notes_items';
+  const TEACHER_ONLY_KEYS = [LEGACY_NOTES_KEY, 'c21_secret_notes', SECRET_ITEMS_KEY, 'c21_work_memo', 'c21_work_todos', 'c21_work_links',
+    'c21_work_memo_boards', 'c21_work_todo_boards', 'c21_work_link_boards'];
+  const HIDDEN_MSGS_KEY = 'c21l_hidden_msgs';
+  const TEACHER_PURGED_KEY = 'c21l_teacher_purged';     // 교사 자료를 비운 기기 → 교사 로그인 때 다시 받을 때까지 업무 탭을 잠깐 잠근다
+  const ADMIN_BEAT_KEY = 'c21l_admin_beat';
+  // 같은 브라우저의 다른 창에서 교사 모드를 쓰는 중이면 그 창의 자료를 지우지 않는다.
+  function adminBeat() { try { if (isAdmin()) localStorage.setItem(ADMIN_BEAT_KEY, String(Date.now())); } catch (e) {} }
+  function teacherDeviceNow() {
+    try {
+      if (isAdmin()) return true;
+      const rec = readRememberedLogin();
+      if (rec && rec.role === 'admin') return true;
+      return Date.now() - Number(localStorage.getItem(ADMIN_BEAT_KEY) || 0) < 3 * 60 * 1000;
+    } catch (e) { return false; }
+  }
+  function studentDeviceNow() { return !!getCloudSyncUrl() && !teacherDeviceNow(); }
+  function cloudKeyAllowed(k) { return TEACHER_ONLY_KEYS.indexOf(k) < 0 || !studentDeviceNow(); }
+  function readHiddenMsgs() {
+    try { const a = JSON.parse(localStorage.getItem(HIDDEN_MSGS_KEY) || '[]'); return new Set(Array.isArray(a) ? a : []); } catch (e) { return new Set(); }
+  }
+  // 이 기기에서 볼 수 없는 한마디(다른 친구끼리 주고받은 말·지운 말)를 걸러 내고 글 번호만 기억한다.
+  function keepVisibleMessages(list) {
+    if (!studentDeviceNow() || !Array.isArray(list)) return list;
+    const me = currentStudent();
+    const meId = me ? me.id : '';
+    const hidden = readHiddenMsgs();
+    const before = hidden.size;
+    let freed = false;
+    const out = list.filter(m => {
+      const ok = canSeeMessage(m, meId, false) && !(isMsgDeletedByStudent(m) && String(m.stuId) !== String(meId));
+      if (ok) { if (hidden.delete(String(m.id))) freed = true; } else hidden.add(String(m && m.id));
+      return ok;
+    });
+    if (freed || hidden.size !== before) { try { localStorage.setItem(HIDDEN_MSGS_KEY, JSON.stringify(Array.from(hidden).slice(-3000))); } catch (e) {} }
+    return out;
+  }
+  function purgePrivateMessages() {
+    if (!studentDeviceNow()) return;
+    try {
+      const cur = readKey(K.MESSAGES, []);
+      if (Array.isArray(cur)) { const kept = keepVisibleMessages(cur); if (kept.length !== cur.length) localStorage.setItem(K.MESSAGES, JSON.stringify(kept)); }
+      const hidden = readHiddenMsgs();
+      const cells = readCells(MSG_REPLY_ITEMS_KEY);
+      let hit = false;
+      Object.keys(cells).forEach(k => { if (cells[k] && hidden.has(String(cells[k].msgId || ''))) { delete cells[k]; hit = true; } });
+      if (hit) writeCells(MSG_REPLY_ITEMS_KEY, cells);
+      const arr = readKey(MSG_REPLIES_KEY, []);
+      if (Array.isArray(arr) && arr.some(r => r && hidden.has(String(r.msgId || '')))) {
+        localStorage.setItem(MSG_REPLIES_KEY, JSON.stringify(arr.filter(r => !(r && hidden.has(String(r.msgId || ''))))));
+      }
+      localStorage.removeItem(MSG_ITEMS_KEY);
+    } catch (e) {}
+  }
+  // 클라우드에 원본이 있는 것이 확인된 교사 자료만 이 기기에서 지운다.
+  async function purgeTeacherKeys(cloudKeys) {
+    if (!studentDeviceNow()) return;
+    const gone = [];
+    TEACHER_ONLY_KEYS.forEach(k => {
+      const raw = localStorage.getItem(k);
+      if (raw === null || k === LEGACY_NOTES_KEY) return;
+      if (Object.keys(_ob).some(id => id === k || id.indexOf(k + '/') === 0)) return;
+      if ((cloudKeys || []).indexOf(k) < 0 && raw !== '[]' && raw !== '{}') return;
+      localStorage.removeItem(k); gone.push(k);
+    });
+    if (localStorage.getItem(LEGACY_NOTES_KEY) !== null) {
+      const ids = Object.keys(readCells(LEGACY_NOTES_KEY));
+      let safe = !ids.length;
+      if (!safe) {
+        try {
+          const base = getCloudSyncUrl();
+          const has = {};
+          const moved = await (await fetch(`${base}/c21_data/${VAULT_MOVED_KEY}.json`)).json();
+          Object.keys((moved && moved.ids) || {}).forEach(id => { has[id] = 1; });
+          const live = await (await fetch(`${base}/c21_data/${LEGACY_NOTES_KEY}.json?shallow=true`)).json();
+          Object.keys(live && typeof live === 'object' ? live : {}).forEach(id => { has[id] = 1; });
+          const marks = marksFor(LEGACY_NOTES_KEY);
+          safe = ids.every(id => has[id] || marks[id]);
+        } catch (e) { safe = false; }
+      }
+      if (safe && studentDeviceNow()) { localStorage.removeItem(LEGACY_NOTES_KEY); gone.push(LEGACY_NOTES_KEY); }
+    }
+    if (gone.length) { forgetSyncEtags(gone); try { localStorage.setItem(TEACHER_PURGED_KEY, '1'); } catch (e) {} }
+    try { vaultForgetLocalIfSafe(); } catch (e) {}
+  }
+  // 교사 자료가 이 기기에 준비됐는가(비워 둔 기기라면 다시 받은 뒤에만 편집하게 한다 → 빈 목록으로 덮어쓰기 방지)
+  function teacherDataReady() {
+    try { return !getCloudSyncUrl() || localStorage.getItem(TEACHER_PURGED_KEY) !== '1'; } catch (e) { return true; }
+  }
+  // 로그인·로그아웃으로 보는 사람이 바뀌면: 남의 글을 비우고, 새로 볼 수 있는 글을 다시 받는다.
+  function onSessionChanged() {
+    try {
+      if (isAdmin()) adminBeat(); else localStorage.removeItem(ADMIN_BEAT_KEY);
+      if (!getCloudSyncUrl()) return;
+      forgetSyncEtags([K.MESSAGES, MSG_ITEMS_KEY, MSG_REPLIES_KEY, MSG_REPLY_ITEMS_KEY].concat(TEACHER_ONLY_KEYS));
+      purgePrivateMessages();
+      syncLiveFromCloud('session').then(() => { try { renderAfterSync(); } catch (e) {} });
+      if (isAdmin()) vaultSync();
+    } catch (e) {}
+  }
+  setInterval(adminBeat, 5000);
+  window.addEventListener('storage', e => { if (e && e.key === ADMIN_BEAT_KEY && e.newValue === null) adminBeat(); });
+
+  // ===== 💌 v34: 비밀 쪽지도 쪽지 하나 = 한 칸 =====
+  // 학생 기기는 다른 친구의 쪽지를 갖고 있지 않으므로 목록 전체가 아니라 자기 쪽지 한 칸만 올린다.
+  function overlaySecretNotes(list) {
+    const cells = readCells(SECRET_ITEMS_KEY);
+    const ids = Object.keys(cells);
+    if (!ids.length) return list;
+    const marks = marksFor(K.SECRET_NOTES);
+    const byId = new Map();
+    ids.forEach(k => { const c = cells[k]; if (c && c.id && !marks[String(c.id)]) byId.set(String(c.id), c); });
+    const rest = list.filter(n => n && !byId.has(String(n.id)));
+    return [...Array.from(byId.values()).sort((a, b) => Number(b.t || 0) - Number(a.t || 0)), ...rest];
+  }
+  function saveSecretNotes(next) {
+    const cloud = getCloudSyncUrl();
+    const legacyRaw = hasStored(K.SECRET_NOTES) ? readKey(K.SECRET_NOTES, []) : [];
+    const legacy = Array.isArray(legacyRaw) ? legacyRaw : [];
+    const prevById = new Map(); overlaySecretNotes(legacy).forEach(n => { if (n && n.id) prevById.set(String(n.id), n); });
+    const cells = readCells(SECRET_ITEMS_KEY);
+    const keepLocal = !cloud || !studentDeviceNow();
+    const back = [];
+    (Array.isArray(next) ? next : []).forEach(n => {
+      if (!n || !n.id) return;
+      const id = String(n.id);
+      const prev = prevById.get(id);
+      prevById.delete(id);
+      if (prev && obSame(prev, n)) return;
+      if (!prev) back.push(id);
+      const cell = { ...n, id, t: Date.now() };
+      if (keepLocal) cells[id] = cell;
+      pushCellToCloud(SECRET_ITEMS_KEY, id, cell);
+    });
+    if (back.length) unmarkDeletedItems(K.SECRET_NOTES, back);
+    const removed = Array.from(prevById.keys());
+    if (removed.length) {
+      mergeDeletedMarks([{ markKey: K.SECRET_NOTES, ids: removed }]);
+      removed.forEach(id => { if (cells[id]) { delete cells[id]; dropCellInCloud(SECRET_ITEMS_KEY, id); } });
+      const left = legacy.filter(n => n && removed.indexOf(String(n.id)) < 0);
+      if (left.length !== legacy.length) {
+        localStorage.setItem(K.SECRET_NOTES, JSON.stringify(left));
+        pushKeyToCloud(K.SECRET_NOTES, left, legacy);
+        if (!left.length) markListCleared(K.SECRET_NOTES);
+      }
+    }
+    if (keepLocal) writeCells(SECRET_ITEMS_KEY, cells);
+  }
+  function mergeSecretNoteCells(cloudCells) {
+    if (!cloudCells || typeof cloudCells !== 'object' || studentDeviceNow()) return false;
+    const cells = readCells(SECRET_ITEMS_KEY);
+    const marks = marksFor(K.SECRET_NOTES);
+    let changed = false;
+    Object.keys(cloudCells).forEach(k => {
+      const c = cloudCells[k];
+      if (!c || !c.id || marks[String(c.id)] || (cells[k] && Number(cells[k].t || 0) >= Number(c.t || 0))) return;
+      cells[k] = c; changed = true;
+    });
+    if (changed) writeCells(SECRET_ITEMS_KEY, cells);
+    return changed;
+  }
+
+  // ===== 🔑 v34: 학생 비밀번호 — 글자 그대로 저장하지 않는다 =====
+  let _defaultPwHash = '';
+  try { hashSecret('1234').then(h => { _defaultPwHash = h; }); } catch (e) {}
+  function isHashedPw(pw) { return /^(sha256|fnv):/.test(String(pw || '')); }
+  function canHashPw() { return !!(window.crypto && window.crypto.subtle); }
+  function rosterHasPlainPw(list) { return (Array.isArray(list) ? list : []).some(s => s && s.password && !isHashedPw(s.password)); }
+  function pwStateText(s) {
+    const pw = String((s && s.password) || '');
+    if (pw === '1234' || (pw && pw === _defaultPwHash)) return '처음 비번(1234)';
+    return isHashedPw(pw) ? '🔒 설정됨' : '설정됨';
+  }
+  async function hashRosterThenPush(baseVal) {
+    const map = {};
+    for (const s of readKey(K.STUDENTS, []) || []) {
+      const pw = s && s.password ? String(s.password) : '';
+      if (pw && !isHashedPw(pw) && !map[pw]) map[pw] = await hashSecret(pw);
+    }
+    const cur = readKey(K.STUDENTS, []);
+    if (!Array.isArray(cur)) return;
+    const next = cur.map(s => (s && s.password && map[String(s.password)]) ? { ...s, password: map[String(s.password)] } : s);
+    localStorage.setItem(K.STUDENTS, JSON.stringify(next));
+    await pushKeyToCloud(K.STUDENTS, next, baseVal);
+  }
+  function hashRosterIfNeeded() {
+    try {
+      if (!isAdmin() || !canHashPw() || localStorage.getItem(SAMPLE_ROSTER_FLAG) === '1' || !hasStored(K.STUDENTS)) return;
+      const cur = readKey(K.STUDENTS, []);
+      if (rosterHasPlainPw(cur)) hashRosterThenPush(cur).then(() => { try { renderAfterSync(); } catch (e) {} });
+    } catch (e) {}
+  }
+
+  // ===== 🔐 v34: 선생님 전용 보관함 (관찰·상담 메모 · 학생 알레르기) =====
+  // 모든 패드가 함께 쓰는 c21_data 에는 절대 올리지 않는다. 이 기기(c21l_…)에 저장하고,
+  // 선생님이 Firebase 이메일 계정으로 연결했을 때만 c21_teacher 칸과 맞춘다(규칙이 그 계정만 읽고 쓰게 막는다).
+  const VAULT_NOTES_LOCAL = 'c21l_teacher_notes';
+  const VAULT_ALLERGY_LOCAL = 'c21l_allergy';
+  const VAULT_AUTH_KEY = 'c21l_fb_teacher';
+  const VAULT_CLEAN_KEY = 'c21l_vault_clean';
+  const VAULT_MOVED_KEY = 'c21_vault_state';
+  const VAULT_KINDS = { notes: VAULT_NOTES_LOCAL, allergy: VAULT_ALLERGY_LOCAL };
+  let _vaultState = '';            // '' | 'ok' | 'denied' | 'offline' | 'login'
+  let _vaultBusy = null;
+  let _vaultAgain = false;
+  let _vaultTimer = null;
+  let _legacyNotesInCloud = 0;
+  function vaultAuth() {
+    try { const o = JSON.parse(localStorage.getItem(VAULT_AUTH_KEY) || 'null'); return o && o.refreshToken && o.key === getFbApiKey() ? o : null; } catch (e) { return null; }
+  }
+  function vaultOn() { return !!(getCloudSyncUrl() && vaultAuth()); }
+  function vaultSaveAuth(json, prev) {
+    const key = getFbApiKey();
+    const o = {
+      key,
+      email: String(json.email || (prev && prev.email) || ''),
+      uid: String(json.localId || json.user_id || (prev && prev.uid) || ''),
+      idToken: String(json.idToken || json.id_token || ''),
+      refreshToken: String(json.refreshToken || json.refresh_token || (prev && prev.refreshToken) || ''),
+      expiresAt: Date.now() + (Number(json.expiresIn || json.expires_in) || 3600) * 1000,
+    };
+    localStorage.setItem(VAULT_AUTH_KEY, JSON.stringify(o));
+    return o;
+  }
+  async function vaultToken() {
+    const a = vaultAuth();
+    if (!a) return '';
+    if (a.idToken && a.expiresAt - Date.now() > FB_AUTH_EARLY_REFRESH_MS) return a.idToken;
+    try {
+      const json = await fbAuthHttp(FB_AUTH_SECURETOKEN_URL + '?key=' + encodeURIComponent(a.key), {
+        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(a.refreshToken),
+      });
+      return vaultSaveAuth(json, a).idToken;
+    } catch (e) { _vaultState = e && e.code && !/^HTTP 5/.test(e.code) ? 'login' : 'offline'; return ''; }
+  }
+  async function vaultSignIn(email, pw) {
+    const key = getFbApiKey();
+    if (!getCloudSyncUrl()) throw new Error('먼저 위쪽의 동기화 주소를 저장해 주세요.');
+    if (!key) throw new Error('먼저 Firebase 웹 API 키를 저장해 주세요.');
+    try {
+      const json = await fbAuthHttp('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=' + encodeURIComponent(key), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password: pw, returnSecureToken: true }),
+      });
+      vaultSaveAuth(json, null);
+    } catch (e) {
+      const c = String((e && e.code) || '');
+      if (/OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED/.test(c)) throw new Error('Firebase 콘솔에서 이메일/비밀번호 로그인을 먼저 켜 주세요.');
+      if (/EMAIL|PASSWORD|CREDENTIALS/.test(c)) throw new Error('이메일 또는 비밀번호가 맞지 않아요.');
+      if (/TOO_MANY/.test(c)) throw new Error('여러 번 틀려서 잠시 막혔어요. 조금 뒤에 다시 해 주세요.');
+      throw new Error(c ? '연결하지 못했어요 (' + c.slice(0, 60) + ')' : '인터넷 연결을 확인해 주세요.');
+    }
+    await vaultSync();
+  }
+  function vaultStatusText() {
+    if (!getCloudSyncUrl()) return '이 기기에만 저장 중 (여러 기기 동기화를 쓰지 않는 상태)';
+    if (!vaultAuth()) return '연결 안 됨 — 상담 메모와 알레르기는 이 기기에만 저장돼요';
+    if (_vaultState === 'ok') return '✅ 연결됨 — 선생님 계정으로만 열려요';
+    if (_vaultState === 'denied') return '⚠️ 로그인은 됐지만 규칙이 막고 있어요 — 규칙에 선생님 UID를 넣고 게시해 주세요';
+    if (_vaultState === 'login') return '⚠️ 다시 로그인해 주세요';
+    if (_vaultState === 'offline') return '📡 인터넷이 연결되면 맞춰요';
+    return '확인하는 중이에요…';
+  }
+  function vaultTouch() {
+    try { localStorage.setItem(VAULT_CLEAN_KEY, '0'); } catch (e) {}
+    if (_vaultTimer) clearTimeout(_vaultTimer);
+    _vaultTimer = setTimeout(() => { _vaultTimer = null; vaultSync(); }, 400);
+  }
+  function vaultSync() {
+    if (_vaultBusy) { _vaultAgain = true; return _vaultBusy; }
+    _vaultBusy = vaultSyncNow().catch(() => { _vaultState = 'offline'; return false; }).then(ch => {
+      _vaultBusy = null;
+      vaultPaint();
+      if (ch) { try { renderAfterSync(); if (document.getElementById('teacherReportModal').classList.contains('open') && !isTypingNow()) renderTeacherReport(); } catch (e) {} }
+      if (_vaultAgain) { _vaultAgain = false; return vaultSync(); }
+      return ch;
+    });
+    return _vaultBusy;
+  }
+  async function vaultSyncNow() {
+    if (!isAdmin()) return false;
+    let changed = importLegacyNotesLocal();
+    if (!vaultOn()) return changed;
+    const base = getCloudSyncUrl();
+    const tok = await vaultToken();
+    if (!tok) return changed;
+    const url = rel => `${base}/c21_teacher${rel}.json?auth=${encodeURIComponent(tok)}`;
+    const res = await fetch(url(''));
+    if (!res.ok) { _vaultState = (res.status === 401 || res.status === 403) ? 'denied' : 'offline'; return changed; }
+    // 예전에 공용 칸에 올라가 있던 상담 메모를 먼저 이 기기로 모은다.
+    const legacyUrl = `${base}/c21_data/${LEGACY_NOTES_KEY}.json`;
+    let legacy = null;
+    try { const lr = await fetch(legacyUrl); if (lr.ok) legacy = await lr.json(); } catch (e) {}
+    const legacyIds = legacy && typeof legacy === 'object' ? Object.keys(legacy) : [];
+    _legacyNotesInCloud = legacyIds.length;
+    if (legacyIds.length && mergeTeacherNoteCells(legacy)) changed = true;
+    const cloud = (await res.json()) || {};
+    for (const kind of Object.keys(VAULT_KINDS)) {
+      const local = readCells(VAULT_KINDS[kind]);
+      const remote = (cloud[kind] && typeof cloud[kind] === 'object') ? cloud[kind] : {};
+      const up = {};
+      let got = false;
+      Object.keys(remote).forEach(id => { if (Number((local[id] || {}).t || 0) < Number(remote[id].t || 0)) { local[id] = remote[id]; got = true; } });
+      Object.keys(local).forEach(id => { if (Number((remote[id] || {}).t || 0) < Number(local[id].t || 0)) up[id] = local[id]; });
+      if (got) { writeCells(VAULT_KINDS[kind], local); changed = true; }
+      if (Object.keys(up).length) {
+        const w = await fetch(url('/' + kind), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(up) });
+        if (!w.ok) { _vaultState = w.status === 401 ? 'denied' : 'offline'; return changed; }
+      }
+    }
+    _vaultState = 'ok';
+    // 보관함에 모두 들어간 것을 다시 읽어 확인한 뒤에만 공용 칸의 예전 메모를 지운다.
+    if (legacyIds.length) {
+      const chk = await fetch(url('/notes'));
+      const now = chk.ok ? ((await chk.json()) || {}) : {};
+      const marks = marksFor(LEGACY_NOTES_KEY);
+      const safe = chk.ok && legacyIds.every(id => marks[id] || (now[id] && Number(now[id].t || 0) >= Number((legacy[id] || {}).t || 0)));
+      if (safe) {
+        const prev = (await (await fetch(`${base}/c21_data/${VAULT_MOVED_KEY}.json`)).json()) || {};
+        const ids = { ...(prev.ids || {}) };
+        legacyIds.forEach(id => { ids[id] = 1; });
+        if (await pushKeyToCloud(VAULT_MOVED_KEY, { ids })) {
+          const del = await fetch(`${legacyUrl}?auth=${encodeURIComponent(tok)}`, { method: 'DELETE' });
+          if (del.ok) { _legacyNotesInCloud = 0; bumpMetaArea('photo'); }
+        }
+      }
+    }
+    if (!_vaultTimer) { try { localStorage.setItem(VAULT_CLEAN_KEY, '1'); } catch (e) {} }
+    return changed;
+  }
+  // 예전 버전이 이 기기에 남긴 상담 메모(c21_teacher_notes_items)를 새 자리로 옮긴다.
+  function importLegacyNotesLocal() {
+    if (localStorage.getItem(LEGACY_NOTES_KEY) === null) return false;
+    const ch = mergeTeacherNoteCells(readCells(LEGACY_NOTES_KEY));
+    const mine = readCells(VAULT_NOTES_LOCAL);
+    const marks = marksFor(LEGACY_NOTES_KEY);
+    if (Object.keys(readCells(LEGACY_NOTES_KEY)).every(id => mine[id] || marks[id])) localStorage.removeItem(LEGACY_NOTES_KEY);
+    return ch;
+  }
+  // 교사 모드를 끈 공용 기기: 보관함에 모두 올라간 것이 확인됐을 때만 이 기기의 사본을 지운다.
+  function vaultForgetLocalIfSafe() {
+    if (teacherDeviceNow() || !vaultOn() || localStorage.getItem(VAULT_CLEAN_KEY) !== '1') return;
+    localStorage.removeItem(VAULT_NOTES_LOCAL);
+    localStorage.removeItem(VAULT_ALLERGY_LOCAL);
+  }
+  function vaultCardHtml() {
+    const a = vaultAuth();
+    return `
+        <div class="card" style="padding:12px; margin-bottom:12px;" id="vaultCard">
+          <div style="font-weight:700; margin-bottom:4px;">🔐 선생님 전용 보관함 (관찰·상담 메모 · 학생 알레르기)</div>
+          <div class="muted" style="font-size:12px; margin-bottom:8px;">
+            민감한 기록은 학생 패드가 함께 쓰는 곳에 올리지 않아요. 선생님 계정을 연결하면 <b>그 계정으로만 열리는 칸</b>에 보관되어 다른 선생님 기기에서도 볼 수 있어요. 연결하지 않으면 이 기기에만 저장돼요.
+          </div>
+          <div id="vaultStatus" style="font-size:12.5px; font-weight:700; margin-bottom:8px;">${esc(vaultStatusText())}</div>
+          ${a ? `
+          <div class="muted" style="font-size:12px; margin-bottom:8px; word-break:break-all;">계정 ${esc(a.email)}<br>UID <b id="vaultUid" style="user-select:all;">${esc(a.uid)}</b></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnVaultSync">🔄 지금 맞추기</button>
+            <button type="button" class="btn btn-sm" id="btnVaultUid">📋 UID 복사</button>
+            <button type="button" class="btn btn-sm" id="btnVaultOff">연결 해제</button>
+          </div>` : `
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <input type="text" id="vaultEmail" placeholder="Firebase 계정 이메일" inputmode="email" autocapitalize="off" autocomplete="off" style="flex:1; min-width:150px;">
+            <input type="password" id="vaultPw" placeholder="비밀번호" autocomplete="new-password" style="flex:1; min-width:120px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnVaultLogin">연결</button>
+          </div>
+          <div class="muted" style="font-size:11.5px; margin-top:6px;">학생이 쓰는 기기에서는 연결하지 마세요. 계정 만드는 방법은 설정 안내서 4단계에 있어요.</div>`}
+        </div>`;
+  }
+  function vaultPaint() {
+    const card = document.getElementById('vaultCard');
+    if (!card) return;
+    const wasForm = !!card.querySelector('#vaultEmail');
+    if (wasForm === !vaultAuth()) { const st = card.querySelector('#vaultStatus'); if (st) st.textContent = vaultStatusText(); return; }
+    card.outerHTML = vaultCardHtml();
+    vaultBind();
+  }
+  function vaultBind() {
+    const card = document.getElementById('vaultCard');
+    if (!card) return;
+    const say = t => { const st = card.querySelector('#vaultStatus'); if (st) st.textContent = t; };
+    card.querySelector('#btnVaultLogin')?.addEventListener('click', async () => {
+      const email = card.querySelector('#vaultEmail').value.trim();
+      const pw = card.querySelector('#vaultPw').value;
+      if (!email || !pw) { say('이메일과 비밀번호를 모두 입력해 주세요.'); return; }
+      say('연결하는 중이에요…');
+      try { await vaultSignIn(email, pw); } catch (e) { say('⚠️ ' + e.message); }
+    });
+    card.querySelector('#btnVaultSync')?.addEventListener('click', () => { say('맞추는 중이에요…'); vaultSync(); });
+    card.querySelector('#btnVaultUid')?.addEventListener('click', async () => {
+      const uidTxt = (vaultAuth() || {}).uid || '';
+      try { await navigator.clipboard.writeText(uidTxt); say('📋 UID를 복사했어요. 규칙의 "여기에_선생님_UID" 자리에 붙여넣고 게시해 주세요.'); }
+      catch (e) { say('복사가 막혀 있어요. 위 UID를 길게 눌러 복사해 주세요.'); }
+    });
+    card.querySelector('#btnVaultOff')?.addEventListener('click', () => {
+      localStorage.removeItem(VAULT_AUTH_KEY); _vaultState = ''; vaultPaint();
+    });
+  }
+  function vaultMemoNoticeHtml() {
+    if (!getCloudSyncUrl() || (vaultOn() && _vaultState !== 'denied' && _vaultState !== 'login')) return '';
+    return `<div class="v34-note">📍 지금은 <b>이 기기에만</b> 저장돼요. 다른 기기에서도 보려면 ⚙️ 학급 설정의 <b>🔐 선생님 전용 보관함</b>을 연결해 주세요.${_legacyNotesInCloud ? `<br>⚠️ 예전 메모 ${_legacyNotesInCloud}건이 아직 공용 저장소에 남아 있어요. 보관함을 연결하면 자동으로 옮기고 지워요.` : ''}</div>`;
+  }
+  setInterval(() => { if (isAdmin() && vaultOn() && document.visibilityState !== 'hidden') vaultSync(); }, 60000);
+
   // 클라우드에 한 노드만 PUT/DELETE (실패해도 화면은 그대로 쓸 수 있게 조용히 넘어간다)
   // v26: 쓰기가 끝나면 그 자료가 속한 영역의 버전(c21_meta_ver)을 올려
   //      다른 패드가 SSE로 즉시 알아채고 바뀐 키만 ETag로 받게 한다(책장·예전 키는 제외).
   function pushJsonNode(url, val, method = 'PUT', bump = true) {
     try {
-      const opt = { method };
-      if (method !== 'DELETE') {
-        opt.headers = { 'Content-Type': 'application/json' };
-        opt.body = JSON.stringify(val);
-      }
-      const p = fetch(url, opt);
+      const p = sendToCloud(url, method, val);   // v34: 저장 대기함을 거쳐 보낸다
       if (p && typeof p.catch === 'function') p.catch(() => {});
       if (bump && p && typeof p.then === 'function' && typeof areaOfCloudUrl === 'function') {
         const area = areaOfCloudUrl(url);
         if (area && area !== 'legacy' && area !== 'books' && area !== 'meta') {
           const cellPath = cellPathOfCloudUrl(url);
-          p.then(() => { bumpMetaArea(area, cellPath); }).catch(() => {});
+          p.then(res => { if (!res || res.ok !== false) bumpMetaArea(area, cellPath); }).catch(() => {});
         }
       }
       return p;
@@ -6467,19 +7370,17 @@
       return true;
     } catch { return false; }
   }
-  async function pushKeyToCloud(key, val) {
+  async function pushKeyToCloud(key, val, baseVal) {
     const base = getCloudSyncUrl();
-    if (!base) return;
+    if (!base) return false;
     try {
-      await fetch(`${base}/c21_data/${encodeURIComponent(key)}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(val),
-      });
+      const res = await sendToCloud(`${base}/c21_data/${encodeURIComponent(key)}.json`, 'PUT', val, baseVal);
+      if (!res || res.ok === false) return false;   // v34: 저장이 확인됐을 때만 다른 기기에 알린다(대기함이 다시 보내면 그때 알림)
       // v26: 이 쓰기가 끝나면 그 자료의 영역 버전을 올린다(예전 키 c21_moods·c21_role_checks 등은 제외).
       const area = areaOfCloudKey(key);
       if (area && area !== 'legacy' && area !== 'meta') bumpMetaArea(area);
-    } catch {}
+      return true;
+    } catch { return false; }
   }
   // ===== 📉 v26: 영역 버전(c21_meta_ver) · SSE · ETag 조건부 GET =====
   // v27: 지난 세션의 마지막 meta 버전을 되살린다(meta ETag 가 304 일 때 '이미 책장을 맞춘 버전' 비교가 되도록).
@@ -6616,7 +7517,7 @@
     const base = getCloudSyncUrl();
     if (!base || _cloudPaused) return false;
     const uniq = [];
-    paths.forEach(p => { if (p && uniq.indexOf(p) < 0) uniq.push(p); });
+    paths.forEach(p => { if (p && uniq.indexOf(p) < 0 && cloudKeyAllowed(p.split('/')[0])) uniq.push(p); });
     if (!uniq.length) return false;
     try {
       const got = await Promise.all(uniq.map(p => etagGet(base, 'c21_data/' + p.split('/').map(encodeURIComponent).join('/')).then(g => ({ p, g }))));
@@ -6636,7 +7537,7 @@
         data[parts[0]][parts[1]] = g.data;
       });
       let changed = false;
-      if (Object.keys(data).length) changed = applyCloudData(data, { fullSnapshot: false });
+      if (Object.keys(data).length) changed = applyCloudData(data, { fullSnapshot: false, cells: true });
       if (changed) { try { healMoodMapFromItems(); } catch (e) {} renderAfterSync(); }
       if (needFull) { await fetchAreaFromCloud(area); }
       return changed;
@@ -6720,7 +7621,7 @@
     _metaQueueBusy[area] = true;
     let changed = false;
     try {
-      const keys = AREA_KEYS[area];
+      const keys = AREA_KEYS[area].filter(cloudKeyAllowed);
       const got = await Promise.all(keys.map(k => etagGet(base, 'c21_data/' + encodeURIComponent(k)).then(g => ({ k, g }))));
       const data = {};
       got.forEach(({ k, g }) => {
@@ -6739,11 +7640,14 @@
 
   // 전체 라이브 스냅샷: c21_data 의 키 목록(shallow, ~1KB) → 키마다 ETag 조건부 GET.
   // 책장(c21_books*: 1.38MB)과 c21_meta_ver 는 여기서 받지 않는다.
+  let _lastLiveSyncFailed = true;
   async function syncLiveFromCloud(reason) {
     const base = getCloudSyncUrl();
     if (!base) return false;
     if (_liveSyncBusy) { _liveSyncAgain = true; return false; }
     _liveSyncBusy = true;
+    _lastLiveSyncFailed = true;
+    const asTeacher = isAdmin();
     let changed = false;
     try {
       // 1) meta 버전을 먼저 읽어 기준을 맞춘다(이어지는 키 조회가 그보다 새 스냅샷이 되도록).
@@ -6763,7 +7667,7 @@
       if (!res || !res.ok) return changed;
       const keyMap = await res.json();
       const cloudKeys = (keyMap && typeof keyMap === 'object') ? Object.keys(keyMap) : [];
-      const liveKeys = cloudKeys.filter(k => k !== K.BOOKS && k !== BOOKS_ITEMS_KEY && k !== BOOKS_DELETED_KEY && k !== META_VER_KEY && k !== 'c21_photo_blobs');
+      const liveKeys = cloudKeys.filter(k => k !== K.BOOKS && k !== BOOKS_ITEMS_KEY && k !== BOOKS_DELETED_KEY && k !== META_VER_KEY && k !== 'c21_photo_blobs' && cloudKeyAllowed(k));
       // 3) 키마다 ETag 조건부 GET — 안 바뀐 키는 304(본문 0 bytes)
       const data = {};
       const got = await Promise.all(liveKeys.map(k => etagGet(base, 'c21_data/' + encodeURIComponent(k)).then(g => ({ k, g }))));
@@ -6774,6 +7678,16 @@
       // 4) 라이브 자료 병합(전체 스냅샷 기준)
       if (Object.keys(data).length) {
         if (applyCloudData(data, { fullSnapshot: true, cloudKeys })) changed = true;
+      }
+      // v34: 학생 기기면 남은 교사 자료·남의 글을 비우고, 교사 기기면 '자료를 다 받았음'을 표시한다.
+      _lastLiveSyncFailed = got.some(({ g }) => !g || g.failed);
+      if (cloudKeys.indexOf(K.STUDENTS) >= 0) { try { localStorage.setItem(SAMPLE_ROSTER_FLAG, '0'); } catch (e) {} }   // 클라우드에 진짜 명단이 있으면 예시 명단이 아니다
+      purgePrivateMessages();
+      await purgeTeacherKeys(cloudKeys);
+      if (asTeacher && isAdmin() && !_lastLiveSyncFailed) {
+        if (!teacherDataReady()) { localStorage.removeItem(TEACHER_PURGED_KEY); setTimeout(() => { try { renderAfterSync(); } catch (e) {} }, 0); }
+        hashRosterIfNeeded();
+        compactCheckCells();
       }
       // 5) c21_meta_ver 이 아직 없는 학급이면 이 기기가 한 번 만들어 둔다(다음 쓰기부터 영역 버전이 올라간다).
       if (mg && !mg.failed && !mg.notModified && !metaExists) await ensureMetaInit(base);
@@ -7034,7 +7948,7 @@
     if (!base) return;
     _backupBusy = true;
     try {
-      const keys = LIVE_BACKUP_KEYS;
+      const keys = LIVE_BACKUP_KEYS.filter(cloudKeyAllowed);
       const got = await Promise.all(keys.map(k => etagGet(base, 'c21_data/' + encodeURIComponent(k)).then(g => ({ k, g }))));
       const data = {};
       got.forEach(({ k, g }) => {
@@ -7122,6 +8036,14 @@
     if (!data || typeof data !== 'object') return false;
     const fullSnapshot = opts.fullSnapshot !== false;
     let changed = false;
+      // v34: 아직 올리는 중인 목록은 클라우드의 옛 값으로 덮지 않고, 학생 기기는 교사 자료를 받지 않는다.
+      data = Object.assign({}, data);
+      Object.keys(data).forEach(k => {
+        if (obHoldsKey(k)) { delete data[k]; forgetSyncEtags([k]); }
+        else if (!cloudKeyAllowed(k)) delete data[k];
+      });
+      if (mergeCheckCells(data[CHECK_ITEMS_KEY], opts.cells)) changed = true;
+      if (mergeSecretNoteCells(data[SECRET_ITEMS_KEY])) changed = true;
       // 📚 책장: 배열 + 책별 항목 + 삭제 표시를 id로 병합한다.
       // (삭제된 책 제외, 같은 id는 최신 updatedAt, 서로 다른 새 id는 모두 보존 → 동시 등록분이 살아남는다)
       if (data[K.BOOKS] || data[BOOKS_ITEMS_KEY] || data[BOOKS_DELETED_KEY]) {
@@ -7181,15 +8103,18 @@
       if (mergeSeededDefaults(data[SEEDED_DEFAULTS_KEY])) changed = true;
       // v21: 🙋 손들기 · 🗒️ 교사 메모 · 📸 사진·댓글 · 🎟️ 쿠폰 신청 칸도 칸마다 합친다.
       if (mergeHandItemCells(data[HAND_ITEMS_KEY])) changed = true;
-      if (mergeTeacherNoteCells(data[TEACHER_NOTES_KEY])) changed = true;
+      if (data[LEGACY_NOTES_KEY] && isAdmin()) {   // v34: 예전 공용 칸의 상담 메모는 이 기기로 옮겨 담기만 한다
+        _legacyNotesInCloud = Object.keys(data[LEGACY_NOTES_KEY]).length;
+        if (mergeTeacherNoteCells(data[LEGACY_NOTES_KEY])) { changed = true; vaultTouch(); }
+      }
       if (mergePhotoItemCells(data[PHOTO_ITEMS_KEY])) changed = true;
       if (mergePhotoReplyCells(data[PHOTO_REPLY_ITEMS_KEY])) changed = true;
       if (mergeShopRequestCells(data[SHOP_REQ_ITEMS_KEY])) changed = true;
       // 💬 한마디·답글: 한마디별 칸과 목록을 id로 합친다(동시에 쓴 글이 사라지지 않게).
       if (data[K.MESSAGES] || data[MSG_ITEMS_KEY]) {
-        const merged = filterDeletedItems(K.MESSAGES, mergeMessageLists([
+        const merged = keepVisibleMessages(filterDeletedItems(K.MESSAGES, mergeMessageLists([
           readKey(K.MESSAGES, []), data[K.MESSAGES], data[MSG_ITEMS_KEY]
-        ]));
+        ])));
         const nextStr = JSON.stringify(merged);
         if (localStorage.getItem(K.MESSAGES) !== nextStr) {
           localStorage.setItem(K.MESSAGES, nextStr);
@@ -7214,7 +8139,7 @@
         if (k === WANT_ITEMS_KEY || k === WANT_JOINS_KEY) return; // 위에서 칸별로 병합
         if (k === K.LESSON_LINKS || k === LESSON_ITEMS_KEY) return; // v25: 위에서 id별로 합침
         if (k === BIRTHDAYS_KEY || k === MANITTO_CHOICES_KEY) return; // 위에서 칸별로 병합
-        if (k === HAND_ITEMS_KEY || k === TEACHER_NOTES_KEY || k === PHOTO_ITEMS_KEY || k === PHOTO_REPLY_ITEMS_KEY || k === SHOP_REQ_ITEMS_KEY) return; // v21 칸별 병합
+        if (k === CHECK_ITEMS_KEY || k === SECRET_ITEMS_KEY || k === HAND_ITEMS_KEY || k === LEGACY_NOTES_KEY || k === PHOTO_ITEMS_KEY || k === PHOTO_REPLY_ITEMS_KEY || k === SHOP_REQ_ITEMS_KEY) return; // v21 칸별 병합
         if (k === K.STUDENTS || k === STUDENT_ITEMS_KEY || k === ECON_TX_ITEMS_KEY || k === MANITTO_HISTORY_ITEMS_KEY || k === SEEDED_DEFAULTS_KEY) return; // v22 칸별 병합
         if (k === PHOTO_BODY_CACHE_KEY || k === SAMPLE_ROSTER_FLAG) return; // v22: 이 기기 전용
         if (k === 'c21_cloud_url' || k === CLOUD_OFF_KEY) return; // v26: 동기화 주소 설정은 기기 몫
@@ -7258,6 +8183,7 @@
         Object.keys(cloudCleared).forEach(k => {
           if (!k) return;
           if (data[k] !== undefined && data[k] !== null) return; // 아직 내용이 있으면 그대로 둔다
+          if (obHoldsKey(k) || !cloudKeyAllowed(k)) return;
           if (opts.cloudKeys && opts.cloudKeys.length && opts.cloudKeys.indexOf(k) >= 0) return; // v26: 클라우드에 키가 살아 있으면 그대로 둔다
           const raw = localStorage.getItem(k);
           if (raw == null) { try { localStorage.setItem(k, '[]'); changed = true; } catch (e) {} return; }
@@ -7275,14 +8201,14 @@
       try { seen = JSON.parse(sessionStorage.getItem(SYNC_SEEN_KEY) || '[]'); } catch (e) { seen = []; }
       if (Array.isArray(seen) && seen.length) {
         seen.forEach(k => {
-          if (!k || present.has(k)) return;
+          if (!k || present.has(k) || obHoldsKey(k)) return;
           if (k === DELETED_MARKS_KEY || k === CLEARED_KEY) return;
           if (k === K.MOODS || k === MOOD_ITEMS_KEY || k === AVATAR_ITEMS_KEY) return; // 칸별 저장소는 이 기기 몫
           if (k === POLL_ITEMS_KEY || k === POLL_VOTES_KEY || k === ROLE_ITEMS_KEY) return;
           if (k === WANT_ITEMS_KEY || k === WANT_JOINS_KEY) return;
           if (k === K.LESSON_LINKS || k === LESSON_ITEMS_KEY) return; // v25: 위에서 id별로 합침
           if (k === BIRTHDAYS_KEY || k === MANITTO_CHOICES_KEY) return;
-          if (k === HAND_ITEMS_KEY || k === TEACHER_NOTES_KEY || k === PHOTO_ITEMS_KEY || k === PHOTO_REPLY_ITEMS_KEY || k === SHOP_REQ_ITEMS_KEY) return;
+          if (k === CHECK_ITEMS_KEY || k === SECRET_ITEMS_KEY || k === HAND_ITEMS_KEY || k === LEGACY_NOTES_KEY || k === PHOTO_ITEMS_KEY || k === PHOTO_REPLY_ITEMS_KEY || k === SHOP_REQ_ITEMS_KEY) return;
           if (k === K.STUDENTS || k === STUDENT_ITEMS_KEY || k === ECON_TX_ITEMS_KEY || k === MANITTO_HISTORY_ITEMS_KEY || k === SEEDED_DEFAULTS_KEY) return;
           if (k === PHOTO_BODY_CACHE_KEY || k === SAMPLE_ROSTER_FLAG) return;
           if (k === K.MESSAGES || k === MSG_ITEMS_KEY || k === MSG_REPLIES_KEY || k === MSG_REPLY_ITEMS_KEY) return;
@@ -7315,6 +8241,15 @@
   }
 
   function writeKey(key, val, opts) {
+    // v34: 비밀 쪽지는 쪽지 한 칸씩, 상담 메모는 선생님 전용 보관함으로만.
+    if (key === K.SECRET_NOTES) { saveSecretNotes(val); return; }
+    if (key === LEGACY_NOTES_KEY) { if (mergeTeacherNoteCells(val)) vaultTouch(); return; }
+    // v34: 제출·과제 체크는 바뀐 학생 칸만 올린다. 제목·순서·추가·삭제가 바뀐 때만 목록도 올린다.
+    if (isCheckListKey(key) && Array.isArray(val) && !saveCheckCells(key, val)) {
+      localStorage.setItem(key, JSON.stringify(val));
+      return;
+    }
+    let prevForMerge = null;
     // 한마디는 한 칸씩 올린다(여러 명이 동시에 써도 서로 지우지 않게).
     if (key === K.MESSAGES) {
       const prevMsg = hasStored(key) ? readKey(key, []) : null;
@@ -7349,6 +8284,7 @@
     // 이 기기에서 사라진 항목은 삭제 표시를 남긴다 → 다른 패드가 예전 목록을 올려도 되살아나지 않는다.
     try {
       const prev = hasStored(key) ? readKey(key, null) : null;
+      prevForMerge = prev;
       if (prev !== null) {
         const removed = removedItemsOf(key, prev, val);
         if (removed.length) mergeDeletedMarks(removed);
@@ -7362,7 +8298,9 @@
       }
     } catch (e) {}
     localStorage.setItem(key, JSON.stringify(val));
-    pushKeyToCloud(key, val);
+    // v34: 명단에 글자 그대로인 비밀번호가 있으면 암호화한 뒤에 올린다.
+    if (key === K.STUDENTS && canHashPw() && rosterHasPlainPw(val)) { hashRosterThenPush(prevForMerge); return; }
+    pushKeyToCloud(key, val, prevForMerge);
   }
   // v26: 클라우드(Firebase)가 빈 배열/빈 객체를 저장하지 않아 빠진 필드를 이 기기 값으로 살린다.
   function preserveLocalEmptyFields(localArr, cloudArr) {
@@ -7750,9 +8688,10 @@
     if (typeof pushAvatarItemToCloud === 'function') pushAvatarItemToCloud(stuId, saved);
   }
   function getList(key, fallback) {
+    if (key === K.SECRET_NOTES && !hasStored(key)) return overlaySecretNotes([]);
     if (hasStored(key)) {
       const arr = readKey(key, []);
-      if (Array.isArray(arr)) return arr;
+      if (Array.isArray(arr)) return isCheckListKey(key) ? overlayCheckCells(arr) : key === K.SECRET_NOTES ? overlaySecretNotes(arr) : arr;
       return Array.isArray(fallback) ? fallback.slice() : [];
     }
     // v22: 저장값이 없을 때 예시(fallback)는 최초 1회만 시드한다(교사가 비운 목록이 예시로 되살아나지 않게).
@@ -7981,9 +8920,11 @@
     catch { return null; }
   }
   function setSession(sess) {
+    const before = sessionStorage.getItem('c21_session') || '';
     // v32.2: 로그아웃(세션 지우기)이면 이 기기에 기억된 로그인도 함께 지운다.
     if (!sess) { sessionStorage.removeItem('c21_session'); clearRememberedLogin(); }
     else sessionStorage.setItem('c21_session', JSON.stringify(sess));
+    if ((sessionStorage.getItem('c21_session') || '') !== before) onSessionChanged();   // v34
   }
   // ===== v32.2: 🔐 로그인 기억하기(자동 로그인) — 이 기기(localStorage)에만 저장 =====
   // · 키는 c21l_ (기기 전용) — Firebase 동기화(AREA_KEYS) · 전체 백업(c21_) 어느 쪽에도 들어가지 않는다.
@@ -8827,7 +9768,10 @@
     const now = new Date();
     const ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
     const fileName = `우리반-대시보드-백업-${ymd}.json`;
-    const payload = { exportedAt: now.toISOString(), version: '3.2', data };
+    // v34: 이 기기·전용 보관함에만 있는 교사 기록도 백업 파일에는 함께 담는다.
+    delete data[LEGACY_NOTES_KEY];
+    const teacher = { notes: readCells(VAULT_NOTES_LOCAL), allergy: readCells(VAULT_ALLERGY_LOCAL), comments: readKey(RP_COMMENT_KEY, {}) || {} };
+    const payload = { exportedAt: now.toISOString(), version: '3.4', data, teacher };
     const json = JSON.stringify(payload, null, 2);
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -8848,7 +9792,34 @@
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('백업 파일 형식이 아니에요.');
     const keys = Object.keys(data).filter(k => k.indexOf('c21_') === 0);
     if (!keys.length) throw new Error('복원할 우리반 데이터(c21_)가 없어요.');
-    keys.forEach(k => writeKey(k, data[k]));
+    // v34: 백업 안의 체크 칸·쪽지 칸은 목록에 합쳐서 되돌린다(이 기기 전용 값은 되돌리지 않는다).
+    const tmpIdx = {};
+    const ckCells = data[CHECK_ITEMS_KEY] || {};
+    Object.keys(ckCells).forEach(k => { const p = cellParts(k); if (p && ckCells[k]) (tmpIdx[p[0]] = tmpIdx[p[0]] || {})[p[1]] = ckCells[k]; });
+    [K.TASKS, K.SUBMISSIONS].forEach(k => { if (Array.isArray(data[k])) data[k] = overlayCheckCells(data[k], tmpIdx); });
+    if (data[SECRET_ITEMS_KEY]) {
+      const byId = new Map();
+      [...(Array.isArray(data[K.SECRET_NOTES]) ? data[K.SECRET_NOTES] : []), ...Object.values(data[SECRET_ITEMS_KEY])].forEach(n => { if (n && n.id) byId.set(String(n.id), n); });
+      data[K.SECRET_NOTES] = Array.from(byId.values());
+    }
+    const skip = [CHECK_ITEMS_KEY, SECRET_ITEMS_KEY, VAULT_MOVED_KEY, LAST_BACKUP_KEY, META_VER_KEY, 'c21_meal_cache', PHOTO_BODY_CACHE_KEY, SAMPLE_ROSTER_FLAG];
+    keys.concat(data[K.SECRET_NOTES] && keys.indexOf(K.SECRET_NOTES) < 0 ? [K.SECRET_NOTES] : []).forEach(k => { if (skip.indexOf(k) < 0) writeKey(k, data[k]); });
+    if (parsed.teacher && typeof parsed.teacher === 'object') {
+      [['notes', VAULT_NOTES_LOCAL], ['allergy', VAULT_ALLERGY_LOCAL]].forEach(([name, lk]) => {
+        const from = parsed.teacher[name] || {};
+        const cur = readCells(lk);
+        const back = [];
+        Object.keys(from).forEach(id => {
+          if (!from[id] || from[id].deleted) return;
+          if (cur[id] && !cur[id].deleted && Number(cur[id].t || 0) >= Number(from[id].t || 0)) return;
+          cur[id] = { ...from[id], t: Date.now() }; back.push(id);
+        });
+        writeCells(lk, cur);
+        if (name === 'notes') unmarkDeletedItems(LEGACY_NOTES_KEY, back);
+      });
+      if (parsed.teacher.comments) localStorage.setItem(RP_COMMENT_KEY, JSON.stringify({ ...parsed.teacher.comments, ...(readKey(RP_COMMENT_KEY, {}) || {}) }));
+      vaultTouch();
+    }
     // 백업의 명단에 담긴 블록 캐릭터도 학생 칸(최신)으로 옮겨 담는다(복원한 캐릭터가 바로 보이게).
     if (Array.isArray(data[K.STUDENTS])) {
       data[K.STUDENTS].forEach(s => {
@@ -8947,8 +9918,347 @@
     });
   });
 
+  // ===== 💾 v34: 백업 알림 (교사 화면에만) =====
+  const LAST_BACKUP_KEY = 'c21_last_backup';
+  const BACKUP_SNOOZE_KEY = 'c21l_backup_snooze';
+  const BACKUP_EVERY_DAYS = 30;
+  function lastBackupAt() { const v = readKey(LAST_BACKUP_KEY, null); return Number(v && v.t) || 0; }
+  function markBackupDone() {
+    const v = { t: Date.now() };
+    localStorage.setItem(LAST_BACKUP_KEY, JSON.stringify(v));
+    pushKeyToCloud(LAST_BACKUP_KEY, v);
+  }
+  // 백업 직전에 클라우드와 한 번 맞춘 뒤 저장한다(방금 로그인한 기기에서 일부만 담기지 않게).
+  async function runFullBackup() {
+    let fresh = true;
+    if (getCloudSyncUrl()) {
+      await pullAllFromCloud();
+      fresh = !_lastLiveSyncFailed && teacherDataReady();
+      if (!teacherDataReady()) throw new Error('자료를 아직 다 받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');
+      await vaultSync();
+    }
+    const res = exportFullBackup();
+    markBackupDone();
+    renderBackupNag();
+    return { ...res, fresh };
+  }
+  function renderBackupNag() {
+    const box = document.getElementById('backupNag');
+    if (!box) return;
+    let show = false;
+    let days = 0;
+    const last = lastBackupAt();
+    try {
+      const real = hasStored(K.STUDENTS) && localStorage.getItem(SAMPLE_ROSTER_FLAG) !== '1' && getStudents().length > 0;
+      days = last ? Math.floor((Date.now() - last) / 86400000) : -1;
+      show = isAdmin() && real && (days < 0 || days >= BACKUP_EVERY_DAYS) && Date.now() > Number(localStorage.getItem(BACKUP_SNOOZE_KEY) || 0);
+    } catch (e) { show = false; }
+    box.hidden = !show;
+    if (!show) { box.innerHTML = ''; return; }
+    box.innerHTML = `<span class="backup-nag-txt">💾 ${days < 0 ? '아직 백업한 기록이 없어요.' : `마지막 백업이 <b>${days}일 전</b>이에요.`} 파일 하나로 저장해 두면 자료가 지워져도 되돌릴 수 있어요.</span>
+      <span class="backup-nag-btns"><button type="button" class="btn btn-primary btn-sm" id="btnNagBackup">지금 백업</button><button type="button" class="btn btn-sm" id="btnNagLater">7일 뒤에</button></span>`;
+    box.querySelector('#btnNagBackup').addEventListener('click', async e => {
+      const b = e.currentTarget;
+      b.disabled = true; b.textContent = '저장하는 중…';
+      try { await runFullBackup(); }
+      catch (err) { const t = box.querySelector('.backup-nag-txt'); if (t) t.textContent = '⚠️ ' + (err && err.message ? err.message : '백업하지 못했어요.'); b.disabled = false; b.textContent = '다시 시도'; }
+    });
+    box.querySelector('#btnNagLater').addEventListener('click', () => {
+      try { localStorage.setItem(BACKUP_SNOOZE_KEY, String(Date.now() + 7 * 86400000)); } catch (e) {}
+      renderBackupNag();
+    });
+  }
+
+  // ===== 🥜 v34: 급식 알레르기 =====
+  const ALLERGENS = ['난류', '우유', '메밀', '땅콩', '대두', '밀', '고등어', '게', '새우', '돼지고기', '복숭아', '토마토', '아황산류', '호두', '닭고기', '쇠고기', '오징어', '조개류', '잣'];
+  function allergenName(n) { return ALLERGENS[Number(n) - 1] || ''; }
+  // 'NEIS 메뉴 이름 끝의 (5.6.13)' 또는 '돈까스5.6.13.' → [5,6,13]
+  function parseAllergens(raw) {
+    const s = String(raw || '').trim();
+    const out = [];
+    const add = t => t.split('.').forEach(x => { const n = Number(x.trim()); if (x.trim() && n >= 1 && n <= 19 && out.indexOf(n) < 0) out.push(n); });
+    let m; const re = /\(\s*([0-9]{1,2}(?:\s*\.\s*[0-9]{1,2})*\s*\.?)\s*\)/g;
+    while ((m = re.exec(s))) add(m[1]);
+    if (!out.length) { const t = s.match(/(?:^|[^0-9.])((?:[0-9]{1,2}\.)+)$/); if (t) add(t[1]); }
+    return out.sort((a, b) => a - b);
+  }
+  function allergyCell(stuId) {
+    const c = readCells(VAULT_ALLERGY_LOCAL)[String(stuId)];
+    return c && ((Array.isArray(c.a) && c.a.length) || c.memo) ? { a: Array.isArray(c.a) ? c.a : [], memo: String(c.memo || '') } : null;
+  }
+  function saveAllergy(stuId, nums, memo) {
+    const cells = readCells(VAULT_ALLERGY_LOCAL);
+    const cur = cells[String(stuId)] || {};
+    cells[String(stuId)] = { a: nums, memo: String(memo || '').trim().slice(0, 200), t: Math.max(Date.now(), Number(cur.t || 0) + 1) };
+    writeCells(VAULT_ALLERGY_LOCAL, cells);
+    vaultTouch();
+  }
+  // 한 끼 메뉴에서 조심할 학생들. known=false 면 메뉴에 알레르기 번호가 하나도 없다는 뜻('안전'이 아니다).
+  function mealAllergyHits(meal) {
+    const lists = (meal && meal.allergens) || [];
+    const known = lists.some(a => a && a.length);
+    const hits = [];
+    const memoOnly = [];
+    getStudents().forEach(s => {
+      const c = allergyCell(s.id);
+      if (!c) return;
+      const foods = [];
+      lists.forEach((nums, i) => {
+        const bad = (nums || []).filter(n => c.a.indexOf(n) >= 0);
+        if (bad.length) foods.push({ dish: meal.dishes[i], why: bad.map(allergenName) });
+      });
+      if (foods.length) hits.push({ s, foods, memo: c.memo });
+      else if (c.memo) memoOnly.push({ s, memo: c.memo });
+    });
+    return { known, hits, memoOnly };
+  }
+  function todayMealNow() {
+    const t = todayYmdStr().replace(/-/g, '');
+    return ((mealState && mealState.week_meals) || []).filter(m => m.ymd === t);
+  }
+  function anyAllergyKids() { const cells = readCells(VAULT_ALLERGY_LOCAL); return getStudents().some(s => cells[s.id] && allergyCell(s.id)); }
+  function allergyHitsHtml(meal) {
+    const r = mealAllergyHits(meal);
+    const memo = r.memoOnly.length ? `<div class="alg-memo">번호에 없는 재료라 직접 확인: ${r.memoOnly.map(x => `<b>${esc(x.s.name)}</b> (${esc(x.memo)})`).join(', ')}</div>` : '';
+    if (!r.known) return `<div class="alg-warn">⚠️ 이 날 식단에는 알레르기 번호가 없어요. 급식실에 직접 확인해 주세요.</div>${memo}`;
+    if (!r.hits.length) return `<div class="muted" style="font-size:12px;">등록한 재료와 겹치는 메뉴를 찾지 못했어요.</div>${memo}`;
+    return r.hits.map(h => `<div class="alg-row"><b>${esc(h.s.num)}번 ${esc(h.s.name)}</b> ${h.foods.map(f => `<span class="alg-food">${esc(f.dish)} <i>${esc(f.why.join('·'))}</i></span>`).join(' ')}${h.memo ? `<span class="muted" style="font-size:12px;"> 메모: ${esc(h.memo)}</span>` : ''}</div>`).join('') + memo;
+  }
+  const ALLERGY_FOOT = '<p class="muted" style="font-size:11.5px; margin:10px 0 0;">나이스 식단에 적힌 번호로 찾은 참고용이에요. 실제 재료는 급식실에 확인해 주세요.</p>';
+  function renderMealAllergy() {
+    const box = document.getElementById('mealAllergyBox');
+    if (!box) return;
+    const meals = todayMealNow();
+    if (!isAdmin() || !meals.length || !anyAllergyKids()) { box.innerHTML = ''; box.hidden = true; return; }
+    const rs = meals.map(mealAllergyHits);
+    const n = new Set([].concat(...rs.map(r => r.hits.map(h => h.s.id)))).size;
+    const unknown = rs.some(r => !r.known);
+    const memo = rs.some(r => r.memoOnly.length);
+    box.hidden = false;
+    // 화면이 TV로 비칠 수 있어 이름은 누른 뒤에만 보여 준다.
+    box.innerHTML = `<button type="button" class="btn btn-sm meal-alg-btn ${n || unknown ? 'warn' : ''}" id="btnMealAllergy">${n ? `⚠️ 알레르기 확인 ${n}명` : unknown ? '⚠️ 알레르기 정보 없음' : memo ? '🥜 알레르기 메모 확인' : '🥜 오늘 겹침 없음'}</button>`;
+    box.querySelector('#btnMealAllergy').addEventListener('click', () => {
+      document.getElementById('allergyBody').innerHTML = `${todayMealNow().map(m => `<div style="font-weight:800; margin:4px 0 8px;">오늘 ${esc(m.meal_type)}</div>${allergyHitsHtml(m)}`).join('')}${ALLERGY_FOOT}
+        <div style="display:flex; justify-content:flex-end; margin-top:10px;"><button type="button" class="btn btn-sm" id="btnAllergyManage">🥜 알레르기 등록·수정</button></div>`;
+      document.getElementById('btnAllergyManage').addEventListener('click', () => openAllergyManager());
+      openModal('allergyModal');
+    });
+  }
+  function openAllergyManager(selId) {
+    if (!isAdmin()) return;
+    const body = document.getElementById('allergyBody');
+    const students = getStudents();
+    const sel = students.find(s => s.id === selId) || null;
+    const cur = sel ? (allergyCell(sel.id) || { a: [], memo: '' }) : null;
+    body.innerHTML = `
+      <div class="muted" style="font-size:12.5px; margin-bottom:8px;">학생을 눌러 조심할 재료를 골라 주세요. 학생 화면과 TV에는 나오지 않아요.</div>
+      ${vaultMemoNoticeHtml()}
+      <div class="alg-stus">${students.map(s => { const c = allergyCell(s.id); return `<button type="button" class="btn btn-sm ${sel && sel.id === s.id ? 'btn-primary' : ''}" data-alg-stu="${esc(s.id)}">${esc(s.num)}. ${esc(s.name)}${c ? ' 🥜' : ''}</button>`; }).join('')}</div>
+      ${sel ? `<div class="card" style="padding:12px; margin:12px 0 0;">
+        <div style="font-weight:800; margin-bottom:8px;">${esc(sel.num)}번 ${esc(sel.name)}</div>
+        <div class="alg-checks">${ALLERGENS.map((n, i) => `<label><input type="checkbox" data-alg-n="${i + 1}" ${cur.a.indexOf(i + 1) >= 0 ? 'checked' : ''}> ${i + 1}. ${esc(n)}</label>`).join('')}</div>
+        <input type="text" id="algMemo" maxlength="200" value="${esc(cur.memo)}" placeholder="메모 (예: 키위, 익힌 달걀은 괜찮음)" style="width:100%; margin-top:10px;">
+        <div style="display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-top:8px;"><span class="muted" id="algMsg" style="font-size:12px;"></span><button type="button" class="btn btn-green btn-sm" id="btnAlgSave">💾 저장</button></div>
+      </div>` : ''}${ALLERGY_FOOT}`;
+    body.querySelectorAll('[data-alg-stu]').forEach(b => b.addEventListener('click', () => openAllergyManager(b.dataset.algStu)));
+    body.querySelector('#btnAlgSave')?.addEventListener('click', () => {
+      const nums = Array.from(body.querySelectorAll('[data-alg-n]:checked')).map(x => Number(x.dataset.algN));
+      saveAllergy(sel.id, nums, body.querySelector('#algMemo').value);
+      openAllergyManager(sel.id);
+      const m = document.getElementById('algMsg'); if (m) m.textContent = '✅ 저장했어요';
+      renderMealAllergy();
+    });
+    openModal('allergyModal');
+  }
+
+  // ===== 💛 v34: 오늘 챙길 아이 (💼 업무 탭) =====
+  let careOpen = false;
+  function careReasonsToday() {
+    const today = todayYmdStr();
+    const moods = getMoodData();
+    const work = trWorkItems().filter(it => !isCheckItemCompleted(it));
+    const isYmd = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '').trim());
+    const dow = new Date(today + 'T12:00:00').getDay();
+    const meals = todayMealNow();
+    const algMap = {};
+    meals.forEach(m => mealAllergyHits(m).hits.forEach(h => { algMap[h.s.id] = (algMap[h.s.id] || []).concat(h.foods.map(f => f.dish)); }));
+    const out = [];
+    getStudents().forEach(s => {
+      const why = [];
+      const bd = birthdayCellOf(s.id);
+      if (bd) {
+        for (let i = 0; i <= (dow === 5 ? 2 : 0); i++) {
+          if (ymdShift(today, i).slice(5) === bd.md) why.push({ k: 'bday', t: i ? `🎂 ${i === 1 ? '내일' : '모레'} 생일` : '🎂 오늘 생일' });
+        }
+      }
+      // 최근 7일 안에서 '기록한 날' 기준으로 이어서 힘든 기분이었는지 본다.
+      const rec = [];
+      for (let i = 0; i < 7; i++) { const def = moodDef((moods[ymdShift(today, -i)] || {})[s.id]); if (def) rec.push({ i, def }); }
+      let run = 0;
+      while (run < rec.length && rec[run].def.valence < 0) run++;
+      if (run >= 2) why.push({ k: 'mood', t: `${rec[0].def.emoji} 힘든 기분이 ${run}번 이어짐` });
+      else if (run === 1 && rec[0].i === 0) why.push({ k: 'mood', t: `${rec[0].def.emoji} 오늘 ${rec[0].def.label}` });
+      const undone = work.filter(it => !isItemDoneForStu(it, s.id));
+      const late = undone.filter(it => isYmd(it.due) && String(it.due).trim() < today);
+      if (late.length >= 2) why.push({ k: 'work', t: `📋 기한 지난 과제 ${late.length}개` });
+      else if (undone.length >= 3) why.push({ k: 'work', t: `📋 안 낸 과제 ${undone.length}개` });
+      if (algMap[s.id]) why.push({ k: 'alg', t: `🥜 급식 확인: ${Array.from(new Set(algMap[s.id])).join(', ')}` });
+      if (why.length) out.push({ s, why });
+    });
+    const w = { alg: 4, mood: 3, bday: 2, work: 1 };
+    const score = r => r.why.reduce((n, x) => n + w[x.k], 0);
+    return out.sort((a, b) => score(b) - score(a) || a.s.num - b.s.num);
+  }
+  function careCardHtml() {
+    const list = careReasonsToday();
+    return `<div class="work-item" data-work-item="care">
+      <section class="card work-card work-card-v28" id="workCareCard" data-card-id="care">
+        <div class="wc-head"><h3>💛 오늘 챙길 아이</h3>
+          <div style="display:flex; gap:4px; flex-wrap:wrap; align-items:center;">
+            ${list.length ? `<button type="button" class="btn btn-sm" id="btnCareToggle" aria-expanded="${careOpen}">${careOpen ? '이름 가리기' : `${list.length}명 보기`}</button>` : ''}
+            ${uiCardMoveBarHtml('work', 'care')}
+          </div>
+        </div>
+        ${!list.length ? '<div class="muted" style="font-size:13px;">오늘은 따로 챙길 신호가 없어요.</div>'
+          : !careOpen ? `<div class="muted" style="font-size:13px;">오늘 살펴볼 학생이 <b>${list.length}명</b> 있어요. 화면이 TV에 비칠 수 있어 이름은 가려 두었어요.</div>`
+          : `<div class="care-list">${list.map(r => `<button type="button" class="care-row" data-care-stu="${esc(r.s.id)}"><b>${esc(r.s.num)}번 ${esc(r.s.name)}</b><span class="care-why">${r.why.map(x => `<span class="pill-tag">${esc(x.t)}</span>`).join('')}</span></button>`).join('')}</div>`}
+        <div class="muted" style="font-size:11.5px; margin-top:8px;">생일 · 힘든 기분 · 밀린 과제 · 급식 알레르기를 모아 보여 줘요. 누르면 그 학생 리포트가 열려요.</div>
+      </section>
+    </div>`;
+  }
+  function bindCareCard(container) {
+    container.querySelector('#btnCareToggle')?.addEventListener('click', () => { careOpen = !careOpen; render(); });
+    container.querySelectorAll('[data-care-stu]').forEach(b => b.addEventListener('click', () => {
+      openTeacherReportModal();
+      trSel = b.dataset.careStu;
+      renderTeacherReport();
+    }));
+  }
+
+  // ===== 🖨️ v34: 학생별 한 장 리포트 인쇄 =====
+  const RP_COMMENT_KEY = 'c21l_report_comments';
+  const RP_SECTIONS = [['mood', '😊 마음'], ['role', '🧹 1인 1역'], ['work', '📋 제출·과제'], ['books', '📚 독서'], ['badge', '🏅 칭찬 배지'], ['econ', '🏦 경제'], ['comment', '✏️ 선생님 말씀']];
+  let rpState = { ids: [], range: 'month', off: {}, at: 0 };
+  function rpRangeOf(kind) {
+    const today = todayYmdStr();
+    const y = Number(today.slice(0, 4)), m = Number(today.slice(5, 7));
+    if (kind === 'prev') { const e = ymdShift(today.slice(0, 8) + '01', -1); return { from: e.slice(0, 8) + '01', to: e }; }
+    if (kind === 'term') { const from = m >= 3 && m <= 8 ? `${y}-03-01` : `${m <= 2 ? y - 1 : y}-09-01`; return { from, to: today }; }
+    if (kind === 'all') return { from: '0000-00-00', to: today };
+    return { from: today.slice(0, 8) + '01', to: today };
+  }
+  function rpDateText(r) {
+    const f = d => `${Number(d.slice(0, 4))}. ${Number(d.slice(5, 7))}. ${Number(d.slice(8, 10))}.`;
+    return r.from === '0000-00-00' ? `처음 ~ ${f(r.to)}` : `${f(r.from)} ~ ${f(r.to)}`;
+  }
+  function rpBar(pct) { return `<div class="rp-bar"><i style="width:${Math.max(0, Math.min(100, Math.round(pct)))}%"></i></div>`; }
+  function rpPageHtml(stu) {
+    const r = rpRangeOf(rpState.range);
+    const inR = d => !!d && d >= r.from && d <= r.to;
+    const on = k => !rpState.off[k];
+    const cfg = getClassSettings();
+    const cards = [];
+    if (on('mood')) {
+      const es = trMoodEntries(stu.id).filter(e => inR(e.ymd));
+      const by = {};
+      es.forEach(e => { by[e.key] = by[e.key] || { ...e, n: 0 }; by[e.key].n++; });
+      const top = Object.keys(by).map(k => by[k]).sort((a, b) => b.n - a.n).slice(0, 6);
+      cards.push(['😊 마음', es.length ? `<div class="rp-big">${es.length}<small>일 기록</small></div><div class="rp-tags">${top.map(x => `<span>${x.emoji} ${esc(x.label)} ${x.n}</span>`).join('')}</div>` : '<p class="rp-none">이 기간의 기록이 없어요.</p>']);
+    }
+    if (on('role')) {
+      const checks = getRoleChecks();
+      const used = Object.keys(checks).filter(d => inR(d) && Array.isArray(checks[d]) && checks[d].length).sort();
+      let total = 0, done = 0;
+      if (used.length) {
+        for (let d = used[0], n = 0; d <= r.to && n < 400; d = ymdShift(d, 1), n++) {
+          if (!isSchoolDayYmd(d)) continue;
+          total++; if ((checks[d] || []).indexOf(stu.id) >= 0) done++;
+        }
+      }
+      cards.push(['🧹 1인 1역', `<p class="rp-line">맡은 일 <b>${esc(getRoleName(stu))}</b></p>${total ? `<div class="rp-big">${done}<small>/ ${total}일</small></div>${rpBar(done / total * 100)}` : '<p class="rp-none">이 기간의 기록이 없어요.</p>'}`]);
+    }
+    if (on('work')) {
+      const its = trWorkItems().filter(it => { const d = parseAnyDateToYmd(it.due) || String(it.completedAt || ''); return !d || !/^\d{4}-/.test(d) || (d >= r.from && (d <= r.to || !it.completed)); });
+      const done = its.filter(it => isItemDoneForStu(it, stu.id)).length;
+      const todo = its.filter(it => !isItemDoneForStu(it, stu.id));
+      cards.push(['📋 제출·과제', its.length ? `<div class="rp-big">${done}<small>/ ${its.length}개 완료</small></div>${rpBar(done / its.length * 100)}${todo.length ? `<ul class="rp-list">${todo.slice(0, 5).map(it => `<li>${esc(it.title)}</li>`).join('')}${todo.length > 5 ? `<li>그 밖에 ${todo.length - 5}개</li>` : ''}</ul>` : '<p class="rp-line">모두 해냈어요!</p>'}` : '<p class="rp-none">이 기간의 과제가 없어요.</p>']);
+    }
+    if (on('books')) {
+      const bs = dashReadRecords(stu).filter(b => (b.ymd ? inR(b.ymd) : rpState.range === 'all'));
+      cards.push(['📚 독서', bs.length ? `<div class="rp-big">${bs.length}<small>권</small></div><ul class="rp-list">${bs.slice(0, 5).map(b => `<li>${esc(b.title)}</li>`).join('')}${bs.length > 5 ? `<li>그 밖에 ${bs.length - 5}권</li>` : ''}</ul>` : '<p class="rp-none">이 기간의 기록이 없어요.</p>']);
+    }
+    if (on('badge')) {
+      const as = studentBadges(stu.id).filter(a => { const d = parseAnyDateToYmd(a.date || a.time); return d ? inR(d) : rpState.range === 'all'; });
+      const by = {};
+      as.forEach(a => { const def = BADGE_DEFAULTS.find(b => b.key === a.key) || {}; const k = a.label || def.label || a.key; by[k] = by[k] || { e: a.emoji || def.emoji || '🏅', n: 0 }; by[k].n++; });
+      cards.push(['🏅 칭찬 배지', as.length ? `<div class="rp-big">${as.length}<small>개</small></div><div class="rp-tags">${Object.keys(by).slice(0, 10).map(k => `<span>${esc(by[k].e)} ${esc(k)}${by[k].n > 1 ? ` ×${by[k].n}` : ''}</span>`).join('')}</div>` : '<p class="rp-none">이 기간에 받은 배지가 없어요.</p>']);
+    }
+    if (on('econ')) {
+      const stock = calcStudentStockValue(stu, getStocks());
+      cards.push(['🏦 경제 (오늘 기준)', `<div class="rp-big">${fmtMoney((stu.balance || 0) + (stu.savings || 0) + stock)}</div><p class="rp-line">통장 ${fmtMoney(stu.balance)} · 저금 ${fmtMoney(stu.savings)} · 주식 ${fmtMoney(stock)}</p>`]);
+    }
+    const txt = String((readKey(RP_COMMENT_KEY, {}) || {})[stu.id] || '').trim();
+    return `<article class="rp-page">
+      <header class="rp-head"><img src="${avatarSrc(stu)}" alt=""><div><h1>${esc(stu.name)}<small>${cfg.grade ? `${esc(cfg.grade)}학년 ${esc(cfg.classNum)}반 ` : ''}${esc(stu.num)}번</small></h1><p>${esc(rpDateText(r))} 우리반 생활 기록</p></div></header>
+      <div class="rp-grid">${cards.map(c => `<section><h2>${c[0]}</h2>${c[1]}</section>`).join('')}</div>
+      ${on('comment') ? `<section class="rp-comment"><h2>✏️ 선생님 말씀</h2><p>${esc(txt)}</p></section>` : ''}
+    </article>`;
+  }
+  function openReportPrint(ids) {
+    if (!isAdmin()) return;
+    rpState.ids = ids && ids.length ? ids : getStudents().map(s => s.id);
+    rpState.at = 0;
+    renderReportPrint();
+    openModal('reportPrintModal');
+  }
+  function renderReportPrint() {
+    const body = document.getElementById('reportPrintBody');
+    const stus = rpState.ids.map(id => findStudent(id)).filter(Boolean);
+    if (!stus.length) { body.innerHTML = '<div class="muted">학생 명단이 비어 있어요.</div>'; return; }
+    rpState.at = Math.max(0, Math.min(stus.length - 1, rpState.at));
+    const stu = stus[rpState.at];
+    const text = String((readKey(RP_COMMENT_KEY, {}) || {})[stu.id] || '');
+    body.innerHTML = `
+      <div class="rp-tools">
+        <label>기간 <select id="rpRange">${[['month', '이번 달'], ['prev', '지난달'], ['term', '이번 학기'], ['all', '전체']].map(o => `<option value="${o[0]}" ${rpState.range === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></label>
+        <div class="rp-secs">${RP_SECTIONS.map(s => `<label><input type="checkbox" data-rp-sec="${s[0]}" ${rpState.off[s[0]] ? '' : 'checked'}> ${s[1]}</label>`).join('')}</div>
+      </div>
+      <div class="rp-nav">
+        ${stus.length > 1 ? `<button type="button" class="btn btn-sm" id="rpPrev" ${rpState.at ? '' : 'disabled'} aria-label="이전 학생">◀</button><b>${esc(stu.num)}번 ${esc(stu.name)} (${rpState.at + 1}/${stus.length})</b><button type="button" class="btn btn-sm" id="rpNext" ${rpState.at < stus.length - 1 ? '' : 'disabled'} aria-label="다음 학생">▶</button>` : `<b>${esc(stu.num)}번 ${esc(stu.name)}</b>`}
+        <button type="button" class="btn btn-primary btn-sm" id="rpPrint" style="margin-left:auto;">🖨️ ${stus.length > 1 ? `${stus.length}명 모두 인쇄` : '인쇄'}</button>
+      </div>
+      <textarea id="rpComment" rows="2" maxlength="400" placeholder="${esc(stu.name)} 학생에게 남길 선생님 말씀 (비워 두면 손으로 쓸 수 있는 빈칸으로 인쇄돼요)">${esc(text)}</textarea>
+      <div class="rp-preview" id="rpPreview">${rpPageHtml(stu)}</div>
+      <div class="muted" style="font-size:12px; margin-top:8px;">비밀 쪽지, 관찰·상담 메모, 알레르기, 친구끼리 나눈 한마디는 넣지 않아요. PDF로 저장하려면 인쇄 창에서 'PDF로 저장'을 고르세요. 선생님 말씀은 이 기기에만 저장돼요.</div>`;
+    body.querySelector('#rpRange').addEventListener('change', e => { rpState.range = e.target.value; renderReportPrint(); });
+    body.querySelectorAll('[data-rp-sec]').forEach(c => c.addEventListener('change', () => { rpState.off[c.dataset.rpSec] = !c.checked; renderReportPrint(); }));
+    body.querySelector('#rpPrev')?.addEventListener('click', () => { rpState.at--; renderReportPrint(); });
+    body.querySelector('#rpNext')?.addEventListener('click', () => { rpState.at++; renderReportPrint(); });
+    body.querySelector('#rpComment').addEventListener('input', e => {
+      const all = readKey(RP_COMMENT_KEY, {}) || {};
+      all[stu.id] = e.target.value;
+      try { localStorage.setItem(RP_COMMENT_KEY, JSON.stringify(all)); } catch (err) {}
+      const p = body.querySelector('.rp-comment p'); if (p) p.textContent = e.target.value;
+    });
+    body.querySelector('#rpPrint').addEventListener('click', printReports);
+  }
+  function printReports() {
+    let root = document.getElementById('rpPrintRoot');
+    if (!root) { root = document.createElement('div'); root.id = 'rpPrintRoot'; document.body.appendChild(root); }
+    root.innerHTML = rpState.ids.map(id => findStudent(id)).filter(Boolean).map(rpPageHtml).join('');
+    document.body.classList.add('rp-printing');
+    // 아이패드는 인쇄 미리보기를 만들기 전에 '인쇄 끝'을 알리기도 해서, 다음에 화면을 만질 때 비운다(화면에는 원래 안 보인다).
+    const done = () => {
+      document.body.classList.remove('rp-printing'); root.innerHTML = '';
+      ['pointerdown', 'keydown'].forEach(n => window.removeEventListener(n, done, true));
+    };
+    setTimeout(() => ['pointerdown', 'keydown'].forEach(n => window.addEventListener(n, done, true)), 800);
+    setTimeout(() => window.print(), 50);
+  }
+
   // ===== 급식 렌더링 & 최신화 =====
   function renderMealBanner() {
+    try { renderMealAllergy(); } catch (e) {}
     const dishesRow = document.getElementById('mealDishesRow');
     const calBadge = document.getElementById('mealCalBadge');
     const schoolBadge = document.getElementById('mealSchoolBadge');
@@ -8972,7 +10282,7 @@
   }
 
   function cleanDishName(raw) {
-    return String(raw || '').replace(/\s*\([0-9.]+\)/g, '').trim();
+    return String(raw || '').replace(/\s*\([0-9.\s]+\)/g, '').replace(/([^0-9.])(?:[0-9]{1,2}\.)+$/, '$1').trim();
   }
 
   async function refreshMealIfNeeded(force = false) {
@@ -8980,7 +10290,7 @@
       const n = new Date();
       const pad = v => String(v).padStart(2, '0');
       const nowYmd = `${n.getFullYear()}${pad(n.getMonth()+1)}${pad(n.getDate())}`;
-      if (!force && mealState && mealState.today_ymd === nowYmd && mealState.ok) return;
+      if (!force && mealState && mealState.today_ymd === nowYmd && mealState.ok && mealState.av === 1) return;   // av: 알레르기 번호까지 담은 형식
 
       const day = n.getDay();
       const diffToMon = (day === 0 ? -6 : 1 - day);
@@ -8999,18 +10309,21 @@
       const weekMeals = rows.map(r => {
         const ymd = r.MLSV_YMD || '';
         const dt = ymd.length === 8 ? new Date(Number(ymd.slice(0,4)), Number(ymd.slice(4,6))-1, Number(ymd.slice(6,8))) : n;
-        const dishes = String(r.DDISH_NM || '').split('<br/>').map(cleanDishName).filter(Boolean);
+        const rawDishes = String(r.DDISH_NM || '').split(/<br\s*\/?>/i).filter(x => cleanDishName(x));
+        const dishes = rawDishes.map(cleanDishName);
         return {
           ymd,
           date_label: ymd.length === 8 ? `${Number(ymd.slice(4,6))}/${Number(ymd.slice(6,8))}(${wkNames[dt.getDay()]})` : ymd,
           meal_type: r.MMEAL_SC_NM || '중식',
           dishes,
+          allergens: rawDishes.map(parseAllergens),
           cal: r.CAL_INFO || '',
         };
       });
       const todayMeal = weekMeals.find(w => w.ymd === nowYmd) || null;
       mealState = {
         ok: true,
+        av: 1,
         school: '전주교육대학교전주부설초등학교',
         today_ymd: nowYmd,
         today_meal: todayMeal,
@@ -9038,12 +10351,13 @@
           ${list.map(m => `
             <div class="card" style="padding:12px; ${m.ymd === todayYmd ? 'border-color:var(--accent); background:var(--accent-soft);' : ''}">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                <b>${esc(m.date)} (${esc(m.weekday)}) · ${esc(m.meal_type)} ${m.ymd === todayYmd ? '⭐ 오늘' : ''}</b>
+                <b>${esc(m.date_label)} · ${esc(m.meal_type)} ${m.ymd === todayYmd ? '⭐ 오늘' : ''}</b>
                 <span class="muted">${esc(m.cal)}</span>
               </div>
               <div class="meal-dishes">
-                ${(m.dishes || []).map(x => `<span class="dish-chip">${esc(x)}</span>`).join('')}
+                ${(m.dishes || []).map((x, i) => { const al = (m.allergens || [])[i] || []; return `<span class="dish-chip">${esc(x)}${al.length ? ` <span class="dish-num">${al.join('.')}</span>` : ''}</span>`; }).join('')}
               </div>
+              ${isAdmin() && anyAllergyKids() ? `<details style="margin-top:8px;"><summary style="cursor:pointer; font-size:12.5px; font-weight:700;">🥜 ${(r => r.hits.length ? `알레르기 확인 ${r.hits.length}명` : r.known ? '겹치는 메뉴 없음' : '알레르기 번호 없음')(mealAllergyHits(m))}</summary>${allergyHitsHtml(m)}</details>` : ''}
             </div>
           `).join('')}
         </div>
@@ -9052,6 +10366,8 @@
         </p>
       `;
     }
+    if (isAdmin()) body.insertAdjacentHTML('beforeend', '<div style="display:flex; justify-content:flex-end; margin-top:8px;"><button type="button" class="btn btn-sm" data-open-allergy="1">🥜 학생 알레르기 등록</button></div>');
+    body.querySelector('[data-open-allergy]')?.addEventListener('click', () => { closeModal('weekMealModal'); openAllergyManager(); });
     openModal('weekMealModal');
   });
 
@@ -9295,7 +10611,7 @@
         <div class="card" style="padding:12px; margin-bottom:12px;">
           <div style="font-weight:700; margin-bottom:4px;">💾 전체 데이터 백업</div>
           <div class="muted" style="font-size:12px; margin-bottom:8px;">
-            우리반 데이터(학생·계정·출석·독서·경제·1인 1역 등 저장된 모든 값)를 파일 하나로 내려받거나, 백업 파일로 되돌릴 수 있어요.
+            우리반 데이터(학생·계정·출석·독서·경제·1인 1역 등 저장된 모든 값)를 파일 하나로 내려받거나, 백업 파일로 되돌릴 수 있어요. <b>상담 메모·알레르기 같은 민감한 기록도 들어 있으니</b> 파일을 안전한 곳에 보관해 주세요.
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary btn-sm" id="btnExportBackup">📥 전체 백업 파일 저장</button>
@@ -9304,6 +10620,8 @@
           </div>
           <div class="muted" id="backupStatus" style="font-size:12px; margin-top:8px; min-height:16px;"></div>
         </div>
+
+        ${vaultCardHtml()}
 
         <div class="muted" style="font-size:12px; margin:0 0 12px; padding:9px 11px; background:var(--surface-2); border:1px dashed var(--border); border-radius:12px;">
           🗓️ <b>주간 시간표</b>(과목·준비물·점심시간·아침활동)는 교사 전용 <b>💼 업무</b> 탭에서 설정해요. 저장하면 위쪽 <b>오늘의 시간표</b>에 바로 반영됩니다.
@@ -9383,6 +10701,7 @@
       `;
 
       body.querySelector('#btnCancelCfg').addEventListener('click', () => closeModal('classSettingsModal'));
+      vaultBind();
       // ---- 🔒 v33: Firebase Auth(익명 로그인) 웹 API 키 저장 — 저장하면 바로 익명 토큰 연결을 시도한다 ----
       // v33.1: 비우고 저장하면 기본 내장 키로 자동 복귀(기본 내장 키가 없는 배포용은 예전 공개 읽기 모드로 복귀)
       body.querySelector('#btnSaveFbApiKey')?.addEventListener('click', async () => {
@@ -9481,10 +10800,11 @@
         const el = body.querySelector('#backupStatus');
         if (el) el.innerHTML = html;
       };
-      body.querySelector('#btnExportBackup')?.addEventListener('click', () => {
+      body.querySelector('#btnExportBackup')?.addEventListener('click', async () => {
         try {
-          const res = exportFullBackup();
-          setBackupStatus(`✅ <b>${esc(res.name)}</b> 파일로 저장했어요. (데이터 ${res.count}개)`);
+          setBackupStatus('최신 자료를 모으는 중이에요…');
+          const res = await runFullBackup();
+          setBackupStatus(`✅ <b>${esc(res.name)}</b> 파일로 저장했어요. (데이터 ${res.count}개)${res.fresh ? '' : '<br>⚠️ 인터넷에 연결되지 않아 이 기기에 있는 자료만 담았어요.'}`);
         } catch (err) {
           setBackupStatus(`백업 저장에 실패했어요: ${esc(err && err.message ? err.message : String(err))}`);
         }
@@ -11011,7 +12331,7 @@
   //  · c21_check_order = [...항목id]  (교사가 정한 우선순위 — 학생 화면·TV에도 같은 순서로 보인다)
   const UI_ORDER_KEY = 'c21_ui_order';
   const UI_CARD_DEFAULTS = {
-    work: ['notice', 'cal', 'todo', 'memo', 'school', 'dday', 'tt', 'links'],
+    work: ['care', 'notice', 'cal', 'todo', 'memo', 'school', 'dday', 'tt', 'links'],
     calendar: ['cal', 'bulk', 'dday', 'list'],
   };
   function getUiOrder(scope) {
@@ -11020,7 +12340,7 @@
     const saved = (raw && Array.isArray(raw[scope])) ? raw[scope].map(String) : [];
     const out = [];
     saved.forEach(id => { if (defs.indexOf(id) >= 0 && out.indexOf(id) < 0) out.push(id); });
-    defs.forEach(id => { if (out.indexOf(id) < 0) out.push(id); });
+    defs.forEach(id => { if (out.indexOf(id) < 0) { if (id === 'care') out.unshift(id); else out.push(id); } });
     return out;
   }
   function setUiOrder(scope, ids) {
@@ -11676,6 +12996,11 @@
       container.innerHTML = `<section class="card"><div class="muted" style="padding:8px 2px;">💼 업무 탭은 선생님만 볼 수 있어요.</div></section>`;
       return;
     }
+    if (!teacherDataReady()) {
+      container.innerHTML = `<section class="card"><div style="padding:8px 2px;">⏳ 이 기기로 업무 자료를 불러오는 중이에요. 오래 걸리면 인터넷 연결을 확인해 주세요. <button type="button" class="btn btn-sm" id="btnWorkRetry">다시 불러오기</button></div></section>`;
+      container.querySelector('#btnWorkRetry').addEventListener('click', () => { syncLiveFromCloud('retry'); });
+      return;
+    }
     const cfg = getClassSettings();
     const today = todayYmdStr();
     const events = getWorkEvents().slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
@@ -11717,6 +13042,7 @@
         </div>
       </div>
       <div class="work-grid work-grid-v28" id="workGrid" data-card-scope="work">
+        ${careCardHtml()}
         ${noticeCardHtml()}
         <div class="work-item" data-work-item="cal">
           <section class="card work-card work-card-v28" id="workCalCard" data-card-id="cal">
@@ -11977,6 +13303,7 @@
 
     // v28: 업무 카드 순서 이동(끌기 + ▲/▼)
     bindUiCardMove(container, 'work', '.work-grid-v28 .work-card');
+    bindCareCard(container);
 
     // v30.3: 🔖 즐겨찾기 인터넷주소 카드(추가·수정·삭제·▲▼ 정렬)
     bindWorkLinksCard(container);
@@ -13386,14 +14713,15 @@
   }
 
   // ---------- 3) 🗒️ 교사 전용 학생 관찰·상담 메모 ----------
-  //  · 메모 하나 = 한 칸 c21_teacher_notes_items/{메모id} → PUT.
+  //  · 메모 하나 = 한 칸 {메모id: {id, stuId, date, text, …, t}}
   //  · 학생 리포트(교사 전용) 안에만 있고, 학생 화면·학생 리포트에는 절대 나오지 않는다.
-  const TEACHER_NOTES_KEY = 'c21_teacher_notes_items';
+  // v34: 공용 칸에는 더 이상 올리지 않는다 — 이 기기 + 선생님 전용 보관함(vaultSync)에만 저장.
+  const TEACHER_NOTES_KEY = VAULT_NOTES_LOCAL;
   let trNoteEditId = '';
   let trNoteDeleteId = '';
   function getTeacherNotes(stuIdOpt) {
     const cells = readCells(TEACHER_NOTES_KEY);
-    const marks = deletedMarkMap(TEACHER_NOTES_KEY);
+    const marks = deletedMarkMap(LEGACY_NOTES_KEY);
     const out = [];
     Object.keys(cells).forEach(k => {
       const c = cells[k];
@@ -13425,21 +14753,22 @@
     };
     cells[id] = cell;
     writeCells(TEACHER_NOTES_KEY, cells);
-    pushCellToCloud(TEACHER_NOTES_KEY, id, cell);
+    vaultTouch();
     return cell;
   }
   function deleteTeacherNote(noteId) {
     const id = String(noteId || '');
     if (!id) return;
     const cells = readCells(TEACHER_NOTES_KEY);
-    if (cells[id]) { delete cells[id]; writeCells(TEACHER_NOTES_KEY, cells); }
-    recordDeletedMark(TEACHER_NOTES_KEY, id);
-    pushCellToCloud(TEACHER_NOTES_KEY, id, null);
+    cells[id] = { id, deleted: 1, t: Math.max(Date.now(), Number((cells[id] || {}).t || 0) + 1) };
+    writeCells(TEACHER_NOTES_KEY, cells);
+    recordDeletedMark(LEGACY_NOTES_KEY, id);
+    vaultTouch();
   }
   function mergeTeacherNoteCells(cloudCells) {
     if (!cloudCells || typeof cloudCells !== 'object' || Array.isArray(cloudCells)) return false;
     const local = readCells(TEACHER_NOTES_KEY);
-    const marks = deletedMarkMap(TEACHER_NOTES_KEY);
+    const marks = deletedMarkMap(LEGACY_NOTES_KEY);
     let changed = false;
     Object.keys(cloudCells).forEach(k => {
       const cell = cloudCells[k];
@@ -13464,6 +14793,7 @@
     const today = todayYmdStr();
     return `
       <div class="tr-memo-private">🔒 교사만 보는 관찰·상담 메모예요. 학생 화면과 학생 리포트에는 보이지 않아요.</div>
+      ${vaultMemoNoticeHtml()}
       <div class="tr-memo-form">
         <div class="tr-memo-form-row">
           <label class="muted" style="font-size:12px; font-weight:800;">날짜</label>
@@ -14842,7 +16172,7 @@
   }
   function tvCleanDishName(raw) {
     if (typeof cleanDishName === 'function') return cleanDishName(raw);
-    return String(raw || '').replace(/\s*\([0-9.]+\)/g, '').trim();
+    return String(raw || '').replace(/\s*\([0-9.\s]+\)/g, '').replace(/([^0-9.])(?:[0-9]{1,2}\.)+$/, '$1').trim();
   }
   function tvMealHtml() {
     if (!mealState) return `<div class="tv-empty">급식 정보를 불러오지 못했어요.</div>`;
@@ -20050,6 +21380,7 @@
               </div>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; justify-content:flex-end;">
+              <button type="button" class="btn btn-sm btn-primary" data-rp-open="${esc(stu.id)}">🖨️ 한 장 인쇄</button>
               <button type="button" class="btn btn-sm btn-green" id="btnExportStudentExcel" data-export-student-excel="1">📊 엑셀 다운로드</button>
               <button type="button" class="btn btn-sm" data-tr-select="ALL">📋 전체로</button>
             </div>
@@ -20084,7 +21415,10 @@
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
             <div class="muted" style="font-size:12px;">학생 카드를 누르면 그 학생의 자세한 리포트(11개 탭)로 바로 이동해요.</div>
-            <button type="button" class="btn btn-sm btn-green" id="btnExportClassExcel" data-export-class-excel="1">📥 우리반 전체 리포트 엑셀</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-primary" data-rp-open="ALL">🖨️ 한 장 리포트 인쇄</button>
+              <button type="button" class="btn btn-sm btn-green" id="btnExportClassExcel" data-export-class-excel="1">📥 우리반 전체 리포트 엑셀</button>
+            </div>
           </div>
           <div class="tr-stu-list">
             ${rows.map(r => `
@@ -20127,6 +21461,7 @@
       </div>
     `;
 
+    body.querySelectorAll('[data-rp-open]').forEach(b => b.addEventListener('click', () => openReportPrint(b.dataset.rpOpen === 'ALL' ? [] : [b.dataset.rpOpen])));
     body.querySelectorAll('[data-tr-select]').forEach(el => {
       el.addEventListener('click', () => {
         trSel = el.dataset.trSelect || 'ALL';
@@ -21865,6 +23200,7 @@
   function mergeReplyCells(cloudCells) {
     if (!cloudCells || typeof cloudCells !== 'object' || Array.isArray(cloudCells)) return false;
     const cells = readCells(MSG_REPLY_ITEMS_KEY);
+    const hiddenMsgs = studentDeviceNow() ? readHiddenMsgs() : new Set();
     let changed = false;
     Object.keys(cloudCells).forEach(k => {
       const c = cloudCells[k];
@@ -21874,6 +23210,7 @@
       const t = Number(c.t || 0);
       const cur = cells[ck];
       if (cur && Number(cur.t || 0) >= t) return;
+      if (hiddenMsgs.has(String(c.msgId || ''))) return;   // v34: 볼 수 없는 글의 답글은 남기지 않는다
       cells[ck] = { ...c, id: String(c.id || ck), t };
       changed = true;
     });
@@ -21884,11 +23221,12 @@
     if (!Array.isArray(cloudArr)) return false;
     const arr = getList(MSG_REPLIES_KEY, []);
     const ids = new Set(arr.map(r => (r && r.id ? String(r.id) : '')));
+    const hiddenMsgs = studentDeviceNow() ? readHiddenMsgs() : new Set();
     let changed = false;
     cloudArr.forEach(r => {
       if (!r || !r.id) return;
       const id = String(r.id);
-      if (ids.has(id)) return;
+      if (ids.has(id) || hiddenMsgs.has(String(r.msgId || ''))) return;
       arr.push(r);
       ids.add(id);
       changed = true;
@@ -23647,7 +24985,7 @@
           <div class="stu-row roster-item" data-stu-row="${esc(s.id)}">
             <span class="stu-row-num">${esc(s.num)}</span>
             <span class="stu-row-name">${esc(s.name)} <span class="muted" style="font-weight:600; font-size:11px;">${esc(s.gender || '')}</span></span>
-            <span class="stu-row-id muted">ID <b>${esc(s.username)}</b> · 비번 <b>${/^(sha256|fnv):/.test(String(s.password || '')) ? '🔒 설정됨' : esc(s.password)}</b> · ${esc(s.roleName)} (${fmtMoney(s.salary)})${bdayTextOf(s.id) ? ` · 🎂 ${esc(bdayTextOf(s.id))}` : ''}</span>
+            <span class="stu-row-id muted">ID <b>${esc(s.username)}</b> · 비번 <b>${esc(pwStateText(s))}</b> · ${esc(s.roleName)} (${fmtMoney(s.salary)})${bdayTextOf(s.id) ? ` · 🎂 ${esc(bdayTextOf(s.id))}` : ''}</span>
             <span class="stu-row-btns">
               <label class="btn btn-sm" style="cursor:pointer; padding:3px 7px;" title="픽셀사진">
                 📷
@@ -26594,6 +27932,7 @@
     renderClassAndTimetable();
     renderHeaderActions();
     try { renderHdrQr(); } catch (e) {}   // v28: 제목 줄 오른쪽 끝 QR
+    try { renderBackupNag(); } catch (e) {}
     renderMealBanner();
     renderTabs();
     renderClassTempBanner();
@@ -27238,6 +28577,8 @@
   render();
   refreshMealIfNeeded(false);
   try { restoreOpenModalAfterReload(); } catch (e) {}
+  flushOutbox();   // v34: 지난번에 못 보낸 기록부터 올린다
+  if (isAdmin()) { adminBeat(); importLegacyNotesLocal(); vaultSync(); if (!getCloudSyncUrl()) hashRosterIfNeeded(); }
   pullAllFromCloud().then(async changed => {
     if (!changed) await seedCloudIfEmpty();
     try { healMoodMapFromItems(); } catch (e) {}
