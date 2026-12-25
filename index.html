@@ -4713,6 +4713,28 @@
   .work-todo-row.editing .btn { white-space: nowrap; }
   html[data-theme="default"] .work-todo-row .wt-edit-input { font-size: 14px; font-weight: 600; }
 
+  /* ===== 🏖️ v34.3: 방학·공휴일 ===== */
+  .cal-cell.off { background: #fdeeee; border-color: #f3d3d1; }
+  .cal-cell.off .cal-day-num, .cal-cell.sun .cal-day-num { color: #b3372e; }
+  .cal-cell.sat .cal-day-num { color: #2f62b5; }
+  .cal-cell.off.today { border-color: var(--accent); }
+  .cal-off-pill { font-size: 10.5px; font-weight: 800; color: #9c2b23; background: #f9d9d6; border-radius: 6px; padding: 1px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cal-off-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; font-size: 13px; }
+  .cal-off-line span { background: #f9d9d6; color: #7d211b; border-radius: 99px; padding: 4px 11px; font-weight: 700; }
+  @media (max-width: 719px) { .cal-off-pill { font-size: 8.5px; padding: 0 2px; letter-spacing: -.04em; } }
+  .off-names { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 9px; }
+  .off-form { display: flex; flex-wrap: wrap; gap: 9px; align-items: flex-end; }
+  .off-form label { flex: 1 1 150px; min-width: 0; font-size: 12px; font-weight: 700; display: flex; flex-direction: column; gap: 4px; }
+  .off-form .btn { flex: 0 0 auto; min-height: 42px; }
+  .off-form label > * { flex: 0 0 auto !important; width: 100%; }
+  .off-list { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .off-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 11px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); font-size: 13px; }
+  .off-row b { font-size: 14px; }
+  .off-row > span { flex: 1 1 170px; }
+  .role-off-note { padding: 12px 14px; border-radius: 12px; background: #fdeeee; color: #7d211b; font-size: 13.5px; font-weight: 700; word-break: keep-all; }
+  .tv-card .role-off-note { font-size: clamp(16px, 1.4vw, 24px); }
+  .bday-dates { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+  .bday-dates span { padding: 5px 13px; border-radius: 99px; background: #f6dfe8; font-size: clamp(14px, 1.9vw, 18px); font-weight: 700; }
   /* ===== 🎂 v34.2: 생일 D-DAY · 생일 축하 화면 ===== */
   .dday-card.bday { background: linear-gradient(135deg, #a63a6b, #7c3f8f); }
   button.dday-card.bday { border: 0; font: inherit; color: #fff; text-align: left; cursor: pointer; }
@@ -4923,6 +4945,7 @@
 <!-- v32.4 (2026-12-23): 📺 TV 모드 — ① 제출·과제 미제출자 칩을 1인 1역 현황과 1:1 통일(v32.3 압축 덮어쓰기 제거 · 4개 이상 항목은 카드 안쪽 자연 스크롤) ② 우측 묶음 카드를 4개 독립 이동 카드로 분리(우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머 · c21_tv_layout 의 기존 'fun' 자동 펼침 마이그레이션) ③ TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업(같은 MOOD_LIST · c21_moods_items 키 · Firebase 동기화 경로 · 선택 즉시 자동 닫힘) -->
 <!-- v33.0 (2026-12-23): 🔒 Firebase Auth(익명 로그인) 보안 강화 — ⚙️ 학급 설정에 Firebase 웹 API 키(AIza…) 입력란 + Auth 상태 배지(🔓 미설정 / 🔒 Auth 연결됨 / ⚠️ Auth 오류) · 키가 있을 때만 identitytoolkit 익명 signUp → 모든 RTDB(c21_data · c21_photo_blobs) 요청에 ?auth=<idToken> 자동 부착(fbAuthUrl 공통 헬퍼) · 만료 2분 전·HTTP 401 시 securetoken 자동 갱신 후 1회 재시도 · 키가 없으면 v32.4 와 100% 동일(무중단 fallback) · c21l_fb_api_key·c21l_fb_auth 는 이 기기 전용(클라우드·백업 제외) -->
 <!-- v33.1 (2026-12-24): 🔑 Firebase 웹 API 키 기본 내장 — classdash-469dd 웹 앱(classdash) 공식 웹 API 키를 DEFAULT_FB_API_KEY 에 내장(공개 식별자 · 잠금은 Auth+규칙) · 기기 localStorage(c21l_fb_api_key)에 따로 저장한 키가 없으면 자동 사용(기기별 입력 0 · c21l_ 저장 안 함) · 설정에서 다른 키를 직접 넣으면 그 키가 우선, 비우고 저장하면 기본 내장 키로 자동 복귀 · 설정 카드에 키 상태 문구(#fbKeySource: "✅ 기본 내장됨 (변경 필요 시에만 입력)" / 직접 입력 / 미설정) · 배포용은 정책상 DEFAULT_FB_API_KEY='' 유지 -->
+<!-- v34.3 (2026-12-25): 🏖️ 방학·공휴일 기간 설정(아이들 달력 표시 · 1인 1역 체크 막기 · 월급 계산 제외) · 쉬는 날 생일은 마지막 등교일에 미리 축하 -->
 <!-- v34.2 (2026-12-25): 🎂 생일 일주일 전부터 D-DAY · 생일날 폭죽 축하 화면(학생·교사·TV) · 일정 탭 D-DAY 설정에서 켜고 끄기 -->
 <!-- v34.1 (2026-12-24): 업무 탭 색 구분·✏️ 수정 버튼으로만 이름 수정/삭제 · 수업 도구 빼기(학생 화면에서 숨김) · 우리반 사진첩 월별 앨범 · 학생 리포트 날짜별 기분 꺾은선·1인 1역 주간 도장판 -->
 <!-- v34.0 (2026-12-24): ① 제출·과제 체크를 학생별 칸(c21_check_items)으로 저장해 동시 체크 유실 해결 ② 저장 대기함(c21l_ob:) — 오프라인 기록 자동 재전송·저장 실패 안내 ③ 학생 기기에 교사 자료·남의 한마디·평문 비밀번호를 남기지 않음 · 상담 메모는 선생님 전용 보관함(c21_teacher)으로 분리 · 백업 알림 · 오늘 챙길 아이 · 급식 알레르기 · 학생별 한 장 리포트 인쇄 -->
@@ -5013,6 +5036,7 @@
     <div class="bday-cake" aria-hidden="true">🎂</div>
     <div class="bday-faces" id="bdayFaces"></div>
     <h2 id="bdayTitle"></h2>
+    <div class="bday-dates" id="bdayDates"></div>
     <p id="bdayMsg"></p>
     <button type="button" id="btnBdayClose">🎉 축하해요!</button>
   </div>
@@ -9271,6 +9295,7 @@
     // 지금 화면에 보이는 상태를 기준으로 뒤집는다(예전 목록이 낡아 두 번 체크되는 일 방지).
     const curOn = curCell ? !!curCell.c : idx >= 0;
     const nextOn = !curOn;
+    if (nextOn && !isSchoolDayYmd(day)) return false;   // v34.3: 주말·공휴일·방학에는 체크하지 않는다(잘못된 체크 해제는 된다)
     // 누른 이 기기의 시각이 늘 가장 새 기록이 되게 한다(다른 패드의 옛 상태가 되돌리지 못하게).
     const cell = { c: nextOn ? 1 : 0, t: Math.max(Date.now(), Number((curCell || {}).t || 0) + 1) };
     const cells = cells0;
@@ -9441,7 +9466,7 @@
   // · 지급률 구간: 90% 이상 100%, 80~90% 90%, 70~80% 80%, 60~70% 70%, 50~60% 60%, 50% 미만 50%.
   const ROLE_PAY_KEY = 'c21_role_pay';
   const ROLE_PAY_LOG_KEY = 'c21_role_pay_log';
-  const ROLE_PAY_DEFAULT = { mode: 'month', extraHolidays: [] };
+  const ROLE_PAY_DEFAULT = { mode: 'month', extraHolidays: [], offDays: [] };
   // 관공서의 공휴일(우주항공청 월력요항·관공서의 공휴일에 관한 규정). 2026년 5월부터 노동절(5/1)·제헌절(7/17)이 공휴일.
   const KR_HOLIDAYS = {
     '2025-01-01': '신정',
@@ -9455,7 +9480,7 @@
     '2025-10-03': '개천절',
     '2025-10-05': '추석 연휴', '2025-10-06': '추석', '2025-10-07': '추석 연휴',
     '2025-10-08': '대체공휴일(추석)', '2025-10-09': '한글날',
-    '2025-12-25': '기독탄신일',
+    '2025-12-25': '성탄절',
     '2026-01-01': '신정',
     '2026-02-16': '설날 연휴', '2026-02-17': '설날', '2026-02-18': '설날 연휴',
     '2026-03-01': '삼일절', '2026-03-02': '대체공휴일(삼일절)',
@@ -9466,7 +9491,7 @@
     '2026-08-15': '광복절', '2026-08-17': '대체공휴일(광복절)',
     '2026-09-24': '추석 연휴', '2026-09-25': '추석', '2026-09-26': '추석 연휴',
     '2026-10-03': '개천절', '2026-10-05': '대체공휴일(개천절)', '2026-10-09': '한글날',
-    '2026-12-25': '기독탄신일(성탄절)',
+    '2026-12-25': '성탄절',
     '2027-01-01': '신정',
     '2027-02-06': '설날 연휴', '2027-02-07': '설날', '2027-02-08': '설날 연휴', '2027-02-09': '대체공휴일(설날)',
     '2027-03-01': '삼일절',
@@ -9476,7 +9501,7 @@
     '2027-08-15': '광복절', '2027-08-16': '대체공휴일(광복절)',
     '2027-09-14': '추석 연휴', '2027-09-15': '추석', '2027-09-16': '추석 연휴',
     '2027-10-03': '개천절', '2027-10-04': '대체공휴일(개천절)', '2027-10-09': '한글날', '2027-10-11': '대체공휴일(한글날)',
-    '2027-12-25': '기독탄신일', '2027-12-27': '대체공휴일(기독탄신일)',
+    '2027-12-25': '성탄절', '2027-12-27': '대체공휴일(성탄절)',
     '2028-01-01': '신정',
     '2028-01-26': '설날 연휴', '2028-01-27': '설날', '2028-01-28': '설날 연휴',
     '2028-03-01': '삼일절', '2028-04-12': '국회의원선거일',
@@ -9484,7 +9509,7 @@
     '2028-06-06': '현충일',
     '2028-07-17': '제헌절', '2028-08-15': '광복절',
     '2028-10-02': '추석 연휴', '2028-10-03': '추석·개천절', '2028-10-04': '추석 연휴', '2028-10-05': '대체공휴일(추석)',
-    '2028-10-09': '한글날', '2028-12-25': '기독탄신일',
+    '2028-10-09': '한글날', '2028-12-25': '성탄절',
   };
   // 달력 일정 제목이 휴일을 뜻하면 그 날(기간이면 그 기간)은 등교 평일에서 뺀다.
   // '성탄제 준비'·'겨울방학식'(등교하는 날) 같은 일반 행사는 휴일로 보지 않는다.
@@ -9492,7 +9517,8 @@
   function isHolidayEventTitle(title) {
     const t = String(title || '').trim();
     if (!t) return false;
-    if (/방학\s*식/.test(t)) return false;
+    // 방학 숙제·방학 전 대청소·개학처럼 학교에 오는 날의 행사도 휴일로 보지 않는다.
+    if (/방학\s*(식|숙제|과제|계획|전|안내|준비|맞이|생활|캠프|프로그램)|개학/.test(t)) return false;
     return HOLIDAY_EVENT_RE.test(t);
   }
   function isYmdStr(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')); }
@@ -9567,6 +9593,7 @@
     return {
       mode: src.mode === 'week' ? 'week' : 'month',
       extraHolidays: Array.from(new Set(extra)).sort(),
+      offDays: cleanOffDays(src.offDays),
     };
   }
   function saveRolePaySettings(patch) {
@@ -9576,6 +9603,7 @@
     next.extraHolidays = Array.isArray(next.extraHolidays)
       ? Array.from(new Set(next.extraHolidays.map(s => String(s || '').trim()).filter(isYmdStr))).sort()
       : [];
+    next.offDays = cleanOffDays(next.offDays);
     // v16의 공통 기본 금액(monthlyAmount·weeklyAmount)은 이제 역할별 금액을 쓰므로 저장값에서도 지운다.
     delete next.monthlyAmount;
     delete next.weeklyAmount;
@@ -9592,6 +9620,8 @@
     const day = String(ymd || '').slice(0, 10);
     if (!isYmdStr(day)) return '';
     if (KR_HOLIDAYS[day]) return KR_HOLIDAYS[day];
+    const off = getOffDayMap()[day];
+    if (off) return off;
     const s = settings || getRolePaySettings();
     if (s.extraHolidays.indexOf(day) >= 0) return '추가 휴일';
     const evMap = getEventHolidayMap();
@@ -9603,13 +9633,114 @@
     if (isWeekendYmd(ymd)) return false;
     return !getRoleHolidayInfo(ymd);
   }
+  // ===== 🏖️ v34.3: 방학·공휴일(기간) — 달력·1인 1역·월급·생일 미리 축하가 모두 이 날짜를 본다 =====
+  // c21_role_pay 안의 offDays: [{ id, name, from, to }] 에 저장한다(규칙 변경 없음).
+  function cleanOffDays(raw) {
+    const list = Array.isArray(raw) ? raw : (raw && typeof raw === 'object' ? Object.values(raw) : []);
+    return list.filter(o => o && isYmdStr(o.from)).map(o => ({
+      id: String(o.id || `off_${o.from}`), name: String(o.name || '쉬는 날').trim().slice(0, 20) || '쉬는 날',
+      from: o.from, to: isYmdStr(o.to) && o.to >= o.from ? o.to : o.from,
+    })).sort((a, b) => a.from.localeCompare(b.from));
+  }
+  let __offDayCache = { raw: null, map: {} };
+  function getOffDayMap() {
+    const raw = hasStored(ROLE_PAY_KEY) ? (localStorage.getItem(ROLE_PAY_KEY) || '') : '';
+    if (__offDayCache.raw === raw) return __offDayCache.map;
+    const map = {};
+    getRolePaySettings().offDays.forEach(o => { for (let d = o.from, n = 0; d <= o.to && n < 200; d = ymdShift(d, 1), n++) if (!map[d]) map[d] = o.name; });
+    __offDayCache = { raw, map };
+    return map;
+  }
+  // 그날을 부르는 이름: 공휴일·방학 이름, 없으면 주말
+  function offDayName(ymd) { return getRoleHolidayInfo(ymd) || (isWeekendYmd(ymd) ? '주말' : ''); }
+  function roleOffNote(ymd) { return `🏖️ ${offDayName(ymd)}이라 1인 1역을 체크하지 않아요. 월급 계산에서도 빠지는 날이에요.`.replace(/([가-힣])이라 /, (m, c) => c + (((c.charCodeAt(0) - 0xAC00) % 28) ? '이라 ' : '라 ')); }
+  function monthOffGroups(ymPrefix, lastDay) {
+    const out = [];
+    for (let d = 1; d <= lastDay; d++) {
+      const name = getRoleHolidayInfo(`${ymPrefix}-${String(d).padStart(2, '0')}`);
+      const prev = out[out.length - 1];
+      if (!name) continue;
+      if (prev && prev.name === name && prev.to === d - 1) prev.to = d;
+      else out.push({ name, from: d, to: d });
+    }
+    return out;
+  }
+  let offEditId = '';
+  let offFlash = { text: '', ok: true };
+  function offDaySettingCardHtml() {
+    const today = todayYmdStr();
+    const all = getRolePaySettings().offDays;
+    const ed = all.find(o => o.id === offEditId) || null;
+    if (!ed) offEditId = '';
+    const lbl = d => `${d.slice(0, 4)}년 ${Number(d.slice(5, 7))}월 ${Number(d.slice(8, 10))}일(${WEEK_KO[new Date(d + 'T00:00:00').getDay()]})`;
+    return `<section class="admin-zone cal-card" id="calOffCard" data-card-id="off">
+      <div class="section-head" style="margin-bottom:8px;">
+        <div><h2 class="section-title font-title">🏖️ 방학·공휴일 설정</h2>
+        <div class="muted">아이들 달력에 빨간 날로 보여요. 그날은 <b>1인 1역을 체크하지 않고 월급 계산에서도 빠져요</b>. 설날·성탄절 같은 법정 공휴일(2025~2028년)은 이미 들어 있어요.</div></div>
+        <span style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><span class="pill-tag">교사 모드</span>${uiCardMoveBarHtml('calendar', 'off')}</span>
+      </div>
+      <div class="off-names">${['여름방학', '겨울방학', '학년말방학', '재량휴업일', '임시공휴일'].map(n => `<button type="button" class="btn btn-sm" data-off-name="${n}">${n}</button>`).join('')}</div>
+      <div class="off-form">
+        <label>이름<input type="text" id="offName" maxlength="20" value="${esc(ed ? ed.name : '')}" placeholder="예: 겨울방학"></label>
+        <label>쉬는 첫날<input type="date" id="offFrom" value="${esc(ed ? ed.from : '')}"></label>
+        <label>쉬는 마지막 날<input type="date" id="offTo" value="${esc(ed ? ed.to : '')}"></label>
+        <button type="button" class="btn btn-primary" id="btnOffSave">${ed ? '💾 고치기' : '＋ 넣기'}</button>
+        ${ed ? '<button type="button" class="btn" id="btnOffCancel">취소</button>' : ''}
+      </div>
+      <div class="muted" style="font-size:11.5px; margin-top:6px;">방학식 날은 학교에 오는 날이니, <b>방학식 다음 날</b>부터 <b>개학 전날</b>까지 넣어 주세요. 하루만 쉬면 마지막 날은 비워도 돼요.</div>
+      ${offFlash.text ? `<div id="offMsg" role="status" style="font-size:13px; font-weight:700; margin-top:8px; color:${offFlash.ok ? 'var(--green)' : 'var(--danger)'};">${esc(offFlash.text)}</div>` : ''}
+      ${all.length ? `<div class="off-list">${all.map(o => `<div class="off-row"${o.to < today ? ' style="opacity:.6;"' : ''}><b>${esc(o.name)}</b><span>${lbl(o.from)}${o.to !== o.from ? ` ~ ${lbl(o.to)}` : ''}</span>
+        <button type="button" class="btn btn-sm" data-off-edit="${esc(o.id)}">✏️ 고치기</button><button type="button" class="btn btn-sm" data-off-del="${esc(o.id)}" aria-label="${esc(o.name)} 지우기">🗑️</button></div>`).join('')}</div>` : ''}
+    </section>`;
+  }
+  function saveOffDay(name, from, to) {
+    const nm = String(name || '').trim();
+    const end = to || from;
+    if (!nm) return { ok: false, text: '이름을 적거나 위 버튼에서 골라 주세요.' };
+    if (!isYmdStr(from)) return { ok: false, text: '쉬는 첫날을 골라 주세요.' };
+    if (!isYmdStr(end) || end < from) return { ok: false, text: '마지막 날이 첫날보다 빨라요. 날짜를 확인해 주세요.' };
+    if (ymdShift(from, 120) < end) return { ok: false, text: '기간이 120일을 넘어요. 연도를 확인해 주세요.' };
+    const checks = getRoleChecks();
+    let days = 0, checked = 0;
+    for (let d = from; d <= end; d = ymdShift(d, 1)) if (!isWeekendYmd(d)) { days++; if (Array.isArray(checks[d]) && checks[d].length) checked++; }
+    const rest = getRolePaySettings().offDays.filter(o => o.id !== offEditId);
+    const id = offEditId || `off_${Date.now().toString(36)}`;
+    saveRolePaySettings({ offDays: [...rest, { id, name: nm, from, to: end }] });
+    offEditId = '';
+    return { ok: true, text: `✅ ${nm}을(를) 저장했어요. 평일 ${days}일은 1인 1역과 월급 계산에서 빠져요.${checked ? ` 이미 체크한 ${checked}일의 기록은 남지만 월급에는 세지 않아요.` : ''}` };
+  }
+  function bindOffDayCard(root) {
+    const $ = s => root.querySelector(s);
+    const card = $('#calOffCard');
+    if (!card) return;
+    card.querySelectorAll('[data-off-name]').forEach(b => b.addEventListener('click', () => { $('#offName').value = b.dataset.offName; }));
+    $('#btnOffSave').addEventListener('click', () => {
+      const keep = { name: $('#offName').value, from: $('#offFrom').value, to: $('#offTo').value };
+      offFlash = saveOffDay(keep.name, keep.from, keep.to);
+      if (offFlash.ok) { calYear = Number(keep.from.slice(0, 4)); calMonth = Number(keep.from.slice(5, 7)); calSelectedYmd = ''; }
+      render();
+      if (!offFlash.ok) { document.getElementById('offName').value = keep.name; document.getElementById('offFrom').value = keep.from; document.getElementById('offTo').value = keep.to; try { v31RefreshDateViews(document); } catch (e) {} }
+      else offFlash = { text: '', ok: true };
+    });
+    $('#btnOffCancel')?.addEventListener('click', () => { offEditId = ''; render(); });
+    card.querySelectorAll('[data-off-edit]').forEach(b => b.addEventListener('click', () => { offEditId = b.dataset.offEdit; render(); document.getElementById('offName')?.focus(); }));
+    card.querySelectorAll('[data-off-del]').forEach(b => b.addEventListener('click', () => {
+      const o = getRolePaySettings().offDays.find(x => x.id === b.dataset.offDel);
+      if (!o) return;
+      openConfirmModal('🏖️ 쉬는 날 지우기', `<b>${esc(o.name)}</b>을(를) 지울까요? 그 기간은 다시 학교에 오는 날로 계산해요.`, '지우기', () => {
+        saveRolePaySettings({ offDays: getRolePaySettings().offDays.filter(x => x.id !== o.id) });
+        render();
+      });
+    }));
+  }
+
   let __rolePeriodCache = {};
   function getRolePayPeriod(mode, refYmd) {
     const m = mode === 'week' ? 'week' : 'month';
     const base = isYmdStr(refYmd) ? refYmd : todayYmdStr();
     const settings = getRolePaySettings();
     const evRaw = (hasStored(K.EVENTS) ? (localStorage.getItem(K.EVENTS) || '') : '') + '|' + (hasStored(WORK_EVENTS_KEY) ? (localStorage.getItem(WORK_EVENTS_KEY) || '') : '');
-    const cacheKey = `${m}|${base}|${settings.extraHolidays.join(',')}|${rolePayHashStr(evRaw)}`;
+    const cacheKey = `${m}|${base}|${settings.extraHolidays.join(',')}|${JSON.stringify(settings.offDays)}|${rolePayHashStr(evRaw)}`;
     if (__rolePeriodCache[cacheKey]) return __rolePeriodCache[cacheKey];
     const outDays = [];
     const excluded = [];
@@ -9735,6 +9866,7 @@
     const day = isYmdStr(ymd) ? ymd : todayYmdStr();
     if (!Array.isArray(stuIds) || !stuIds.length) return 0;
     const want = on !== false;
+    if (want && !isSchoolDayYmd(day)) return 0;
     const all = getRoleChecks();
     const arr = Array.isArray(all[day]) ? all[day].slice() : [];
     const cells0 = readCells(ROLE_ITEMS_KEY);
@@ -9818,6 +9950,7 @@
           <input type="text" id="rolePayExtraHolidays" value="${esc(settings.extraHolidays.join(', '))}" placeholder="예: 2026-12-31, 2027-01-02">
           <button type="button" class="btn btn-sm" id="btnSaveRoleHolidays">휴일 저장</button>
         </div>
+        <div class="muted" style="font-size:11.5px; margin:-2px 0 6px;">🏖️ 방학처럼 긴 기간은 <b>📅 일정 → 방학·공휴일 설정</b>에서 넣으면 여기에도 저절로 반영돼요.</div>
         ${zeroNote}
         <div class="role-pay-period" id="rolePayPeriodInfo">
           <span class="pill-tag">${esc(period.label)}</span>
@@ -12534,7 +12667,7 @@
   const UI_ORDER_KEY = 'c21_ui_order';
   const UI_CARD_DEFAULTS = {
     work: ['care', 'notice', 'cal', 'todo', 'memo', 'school', 'dday', 'tt', 'links'],
-    calendar: ['cal', 'bulk', 'dday', 'list'],
+    calendar: ['cal', 'off', 'bulk', 'dday', 'list'],
   };
   function getUiOrder(scope) {
     const defs = UI_CARD_DEFAULTS[scope] || [];
@@ -16470,11 +16603,12 @@
     const doneChips = done.map(s => `<button type="button" class="tv-chip done tv-chip-toggle" data-tv-role-toggle="${esc(s.id)}" data-tv-role-on="1" title="${esc(s.num)}번 ${esc(s.name)} · 눌러서 완료 해제">${esc(s.num)}번 ${esc(s.name)} <span class="note">${esc(getRoleName(s))}</span></button>`).join('');
     const todoChips = todo.map(s => `<button type="button" class="tv-chip todo tv-chip-toggle" data-tv-role-toggle="${esc(s.id)}" data-tv-role-on="0" title="${esc(s.num)}번 ${esc(s.name)} · 눌러서 완료 체크">${esc(s.num)}번 ${esc(s.name)} <span class="note">${esc(getRoleName(s))}</span></button>`).join('');
     return `<section class="tv-card tv-card-role" id="tvCardRole" data-card-id="role">
-      <h2 class="tv-card-title">🧹 오늘 1인 1역 현황 <span class="tv-pill green">완료 ${done.length} / ${students.length}명</span>${!schoolDay ? '<span class="tv-pill gold">오늘은 등교일이 아니에요</span>' : ''}${tvDragHandleHtml('role')}</h2>
+      <h2 class="tv-card-title">🧹 오늘 1인 1역 현황 ${schoolDay ? `<span class="tv-pill green">완료 ${done.length} / ${students.length}명</span>` : `<span class="tv-pill gold">${esc(offDayName(today))}</span>`}${tvDragHandleHtml('role')}</h2>
+      ${!schoolDay ? `<div class="role-off-note">${esc(roleOffNote(today))}</div>` : `
       <div class="tv-line"><span class="tv-pill green">✅ 완료 ${done.length}명</span><span class="tv-click-hint">칩을 누르면 바로 체크·해제돼요</span></div>
       <div class="tv-chips" id="tvRoleDoneChips">${doneChips || '<span class="tv-empty">아직 완료한 친구가 없어요.</span>'}</div>
       <div class="tv-line" style="margin-top:2px;"><span class="tv-pill red">⏳ 아직 안 한 친구 ${todo.length}명</span>${todo.length === 0 && students.length ? '<span class="tv-chip done">🎉 전원 완료!</span>' : ''}</div>
-      <div class="tv-chips" id="tvRoleTodoChips">${todoChips || (students.length ? '' : '<span class="tv-empty">등록된 학생이 없어요.</span>')}</div>
+      <div class="tv-chips" id="tvRoleTodoChips">${todoChips || (students.length ? '' : '<span class="tv-empty">등록된 학생이 없어요.</span>')}</div>`}
     </section>`;
   }
   function tvCheckDueInfo(it, today) {
@@ -17662,7 +17796,7 @@
           <img class="pixel-avatar xs" src="${avatarSrc(stu)}" alt="" style="pointer-events:none;">
           ${esc(stu.num)}번 ${esc(stu.name)} (${fmtMoney(stu.balance)})
         </button>
-        <button type="button" class="board-btn ${roleDone ? 'student-on' : 'primary'}" id="hdrBtnRoleCheck" title="오늘의 1인 1역 완료 체크">${roleDone ? '✅ 1인 1역 완료' : `☐ 1인 1역: ${esc(roleLabel)}`}</button>
+        ${!isSchoolDayYmd(todayYmdStr()) ? `<span class="board-btn" id="hdrRoleOff" style="cursor:default;" title="${esc(roleOffNote(todayYmdStr()))}">🏖️ 1인 1역 쉬는 날</span>` : `<button type="button" class="board-btn ${roleDone ? 'student-on' : 'primary'}" id="hdrBtnRoleCheck" title="오늘의 1인 1역 완료 체크">${roleDone ? '✅ 1인 1역 완료' : `☐ 1인 1역: ${esc(roleLabel)}`}</button>`}
         <button type="button" class="board-btn ${mineHand === 'question' ? 'student-on' : ''}" id="hdrBtnHandQuestion" title="조용히 질문 있어요 손들기">🙋 질문 있어요</button>
         <button type="button" class="board-btn ${mineHand === 'done' ? 'student-on' : ''}" id="hdrBtnHandDone" title="조용히 다 했어요 손들기">✅ 다 했어요</button>
         <span class="board-btn${classNow ? ' student-on' : ''}" id="hdrPhaseBadge" title="${modeSt.mode === 'auto' ? '시각에 맞춰 자동으로 바뀌어요' : '선생님이 정한 모드예요'}">${classNow ? '📚 수업중' : '☕ 쉬는시간'}</span>
@@ -18192,23 +18326,34 @@
     if (!isAdmin()) return;
     writeKey(MENU_KEY, { ...rawMenuSettings(), birthday_alarm: !!on });
   }
+  // 생일이 주말·공휴일·방학이면 그 전 마지막 등교일에 미리 축하한다.
+  function birthdayPartyDay(ymd) {
+    if (isSchoolDayYmd(ymd)) return ymd;
+    for (let i = 1, d = ymd; i <= 125; i++) { d = ymdShift(d, -1); if (isSchoolDayYmd(d)) return d; }
+    return ymd;
+  }
   function upcomingBirthdays() {
     if (!isBirthdayAlarmOn()) return [];
     const today = todayYmdStr(), last = ymdShift(today, BDAY_LEAD_DAYS), y = Number(today.slice(0, 4));
     return [...getBirthdayEventsForYear(y), ...getBirthdayEventsForYear(y + 1)]
-      .filter(e => e.date >= today && e.date <= last)
+      .filter(e => e.date >= today && e.date <= ymdShift(last, 125))
+      .map(e => ({ ...e, party: birthdayPartyDay(e.date) }))
+      .filter(e => e.date <= last || (e.party >= today && e.party <= last))
       .sort((a, b) => a.date.localeCompare(b.date));
   }
+  // 오늘 축하할 학생: 오늘이 생일이거나, 쉬는 날 생일이라 오늘 미리 축하하는 학생(early)
   function birthdayStudentsToday() {
     const today = todayYmdStr(), all = getStudents();
-    return upcomingBirthdays().filter(e => e.date === today).map(e => all.find(s => s.id === e.stuId)).filter(Boolean);
+    return upcomingBirthdays().filter(e => e.date === today || e.party === today)
+      .map(e => ({ stu: all.find(s => s.id === e.stuId), date: e.date, early: e.date !== today })).filter(x => x.stu);
   }
+  function birthdayDateLabel(ymd) { return `${Number(ymd.slice(5, 7))}월 ${Number(ymd.slice(8, 10))}일(${WEEK_KO[new Date(ymd + 'T00:00:00').getDay()]})`; }
   function birthdayCardsHtml() {
     return upcomingBirthdays().map(ev => {
-      const today = ddayDaysLeft(ev.date) === 0;
-      const p = ev.date.split('-').map(Number);
-      const inner = `<span class="dday-badge">${esc(ddayLabelOf(ev.date))}</span><span class="dday-body"><span class="dday-title">${esc(ev.title)}${today ? ' 축하해요!' : ''}</span><span class="dday-date">${p[1]}월 ${p[2]}일 (${WEEK_KO[new Date(p[0], p[1] - 1, p[2]).getDay()]})${today ? ' · 누르면 폭죽 🎉' : ''}</span></span>`;
-      return today ? `<button type="button" class="dday-card bday" data-bday-party="1">${inner}</button>` : `<div class="dday-card bday">${inner}</div>`;
+      const now = todayYmdStr(), today = ev.date === now, early = ev.party < ev.date && ev.party >= now, party = today || ev.party === now;
+      const note = party ? `${early ? ' · 오늘 미리 축하해요' : ''} · 누르면 폭죽 🎉` : early ? ` · ${birthdayDateLabel(ev.party)}에 미리 축하` : '';
+      const inner = `<span class="dday-badge">${esc(ddayLabelOf(ev.date))}</span><span class="dday-body"><span class="dday-title">${esc(ev.title)}${today ? ' 축하해요!' : ''}</span><span class="dday-date">${birthdayDateLabel(ev.date)}${note}</span></span>`;
+      return party ? `<button type="button" class="dday-card bday" data-bday-party="1">${inner}</button>` : `<div class="dday-card bday">${inner}</div>`;
     }).join('');
   }
   function renderTvBirthdayRow() {
@@ -18221,7 +18366,7 @@
   function birthdaySettingHtml() {
     const total = getStudents(), filled = total.filter(s => birthdayCellOf(s.id)).length;
     return `<div class="bday-set">
-      <div class="bday-set-txt"><b>🎂 생일 알림</b>생일 일주일 전부터 D-DAY로 보이고, 생일날에는 폭죽과 함께 친구들에게 알려 줘요. <span class="muted">생일이 입력된 학생 ${filled}/${total.length}명</span></div>
+      <div class="bday-set-txt"><b>🎂 생일 알림</b>생일 일주일 전부터 D-DAY로 보이고, 생일날에는 폭죽과 함께 친구들에게 알려 줘요. 주말·공휴일·방학에 생일이 있으면 <u>그 전 마지막 등교일</u>에 미리 축하해요. <span class="muted">생일이 입력된 학생 ${filled}/${total.length}명</span></div>
       <button type="button" class="btn btn-sm" id="btnBdayPreview">🎉 미리 보기</button>
       <label class="bday-switch"><input type="checkbox" role="switch" id="bdayAlarmSwitch" aria-label="생일 알림" ${isBirthdayAlarmOn() ? 'checked' : ''}><i aria-hidden="true"></i><span>${isBirthdayAlarmOn() ? '켜짐' : '꺼짐'}</span></label>
     </div>`;
@@ -18240,11 +18385,16 @@
     const el = document.getElementById('bdayParty');
     if (!el || !(list.length || preview)) return;
     const me = currentStudent();
-    const mine = !preview && !tvModeOn && me && list.some(s => s.id === me.id);
-    const names = preview ? '○○○' : list.map(s => s.name).join(' · ');
-    document.getElementById('bdayFaces').innerHTML = list.map(s => avatarBustHtml(s, tvModeOn ? 96 : 72)).join('');
-    document.getElementById('bdayTitle').textContent = mine && list.length === 1 ? `${me.name}, 생일 축하해요!` : `오늘은 ${names} 생일이에요!`;
-    document.getElementById('bdayMsg').textContent = mine ? '우리 반 친구들이 모두 축하해요. 오늘 하루 행복하게 보내요!' : '만나면 "생일 축하해!" 하고 말해 주세요.';
+    const mine = !preview && !tvModeOn && me ? list.find(x => x.stu.id === me.id) : null;
+    const now = list.filter(x => !x.early), early = list.filter(x => x.early);
+    const names = a => a.map(x => x.stu.name).join(' · ');
+    document.getElementById('bdayFaces').innerHTML = list.map(x => avatarBustHtml(x.stu, tvModeOn ? 96 : 72)).join('');
+    document.getElementById('bdayTitle').textContent = preview ? '오늘은 ○○○ 생일이에요!'
+      : mine && list.length === 1 ? `${me.name}, 생일 ${mine.early ? '미리 ' : ''}축하해요!`
+      : now.length ? `오늘은 ${names(now)} 생일이에요!` : `${names(early)} 생일을 미리 축하해요!`;
+    document.getElementById('bdayDates').innerHTML = early.map(x => `<span>${esc(x.stu.name)} ${birthdayDateLabel(x.date)}</span>`).join('');
+    document.getElementById('bdayMsg').textContent = mine ? (mine.early ? '생일에는 학교에 오지 않아서 오늘 친구들과 미리 축하해요!' : '우리 반 친구들이 모두 축하해요. 오늘 하루 행복하게 보내요!')
+      : `${early.length ? '생일이 쉬는 날이라 오늘 미리 알려 줘요. ' : ''}만나면 "생일 축하해!" 하고 말해 주세요.`;
     if (el.hidden) bdayFocusBack = document.activeElement;
     bdayPreview = !!preview;
     el.hidden = false;
@@ -18298,7 +18448,7 @@
     if (lock && lock.style.display !== 'none') return;
     const list = birthdayStudentsToday();
     if (!list.length) return;
-    const day = todayYmdStr(), key = `${who}|${list.map(s => s.id).sort().join(',')}`;
+    const day = todayYmdStr(), key = `${who}|${list.map(x => x.stu.id).sort().join(',')}`;
     let seen = null;
     try { seen = JSON.parse(localStorage.getItem(BDAY_SEEN_KEY) || 'null'); } catch (e) {}
     const keys = seen && seen.day === day && Array.isArray(seen.keys) ? seen.keys : [];
@@ -18410,9 +18560,11 @@
             if (c.empty) return `<div class="cal-cell empty"></div>`;
             const isToday = c.ymd === todayYmd;
             const isSel = c.ymd === calSelectedYmd;
+            const off = getRoleHolidayInfo(c.ymd), dow = new Date(c.ymd + 'T00:00:00').getDay();
+            const offPill = off && !c.evs.some(ev => ev.title === off) ? `<div class="cal-off-pill" title="${esc(off)}">${esc(off)}</div>` : '';
             return `
-              <div class="cal-cell ${isToday ? 'today' : ''} ${isSel ? 'selected' : ''}" data-cal-day="${c.ymd}" title="${esc(c.evs.map(ev => ev.title).join(' · '))}">
-                <div class="cal-day-num">${c.day}</div>
+              <div class="cal-cell ${off ? 'off' : ''} ${dow === 0 ? 'sun' : dow === 6 ? 'sat' : ''} ${isToday ? 'today' : ''} ${isSel ? 'selected' : ''}" data-cal-day="${c.ymd}" title="${esc([...(off ? [off] : []), ...c.evs.map(ev => ev.title)].join(' · '))}">
+                <div class="cal-day-num">${c.day}</div>${offPill}
                 <div class="cal-dots">
                   ${c.evs.slice(0, 3).map(ev => `<span class="cal-dot" title="${esc(ev.title)}"></span>`).join('')}
                   ${c.evs.length > 3 ? `<span class="cal-dot-more">+${c.evs.length - 3}</span>` : ''}
@@ -18425,8 +18577,10 @@
             `;
           }).join('')}
         </div>
+        ${(() => { const g = monthOffGroups(ymPrefix, lastDay); return g.length ? `<div class="cal-off-line" id="calOffLine"><b>🏖️ 이번 달 쉬는 날</b>${g.map(o => `<span>${o.from === o.to ? `${o.from}일` : `${o.from}일~${o.to}일`} ${esc(o.name)}</span>`).join('')}</div>`.replace('이번 달', `${calMonth}월`) : ''; })()}
       </section>
 
+      ${admin ? offDaySettingCardHtml() : ''}
       ${admin ? `
         <section class="admin-zone cal-card" id="calBulkCard" data-card-id="bulk">
           <div class="section-head" style="margin-bottom:8px;">
@@ -18510,7 +18664,7 @@
         if (el) calStackEl.appendChild(el);
       });
     }
-    if (admin) bindUiCardMove(container, 'calendar', '.cal-card');
+    if (admin) { bindUiCardMove(container, 'calendar', '.cal-card'); bindOffDayCard(container); }
 
     container.querySelector('#btnCalPrev').addEventListener('click', () => {
       calMonth--;
@@ -19125,10 +19279,10 @@
                 <div class="chk-block-top">
                   <button type="button" class="chk-block-head" id="btnChkRoleToggle" aria-expanded="${chkRoleOpen ? 'true' : 'false'}" title="눌러서 1인 1역 접기·펼치기">
                     <span class="chk-title">🧹 ${roleDateIsToday ? '오늘의' : esc(roleDate)} 1인 1역 <span class="pill-tag" style="font-size:11px;">${esc(roleDate)}</span></span>
-                    <span class="pill-tag" style="font-size:11.5px; ${roleTodoStus.length === 0 ? 'background:var(--green-soft); color:var(--green);' : 'background:var(--accent-soft); color:var(--accent);'}">
-                      ${roleTodoStus.length === 0 ? '🎉 전원 완료!' : `안 한 친구 ${roleTodoStus.length}명`} · 완료 ${roleDoneCnt}/${students.length}명
+                    <span class="pill-tag" style="font-size:11.5px; ${!roleSchoolDay ? '' : roleTodoStus.length === 0 ? 'background:var(--green-soft); color:var(--green);' : 'background:var(--accent-soft); color:var(--accent);'}">
+                      ${!roleSchoolDay ? `🏖️ ${esc(offDayName(roleDate))}` : `${roleTodoStus.length === 0 ? '🎉 전원 완료!' : `안 한 친구 ${roleTodoStus.length}명`} · 완료 ${roleDoneCnt}/${students.length}명`}
                     </span>
-                    <span class="chk-caret">${roleDoneCnt}/${students.length} ${chkRoleOpen ? '▴' : '▾'}</span>
+                    <span class="chk-caret">${roleSchoolDay ? `${roleDoneCnt}/${students.length}` : '쉬는 날'} ${chkRoleOpen ? '▴' : '▾'}</span>
                   </button>
                 </div>
                 ${chkRoleOpen ? `<div class="chk-block-body" id="chkRoleBody">
@@ -19136,12 +19290,12 @@
                   <div class="chk-role-teacher-row" id="chkRoleTeacherRow">
                     <label for="chkRoleDate">날짜</label>
                     <input type="date" id="chkRoleDate" value="${esc(roleDate)}">
-                    <button type="button" class="btn ${roleAllDone ? '' : 'btn-green'} btn-sm" id="btnRoleAllDone" data-role-all-done="${esc(roleDate)}" data-role-all-mode="${roleAllDone ? 'clear' : 'done'}" title="${roleAllDone ? '다시 누르면 그 날 전원의 1인 1역 체크가 풀려요' : '그 날 전원을 1인 1역 완료로 선택해요'}">${roleAllDone ? `↩️ ${roleDateIsToday ? '오늘' : esc(roleDate)} 1인 1역 전체 해제` : `✅ ${roleDateIsToday ? '오늘' : esc(roleDate)} 1인 1역 전체 선택(완료)`}</button>
+                    <button type="button" class="btn ${roleAllDone ? '' : 'btn-green'} btn-sm" ${roleSchoolDay || roleAllDone ? '' : 'style="display:none"'} id="btnRoleAllDone" data-role-all-done="${esc(roleDate)}" data-role-all-mode="${roleAllDone ? 'clear' : 'done'}" title="${roleAllDone ? '다시 누르면 그 날 전원의 1인 1역 체크가 풀려요' : '그 날 전원을 1인 1역 완료로 선택해요'}">${roleAllDone ? `↩️ ${roleDateIsToday ? '오늘' : esc(roleDate)} 1인 1역 전체 해제` : `✅ ${roleDateIsToday ? '오늘' : esc(roleDate)} 1인 1역 전체 선택(완료)`}</button>
                     <span class="muted" style="font-size:11px;">${roleAllDone ? '다시 누르면 그 날 전원의 체크가 풀려요.' : (roleSchoolDay ? '선택한 날짜의 모든 친구를 완료로 체크해요.' : '주말·공휴일은 급여 계산에서 빠져요.')}</span>
                   </div>
                 ` : ''}
                 ${chkRoleFlash ? `<div class="muted" style="font-size:11.5px; color:var(--green); margin-bottom:6px;">${esc(chkRoleFlash)}</div>` : ''}
-                ${roleTodoStus.length === 0 ? `<div class="muted" style="font-size:13px;">오늘은 모든 친구가 1인 1역을 마쳤어요. 최고예요! 🌟</div>` : `
+                ${!roleSchoolDay ? `<div class="role-off-note">${esc(roleOffNote(roleDate))}</div>` : roleTodoStus.length === 0 ? `<div class="muted" style="font-size:13px;">오늘은 모든 친구가 1인 1역을 마쳤어요. 최고예요! 🌟</div>` : `
                   <div style="display:flex; flex-wrap:wrap; gap:7px;">
                     ${roleTodoStus.map(s => {
                       const canClick = admin || (me && me.id === s.id);
@@ -20745,7 +20899,7 @@
     const byMonth = {};
     Object.keys(checks).forEach(ymd => {
       const arr = Array.isArray(checks[ymd]) ? checks[ymd] : [];
-      if (!arr.includes(stu.id)) return;
+      if (!arr.includes(stu.id) || !isSchoolDayYmd(ymd)) return;
       const mk = ymd.slice(0, 7);
       if (!byMonth[mk]) byMonth[mk] = [];
       byMonth[mk].push(ymd);
@@ -20944,7 +21098,7 @@
       const days = [0, 1, 2, 3, 4].map(i => {
         const ymd = ymdShift(mon, i);
         const list = Array.isArray(checks[ymd]) ? checks[ymd] : [];
-        const st = list.includes(stuId) ? 'done' : ymd > today ? 'later' : !isSchoolDayYmd(ymd) ? 'off' : ymd === today ? 'today' : list.length ? 'miss' : 'none';
+        const st = !isSchoolDayYmd(ymd) ? 'off' : list.includes(stuId) ? 'done' : ymd > today ? 'later' : ymd === today ? 'today' : list.length ? 'miss' : 'none';
         return { ymd, st };
       });
       const done = days.filter(d => d.st === 'done').length;
@@ -20980,7 +21134,7 @@
     const byMonth = {};
     Object.keys(checks).forEach(ymd => {
       const arr = Array.isArray(checks[ymd]) ? checks[ymd] : [];
-      if (!arr.includes(stu.id)) return;
+      if (!arr.includes(stu.id) || !isSchoolDayYmd(ymd)) return;
       const mk = ymd.slice(0, 7);
       (byMonth[mk] = byMonth[mk] || []).push(ymd);
     });
@@ -21004,7 +21158,7 @@
         </div>
       `;
     }).join('');
-    const allDates = Object.keys(checks).filter(d => Array.isArray(checks[d]) && checks[d].length > 0).sort();
+    const allDates = Object.keys(checks).filter(d => Array.isArray(checks[d]) && checks[d].length > 0 && isSchoolDayYmd(d)).sort();
     const doneDates = allDates.filter(d => checks[d].includes(stu.id));
     const n = doneDates.length, m = allDates.length;
     const rate = m ? Math.round((n / m) * 100) : 0;
@@ -21361,7 +21515,7 @@
     const byMonth = {};
     Object.keys(checks).forEach(ymd => {
       const arr = Array.isArray(checks[ymd]) ? checks[ymd] : [];
-      if (!arr.includes(stu.id)) return;
+      if (!arr.includes(stu.id) || !isSchoolDayYmd(ymd)) return;
       const mk = ymd.slice(0, 7);
       (byMonth[mk] = byMonth[mk] || []).push(ymd);
     });
@@ -27694,6 +27848,7 @@
     const k = lessonKstNow(nowOpt);
     const dow = ['일', '월', '화', '수', '목', '금', '토'][k.wd];
     if (['월', '화', '수', '목', '금'].indexOf(dow) < 0) return 'break';
+    if (k.ymd && !isSchoolDayYmd(k.ymd)) return 'break';   // v34.3: 공휴일·방학에는 수업 시간으로 보지 않는다
     const slots = getTimetable()[dow] || [];
     for (let i = 0; i < CLASS_PERIOD_TIMES.length; i++) {
       const pt = CLASS_PERIOD_TIMES[i];
