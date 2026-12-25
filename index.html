@@ -4791,6 +4791,32 @@
   .care-list { display: flex; flex-direction: column; gap: 6px; }
   .care-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%; padding: 8px 11px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--surface); color: inherit; font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; }
   .care-why { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tr-care { padding: 11px 12px !important; margin: 0 0 9px !important; }
+  .tr-care h4 { margin: 0 0 7px; font-size: 14.5px; }
+  .tr-care .care-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+  .tr-care .care-row { min-height: 44px; }
+  .care-why .pill-tag.k-note, .pill-tag.k-note { background: #fde7ef !important; color: #97204f !important; font-weight: 800 !important; }
+  .care-why .pill-tag.k-mood { background: #fdeee9 !important; color: #96361d !important; }
+  .tr-summary-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tr-side-item .tr-new { margin-left: auto; font-style: normal; flex: 0 0 auto; }
+  .sum-why { display: flex; gap: 5px 8px; align-items: center; flex-wrap: wrap; padding: 10px 12px; border-radius: 13px; background: #fff6da; color: #5c4300; font-size: 13.5px; margin-bottom: 9px; }
+  .sum-why.calm { background: var(--surface-2); color: var(--muted); }
+  .sum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 9px; }
+  .sum-card { border: 1.5px solid var(--border); border-radius: 14px; background: var(--surface); padding: 4px 12px 11px; min-width: 0; font-size: 13.5px; }
+  .sum-head { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 40px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; text-align: left; }
+  .sum-head small { color: var(--accent); font-size: 12px; font-weight: 700; }
+  .sum-head:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  .sum-big { font-size: 20px; font-weight: 800; }
+  .sum-moods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; text-align: center; margin-bottom: 7px; }
+  .sum-moods span { font-size: 22px; line-height: 1.25; } .sum-moods small { display: block; font-size: 10.5px; color: var(--muted); }
+  .sum-moods .now { background: var(--accent-soft); border-radius: 9px; }
+  .sum-week { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 7px; }
+  .sum-list { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+  .sum-list li { display: flex; gap: 6px; justify-content: space-between; align-items: baseline; } .sum-list li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .sum-list li > .r { flex: 0 0 auto; font-size: 12px; color: var(--muted); } .sum-list li > .late { color: var(--danger); font-weight: 800; }
+  .sum-text { padding: 8px 10px; border-radius: 10px; background: var(--surface-2); white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 6px; line-height: 1.5; }
+  .sum-text.long { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .sum-foot { margin-top: 9px; font-size: 12.5px; color: var(--muted); display: flex; gap: 4px 12px; flex-wrap: wrap; }
   #reportPrintModal, #allergyModal { z-index: 960; }   /* 학생 리포트 창(940) 위에 뜬다 */
   .rp-tools { display: flex; gap: 8px 16px; flex-wrap: wrap; align-items: center; font-size: 13px; margin-bottom: 10px; }
   .rp-secs { display: flex; gap: 4px 12px; flex-wrap: wrap; }
@@ -4957,6 +4983,7 @@
 <!-- v32.4 (2026-12-23): 📺 TV 모드 — ① 제출·과제 미제출자 칩을 1인 1역 현황과 1:1 통일(v32.3 압축 덮어쓰기 제거 · 4개 이상 항목은 카드 안쪽 자연 스크롤) ② 우측 묶음 카드를 4개 독립 이동 카드로 분리(우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머 · c21_tv_layout 의 기존 'fun' 자동 펼침 마이그레이션) ③ TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업(같은 MOOD_LIST · c21_moods_items 키 · Firebase 동기화 경로 · 선택 즉시 자동 닫힘) -->
 <!-- v33.0 (2026-12-23): 🔒 Firebase Auth(익명 로그인) 보안 강화 — ⚙️ 학급 설정에 Firebase 웹 API 키(AIza…) 입력란 + Auth 상태 배지(🔓 미설정 / 🔒 Auth 연결됨 / ⚠️ Auth 오류) · 키가 있을 때만 identitytoolkit 익명 signUp → 모든 RTDB(c21_data · c21_photo_blobs) 요청에 ?auth=<idToken> 자동 부착(fbAuthUrl 공통 헬퍼) · 만료 2분 전·HTTP 401 시 securetoken 자동 갱신 후 1회 재시도 · 키가 없으면 v32.4 와 100% 동일(무중단 fallback) · c21l_fb_api_key·c21l_fb_auth 는 이 기기 전용(클라우드·백업 제외) -->
 <!-- v33.1 (2026-12-24): 🔑 Firebase 웹 API 키 기본 내장 — classdash-469dd 웹 앱(classdash) 공식 웹 API 키를 DEFAULT_FB_API_KEY 에 내장(공개 식별자 · 잠금은 Auth+규칙) · 기기 localStorage(c21l_fb_api_key)에 따로 저장한 키가 없으면 자동 사용(기기별 입력 0 · c21l_ 저장 안 함) · 설정에서 다른 키를 직접 넣으면 그 키가 우선, 비우고 저장하면 기본 내장 키로 자동 복귀 · 설정 카드에 키 상태 문구(#fbKeySource: "✅ 기본 내장됨 (변경 필요 시에만 입력)" / 직접 입력 / 미설정) · 배포용은 정책상 DEFAULT_FB_API_KEY='' 유지 -->
+<!-- v34.5 (2026-12-25): 학생 리포트 — 요약 탭 · 챙길 이유 · 학생을 바꿔도 보던 탭 유지(이전/다음 학생) · 새 비밀쪽지 표시와 확인 -->
 <!-- v34.4 (2026-12-25): 학생 리포트 기분 — 월 탭 · 오늘 날짜로 자동 이동 · 날짜를 눌러도 그래프 위치 유지 · 이전/다음 기록 -->
 <!-- v34.3 (2026-12-25): 🏖️ 방학·공휴일 기간 설정(아이들 달력 표시 · 1인 1역 체크 막기 · 월급 계산 제외) · 쉬는 날 생일은 마지막 등교일에 미리 축하 -->
 <!-- v34.2 (2026-12-25): 🎂 생일 일주일 전부터 D-DAY · 생일날 폭죽 축하 화면(학생·교사·TV) · 일정 탭 D-DAY 설정에서 켜고 끄기 -->
@@ -10365,6 +10392,22 @@
 
   // ===== 💛 v34: 오늘 챙길 아이 (💼 업무 탭) =====
   let careOpen = false;
+  // v34.5: 아직 '확인'을 누르지 않은 비밀쪽지. 예전 쪽지가 한꺼번에 뜨지 않게 최근 14일 것만 '새 쪽지'로 본다.
+  function isNewSecretNote(n) {
+    if (!n || n.read) return false;
+    const d = parseAnyDateToYmd(n.createdAt);
+    return !d || d >= ymdShift(todayYmdStr(), -14);
+  }
+  function newSecretNoteCounts() {
+    const out = {};
+    getList(K.SECRET_NOTES, []).forEach(n => { if (isNewSecretNote(n)) out[n.stuId] = (out[n.stuId] || 0) + 1; });
+    return out;
+  }
+  function confirmSecretNote(id) {
+    if (!isAdmin()) return;
+    writeKey(K.SECRET_NOTES, getList(K.SECRET_NOTES, []).map(n => n && String(n.id) === String(id) ? { ...n, read: true } : n));
+  }
+  function careWhyHtml(why) { return why.map(x => `<span class="pill-tag k-${x.k}">${esc(x.t)}</span>`).join(''); }
   function careReasonsToday() {
     const today = todayYmdStr();
     const moods = getMoodData();
@@ -10374,6 +10417,7 @@
     const meals = todayMealNow();
     const algMap = {};
     meals.forEach(m => mealAllergyHits(m).hits.forEach(h => { algMap[h.s.id] = (algMap[h.s.id] || []).concat(h.foods.map(f => f.dish)); }));
+    const newNotes = newSecretNoteCounts();
     const out = [];
     getStudents().forEach(s => {
       const why = [];
@@ -10389,7 +10433,9 @@
       let run = 0;
       while (run < rec.length && rec[run].def.valence < 0) run++;
       if (run >= 2) why.push({ k: 'mood', t: `${rec[0].def.emoji} 힘든 기분이 ${run}번 이어짐` });
+      else if (rec.filter(r => r.def.valence < 0).length >= 3) why.push({ k: 'mood', t: `😢 최근 7일 중 힘든 기분 ${rec.filter(r => r.def.valence < 0).length}번` });
       else if (run === 1 && rec[0].i === 0) why.push({ k: 'mood', t: `${rec[0].def.emoji} 오늘 ${rec[0].def.label}` });
+      if (newNotes[s.id]) why.unshift({ k: 'note', t: `💌 새 비밀쪽지 ${newNotes[s.id]}개` });
       const undone = work.filter(it => !isItemDoneForStu(it, s.id));
       const late = undone.filter(it => isYmd(it.due) && String(it.due).trim() < today);
       if (late.length >= 2) why.push({ k: 'work', t: `📋 기한 지난 과제 ${late.length}개` });
@@ -10397,7 +10443,7 @@
       if (algMap[s.id]) why.push({ k: 'alg', t: `🥜 급식 확인: ${Array.from(new Set(algMap[s.id])).join(', ')}` });
       if (why.length) out.push({ s, why });
     });
-    const w = { alg: 4, mood: 3, bday: 2, work: 1 };
+    const w = { note: 5, alg: 4, mood: 3, bday: 2, work: 1 };
     const score = r => r.why.reduce((n, x) => n + w[x.k], 0);
     return out.sort((a, b) => score(b) - score(a) || a.s.num - b.s.num);
   }
@@ -10413,8 +10459,8 @@
         </div>
         ${!list.length ? '<div class="muted" style="font-size:13px;">오늘은 따로 챙길 신호가 없어요.</div>'
           : !careOpen ? `<div class="muted" style="font-size:13px;">오늘 살펴볼 학생이 <b>${list.length}명</b> 있어요. 화면이 TV에 비칠 수 있어 이름은 가려 두었어요.</div>`
-          : `<div class="care-list">${list.map(r => `<button type="button" class="care-row" data-care-stu="${esc(r.s.id)}"><b>${esc(r.s.num)}번 ${esc(r.s.name)}</b><span class="care-why">${r.why.map(x => `<span class="pill-tag">${esc(x.t)}</span>`).join('')}</span></button>`).join('')}</div>`}
-        <div class="muted" style="font-size:11.5px; margin-top:8px;">생일 · 힘든 기분 · 밀린 과제 · 급식 알레르기를 모아 보여 줘요. 누르면 그 학생 리포트가 열려요.</div>
+          : `<div class="care-list">${list.map(r => `<button type="button" class="care-row" data-care-stu="${esc(r.s.id)}"><b>${esc(r.s.num)}번 ${esc(r.s.name)}</b><span class="care-why">${careWhyHtml(r.why)}</span></button>`).join('')}</div>`}
+        <div class="muted" style="font-size:11.5px; margin-top:8px;">새 비밀쪽지 · 힘든 기분 · 생일 · 밀린 과제 · 급식 알레르기를 모아 보여 줘요. 누르면 그 학생 리포트가 열려요.</div>
       </section>
     </div>`;
   }
@@ -15148,7 +15194,7 @@
           <input type="date" id="trMemoDate" value="${esc(today)}" aria-label="메모 날짜">
           <span class="muted" style="font-size:11.5px;">관찰·상담 내용을 짧게 남겨 주세요.</span>
         </div>
-        <textarea id="trMemoInput" placeholder="예: 쉬는 시간에 친구와 규칙을 정해 놀았음. 칭찬해 주었더니 기뻐함." aria-label="관찰·상담 메모"></textarea>
+        <textarea id="trMemoInput" placeholder="예: 쉬는 시간에 친구와 규칙을 정해 놀았음. 칭찬해 주었더니 기뻐함." aria-label="관찰·상담 메모">${esc(trMemoDrafts[stu.id] || '')}</textarea>
         <div style="display:flex; justify-content:flex-end; margin-top:6px;">
           <button type="button" class="btn btn-green btn-sm" id="btnTrMemoAdd">➕ 메모 추가</button>
         </div>
@@ -15186,6 +15232,7 @@
       const ta = body.querySelector('#trMemoInput');
       const text = (ta && ta.value || '').trim();
       if (!text) { if (ta) ta.focus(); return; }
+      ta.value = '';   // 저장하면서 화면이 다시 그려져도 초안으로 되살아나지 않게 먼저 비운다
       upsertTeacherNote(stu.id, '', dateEl ? dateEl.value : todayYmdStr(), text);
       trNoteEditId = '';
       trNoteDeleteId = '';
@@ -20953,10 +21000,11 @@
 
   // ===== 교사 모드 👩‍🏫 학생 리포트 (2단 마스터-디테일) =====
   let trSel = 'ALL';
-  let trTab = 'mood';
+  let trTab = 'sum';
   let trMoodDate = '';
   let trMoodMonth = '';
   const TR_TABS = [
+    { key: 'sum', label: '⭐ 요약' },
     { key: 'mood', label: '😊 기분' },
     { key: 'role', label: '🧹 1인 1역' },
     { key: 'books', label: '📚 독서' },
@@ -20970,6 +21018,54 @@
     { key: 'memo', label: '🗒️ 관찰·상담 메모' },
   ];
 
+  let trSumOpen = false;     // 요약의 쪽지·메모 내용 보기(화면이 TV에 비칠 수 있어 처음에는 가린다)
+  let trCareAll = false;
+  const trMemoDrafts = {};   // 저장하지 않은 메모는 학생을 바꿔도 잃지 않게 창이 열려 있는 동안 들고 있는다
+  function trSumTabHtml(stu) {
+    const today = todayYmdStr(), mk = today.slice(0, 7), prevMk = ymdShift(`${mk}-01`, -1).slice(0, 7);
+    const md = d => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
+    const card = (tab, title, body, more) => `<section class="sum-card" data-sum="${tab}"><button type="button" class="sum-head" data-tr-tab="${tab}"><span>${title}</span><small>${more || '자세히'} ›</small></button>${body}</section>`;
+    const none = t => `<div class="muted">${t}</div>`;
+    const why = (careReasonsToday().find(r => r.s.id === stu.id) || { why: [] }).why;
+    // 기분: 최근 등교일 10일
+    const moods = trMoodEntries(stu.id), byDay = {};
+    moods.forEach(e => { byDay[e.ymd] = e; });
+    const days = [];
+    for (let d = today, n = 0; days.length < 10 && n < 120; d = ymdShift(d, -1), n++) if (isSchoolDayYmd(d) || byDay[d]) days.unshift(d);
+    const cur = moods.filter(e => e.ymd.slice(0, 7) === mk), prev = moods.filter(e => e.ymd.slice(0, 7) === prevMk);
+    const moodBody = !moods.length ? none('기분 기록이 아직 없어요.') : `<div class="sum-moods">${days.map(d => `<span class="${d === today ? 'now' : ''}" title="${md(d)} ${byDay[d] ? esc(byDay[d].label) : '기록 없음'}">${byDay[d] ? byDay[d].emoji : '·'}<small>${d === today ? '오늘' : md(d)}</small></span>`).join('')}</div>
+      <div>이번 달 평균 <b>${cur.length ? `${moodScoreAvg(cur).toFixed(1)}점` : '기록 없음'}</b>${prev.length ? ` <span class="muted">· 지난달 ${moodScoreAvg(prev).toFixed(1)}점</span>` : ''}</div>`;
+    // 과제: 진행 중인 것 가운데 안 낸 것(기한 지난 것 먼저)
+    const work = trWorkItems(), open = work.filter(it => !isCheckItemCompleted(it));
+    const dueOf = it => /^\d{4}-\d{2}-\d{2}$/.test(String(it.due || '').trim()) ? String(it.due).trim() : '';
+    const undone = open.filter(it => !isItemDoneForStu(it, stu.id)).sort((a, b) => (dueOf(a) || '9999').localeCompare(dueOf(b) || '9999'));
+    const oldMiss = work.filter(it => isCheckItemCompleted(it) && !isItemDoneForStu(it, stu.id)).length;
+    const workBody = `${undone.length ? `<div class="sum-big">${undone.length}개</div><ul class="sum-list">${undone.slice(0, 4).map(it => { const d = dueOf(it); return `<li><span>${esc(it.title)}</span><span class="r ${d && d < today ? 'late' : ''}">${d ? (d < today ? `${md(d)} 지남` : `${md(d)}까지`) : esc(it.due || '')}</span></li>`; }).join('')}</ul>${undone.length > 4 ? `<div class="muted" style="margin-top:5px;">외 ${undone.length - 4}개</div>` : ''}` : none(open.length ? '👏 지금 진행 중인 것은 모두 냈어요.' : '진행 중인 제출·과제가 없어요.')}${oldMiss ? `<div class="sum-foot">이미 마감한 것 중 안 낸 것 ${oldMiss}개</div>` : ''}`;
+    // 1인 1역: 이번 주 도장 + 이번 달 횟수
+    const rows = roleWeekRows(stu.id, getRoleChecks()), week = rows[0];
+    const mark = { done: '✓', miss: '', off: '쉼', none: '–', today: '오늘', later: '' }, ko = { done: '했어요', miss: '안 했어요', off: '쉬는 날', none: '우리 반 기록 없음', today: '오늘 아직', later: '아직 오지 않은 날' };
+    const mdays = rows.reduce((a, r) => a.concat(r.days), []).filter(d => d.ymd.slice(0, 7) === mk);
+    const rDone = mdays.filter(d => d.st === 'done').length, rAll = rDone + mdays.filter(d => d.st === 'miss').length;
+    const roleBody = !week ? none('1인 1역 기록이 아직 없어요.') : `<div class="sum-week">${week.days.map((d, i) => `<span class="rb-day ${d.st}" title="${md(d.ymd)} ${ko[d.st]}" aria-label="${'월화수목금'[i]} ${ko[d.st]}">${mark[d.st] || '월화수목금'[i]}</span>`).join('')}</div><div>${esc(getRoleName(stu))} · 이번 달 <b>${rAll ? `${rDone}/${rAll}번` : '기록 없음'}</b></div>`;
+    // 독서
+    const recs = dashReadRecords(stu), rc = m => recs.filter(r => String(r.ymd || '').slice(0, 7) === m).length;
+    const bookBody = !recs.length ? none('읽은 책 기록이 아직 없어요.') : `<div>이번 달 <b class="sum-big">${rc(mk)}권</b> <span class="muted">· 지난달 ${rc(prevMk)}권 · 모두 ${recs.length}권</span></div><ul class="sum-list">${recs.slice(0, 2).map(r => `<li><span>${esc(r.title)}</span><span class="r">${r.ymd ? md(r.ymd) : ''}</span></li>`).join('')}</ul>`;
+    // 쪽지 · 메모 (내용은 눌러야 보임)
+    const eye = has => has ? `<button type="button" class="btn btn-sm" data-tr-sum-open="1" aria-pressed="${trSumOpen}" style="margin-top:7px;">${trSumOpen ? '🙈 내용 가리기' : '👁 내용 보기'}</button>` : '';
+    const notes = getList(K.SECRET_NOTES, []).filter(n => n && n.stuId === stu.id);
+    const fresh = notes.filter(isNewSecretNote);
+    const showN = (fresh.length ? fresh : notes).slice(0, 2);
+    const noteBody = !notes.length ? none('보낸 비밀쪽지가 없어요.') : `<div>${fresh.length ? `<span class="pill-tag k-note">새 쪽지 ${fresh.length}개</span>` : `<span class="muted">새 쪽지는 없어요.</span>`} <span class="muted">모두 ${notes.length}개 · 최근 ${esc(notes[0].createdAt || '')}</span></div>${trSumOpen ? showN.map(n => `<div class="sum-text">${esc(n.text || '')}${n.read ? '' : `<div style="margin-top:6px; text-align:right;"><button type="button" class="btn btn-sm btn-green" data-tr-note-ok="${esc(n.id)}">✔ 확인</button></div>`}</div>`).join('') : ''}${eye(true)}`;
+    const memos = getTeacherNotes(stu.id);
+    const memoBody = !memos.length ? none('적어 둔 메모가 없어요.') : `<div>모두 <b>${memos.length}개</b> <span class="muted">· 최근 ${esc(md(memos[0].date))}</span></div>${trSumOpen ? memos.slice(0, 2).map(n => `<div class="sum-text long"><span class="muted">${esc(md(n.date))}</span> ${esc(n.text)}</div>`).join('') : ''}${eye(true)}`;
+    const bd = birthdayCellOf(stu.id);
+    return `<div class="sum-why ${why.length ? '' : 'calm'}" id="trSumWhy">${why.length ? `<b>💛 오늘 챙길 이유</b><span class="care-why">${careWhyHtml(why)}</span>` : '오늘은 따로 챙길 신호가 없어요.'}</div>
+      <div class="sum-grid">
+        ${card('mood', '😊 최근 기분', moodBody)}${card('work', '📋 안 낸 과제', workBody)}${card('note', '💌 비밀쪽지', noteBody)}
+        ${card('memo', '🗒️ 관찰·상담 메모', memoBody, '메모 쓰기')}${card('role', '🧹 1인 1역 (이번 주)', roleBody)}${card('books', '📚 독서', bookBody)}
+      </div>
+      <div class="sum-foot"><span>🏅 배지 ${studentBadges(stu.id).length}개</span><span>🏦 자산 ${fmtMoney((stu.balance || 0) + (stu.savings || 0) + calcStudentStockValue(stu, getStocks()))}</span>${bd ? `<span>🎂 생일 ${Number(bd.md.slice(0, 2))}월 ${Number(bd.md.slice(3))}일</span>` : ''}</div>`;
+  }
   function trWorkItems() {
     const subs = getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' }));
     const tasks = getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' }));
@@ -21333,7 +21429,7 @@
           <div class="tr-list">
             ${notes.map(n => `
               <div class="tr-row" style="flex-direction:column; align-items:stretch;">
-                <div class="muted" style="font-size:11.5px; font-weight:700;">작성일 ${esc(n.createdAt || '-')}</div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><span class="muted" style="font-size:11.5px; font-weight:700;">작성일 ${esc(n.createdAt || '-')} ${isNewSecretNote(n) ? '<span class="pill-tag k-note">새 쪽지</span>' : ''}</span>${n.read ? '<span class="muted" style="font-size:11.5px;">✔ 확인함</span>' : `<button type="button" class="btn btn-sm btn-green" data-tr-note-ok="${esc(n.id)}">✔ 확인</button>`}</div>
                 <div style="font-size:13.5px; margin-top:3px; white-space:pre-wrap;">${esc(n.text || '')}</div>
               </div>
             `).join('')}
@@ -21953,7 +22049,9 @@
   function openTeacherReportModal() {
     if (!isAdmin()) return;
     trSel = 'ALL';
-    trTab = 'mood';
+    trTab = 'sum';
+    trSumOpen = false;
+    trCareAll = false;
     trMoodDate = '';
     trMoodMonth = '';
     renderTeacherReport();
@@ -21975,6 +22073,13 @@
     put(body.querySelector('.tr-side'), st.side); put(body.querySelector('.tr-side-list'), st.list);
     if (st.same) { put(body.querySelector('.tr-main-scroll'), st.main); put(body.closest('.modal'), st.modal); }
     trScrollKey = `${trSel}|${trTab}`;
+    const side = body.querySelector('.tr-side'), list = body.querySelector('.tr-side-list'), act = body.querySelector('.tr-stu-item.active');
+    if (act) [side, list].forEach(box => {   // 이전·다음으로 넘긴 학생이 이름 목록에서 보이게
+      const b = box.getBoundingClientRect(), a = act.getBoundingClientRect();
+      if (box.scrollHeight > box.clientHeight + 2 && (a.top < b.top || a.bottom > b.bottom)) box.scrollTop += a.top - b.top - (b.height - a.height) / 2;
+      if (box.scrollWidth > box.clientWidth + 2 && (a.left < b.left || a.right > b.right)) box.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
+    });
+    if (st.focus && st.focus.slice(0, 2) !== 'd:') { const f = document.getElementById(st.focus); try { if (f) f.focus({ preventScroll: true }); } catch (e) {} }
     const chart = body.querySelector('[data-mood-scroll]');
     if (!chart) return;
     const g = chart.querySelector(`[data-tr-mood-date="${trMoodDate}"] rect`);
@@ -21986,14 +22091,17 @@
     } else chart.scrollLeft = x - chart.clientWidth / 2;
     const tabs = body.querySelector('#trMoodTabs'), on = tabs && tabs.querySelector('.active');
     if (on) tabs.scrollLeft = on.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2;
-    if (st.focus) { const f = st.focus.slice(0, 2) === 'd:' ? chart.querySelector(`[data-tr-mood-date="${st.focus.slice(2)}"]`) : document.getElementById(st.focus); try { if (f) f.focus({ preventScroll: true }); } catch (e) {} }
+    if (st.focus && st.focus.slice(0, 2) === 'd:') { const f = chart.querySelector(`[data-tr-mood-date="${st.focus.slice(2)}"]`); try { if (f) f.focus({ preventScroll: true }); } catch (e) {} }
   }
   function renderTeacherReport() {
     const body = document.getElementById('teacherReportBody');
     if (!body) return;
+    const draft = body.querySelector('#trMemoInput'), draftOf = trScrollKey.split('|')[0];
+    if (draft && draftOf) { if (draft.value.trim()) trMemoDrafts[draftOf] = draft.value; else delete trMemoDrafts[draftOf]; }
     const students = getStudents();
     const rows = students.map(s => trStudentSummary(s));
-    const careNeeded = rows.filter(r => r.neg >= 2 || r.todoCnt >= 3);
+    const care = careReasonsToday();
+    const newNotes = newSecretNoteCounts();
     const allDoneList = rows.filter(r => r.totalWork > 0 && r.todoCnt === 0);
     const topBook = rows.slice().sort((a, b) => b.totalBooks - a.totalBooks)[0];
     const topAsset = rows.slice().sort((a, b) => b.totalAsset - a.totalAsset)[0];
@@ -22001,9 +22109,11 @@
     let mainHtml = '';
     if (trSel !== 'ALL' && students.some(s => s.id === trSel)) {
       const stu = students.find(s => s.id === trSel);
-      if (!TR_TABS.some(t => t.key === trTab)) trTab = 'mood';
+      if (!TR_TABS.some(t => t.key === trTab)) trTab = 'sum';
       let tabHtml = '';
-      if (trTab === 'mood') tabHtml = trMoodTabHtml(stu);
+      const stuIdx = students.indexOf(stu), prevStu = students[stuIdx - 1], nextStu = students[stuIdx + 1];
+      if (trTab === 'sum') tabHtml = trSumTabHtml(stu);
+      else if (trTab === 'mood') tabHtml = trMoodTabHtml(stu);
       else if (trTab === 'role') tabHtml = trRoleTabHtml(stu);
       else if (trTab === 'books') tabHtml = trBooksTabHtml(stu);
       else if (trTab === 'work') tabHtml = trWorkTabHtml(stu);
@@ -22029,10 +22139,12 @@
               <button type="button" class="btn btn-sm btn-primary" data-rp-open="${esc(stu.id)}">🖨️ 한 장 인쇄</button>
               <button type="button" class="btn btn-sm btn-green" id="btnExportStudentExcel" data-export-student-excel="1">📊 엑셀 다운로드</button>
               <button type="button" class="btn btn-sm" data-tr-select="ALL">📋 전체로</button>
+              <button type="button" class="btn btn-sm" id="btnTrPrev" data-tr-select="${prevStu ? esc(prevStu.id) : ''}" ${prevStu ? '' : 'disabled'} aria-label="이전 학생${prevStu ? ` ${esc(prevStu.name)}` : ''}">◀ 이전</button>
+              <button type="button" class="btn btn-sm" id="btnTrNext" data-tr-select="${nextStu ? esc(nextStu.id) : ''}" ${nextStu ? '' : 'disabled'} aria-label="다음 학생${nextStu ? ` ${esc(nextStu.name)}` : ''}">다음 ▶</button>
             </div>
           </div>
           <div class="tr-tabs">
-            ${TR_TABS.map(t => `<button type="button" class="btn btn-sm ${trTab === t.key ? 'btn-primary' : ''}" data-tr-tab="${t.key}">${t.label}</button>`).join('')}
+            ${TR_TABS.map(t => `<button type="button" class="btn btn-sm ${trTab === t.key ? 'btn-primary' : ''}" data-tr-tab="${t.key}">${t.label}${t.key === 'note' && newNotes[stu.id] ? ` <span class="pill-tag k-note">${newNotes[stu.id]}</span>` : ''}</button>`).join('')}
           </div>
           <div id="trTabBody">${tabHtml}</div>
         </div>
@@ -22041,11 +22153,12 @@
       trSel = 'ALL';
       mainHtml = `
         <div class="tr-main-scroll">
-          <div class="tr-summary-grid">
-            <div class="card" style="padding:9px 11px; margin:0; background:var(--danger-soft);">
-              <div style="font-size:11.5px; font-weight:800; color:var(--danger);">💛 살핌 필요</div>
-              <div style="font-size:12.5px; font-weight:700; margin-top:3px;">${careNeeded.length ? careNeeded.map(r => esc(r.s.name)).join(', ') : '없음'}</div>
-            </div>
+          <div class="card tr-care" id="trCareBox">
+            <h4>💛 오늘 챙길 아이 ${care.length ? `${care.length}명` : ''}</h4>
+            ${care.length ? `<div class="care-list">${(trCareAll ? care : care.slice(0, 6)).map(r => `<button type="button" class="care-row" data-tr-select="${esc(r.s.id)}"><b>${esc(r.s.num)}번 ${esc(r.s.name)}</b><span class="care-why">${careWhyHtml(r.why)}</span></button>`).join('')}</div>
+            ${care.length > 6 ? `<button type="button" class="btn btn-sm" id="btnTrCareAll" style="margin-top:7px;">${trCareAll ? '6명만 보기' : `${care.length - 6}명 더 보기`}</button>` : ''}` : '<div class="muted" style="font-size:13px;">오늘은 따로 챙길 신호가 없어요.</div>'}
+          </div>
+          <div class="tr-summary-grid three">
             <div class="card" style="padding:9px 11px; margin:0; background:var(--green-soft);">
               <div style="font-size:11.5px; font-weight:800; color:var(--green);">✅ 과제 완료</div>
               <div style="font-size:12.5px; font-weight:700; margin-top:3px;">${allDoneList.length}명</div>
@@ -22060,7 +22173,7 @@
             </div>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-            <div class="muted" style="font-size:12px;">학생 카드를 누르면 그 학생의 자세한 리포트(11개 탭)로 바로 이동해요.</div>
+            <div class="muted" style="font-size:12px;">학생 카드를 누르면 그 학생의 자세한 리포트(12개 탭)로 바로 이동해요.</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button type="button" class="btn btn-sm btn-primary" data-rp-open="ALL">🖨️ 한 장 리포트 인쇄</button>
               <button type="button" class="btn btn-sm btn-green" id="btnExportClassExcel" data-export-class-excel="1">📥 우리반 전체 리포트 엑셀</button>
@@ -22073,6 +22186,7 @@
                 <div style="flex:1; min-width:0;">
                   <div style="font-size:14px; font-weight:800;">${esc(r.s.num)}번 ${esc(r.s.name)} <span class="pill-tag" style="font-size:11px;">${esc(getRoleName(r.s))}</span></div>
                   <div class="tr-stu-chips">
+                    ${newNotes[r.s.id] ? `<span class="pill-tag k-note">💌 새 비밀쪽지 ${newNotes[r.s.id]}개</span>` : ''}
                     <span class="pill-tag">😊 긍정 ${r.pos} · 보통 ${r.neu} · 부정 ${r.neg}</span>
                     <span class="pill-tag">📋 과제 ${r.doneCnt}/${r.totalWork} 완료</span>
                     <span class="pill-tag" style="background:var(--green-soft); color:var(--green);">🧹 1인 1역 ${esc(r.rolePayRole)} · 기준 ${fmtMoney(r.rolePayBase)} · ${r.rolePayDone}/${r.rolePayTotal}일 (${r.rolePayPct}%) · 지급률 ${r.rolePayRate}% · 예상 ${r.rolePayMode} ${fmtMoney(r.rolePayAmount)}</span>
@@ -22094,7 +22208,7 @@
         ${students.map(s => `
           <button type="button" class="tr-side-item tr-stu-item ${trSel === s.id ? 'active' : ''}" data-tr-select="${esc(s.id)}">
             <img class="pixel-avatar xs" src="${avatarSrc(s)}" alt="">
-            <span>${esc(s.num)}번 ${esc(s.name)}</span>
+            <span>${esc(s.num)}번 ${esc(s.name)}</span>${newNotes[s.id] ? '<i class="tr-new" title="새 비밀쪽지" aria-label="새 비밀쪽지">💌</i>' : ''}
           </button>
         `).join('')}
       </div>
@@ -22110,29 +22224,24 @@
     trRestoreScroll(body, keepScroll);
 
     body.querySelectorAll('[data-rp-open]').forEach(b => b.addEventListener('click', () => openReportPrint(b.dataset.rpOpen === 'ALL' ? [] : [b.dataset.rpOpen])));
-    body.querySelectorAll('[data-tr-select]').forEach(el => {
-      el.addEventListener('click', () => {
-        trSel = el.dataset.trSelect || 'ALL';
-        trTab = 'mood';
-        trMoodDate = '';
-        trMoodMonth = '';
-        trChatSearch = ''; trChatSort = 'newest'; trChatFilter = 'all';
-        renderTeacherReport();
-      });
-    });
-    body.querySelectorAll('[data-tr-stu-card]').forEach(el => {
-      el.addEventListener('click', () => {
-        trSel = el.dataset.trStuCard || 'ALL';
-        trTab = 'mood';
-        trMoodDate = '';
-        trMoodMonth = '';
-        trChatSearch = ''; trChatSort = 'newest'; trChatFilter = 'all';
-        renderTeacherReport();
-      });
-    });
+    // v34.5: 학생에서 학생으로 넘어갈 때는 보던 탭(기분은 보던 달)을 그대로 둔다. 전체 화면에서 들어갈 때만 요약부터.
+    const goStudent = id => {
+      if (!id) return;
+      if (id === 'ALL' || trSel === 'ALL') { trTab = 'sum'; trMoodMonth = ''; }
+      trSel = id;
+      trMoodDate = '';
+      trNoteEditId = ''; trNoteDeleteId = '';
+      trChatSearch = ''; trChatSort = 'newest'; trChatFilter = 'all';
+      renderTeacherReport();
+    };
+    body.querySelectorAll('[data-tr-select]').forEach(el => el.addEventListener('click', () => goStudent(el.dataset.trSelect)));
+    body.querySelectorAll('[data-tr-stu-card]').forEach(el => el.addEventListener('click', () => goStudent(el.dataset.trStuCard)));
+    body.querySelector('#btnTrCareAll')?.addEventListener('click', () => { trCareAll = !trCareAll; renderTeacherReport(); });
+    body.querySelectorAll('[data-tr-sum-open]').forEach(el => el.addEventListener('click', () => { trSumOpen = !trSumOpen; renderTeacherReport(); }));
+    body.querySelectorAll('[data-tr-note-ok]').forEach(el => el.addEventListener('click', () => { confirmSecretNote(el.dataset.trNoteOk); renderTeacherReport(); render(); }));
     body.querySelectorAll('[data-tr-tab]').forEach(el => {
       el.addEventListener('click', () => {
-        trTab = el.dataset.trTab || 'mood';
+        trTab = el.dataset.trTab || 'sum';
         renderTeacherReport();
       });
     });
@@ -24391,6 +24500,7 @@
                 </div>
                 <div style="margin-top:4px; font-size:14px; line-height:1.45; white-space:pre-wrap;">${esc(n.text)}</div>
               </div>
+              ${n.read ? '' : `<button type="button" class="btn btn-sm btn-green" data-read-snote="${esc(n.id)}">✔ 확인</button>`}
               <button type="button" class="btn btn-sm" data-del-snote="${esc(n.id)}" title="삭제">🗑️</button>
             </div>
           `;
@@ -24474,6 +24584,7 @@
               renderAdminNotes();
             });
           });
+          body.querySelectorAll('[data-read-snote]').forEach(b => b.addEventListener('click', () => { confirmSecretNote(b.dataset.readSnote); renderAdminNotes(); render(); }));
           body.querySelectorAll('[data-del-snote]').forEach(b => {
             b.addEventListener('click', () => {
               writeKey(K.SECRET_NOTES, getList(K.SECRET_NOTES, []).filter(x => x.id !== b.dataset.delSnote));
