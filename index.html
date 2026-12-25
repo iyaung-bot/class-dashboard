@@ -4713,6 +4713,36 @@
   .work-todo-row.editing .btn { white-space: nowrap; }
   html[data-theme="default"] .work-todo-row .wt-edit-input { font-size: 14px; font-weight: 600; }
 
+  /* ===== 🎂 v34.2: 생일 D-DAY · 생일 축하 화면 ===== */
+  .dday-card.bday { background: linear-gradient(135deg, #a63a6b, #7c3f8f); }
+  button.dday-card.bday { border: 0; font: inherit; color: #fff; text-align: left; cursor: pointer; }
+  button.dday-card.bday:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .tv-mode .dday-row { margin: 0; flex: 0 0 auto; }
+  .tv-mode .dday-title { font-size: clamp(16px, 1.5vw, 26px); max-width: 60vw; }
+  .tv-mode .dday-date { font-size: clamp(12px, 1vw, 17px); }
+  .bday-set { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; padding: 11px 13px; margin-bottom: 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); }
+  .bday-set-txt { flex: 1 1 240px; min-width: 0; font-size: 12.5px; }
+  .bday-set-txt b { display: block; font-size: 14.5px; }
+  .bday-switch { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 800; font-size: 13.5px; cursor: pointer; }
+  .bday-switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .bday-switch i { width: 48px; height: 28px; border-radius: 99px; background: #9aa19c; position: relative; transition: background .15s; }
+  .bday-switch i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .bday-switch input:checked + i { background: #1e6b4f; }
+  .bday-switch input:checked + i::after { transform: translateX(20px); }
+  .bday-switch input:focus-visible + i { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .bday-party { position: fixed; inset: 0; z-index: 970; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(30, 18, 34, .62); }
+  .bday-party[hidden] { display: none !important; }
+  .bday-party canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+  .bday-card { position: relative; z-index: 1; width: min(560px, 100%); max-height: 90vh; overflow-y: auto; padding: clamp(22px, 4vw, 38px) clamp(16px, 3vw, 32px); border-radius: 28px; background: #fff7ec; color: #3a2230; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
+  .bday-cake { font-size: clamp(56px, 11vw, 88px); line-height: 1.1; }
+  .bday-faces { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .bday-card h2 { margin: 6px 0; font-family: 'Jua', 'Pretendard', sans-serif; font-size: clamp(25px, 5vw, 40px); line-height: 1.3; color: #93305d; word-break: keep-all; }
+  .bday-card p { margin: 6px 0 18px; font-size: clamp(16px, 2.4vw, 20px); font-weight: 700; word-break: keep-all; }
+  .bday-card button { min-height: 50px; padding: 10px 28px; border: 0; border-radius: 99px; background: #a63a6b; color: #fff; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer; }
+  .bday-card button:focus-visible { outline: 3px solid #3a2230; outline-offset: 3px; }
+  body.tv-mode-on .bday-card { width: min(900px, 90vw); }
+  body.tv-mode-on .bday-card h2 { font-size: clamp(34px, 5vw, 76px); }
+  body.tv-mode-on .bday-card p { font-size: clamp(20px, 2.2vw, 34px); }
   /* ===== v34: 저장 대기 알림 · 백업 알림 · 챙길 아이 · 급식 알레르기 · 한 장 리포트 ===== */
   .sync-pill { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 9500; max-width: calc(100vw - 24px);
     padding: 9px 16px; border-radius: 999px; border: 1.5px solid #d9a93a; background: #fff6da; color: #5c4300; font: inherit; font-size: 13px; font-weight: 700; line-height: 1.35; box-shadow: 0 6px 20px rgba(0,0,0,.18); cursor: pointer; }
@@ -4893,6 +4923,7 @@
 <!-- v32.4 (2026-12-23): 📺 TV 모드 — ① 제출·과제 미제출자 칩을 1인 1역 현황과 1:1 통일(v32.3 압축 덮어쓰기 제거 · 4개 이상 항목은 카드 안쪽 자연 스크롤) ② 우측 묶음 카드를 4개 독립 이동 카드로 분리(우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머 · c21_tv_layout 의 기존 'fun' 자동 펼침 마이그레이션) ③ TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업(같은 MOOD_LIST · c21_moods_items 키 · Firebase 동기화 경로 · 선택 즉시 자동 닫힘) -->
 <!-- v33.0 (2026-12-23): 🔒 Firebase Auth(익명 로그인) 보안 강화 — ⚙️ 학급 설정에 Firebase 웹 API 키(AIza…) 입력란 + Auth 상태 배지(🔓 미설정 / 🔒 Auth 연결됨 / ⚠️ Auth 오류) · 키가 있을 때만 identitytoolkit 익명 signUp → 모든 RTDB(c21_data · c21_photo_blobs) 요청에 ?auth=<idToken> 자동 부착(fbAuthUrl 공통 헬퍼) · 만료 2분 전·HTTP 401 시 securetoken 자동 갱신 후 1회 재시도 · 키가 없으면 v32.4 와 100% 동일(무중단 fallback) · c21l_fb_api_key·c21l_fb_auth 는 이 기기 전용(클라우드·백업 제외) -->
 <!-- v33.1 (2026-12-24): 🔑 Firebase 웹 API 키 기본 내장 — classdash-469dd 웹 앱(classdash) 공식 웹 API 키를 DEFAULT_FB_API_KEY 에 내장(공개 식별자 · 잠금은 Auth+규칙) · 기기 localStorage(c21l_fb_api_key)에 따로 저장한 키가 없으면 자동 사용(기기별 입력 0 · c21l_ 저장 안 함) · 설정에서 다른 키를 직접 넣으면 그 키가 우선, 비우고 저장하면 기본 내장 키로 자동 복귀 · 설정 카드에 키 상태 문구(#fbKeySource: "✅ 기본 내장됨 (변경 필요 시에만 입력)" / 직접 입력 / 미설정) · 배포용은 정책상 DEFAULT_FB_API_KEY='' 유지 -->
+<!-- v34.2 (2026-12-25): 🎂 생일 일주일 전부터 D-DAY · 생일날 폭죽 축하 화면(학생·교사·TV) · 일정 탭 D-DAY 설정에서 켜고 끄기 -->
 <!-- v34.1 (2026-12-24): 업무 탭 색 구분·✏️ 수정 버튼으로만 이름 수정/삭제 · 수업 도구 빼기(학생 화면에서 숨김) · 우리반 사진첩 월별 앨범 · 학생 리포트 날짜별 기분 꺾은선·1인 1역 주간 도장판 -->
 <!-- v34.0 (2026-12-24): ① 제출·과제 체크를 학생별 칸(c21_check_items)으로 저장해 동시 체크 유실 해결 ② 저장 대기함(c21l_ob:) — 오프라인 기록 자동 재전송·저장 실패 안내 ③ 학생 기기에 교사 자료·남의 한마디·평문 비밀번호를 남기지 않음 · 상담 메모는 선생님 전용 보관함(c21_teacher)으로 분리 · 백업 알림 · 오늘 챙길 아이 · 급식 알레르기 · 학생별 한 장 리포트 인쇄 -->
 <body>
@@ -4976,6 +5007,18 @@
 <nav class="bottom-nav" id="tabBar"></nav>
 
 <!-- v22: 📺 교실 TV 전용 화면 (교사 모드 → 📺 TV 모드) -->
+<!-- 🎂 v34.2: 생일 축하 화면(폭죽) -->
+<div class="bday-party" id="bdayParty" hidden role="dialog" aria-modal="true" aria-labelledby="bdayTitle" aria-describedby="bdayMsg">
+  <div class="bday-card">
+    <div class="bday-cake" aria-hidden="true">🎂</div>
+    <div class="bday-faces" id="bdayFaces"></div>
+    <h2 id="bdayTitle"></h2>
+    <p id="bdayMsg"></p>
+    <button type="button" id="btnBdayClose">🎉 축하해요!</button>
+  </div>
+  <canvas id="bdayCanvas" aria-hidden="true"></canvas>
+</div>
+
 <div id="tvModeView" class="tv-mode" hidden>
   <header class="tv-head">
     <div class="tv-head-left">
@@ -4992,6 +5035,7 @@
       <button type="button" class="tv-exit" id="btnTvModeExit">📺 TV 모드 나가기</button>
     </div>
   </header>
+  <div class="dday-row" id="tvBdayRow" hidden></div>
   <div class="tv-grid" id="tvGrid"></div>
   <div class="tv-toast" id="tvToast" role="status" aria-live="polite" hidden><span id="tvToastMsg"></span><button type="button" class="tv-toast-act" id="tvToastAct" hidden></button></div>
   <div class="tv-undo-pop" id="tvUndoPop" hidden></div>
@@ -17338,6 +17382,7 @@
       if (rb) rb.hidden = !tvEditOn;
     } catch (e) {}
     if (!tvModeOn) return;
+    try { renderTvBirthdayRow(); } catch (e) {}
     try { renderTvQrBox(); } catch (e) {}   // v28: TV 헤더 QR
     const cfg = getClassSettings();
     const badge = document.getElementById('tvClassBadge');
@@ -18136,6 +18181,149 @@
       .filter(e => e && String(e.date) >= today)
       .sort((a, b) => String(a.date).localeCompare(String(b.date)));
   }
+  // ===== 🎂 v34.2: 생일 일주일 전부터 D-DAY · 생일날 폭죽 축하 화면 =====
+  // 켜고 끄기는 메뉴 설정(c21_menus)의 birthday_alarm 에 함께 둔다 → 모든 패드·TV가 같은 값을 본다. 처음에는 켜져 있다.
+  const BDAY_LEAD_DAYS = 7;
+  const BDAY_SEEN_KEY = 'c21l_bday_seen';      // 이 기기에서 오늘 누가 이미 봤는지(기기 전용)
+  const BDAY_CLOSE_MS = 20000;
+  let bdayTimer = null, bdayAnim = 0, bdayWait = null, bdayPreview = false, bdayFocusBack = null;
+  function isBirthdayAlarmOn() { return rawMenuSettings().birthday_alarm !== false; }
+  function setBirthdayAlarmOn(on) {
+    if (!isAdmin()) return;
+    writeKey(MENU_KEY, { ...rawMenuSettings(), birthday_alarm: !!on });
+  }
+  function upcomingBirthdays() {
+    if (!isBirthdayAlarmOn()) return [];
+    const today = todayYmdStr(), last = ymdShift(today, BDAY_LEAD_DAYS), y = Number(today.slice(0, 4));
+    return [...getBirthdayEventsForYear(y), ...getBirthdayEventsForYear(y + 1)]
+      .filter(e => e.date >= today && e.date <= last)
+      .sort((a, b) => a.date.localeCompare(b.date));
+  }
+  function birthdayStudentsToday() {
+    const today = todayYmdStr(), all = getStudents();
+    return upcomingBirthdays().filter(e => e.date === today).map(e => all.find(s => s.id === e.stuId)).filter(Boolean);
+  }
+  function birthdayCardsHtml() {
+    return upcomingBirthdays().map(ev => {
+      const today = ddayDaysLeft(ev.date) === 0;
+      const p = ev.date.split('-').map(Number);
+      const inner = `<span class="dday-badge">${esc(ddayLabelOf(ev.date))}</span><span class="dday-body"><span class="dday-title">${esc(ev.title)}${today ? ' 축하해요!' : ''}</span><span class="dday-date">${p[1]}월 ${p[2]}일 (${WEEK_KO[new Date(p[0], p[1] - 1, p[2]).getDay()]})${today ? ' · 누르면 폭죽 🎉' : ''}</span></span>`;
+      return today ? `<button type="button" class="dday-card bday" data-bday-party="1">${inner}</button>` : `<div class="dday-card bday">${inner}</div>`;
+    }).join('');
+  }
+  function renderTvBirthdayRow() {
+    const box = document.getElementById('tvBdayRow');
+    if (!box) return;
+    const html = birthdayCardsHtml();
+    box.hidden = !html;
+    if (box.innerHTML !== html) box.innerHTML = html;
+  }
+  function birthdaySettingHtml() {
+    const total = getStudents(), filled = total.filter(s => birthdayCellOf(s.id)).length;
+    return `<div class="bday-set">
+      <div class="bday-set-txt"><b>🎂 생일 알림</b>생일 일주일 전부터 D-DAY로 보이고, 생일날에는 폭죽과 함께 친구들에게 알려 줘요. <span class="muted">생일이 입력된 학생 ${filled}/${total.length}명</span></div>
+      <button type="button" class="btn btn-sm" id="btnBdayPreview">🎉 미리 보기</button>
+      <label class="bday-switch"><input type="checkbox" role="switch" id="bdayAlarmSwitch" aria-label="생일 알림" ${isBirthdayAlarmOn() ? 'checked' : ''}><i aria-hidden="true"></i><span>${isBirthdayAlarmOn() ? '켜짐' : '꺼짐'}</span></label>
+    </div>`;
+  }
+  function birthdayPartyOpen() { const el = document.getElementById('bdayParty'); return !!el && !el.hidden; }
+  function closeBirthdayParty() {
+    const el = document.getElementById('bdayParty');
+    if (!el || el.hidden) return;
+    el.hidden = true;
+    clearTimeout(bdayTimer); bdayTimer = null;
+    cancelAnimationFrame(bdayAnim);
+    try { if (bdayFocusBack && bdayFocusBack.isConnected) bdayFocusBack.focus(); } catch (e) {}
+    bdayFocusBack = null;
+  }
+  function openBirthdayParty(list, preview) {
+    const el = document.getElementById('bdayParty');
+    if (!el || !(list.length || preview)) return;
+    const me = currentStudent();
+    const mine = !preview && !tvModeOn && me && list.some(s => s.id === me.id);
+    const names = preview ? '○○○' : list.map(s => s.name).join(' · ');
+    document.getElementById('bdayFaces').innerHTML = list.map(s => avatarBustHtml(s, tvModeOn ? 96 : 72)).join('');
+    document.getElementById('bdayTitle').textContent = mine && list.length === 1 ? `${me.name}, 생일 축하해요!` : `오늘은 ${names} 생일이에요!`;
+    document.getElementById('bdayMsg').textContent = mine ? '우리 반 친구들이 모두 축하해요. 오늘 하루 행복하게 보내요!' : '만나면 "생일 축하해!" 하고 말해 주세요.';
+    if (el.hidden) bdayFocusBack = document.activeElement;
+    bdayPreview = !!preview;
+    el.hidden = false;
+    clearTimeout(bdayTimer);
+    bdayTimer = setTimeout(closeBirthdayParty, BDAY_CLOSE_MS);
+    try { document.getElementById('btnBdayClose').focus({ preventScroll: true }); } catch (e) {}
+    runBirthdayFireworks();
+  }
+  function runBirthdayFireworks() {
+    cancelAnimationFrame(bdayAnim);
+    const cv = document.getElementById('bdayCanvas');
+    const g = cv && cv.getContext && cv.getContext('2d');
+    if (!g) return;
+    const W = cv.width = window.innerWidth, H = cv.height = window.innerHeight;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // 움직임 줄이기를 켠 기기는 폭죽 없이 안내만
+    const colors = ['#ff5d73', '#ffc83d', '#3ec7a5', '#4d9bff', '#b06cf0', '#ff8f3d'];
+    const bits = [];
+    const boom = (x, y, n) => {
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 8;
+        bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, s: 5 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: colors[i % colors.length], life: 1 });
+      }
+    };
+    const t0 = performance.now();
+    let shots = 0, prev = t0;
+    const step = now => {
+      const age = now - t0, dt = Math.min(3, Math.max(0, now - prev) / 16.7);
+      prev = now;
+      while (shots < 10 && age >= shots * 450) { boom(W * (shots % 2 ? .7 + Math.random() * .22 : .08 + Math.random() * .22), H * (.15 + Math.random() * .35), 38); shots++; }
+      g.clearRect(0, 0, W, H);
+      for (let i = bits.length - 1; i >= 0; i--) {
+        const b = bits[i];
+        b.vy += .16 * dt; b.vx *= Math.pow(.985, dt); b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vr * dt; b.life -= .0085 * dt;
+        if (b.life <= 0 || b.y > H + 20) { bits.splice(i, 1); continue; }
+        g.save(); g.globalAlpha = Math.min(1, b.life * 2); g.translate(b.x, b.y); g.rotate(b.r); g.fillStyle = b.c; g.fillRect(-b.s / 2, -b.s / 3, b.s, b.s * .66); g.restore();
+      }
+      if (shots < 10 || bits.length) bdayAnim = requestAnimationFrame(step);
+    };
+    bdayAnim = requestAnimationFrame(step);
+  }
+  // 로그인한 사람마다(또는 TV에서) 하루 한 번만 저절로 띄운다. 창이 열려 있거나 글을 쓰는 중이면 기다렸다가 띄운다.
+  function maybeBirthdayParty() {
+    if (birthdayPartyOpen()) {
+      if (!bdayPreview && !birthdayStudentsToday().length) closeBirthdayParty();   // 선생님이 끄면 바로 닫힌다
+      return;
+    }
+    const sess = getSession();
+    const who = tvModeOn ? 'tv' : (sess && sess.role === 'admin' ? 'admin' : (currentStudent() || {}).id);
+    if (!who || document.visibilityState === 'hidden' || anyModalOpen() || isTypingNow() || tvMoodPopOpen()) return;
+    const lock = document.getElementById('entryLockOverlay');
+    if (lock && lock.style.display !== 'none') return;
+    const list = birthdayStudentsToday();
+    if (!list.length) return;
+    const day = todayYmdStr(), key = `${who}|${list.map(s => s.id).sort().join(',')}`;
+    let seen = null;
+    try { seen = JSON.parse(localStorage.getItem(BDAY_SEEN_KEY) || 'null'); } catch (e) {}
+    const keys = seen && seen.day === day && Array.isArray(seen.keys) ? seen.keys : [];
+    if (keys.includes(key)) return;
+    try { localStorage.setItem(BDAY_SEEN_KEY, JSON.stringify({ day, keys: [...keys, key] })); } catch (e) {}
+    openBirthdayParty(list);
+  }
+  // 막 켠 기기가 옛 설정으로 잘못 띄우지 않게, 동기화할 틈을 조금 두고 확인한다.
+  function queueBirthdayParty() {
+    if (bdayWait) return;
+    bdayWait = setTimeout(() => { bdayWait = null; try { maybeBirthdayParty(); } catch (e) {} }, 2500);
+  }
+  function bindBirthdayParty() {
+    const el = document.getElementById('bdayParty');
+    if (!el) return;
+    el.addEventListener('click', e => { if (e.target === el || e.target.closest('#btnBdayClose')) closeBirthdayParty(); });
+    document.addEventListener('keydown', e => {
+      if (!birthdayPartyOpen()) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeBirthdayParty(); }
+      else if (e.key === 'Tab') { e.preventDefault(); document.getElementById('btnBdayClose').focus(); }
+    }, true);
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-bday-party]')) openBirthdayParty(birthdayStudentsToday()); });
+    setInterval(queueBirthdayParty, 10000);
+  }
+
   function renderDDayBanner() {
     const box = document.getElementById('ddayRow');
     if (!box) return;
@@ -18143,13 +18331,14 @@
     // 지나갔거나 지워진 일정은 저장된 선택에서도 정리한다(자동 만료).
     const keepIds = events.map(e => String(e.id));
     if (keepIds.length !== getDDaySelection().length) saveDDaySelection(keepIds);
-    if (!events.length) {
+    const bdays = birthdayCardsHtml();
+    if (!events.length && !bdays) {
       box.hidden = true;
       box.innerHTML = '';
       return;
     }
     box.hidden = false;
-    box.innerHTML = events.slice(0, 4).map(ev => {
+    box.innerHTML = bdays + events.slice(0, 4).map(ev => {
       const n = ddayDaysLeft(ev.date);
       const [, mm, dd] = String(ev.date).split('-');
       return `
@@ -18264,6 +18453,7 @@
             </div>
             <span style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><span class="pill-tag">${activeDDayEvents().length}개 표시 중</span>${uiCardMoveBarHtml('calendar', 'dday')}</span>
           </div>
+          ${birthdaySettingHtml()}
           ${(() => {
             const list = getClassEvents().filter(e => String(e.date) >= todayYmd).slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
             if (!list.length) return `<div class="muted">오늘 이후 일정이 없어요. 위에서 일정을 먼저 등록해 주세요.</div>`;
@@ -18360,6 +18550,8 @@
         saveClassEvents([...getClassEvents(), ...parsed]);
         render();
       });
+      container.querySelector('#bdayAlarmSwitch')?.addEventListener('change', e => { setBirthdayAlarmOn(e.target.checked); render(); document.getElementById('bdayAlarmSwitch')?.focus({ preventScroll: true }); });
+      container.querySelector('#btnBdayPreview')?.addEventListener('click', () => openBirthdayParty([], true));
       container.querySelectorAll('[data-dday-toggle]').forEach(btn => {
         btn.addEventListener('click', () => {
           toggleDDay(btn.dataset.ddayToggle);
@@ -28172,6 +28364,7 @@
     renderClassTempBanner();
     renderPraiseCard();
     renderDDayBanner();
+    queueBirthdayParty();
     renderMoodQuick();
     renderHdrSummary();
     renderHandBanner();
@@ -28271,6 +28464,7 @@
   }
   function applyDataToScreen() {
     try { closeRemovedTools(); } catch (e) {}
+    queueBirthdayParty();
     applyTheme(getThemeId());   // v23: 🎨 동기화로 바뀐 테마도 모달이 열린 채로 반영
     const snap = snapshotFormValues(document);
     // v30.3: 메모 글상자에 저장하지 않은 고친 글이 없으면 동기화로 받은 새 탭 메모를 그대로 보여 준다.
@@ -28676,6 +28870,7 @@
   try { setupFreshnessGuard(); } catch (e) {}
   initClassFeatures();
   try { bindTvModeStatic(); } catch (e) {}
+  try { bindBirthdayParty(); } catch (e) {}
   try { startHeaderClock(); } catch (e) {}   // v29: 헤더 실시간 디지털 시계
   // v24: 시각이 지나 수업중/쉬는시간이 자동으로 바뀌면 다시 그린다(학생 화면 수업 탭 자동 이동 포함).
   setInterval(() => {
