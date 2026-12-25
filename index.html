@@ -4797,6 +4797,13 @@
   .due-chip { display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 99px; padding: 2px 9px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); color: var(--text); white-space: nowrap; }
   html[data-theme] #checkSplit .chk-manual .item-row .card-move-btn:not(.card-drag-handle) { opacity: 1; pointer-events: auto; }
   html[data-theme] #checkSplit .chk-manual .item-row .card-move-btn:disabled { opacity: .35; }
+  html[data-theme] #checkSplit .chk-manual .item-row .card-move-btn:not(.card-drag-handle) { min-width: 40px !important; min-height: 40px !important; font-size: 16px !important; }
+  html[data-theme] #checkSplit .chk-block-top { flex-wrap: wrap; }
+  html[data-theme] #checkSplit .chk-block-head { flex: 1 1 340px; min-width: 0; flex-wrap: wrap; row-gap: 4px; }
+  html[data-theme] #checkSplit .chk-title { white-space: normal; overflow: visible; text-overflow: clip; flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+  html[data-theme] #checkSplit .chk-block-top > .btn { margin-top: 5px; margin-bottom: 6px; }
+  html[data-theme] #checkSplit .chk-block-top > .chk-all-done-btn { margin-left: 9px; }
+  #calAddModal input, #calBulkModal textarea { font-size: 16px !important; }
   .due-chip.soon { background: #fff0c9; color: #6b4a00; box-shadow: none; }
   .due-chip.late { background: #fbdcd9; color: #96231b; box-shadow: none; }
   .new-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; background: #fff0ef; color: #7d211b; border: 1.5px solid #f3c2bd; border-radius: 14px; padding: 9px 13px; margin-bottom: 12px; font-size: 14px; }
@@ -5025,6 +5032,7 @@
 <!-- v32.4 (2026-12-23): 📺 TV 모드 — ① 제출·과제 미제출자 칩을 1인 1역 현황과 1:1 통일(v32.3 압축 덮어쓰기 제거 · 4개 이상 항목은 카드 안쪽 자연 스크롤) ② 우측 묶음 카드를 4개 독립 이동 카드로 분리(우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머 · c21_tv_layout 의 기존 'fun' 자동 펼침 마이그레이션) ③ TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업(같은 MOOD_LIST · c21_moods_items 키 · Firebase 동기화 경로 · 선택 즉시 자동 닫힘) -->
 <!-- v33.0 (2026-12-23): 🔒 Firebase Auth(익명 로그인) 보안 강화 — ⚙️ 학급 설정에 Firebase 웹 API 키(AIza…) 입력란 + Auth 상태 배지(🔓 미설정 / 🔒 Auth 연결됨 / ⚠️ Auth 오류) · 키가 있을 때만 identitytoolkit 익명 signUp → 모든 RTDB(c21_data · c21_photo_blobs) 요청에 ?auth=<idToken> 자동 부착(fbAuthUrl 공통 헬퍼) · 만료 2분 전·HTTP 401 시 securetoken 자동 갱신 후 1회 재시도 · 키가 없으면 v32.4 와 100% 동일(무중단 fallback) · c21l_fb_api_key·c21l_fb_auth 는 이 기기 전용(클라우드·백업 제외) -->
 <!-- v33.1 (2026-12-24): 🔑 Firebase 웹 API 키 기본 내장 — classdash-469dd 웹 앱(classdash) 공식 웹 API 키를 DEFAULT_FB_API_KEY 에 내장(공개 식별자 · 잠금은 Auth+규칙) · 기기 localStorage(c21l_fb_api_key)에 따로 저장한 키가 없으면 자동 사용(기기별 입력 0 · c21l_ 저장 안 함) · 설정에서 다른 키를 직접 넣으면 그 키가 우선, 비우고 저장하면 기본 내장 키로 자동 복귀 · 설정 카드에 키 상태 문구(#fbKeySource: "✅ 기본 내장됨 (변경 필요 시에만 입력)" / 직접 입력 / 미설정) · 배포용은 정책상 DEFAULT_FB_API_KEY='' 유지 -->
+<!-- v34.6.1 (2026-12-25): 예전 화면에서 빌린 책의 반납일 오류 수정 · 세로 아이패드에서 과제 이름 보이기 · ▲▼ 크게 -->
 <!-- v34.6 (2026-12-25): 메뉴 숫자는 '확인할 것'만 · 제출·과제 급한 순 · 월급 오늘까지로 계산 · 달력에서 바로 일정 넣기 · 책 빌린 날/7일 대여/반납 알림 · 들은 노래 · 새 글 먼저 · 사진 여러 장 -->
 <!-- v34.5 (2026-12-25): 학생 리포트 — 요약 탭 · 챙길 이유 · 학생을 바꿔도 보던 탭 유지(이전/다음 학생) · 새 비밀쪽지 표시와 확인 -->
 <!-- v34.4 (2026-12-25): 학생 리포트 기분 — 월 탭 · 오늘 날짜로 자동 이동 · 날짜를 눌러도 그래프 위치 유지 · 이전/다음 기록 -->
@@ -8093,7 +8101,7 @@
     } catch (e) {}
   }
   // Firebase 는 빈 배열·빈 문자열을 저장하지 않아 지워진 칸이 null 로 온다 → 기본값으로 되돌린다.
-  const BOOK_FIELD_EMPTY = { reviews: [], borrowerId: '', borrowedAt: '', borrowCount: 0, noBorrow: false, photo: '', cover: '' };
+  const BOOK_FIELD_EMPTY = { reviews: [], borrowerId: '', borrowedAt: '', loanTag: '', borrowCount: 0, noBorrow: false, photo: '', cover: '' };
   function parseBookCellPath(p) {
     const segs = String(p || '').split('/');
     if (segs.length < 2 || segs.length > 3 || segs[0] !== BOOKS_ITEMS_KEY) return null;
@@ -20284,9 +20292,17 @@
   const BOOK_LOAN_DAYS = 7, BOOK_SOON_DAYS = 3;
   let loanShowAll = false, bookReturnFlash = null;
   // 돌려줄 날 = 빌린 날 + 7일. 그날이 쉬는 날(주말·공휴일·방학)이면 다음 등교일.
+  // v34.6.1: 새로고침하지 않은 예전 화면(v34.5 이하)은 반납·대여 때 borrowedAt을 고치지 않는다.
+  // 그래서 '누가 몇 번째로 빌린 기록인지'(loanTag)를 함께 적고, 지금 빌린 사람과 다르면 옛 날짜로 보고 쓰지 않는다.
+  function loanTagOf(stuId, count) { return `${stuId}|${Number(count) || 0}`; }
+  function loanDate(bk) {
+    if (!bk || !bk.borrowerId || !isYmdStr(bk.borrowedAt)) return '';
+    return !bk.loanTag || bk.loanTag === loanTagOf(bk.borrowerId, bk.borrowCount) ? bk.borrowedAt : '';
+  }
   function bookDueYmd(bk) {
-    if (!isYmdStr(bk && bk.borrowedAt)) return '';
-    const due = ymdShift(bk.borrowedAt, BOOK_LOAN_DAYS);
+    const from = loanDate(bk);
+    if (!from) return '';
+    const due = ymdShift(from, BOOK_LOAN_DAYS);
     for (let i = 0, d = due; i <= 125; i++, d = ymdShift(d, 1)) if (isSchoolDayYmd(d)) return d;
     return due;
   }
@@ -20294,7 +20310,7 @@
     const stu = bk && bk.borrowerId ? findStudent(bk.borrowerId) : null;
     if (!stu) return null;
     const due = bookDueYmd(bk);
-    return { bk, stu, from: due ? bk.borrowedAt : '', due, left: due ? ddayDaysLeft(due) : null };
+    return { bk, stu, from: loanDate(bk), due, left: due ? ddayDaysLeft(due) : null };
   }
   // 빌려 간 책 — 반납이 급한 순(빌린 날을 모르는 책은 맨 뒤)
   function bookLoans(books, stuId) {
@@ -20302,12 +20318,12 @@
       .map(bookLoanOf).filter(Boolean).sort((a, b) => String(a.due || '9999').localeCompare(String(b.due || '9999')) || (Number(a.stu.num) || 0) - (Number(b.stu.num) || 0));
   }
   function patchBook(bookId, fn) { writeKey(K.BOOKS, getList(K.BOOKS, SAMPLES.books).map(b => b.id === bookId ? { ...b, ...fn(b) } : b)); }
-  function lendBook(bookId, stuId) { patchBook(bookId, b => ({ borrowerId: stuId, borrowedAt: todayYmdStr(), borrowCount: (b.borrowCount || 0) + 1 })); }
+  function lendBook(bookId, stuId) { patchBook(bookId, b => { const n = (Number(b.borrowCount) || 0) + 1; return { borrowerId: stuId, borrowedAt: todayYmdStr(), borrowCount: n, loanTag: loanTagOf(stuId, n) }; }); }
   function returnBook(bookId) {
     const b = getList(K.BOOKS, SAMPLES.books).find(x => x.id === bookId);
     if (!b || !b.borrowerId) return;
-    bookReturnFlash = { id: bookId, title: b.title, borrowerId: b.borrowerId, borrowedAt: b.borrowedAt || '', at: Date.now(), who: tabWho() };
-    patchBook(bookId, () => ({ borrowerId: '', borrowedAt: '' }));
+    bookReturnFlash = { id: bookId, title: b.title, borrowerId: b.borrowerId, borrowedAt: loanDate(b), at: Date.now(), who: tabWho() };
+    patchBook(bookId, () => ({ borrowerId: '', borrowedAt: '', loanTag: '' }));
   }
   function loanChip(l) { return l.left === null ? '' : `<span class="due-chip${l.left < 0 ? ' late' : l.left <= BOOK_SOON_DAYS ? ' soon' : ''}">${l.left < 0 ? '반납일 ' : '반납 '}${dueLeftText(l.left)}</span>`; }
   function loanDatesText(l) { return l.from ? `${birthdayDateLabel(l.from)} 빌림 · ${birthdayDateLabel(l.due)}까지` : '빌린 날 기록 없음'; }
@@ -20339,13 +20355,13 @@
     card.querySelector('#btnLoanAll')?.addEventListener('click', () => { loanShowAll = !loanShowAll; render(); });
     card.querySelector('#btnLoanUndo')?.addEventListener('click', () => {
       const f = bookReturnFlash; bookReturnFlash = null;
-      if (f) patchBook(f.id, b => b.borrowerId ? {} : ({ borrowerId: f.borrowerId, borrowedAt: f.borrowedAt }));   // 그 사이 다른 친구가 빌렸으면 그대로 둔다
+      if (f) patchBook(f.id, b => b.borrowerId ? {} : ({ borrowerId: f.borrowerId, borrowedAt: f.borrowedAt, loanTag: loanTagOf(f.borrowerId, b.borrowCount) }));   // 그 사이 다른 친구가 빌렸으면 그대로 둔다
       render();
     });
     card.querySelector('#btnLoanStart')?.addEventListener('click', () => {
       if (!isAdmin()) return;
       const today = todayYmdStr();
-      writeKey(K.BOOKS, getList(K.BOOKS, SAMPLES.books).map(b => b && b.borrowerId && findStudent(b.borrowerId) && !isYmdStr(b.borrowedAt) ? { ...b, borrowedAt: today } : b));
+      writeKey(K.BOOKS, getList(K.BOOKS, SAMPLES.books).map(b => b && b.borrowerId && findStudent(b.borrowerId) && !loanDate(b) ? { ...b, borrowedAt: today, loanTag: loanTagOf(b.borrowerId, b.borrowCount) } : b));
       render();
     });
   }
@@ -20426,7 +20442,7 @@
             ${borrower ? loanChip(bookLoanOf(bk)) : ''}
           </div>
           ${borrower ? `<div id="detailLoanDates" style="font-size:13px; margin-top:7px; display:flex; gap:6px 10px; align-items:center; flex-wrap:wrap;"><span>${loanDatesText(bookLoanOf(bk))}</span>
-            ${admin ? `<label class="muted" style="font-size:12px; display:inline-flex; gap:5px; align-items:center;">빌린 날 고치기 <input type="date" id="detailBorrowedAt" value="${isYmdStr(bk.borrowedAt) ? bk.borrowedAt : ''}" max="${todayYmdStr()}" style="width:auto;"></label>` : ''}</div>` : ''}
+            ${admin ? `<label class="muted" style="font-size:12px; display:inline-flex; gap:5px; align-items:center;">빌린 날 고치기 <input type="date" id="detailBorrowedAt" value="${loanDate(bk)}" max="${todayYmdStr()}" style="width:auto;"></label>` : ''}</div>` : ''}
           <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
             ${bk.noBorrow
               ? `<button class="btn btn-sm" id="btnDetailNoBorrowInfo" style="background:#ffe3e3; color:#b3261e; border-color:#f4a9a3; font-weight:800;" disabled>지금은 대여할 수 없는 책이에요</button>`
@@ -20517,7 +20533,7 @@
     body.querySelector('#detailBorrowedAt')?.addEventListener('change', e => {
       const v = e.target.value;
       if (!isAdmin() || !isYmdStr(v) || v > todayYmdStr()) return;
-      patchBook(bookId, () => ({ borrowedAt: v }));
+      patchBook(bookId, b => ({ borrowedAt: v, loanTag: loanTagOf(b.borrowerId, b.borrowCount) }));
       render();
       openBookDetailModal(bookId);
     });
