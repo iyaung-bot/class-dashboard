@@ -4884,7 +4884,19 @@
   .al-m12 { --al-soft: #e0efe4; --al-ink: #1f523a; --al-deep: #286a4b; }
   .al-m0 { --al-soft: #e9eae6; --al-ink: #40453f; --al-deep: #555c54; }
   .mood-daily-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .mood-daily-scroll .svg-trend-chart { min-width: 620px; }
+  .mood-daily-scroll .svg-trend-chart { min-width: 760px; }
+  .mood-tabs { display: flex; gap: 5px; overflow-x: auto; margin: 0 0 11px; padding: 3px 2px 0; border-bottom: 2px solid var(--accent); scrollbar-width: none; }
+  .mood-tabs::-webkit-scrollbar { display: none; }
+  .mood-tab { flex: 0 0 auto; min-width: 58px; min-height: 44px; padding: 7px 13px; border: 1px solid var(--border); border-bottom: 0; border-radius: 12px 12px 0 0; background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .mood-tab.none { color: var(--muted); font-weight: 500; }
+  .mood-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 800; }
+  .mood-tab:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .mz-nav { flex: 0 0 auto; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); color: var(--text); font-size: 17px; cursor: pointer; }
+  .mz-nav:disabled { opacity: .35; cursor: default; }
+  .mz-nav:focus-visible { outline: 3px solid var(--accent); }
+  .mz-score + .mz-nav { margin-left: 0; }
+  .mz-none { margin-left: auto; }
+  @media (max-width: 560px) { .mood-zoom { gap: 9px !important; padding: 10px 9px !important; } .mz-emoji { font-size: 42px !important; } .mz-label { font-size: 20px !important; } .mz-date { font-size: 13px !important; } .mz-score b { font-size: 32px !important; } .mz-score small { display: none !important; } .mz-nav { width: 40px; height: 44px; } }
   .svg-trend-pt[data-tr-mood-date] { cursor: pointer; }
   .svg-trend-pt[data-tr-mood-date]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .mood-score-legend { margin: 4px 0 8px; font-size: 12px; }
@@ -4945,6 +4957,7 @@
 <!-- v32.4 (2026-12-23): 📺 TV 모드 — ① 제출·과제 미제출자 칩을 1인 1역 현황과 1:1 통일(v32.3 압축 덮어쓰기 제거 · 4개 이상 항목은 카드 안쪽 자연 스크롤) ② 우측 묶음 카드를 4개 독립 이동 카드로 분리(우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머 · c21_tv_layout 의 기존 'fun' 자동 펼침 마이그레이션) ③ TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업(같은 MOOD_LIST · c21_moods_items 키 · Firebase 동기화 경로 · 선택 즉시 자동 닫힘) -->
 <!-- v33.0 (2026-12-23): 🔒 Firebase Auth(익명 로그인) 보안 강화 — ⚙️ 학급 설정에 Firebase 웹 API 키(AIza…) 입력란 + Auth 상태 배지(🔓 미설정 / 🔒 Auth 연결됨 / ⚠️ Auth 오류) · 키가 있을 때만 identitytoolkit 익명 signUp → 모든 RTDB(c21_data · c21_photo_blobs) 요청에 ?auth=<idToken> 자동 부착(fbAuthUrl 공통 헬퍼) · 만료 2분 전·HTTP 401 시 securetoken 자동 갱신 후 1회 재시도 · 키가 없으면 v32.4 와 100% 동일(무중단 fallback) · c21l_fb_api_key·c21l_fb_auth 는 이 기기 전용(클라우드·백업 제외) -->
 <!-- v33.1 (2026-12-24): 🔑 Firebase 웹 API 키 기본 내장 — classdash-469dd 웹 앱(classdash) 공식 웹 API 키를 DEFAULT_FB_API_KEY 에 내장(공개 식별자 · 잠금은 Auth+규칙) · 기기 localStorage(c21l_fb_api_key)에 따로 저장한 키가 없으면 자동 사용(기기별 입력 0 · c21l_ 저장 안 함) · 설정에서 다른 키를 직접 넣으면 그 키가 우선, 비우고 저장하면 기본 내장 키로 자동 복귀 · 설정 카드에 키 상태 문구(#fbKeySource: "✅ 기본 내장됨 (변경 필요 시에만 입력)" / 직접 입력 / 미설정) · 배포용은 정책상 DEFAULT_FB_API_KEY='' 유지 -->
+<!-- v34.4 (2026-12-25): 학생 리포트 기분 — 월 탭 · 오늘 날짜로 자동 이동 · 날짜를 눌러도 그래프 위치 유지 · 이전/다음 기록 -->
 <!-- v34.3 (2026-12-25): 🏖️ 방학·공휴일 기간 설정(아이들 달력 표시 · 1인 1역 체크 막기 · 월급 계산 제외) · 쉬는 날 생일은 마지막 등교일에 미리 축하 -->
 <!-- v34.2 (2026-12-25): 🎂 생일 일주일 전부터 D-DAY · 생일날 폭죽 축하 화면(학생·교사·TV) · 일정 탭 D-DAY 설정에서 켜고 끄기 -->
 <!-- v34.1 (2026-12-24): 업무 탭 색 구분·✏️ 수정 버튼으로만 이름 수정/삭제 · 수업 도구 빼기(학생 화면에서 숨김) · 우리반 사진첩 월별 앨범 · 학생 리포트 날짜별 기분 꺾은선·1인 1역 주간 도장판 -->
@@ -20741,7 +20754,7 @@
       const x = n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
       const v = (it.value == null || isNaN(Number(it.value))) ? null : Number(it.value);
       const y = v == null ? null : padT + (1 - (Math.max(yMin, Math.min(yMax, v)) - yMin) / span) * plotH;
-      return { label: it.label || '', value: v, tip: it.tip || '', valText: it.valText != null ? it.valText : null, date: it.date || '', on: !!it.on,
+      return { label: it.label || '', value: v, tip: it.tip || '', valText: it.valText != null ? it.valText : null, date: it.date || '', on: !!it.on, now: !!it.now,
                dotColor: it.dotColor || o.dotColor || 'var(--accent)', x: Math.round(x), y: y == null ? null : Math.round(y) };
     });
     const ticks = Array.isArray(o.yTicks) ? o.yTicks : [yMin, (yMin + yMax) / 2, yMax];
@@ -20766,11 +20779,12 @@
       return '<polyline class="svg-trend-line" fill="none" stroke="' + lineCol + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="' + seg.map(function (c) { return c.x + ',' + c.y; }).join(' ') + '"/>';
     }).join('');
     const dots = coords.map(function (c, i) {
-      if (c.y == null) return '<g class="svg-trend-pt empty" data-pt-idx="' + i + '" data-pt-label="' + esc(String(c.label)) + '"></g>';
+      const hit = c.date ? '<rect x="' + (c.x - 11) + '" y="' + (padT - 22) + '" width="22" height="' + (plotH + 46) + '" rx="6" fill="transparent"/>' : '';
+      if (c.y == null) return '<g class="svg-trend-pt empty"' + (c.date ? ' data-tr-mood-date="' + esc(c.date) + '"' : '') + ' data-pt-idx="' + i + '" data-pt-label="' + esc(String(c.label)) + '">' + (c.tip ? '<title>' + esc(String(c.tip)) + '</title>' : '') + hit + '</g>';
       const txt = c.valText != null ? String(c.valText) : (typeof o.valueFmt === 'function' ? String(o.valueFmt(c.value)) : '');
       return '<g class="svg-trend-pt"' + (c.date ? ' data-tr-mood-date="' + esc(c.date) + '" role="button" tabindex="0" aria-label="' + esc(String(c.tip)) + '"' : '') + ' data-pt-idx="' + i + '" data-pt-label="' + esc(String(c.label)) + '" data-pt-value="' + esc(String(c.value)) + '">'
         + (c.tip ? '<title>' + esc(String(c.tip)) + '</title>' : '')
-        + (c.date ? '<rect x="' + (c.x - 11) + '" y="' + (padT - 22) + '" width="22" height="' + (plotH + 26) + '" rx="6" fill="transparent"/>' : '')
+        + hit
         + '<circle class="svg-trend-dot" cx="' + c.x + '" cy="' + c.y + '" r="' + (c.on ? 6 : 4.2) + '" fill="' + c.dotColor + '" stroke="var(--surface)" stroke-width="1.6"/>'
         + (txt ? '<text x="' + c.x + '" y="' + Math.max(11, c.y - 8) + '" text-anchor="middle" font-size="' + (o.pointFont || 10) + '" font-weight="800" fill="var(--text)">' + esc(txt) + '</text>' : '')
         + '</g>';
@@ -20778,7 +20792,8 @@
     const step = n > 12 && !o.everyLabel ? Math.ceil(n / 12) : 1;
     const xlabels = coords.map(function (c, i) {
       if (i % step !== 0 && i !== n - 1) return '';
-      return '<text x="' + c.x + '" y="' + (height - 8) + '" text-anchor="middle" font-size="9.5" fill="var(--muted)">' + esc(String(c.label)) + '</text>';
+      return (c.now ? '<rect class="svg-trend-today" x="' + (c.x - 10) + '" y="' + (height - 20) + '" width="20" height="16" rx="8" fill="var(--accent)" pointer-events="none"/>' : '')
+        + '<text pointer-events="none" x="' + c.x + '" y="' + (height - 8) + '" text-anchor="middle" font-size="' + (c.now ? 10.5 : 9.5) + '"' + (c.now ? ' font-weight="800" fill="#fff"' : ' fill="var(--muted)"') + '>' + esc(String(c.label)) + '</text>';
     }).join('');
     const cls = 'svg-trend-chart' + (o.cls ? ' ' + o.cls : '');
     return '<svg class="' + cls + '" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + esc(o.aria || '꺾은선 그래프') + '"' + (o.dataAttr ? ' ' + o.dataAttr : '') + '>'
@@ -20798,12 +20813,13 @@
     const y = Number(month.slice(0, 4)), m = Number(month.slice(5, 7));
     const by = {};
     entries.forEach(e => { by[e.ymd] = e; });
+    const today = todayYmdStr();
     const items = Array.from({ length: new Date(y, m, 0).getDate() }, (_, i) => {
       const ymd = `${month}-${String(i + 1).padStart(2, '0')}`;
       const e = by[ymd];
-      if (!e) return { label: String(i + 1), value: null };
+      if (!e) return { label: String(i + 1), value: null, date: ymd <= today ? ymd : '', on: ymd === selYmd, now: ymd === today, tip: `${m}월 ${i + 1}일 · 기록 없음` };
       return {
-        label: String(i + 1), value: MOOD_SCORE[e.key], valText: e.emoji, date: ymd, on: ymd === selYmd,
+        label: String(i + 1), value: MOOD_SCORE[e.key], valText: e.emoji, date: ymd, on: ymd === selYmd, now: ymd === today,
         tip: `${m}월 ${i + 1}일 (${WEEK_KO[new Date(y, m - 1, i + 1).getDay()]}) · ${e.label} ${MOOD_SCORE[e.key]}점`,
         dotColor: e.valence > 0 ? 'var(--green)' : (e.valence < 0 ? 'var(--danger)' : 'var(--gold)'),
       };
@@ -20814,7 +20830,7 @@
       color: 'var(--green)', pointFont: 15, connect: true, everyLabel: true,
     });
     const legend = MOOD_LIST.slice().sort((a, b) => MOOD_SCORE[b.key] - MOOD_SCORE[a.key]).map(d => `<span>${d.emoji} ${esc(d.label)} <b>${MOOD_SCORE[d.key]}</b></span>`).join('');
-    return `<div class="mood-daily-scroll">${svg}</div><details class="mood-score-legend"><summary>기분별 점수 보기 (10점 만점)</summary><div>${legend}</div></details>`;
+    return `<div class="mood-daily-scroll" data-mood-scroll="${esc(stu.id)}|${esc(month)}">${svg}</div><details class="mood-score-legend"><summary>기분별 점수 보기 (10점 만점)</summary><div>${legend}</div></details>`;
   }
 
   function moodMonthStats(stuId) {
@@ -21046,40 +21062,47 @@
       const mk = e.ymd.slice(0, 7);
       (byMonth[mk] = byMonth[mk] || []).push(e);
     });
-    const months = Object.keys(byMonth).sort().reverse();
-    if (!months.includes(trMoodMonth)) trMoodMonth = months[0];
+    // 첫 기록이 있는 달부터 이번 달까지 이어서 탭으로 보여 준다(기록이 없는 달은 흐리게).
+    const today = todayYmdStr(), curMk = today.slice(0, 7);
+    const months = [];
+    for (let mk = entries[0].ymd.slice(0, 7), n = 0; mk <= curMk && n < 36; n++) {
+      months.push(mk);
+      const [y, m] = mk.split('-').map(Number);
+      mk = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
+    }
+    if (!months.length) months.push(curMk);
+    if (!months.includes(trMoodMonth)) trMoodMonth = months[months.length - 1];
     const monthEntries = byMonth[trMoodMonth] || [];
-    if (!monthEntries.some(e => e.ymd === trMoodDate)) trMoodDate = monthEntries[monthEntries.length - 1].ymd;
-    const sel = entries.find(e => e.ymd === trMoodDate) || monthEntries[monthEntries.length - 1];
+    // 고른 날이 없으면 이번 달은 오늘, 지난달은 마지막 기록일
+    if (!trMoodDate || trMoodDate.slice(0, 7) !== trMoodMonth) trMoodDate = trMoodMonth === curMk ? today : (monthEntries.length ? monthEntries[monthEntries.length - 1].ymd : `${trMoodMonth}-01`);
+    const sel = monthEntries.find(e => e.ymd === trMoodDate) || null;
+    const prevE = entries.filter(e => e.ymd < trMoodDate).pop(), nextE = entries.find(e => e.ymd > trMoodDate);
     let pos = 0, neu = 0, neg = 0;
     entries.forEach(e => { if (e.valence > 0) pos++; else if (e.valence < 0) neg++; else neu++; });
-    const monthChips = months.map(mk => {
-      const list = byMonth[mk];
-      const p = list.filter(e => e.valence > 0).length;
-      const n = list.filter(e => e.valence < 0).length;
-      const u = list.length - p - n;
-      return `<button type="button" class="tr-mood-month ${mk === trMoodMonth ? 'active' : ''}" data-tr-mood-month="${esc(mk)}" title="${esc(formatMonthLabel(mk))} · 😊 ${p} 😐 ${u} 😢 ${n}">
-        <span>${Number(mk.slice(5, 7))}월</span>
-        <span class="muted" style="font-size:10px;">${list.length}일 · 평균 ${moodScoreAvg(list).toFixed(1)}점</span>
-      </button>`;
+    const years = new Set(months.map(mk => mk.slice(0, 4))).size > 1;
+    const monthTabs = months.map(mk => {
+      const on = mk === trMoodMonth, cnt = (byMonth[mk] || []).length;
+      return `<button type="button" role="tab" aria-selected="${on}" class="mood-tab ${on ? 'active' : ''} ${cnt ? '' : 'none'}" data-tr-mood-month="${esc(mk)}" title="${esc(formatMonthLabel(mk))} · ${cnt}일 기록">${years && (mk === months[0] || mk.slice(5) === '01') ? `${mk.slice(2, 4)}년 ` : ''}${Number(mk.slice(5, 7))}월</button>`;
     }).join('');
-    const selDate = new Date(sel.ymd + 'T12:00:00');
-    const monthLineHtml = moodDailyLineHtml(stu, trMoodMonth, monthEntries, sel.ymd);
+    const selDate = new Date(trMoodDate + 'T12:00:00');
+    const monthLineHtml = moodDailyLineHtml(stu, trMoodMonth, monthEntries, trMoodDate);
     return `
       <div class="card" style="padding:12px; margin:0 0 10px;">
+        <div class="mood-tabs" id="trMoodTabs" role="tablist" aria-label="월 고르기">${monthTabs}</div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
           <div style="font-weight:800; font-size:14px;">📈 ${esc(formatMonthLabel(trMoodMonth))} 기분 추이</div>
-          <span class="pill-tag" style="font-size:11px;">${monthEntries.length}일 기록 · 평균 ${moodScoreAvg(monthEntries).toFixed(1)}점</span>
+          <span class="pill-tag" style="font-size:11px;">${monthEntries.length ? `${monthEntries.length}일 기록 · 평균 ${moodScoreAvg(monthEntries).toFixed(1)}점` : '이 달은 기록이 없어요'}</span>
         </div>
-        <div class="tr-mood-months" style="margin-top:8px;">${monthChips}</div>
-        ${moodCountRowHtml(monthEntries)}
+        ${monthEntries.length ? moodCountRowHtml(monthEntries) : ''}
         <div class="mood-zoom" id="trMoodDetail" aria-live="polite">
-          <span class="mz-emoji" aria-hidden="true">${sel.emoji}</span>
-          <div><div class="mz-date">${selDate.getFullYear()}년 ${selDate.getMonth() + 1}월 ${selDate.getDate()}일 (${WEEK_KO[selDate.getDay()]})</div><div class="mz-label">${esc(sel.label)}</div></div>
-          <div class="mz-score"><b>${MOOD_SCORE[sel.key]}</b>점<small>10점 만점</small></div>
+          <button type="button" class="mz-nav" id="btnMoodPrev" data-tr-mood-go="${prevE ? prevE.ymd : ''}" ${prevE ? '' : 'disabled'} aria-label="이전 기록" title="이전 기록">◀</button>
+          <span class="mz-emoji" aria-hidden="true">${sel ? sel.emoji : '🗓️'}</span>
+          <div><div class="mz-date">${selDate.getFullYear()}년 ${selDate.getMonth() + 1}월 ${selDate.getDate()}일 (${WEEK_KO[selDate.getDay()]})${trMoodDate === today ? ' · 오늘' : ''}</div><div class="mz-label">${sel ? esc(sel.label) : (offDayName(trMoodDate) ? `${esc(offDayName(trMoodDate))} · 기록 없음` : '기록 없음')}</div></div>
+          ${sel ? `<div class="mz-score"><b>${MOOD_SCORE[sel.key]}</b>점<small>10점 만점</small></div>` : '<span class="mz-none"></span>'}
+          <button type="button" class="mz-nav" id="btnMoodNext" data-tr-mood-go="${nextE ? nextE.ymd : ''}" ${nextE ? '' : 'disabled'} aria-label="다음 기록" title="다음 기록">▶</button>
         </div>
         ${monthLineHtml}
-        <div class="muted" style="font-size:11.5px; margin-top:7px;">그래프의 날짜를 누르면 그날의 기분을 크게 보여 줘요. 지금까지 전체 ${entries.length}일: 긍정 ${pos} · 보통 ${neu} · 부정 ${neg}</div>
+        <div class="muted" style="font-size:11.5px; margin-top:7px;">그래프의 날짜나 ◀ ▶를 누르면 그날의 기분을 크게 보여 줘요. 지금까지 전체 ${entries.length}일: 긍정 ${pos} · 보통 ${neu} · 부정 ${neg}</div>
       </div>
     `;
   }
@@ -21937,6 +21960,34 @@
     openModal('teacherReportModal');
   }
 
+  // v34.4: 다시 그려도 보던 자리를 지킨다. 처음 여는 달은 고른 날(이번 달은 오늘)이 가운데 오게 하고, 월말·월초면 끝에 맞춘다.
+  let trScrollKey = '';
+  function trSaveScroll(body) {
+    const at = q => { const e = q === 'modal' ? body.closest('.modal') : body.querySelector(q); return e ? [e.scrollTop, e.scrollLeft] : null; };
+    const chart = body.querySelector('[data-mood-scroll]');
+    const f = document.activeElement;
+    return { same: trScrollKey === `${trSel}|${trTab}`, modal: at('modal'), main: at('.tr-main-scroll'), side: at('.tr-side'), list: at('.tr-side-list'),
+      chartKey: chart ? chart.dataset.moodScroll : '', chartLeft: chart ? chart.scrollLeft : 0,
+      focus: f && body.contains(f) ? (f.id || (f.dataset && f.dataset.trMoodDate ? `d:${f.dataset.trMoodDate}` : '')) : '' };
+  }
+  function trRestoreScroll(body, st) {
+    const put = (e, v) => { if (e && v) { e.scrollTop = v[0]; e.scrollLeft = v[1]; } };
+    put(body.querySelector('.tr-side'), st.side); put(body.querySelector('.tr-side-list'), st.list);
+    if (st.same) { put(body.querySelector('.tr-main-scroll'), st.main); put(body.closest('.modal'), st.modal); }
+    trScrollKey = `${trSel}|${trTab}`;
+    const chart = body.querySelector('[data-mood-scroll]');
+    if (!chart) return;
+    const g = chart.querySelector(`[data-tr-mood-date="${trMoodDate}"] rect`);
+    const box = chart.getBoundingClientRect(), r = g ? g.getBoundingClientRect() : null;
+    const x = r ? r.left - box.left + chart.scrollLeft + r.width / 2 : 0;
+    if (st.chartKey === chart.dataset.moodScroll) {
+      chart.scrollLeft = st.chartLeft;
+      if (r && (x < st.chartLeft + 30 || x > st.chartLeft + chart.clientWidth - 30)) chart.scrollLeft = x - chart.clientWidth / 2;   // ◀ ▶로 화면 밖의 날을 골랐을 때만 옮긴다
+    } else chart.scrollLeft = x - chart.clientWidth / 2;
+    const tabs = body.querySelector('#trMoodTabs'), on = tabs && tabs.querySelector('.active');
+    if (on) tabs.scrollLeft = on.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2;
+    if (st.focus) { const f = st.focus.slice(0, 2) === 'd:' ? chart.querySelector(`[data-tr-mood-date="${st.focus.slice(2)}"]`) : document.getElementById(st.focus); try { if (f) f.focus({ preventScroll: true }); } catch (e) {} }
+  }
   function renderTeacherReport() {
     const body = document.getElementById('teacherReportBody');
     if (!body) return;
@@ -22049,12 +22100,14 @@
       </div>
     `;
 
+    const keepScroll = trSaveScroll(body);
     body.innerHTML = `
       <div class="tr-wrap">
         <aside class="tr-side" id="trSide">${sideHtml}</aside>
         <section class="tr-main" id="trMain">${mainHtml}</section>
       </div>
     `;
+    trRestoreScroll(body, keepScroll);
 
     body.querySelectorAll('[data-rp-open]').forEach(b => b.addEventListener('click', () => openReportPrint(b.dataset.rpOpen === 'ALL' ? [] : [b.dataset.rpOpen])));
     body.querySelectorAll('[data-tr-select]').forEach(el => {
@@ -22088,6 +22141,14 @@
       el.addEventListener('click', () => {
         trMoodMonth = el.dataset.trMoodMonth || trMoodMonth;
         trMoodDate = '';
+        renderTeacherReport();
+      });
+    });
+    body.querySelectorAll('[data-tr-mood-go]').forEach(el => {
+      el.addEventListener('click', () => {
+        if (!el.dataset.trMoodGo) return;
+        trMoodDate = el.dataset.trMoodGo;
+        trMoodMonth = trMoodDate.slice(0, 7);
         renderTeacherReport();
       });
     });
