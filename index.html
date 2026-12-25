@@ -4791,6 +4791,48 @@
   .care-list { display: flex; flex-direction: column; gap: 6px; }
   .care-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%; padding: 8px 11px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--surface); color: inherit; font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; }
   .care-why { display: flex; gap: 4px; flex-wrap: wrap; }
+  /* ===== v34.6 ===== */
+  .bottom-nav .bnav-btn .bnav-badge.hot { background: #c62828 !important; color: #fff !important; }
+  .new-pill { display: inline-block; background: #c62828; color: #fff; font-size: 10.5px; font-weight: 800; border-radius: 99px; padding: 1px 7px; line-height: 1.5; white-space: nowrap; }
+  .due-chip { display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 99px; padding: 2px 9px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); color: var(--text); white-space: nowrap; }
+  html[data-theme] #checkSplit .chk-manual .item-row .card-move-btn:not(.card-drag-handle) { opacity: 1; pointer-events: auto; }
+  html[data-theme] #checkSplit .chk-manual .item-row .card-move-btn:disabled { opacity: .35; }
+  .due-chip.soon { background: #fff0c9; color: #6b4a00; box-shadow: none; }
+  .due-chip.late { background: #fbdcd9; color: #96231b; box-shadow: none; }
+  .new-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; background: #fff0ef; color: #7d211b; border: 1.5px solid #f3c2bd; border-radius: 14px; padding: 9px 13px; margin-bottom: 12px; font-size: 14px; }
+  .new-strip .btn { min-height: 40px; }
+  .chk-sort { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 9px; font-size: 12px; color: var(--muted); }
+  .pay-upto { border: 1.5px solid #ecc766; background: #fff8e3; color: #5c4300; border-radius: 13px; padding: 10px 12px; margin: 8px 0; font-size: 13px; line-height: 1.5; }
+  .pay-upto-btns { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 7px; }
+  .pay-upto-btns .btn { min-height: 40px; }
+  .loan-card { margin-bottom: 14px; }
+  .loan-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 7px; }
+  .loan-row { display: flex; align-items: center; gap: 9px; border: 1.5px solid var(--border); border-radius: 13px; background: var(--surface); padding: 7px 10px; min-width: 0; }
+  .loan-row.late { border-color: #eeb0aa; background: #fff5f4; }
+  .loan-main { flex: 1 1 auto; min-width: 0; padding: 3px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .loan-main b { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .loan-main small { display: block; font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .loan-row .btn { flex: 0 0 auto; min-height: 40px; }
+  .loan-flash { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; background: var(--green-soft); color: var(--green); border-radius: 12px; padding: 7px 11px; margin-bottom: 9px; font-size: 13px; font-weight: 700; }
+  .book-loan-line { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  .book-loan-line.soon { color: #7a5200; } .book-loan-line.late { color: #b3261e; }
+  .due-book { display: flex; gap: 11px; align-items: center; border: 1.5px solid var(--border); border-radius: 14px; padding: 9px 11px; margin-bottom: 8px; }
+  .due-book.late { border-color: #eeb0aa; background: #fff5f4; color: #3a1512; }
+  .due-book .book-thumb { width: 48px; height: 64px; flex: 0 0 auto; }
+  .due-book b { font-size: 15.5px; overflow-wrap: anywhere; } .due-book small { display: block; font-size: 13px; margin: 2px 0 5px; }
+  .cal-add { display: grid; gap: 10px; }
+  .cal-add label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; min-width: 0; }
+  .cal-add label small { font-weight: 500; color: var(--muted); }
+  .cal-add input { width: 100%; min-width: 0; box-sizing: border-box; min-height: 42px; }
+  .cal-add-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; align-items: end; }
+  .cal-add-msg { font-size: 13px; font-weight: 700; min-height: 19px; color: var(--green); white-space: pre-line; }
+  .cal-add-msg.bad { color: var(--danger); }
+  .cal-day-list { display: grid; gap: 6px; margin-bottom: 12px; }
+  .cal-day-list > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface-2); border-radius: 11px; padding: 6px 7px 6px 11px; min-height: 40px; font-size: 14px; }
+  .speech-row.played .speech-bubble { opacity: .72; }
+  .photo-pick-btn { position: relative; cursor: pointer; flex: 0 0 auto; } .photo-pick-btn input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .photo-pick-btn:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 430px) { .cal-add-dates { grid-template-columns: 1fr; } }
   .tr-care { padding: 11px 12px !important; margin: 0 0 9px !important; }
   .tr-care h4 { margin: 0 0 7px; font-size: 14.5px; }
   .tr-care .care-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
@@ -4983,6 +5025,7 @@
 <!-- v32.4 (2026-12-23): 📺 TV 모드 — ① 제출·과제 미제출자 칩을 1인 1역 현황과 1:1 통일(v32.3 압축 덮어쓰기 제거 · 4개 이상 항목은 카드 안쪽 자연 스크롤) ② 우측 묶음 카드를 4개 독립 이동 카드로 분리(우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머 · c21_tv_layout 의 기존 'fun' 자동 펼침 마이그레이션) ③ TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업(같은 MOOD_LIST · c21_moods_items 키 · Firebase 동기화 경로 · 선택 즉시 자동 닫힘) -->
 <!-- v33.0 (2026-12-23): 🔒 Firebase Auth(익명 로그인) 보안 강화 — ⚙️ 학급 설정에 Firebase 웹 API 키(AIza…) 입력란 + Auth 상태 배지(🔓 미설정 / 🔒 Auth 연결됨 / ⚠️ Auth 오류) · 키가 있을 때만 identitytoolkit 익명 signUp → 모든 RTDB(c21_data · c21_photo_blobs) 요청에 ?auth=<idToken> 자동 부착(fbAuthUrl 공통 헬퍼) · 만료 2분 전·HTTP 401 시 securetoken 자동 갱신 후 1회 재시도 · 키가 없으면 v32.4 와 100% 동일(무중단 fallback) · c21l_fb_api_key·c21l_fb_auth 는 이 기기 전용(클라우드·백업 제외) -->
 <!-- v33.1 (2026-12-24): 🔑 Firebase 웹 API 키 기본 내장 — classdash-469dd 웹 앱(classdash) 공식 웹 API 키를 DEFAULT_FB_API_KEY 에 내장(공개 식별자 · 잠금은 Auth+규칙) · 기기 localStorage(c21l_fb_api_key)에 따로 저장한 키가 없으면 자동 사용(기기별 입력 0 · c21l_ 저장 안 함) · 설정에서 다른 키를 직접 넣으면 그 키가 우선, 비우고 저장하면 기본 내장 키로 자동 복귀 · 설정 카드에 키 상태 문구(#fbKeySource: "✅ 기본 내장됨 (변경 필요 시에만 입력)" / 직접 입력 / 미설정) · 배포용은 정책상 DEFAULT_FB_API_KEY='' 유지 -->
+<!-- v34.6 (2026-12-25): 메뉴 숫자는 '확인할 것'만 · 제출·과제 급한 순 · 월급 오늘까지로 계산 · 달력에서 바로 일정 넣기 · 책 빌린 날/7일 대여/반납 알림 · 들은 노래 · 새 글 먼저 · 사진 여러 장 -->
 <!-- v34.5 (2026-12-25): 학생 리포트 — 요약 탭 · 챙길 이유 · 학생을 바꿔도 보던 탭 유지(이전/다음 학생) · 새 비밀쪽지 표시와 확인 -->
 <!-- v34.4 (2026-12-25): 학생 리포트 기분 — 월 탭 · 오늘 날짜로 자동 이동 · 날짜를 눌러도 그래프 위치 유지 · 이전/다음 기록 -->
 <!-- v34.3 (2026-12-25): 🏖️ 방학·공휴일 기간 설정(아이들 달력 표시 · 1인 1역 체크 막기 · 월급 계산 제외) · 쉬는 날 생일은 마지막 등교일에 미리 축하 -->
@@ -5683,12 +5726,56 @@
   </div>
 </div>
 
+<!-- v34.6: 📅 일정 넣기 · 📋 여러 개 붙여넣기 · 📚 책 반납 알림 -->
+<div class="modal-backdrop" id="calAddModal">
+  <div class="modal sm" style="max-width:480px;">
+    <div class="section-head">
+      <h2 class="section-title font-title" id="calAddTitle">📅 일정 넣기</h2>
+      <button class="btn btn-sm" data-close-modal="calAddModal">닫기</button>
+    </div>
+    <div class="cal-day-list" id="calAddList"></div>
+    <div class="cal-add">
+      <label>새 일정<input type="text" id="calAddText" maxlength="200" placeholder="예: 현장체험학습" autocomplete="off"></label>
+      <div class="cal-add-dates">
+        <label>날짜<input type="date" id="calAddFrom"></label>
+        <label><span>끝나는 날 <small>하루면 비워 두세요</small></span><input type="date" id="calAddTo"></label>
+      </div>
+      <div class="muted" style="font-size:12px;">여러 날이면 <b>월~금</b>에만 들어가요. 방학·재량휴업일은 달력 아래 <b>방학·공휴일 설정</b>에 넣어 주세요.</div>
+      <div class="cal-add-msg" id="calAddMsg" role="status"></div>
+      <button type="button" class="btn btn-primary" id="btnCalAddSave" style="min-height:44px;">＋ 일정 넣기</button>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="calBulkModal">
+  <div class="modal" style="max-width:640px;">
+    <div class="section-head">
+      <h2 class="section-title font-title">📋 일정 여러 개 붙여넣기</h2>
+      <button class="btn btn-sm" data-close-modal="calBulkModal">닫기</button>
+    </div>
+    <p class="muted" style="margin:0 0 8px; font-size:13px; line-height:1.5;">한 줄에 하나씩, <b>날짜 다음에 일정 이름</b>을 적어 주세요. 기간(<code>12.29(화)~1.6(수)</code>)은 <b>월~금 평일만</b> 들어가요. <span id="calBulkYear"></span></p>
+    <textarea id="bulkEventInput" rows="8" style="min-height:170px;" aria-label="붙여넣을 일정" placeholder="12월 18일(금) 꿈바라기 음악회&#10;12.29(화)~1.6(수) 4교시 실시, 급식 후 1시 하교"></textarea>
+    <div class="muted" style="font-size:12px; margin-top:6px;">🎂 <b>학생 생일</b>은 <b>👥 명단·계정</b>에서 넣으면 해마다 저절로 표시돼요.</div>
+    <div class="cal-add-msg" id="calBulkMsg" role="status" style="margin:8px 0;"></div>
+    <div style="display:flex; justify-content:flex-end;"><button type="button" class="btn btn-green" id="btnAddBulkEvents" style="min-height:44px;">📥 일정 모두 넣기</button></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="bookDueModal">
+  <div class="modal sm" style="max-width:440px;">
+    <h2 class="section-title font-title" id="bookDueTitle" style="margin:2px 0 11px; font-size:20px;"></h2>
+    <div id="bookDueBody"></div>
+    <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; margin-top:12px;">
+      <button type="button" class="btn" id="btnBookDueGo" style="min-height:44px;">📚 책장으로 가기</button>
+      <button type="button" class="btn btn-primary" id="btnBookDueOk" data-close-modal="bookDueModal" style="min-height:44px;">알겠어요</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="doneTasksModal">
   <div class="modal" style="max-width:720px;">
     <div class="section-head">
       <div style="min-width:0;">
-        <h2 class="section-title font-title">📦 완료한 과제</h2>
-        <div class="muted" style="font-size:12px;">✅ 완료로 옮긴 제출·과제가 월별로 모여 있어요. 제출 현황을 보고, 진행 중으로 되돌리거나 지울 수 있어요.</div>
+        <h2 class="section-title font-title">📦 마감한 과제</h2>
+        <div class="muted" style="font-size:12px;">마감한 제출·과제가 월별로 모여 있어요. 제출 현황을 보고, 진행 중으로 되돌리거나 지울 수 있어요.</div>
       </div>
       <button class="btn btn-sm" data-close-modal="doneTasksModal">닫기</button>
     </div>
@@ -6906,6 +6993,7 @@
   // 로그인·로그아웃으로 보는 사람이 바뀌면: 남의 글을 비우고, 새로 볼 수 있는 글을 다시 받는다.
   function onSessionChanged() {
     try {
+      sessionStorage.removeItem('c21l_book_due_seen');   // v34.6: 새로 로그인하면 반납 안내를 다시 보여 준다
       if (isAdmin()) adminBeat(); else localStorage.removeItem(ADMIN_BEAT_KEY);
       if (!getCloudSyncUrl()) return;
       forgetSyncEtags([K.MESSAGES, MSG_ITEMS_KEY, MSG_REPLIES_KEY, MSG_REPLY_ITEMS_KEY].concat(TEACHER_ONLY_KEYS));
@@ -8005,7 +8093,7 @@
     } catch (e) {}
   }
   // Firebase 는 빈 배열·빈 문자열을 저장하지 않아 지워진 칸이 null 로 온다 → 기본값으로 되돌린다.
-  const BOOK_FIELD_EMPTY = { reviews: [], borrowerId: '', borrowCount: 0, noBorrow: false, photo: '', cover: '' };
+  const BOOK_FIELD_EMPTY = { reviews: [], borrowerId: '', borrowedAt: '', borrowCount: 0, noBorrow: false, photo: '', cover: '' };
   function parseBookCellPath(p) {
     const segs = String(p || '').split('/');
     if (segs.length < 2 || segs.length > 3 || segs[0] !== BOOKS_ITEMS_KEY) return null;
@@ -9829,10 +9917,22 @@
     const v = Number(n);
     return Number.isFinite(v) ? Math.round(v * 10) / 10 : 0;
   }
-  function calcRolePayStatus(stuId, mode, refYmd) {
+  // ===== v34.6: 월급을 일찍 줄 때 — 아직 오지 않은 등교일 때문에 적게 나가지 않게 '오늘까지'로 계산할 수 있다 =====
+  let rolePayWhole = false;   // 선생님이 '전체로 계산'을 골랐는지(이 화면에서만)
+  // 오늘 체크가 하나라도 있으면 오늘까지, 아직 없으면 어제까지 지난 것으로 본다.
+  function rolePayCutoff() {
+    const t = todayYmdStr(), arr = getRoleChecks()[t];
+    return Array.isArray(arr) && arr.length ? t : ymdShift(t, -1);
+  }
+  function rolePayLeftDays(period) { const c = rolePayCutoff(); return period.days.filter(d => d > c); }
+  function rolePayUptoPeriod(period) {
+    const c = rolePayCutoff(), days = period.days.filter(d => d <= c);
+    return { ...period, days, totalDays: days.length, upto: days[days.length - 1] || c };
+  }
+  function calcRolePayStatus(stuId, mode, refYmd, upto) {
     const settings = getRolePaySettings();
     const m = (mode === 'week' || mode === 'month') ? mode : settings.mode;
-    const period = getRolePayPeriod(m, refYmd);
+    const whole = getRolePayPeriod(m, refYmd), period = upto ? rolePayUptoPeriod(whole) : whole;
     const checks = getRoleChecks();
     let doneCount = 0;
     period.days.forEach(d => {
@@ -9864,10 +9964,10 @@
     const rec = log[periodKey];
     return (rec && typeof rec === 'object') ? rec : null;
   }
-  function payAllRoleSalariesNow(refYmd) {
+  function payAllRoleSalariesNow(refYmd, upto) {
     const settings = getRolePaySettings();
     const mode = settings.mode;
-    const period = getRolePayPeriod(mode, refYmd);
+    const whole = getRolePayPeriod(mode, refYmd), period = upto ? rolePayUptoPeriod(whole) : whole;
     const students = getStudents();
     const stocks = getStocks();
     const items = {};
@@ -9875,13 +9975,13 @@
     if (period.totalDays <= 0) {
       // v22: 등교일이 0일인 기간(방학 주)은 지급률 0% · 지급액 0원 → 아무에게도 입금하지 않는다.
       students.forEach(s => {
-        const st = calcRolePayStatus(s.id, mode, refYmd);
+        const st = calcRolePayStatus(s.id, mode, refYmd, upto);
         items[s.id] = { done: st.doneCount, total: st.totalDays, pct: 0, rate: 0, amount: 0, roleName: st.roleName, baseAmount: st.baseAmount };
       });
       return { period, items, paidCount: 0, totalAmount: 0, studentCount: students.length, skippedCount: students.length, noSchoolDays: true };
     }
     const list = students.map(s => {
-      const st = calcRolePayStatus(s.id, mode, refYmd);
+      const st = calcRolePayStatus(s.id, mode, refYmd, upto);
       const amount = st.pay;
       items[s.id] = { done: st.doneCount, total: st.totalDays, pct: rolePayRound1(st.pct), rate: st.rate, amount, roleName: st.roleName, baseAmount: st.baseAmount };
       if (amount <= 0) return s;   // 역할 금액이 0원·미설정이면 0원으로 안전 처리(입금하지 않는다)
@@ -9896,7 +9996,7 @@
     const log = getRolePayLog();
     log[period.periodKey] = {
       t: Date.now(), mode, periodKey: period.periodKey, period: period.key, label: period.label,
-      paidAt: fmtDateShort(), paidCount, totalAmount, items,
+      paidAt: fmtDateShort(), paidCount, totalAmount, items, upto: period.upto || '',
     };
     writeKey(ROLE_PAY_LOG_KEY, log);
     return { period, items, paidCount, totalAmount, studentCount: students.length, skippedCount: students.length - paidCount };
@@ -9942,7 +10042,9 @@
     const settings = getRolePaySettings();
     const mode = settings.mode;
     const modeLabel = mode === 'week' ? '주급' : '월급';
-    const period = getRolePayPeriod(mode);
+    const fullPeriod = getRolePayPeriod(mode), leftDays = rolePayLeftDays(fullPeriod);
+    const upto = leftDays.length > 0 && !rolePayWhole;
+    const period = upto ? rolePayUptoPeriod(fullPeriod) : fullPeriod;
     const students = getStudents();
     const rec = getRolePayLogRecord(period.periodKey);
     const armed = rolePayArmKey === period.periodKey && (Date.now() - rolePayArmAt < 60000);
@@ -9950,7 +10052,7 @@
     const excludedTxt = period.excluded.length
       ? period.excluded.map(x => `${Number(x.ymd.slice(5, 7))}/${Number(x.ymd.slice(8, 10))} ${x.name}`).join(', ')
       : '없음';
-    const stats = students.map(s => ({ s, st: calcRolePayStatus(s.id, mode) }));
+    const stats = students.map(s => ({ s, st: calcRolePayStatus(s.id, mode, undefined, upto) }));
     const rows = stats.map(({ s, st }) => {
       const paidItem = rec && rec.items ? rec.items[s.id] : null;
       const zero = !noSchool && (!st.hasRole || st.baseAmount <= 0);
@@ -9994,16 +10096,22 @@
         ${zeroNote}
         <div class="role-pay-period" id="rolePayPeriodInfo">
           <span class="pill-tag">${esc(period.label)}</span>
-          <span>등교 평일 <b>${period.totalDays}일</b></span>
+          <span>등교 평일 <b>${fullPeriod.totalDays}일</b>${upto ? ` 중 <b>${period.totalDays}일</b>까지 계산` : ''}</span>
           <span class="muted" style="font-size:11.5px;">제외: ${esc(excludedTxt)}</span>
         </div>
-        ${noSchool ? `<div class="role-pay-zero-note" id="rolePayNoSchoolNote" style="border-color:var(--danger); color:var(--danger);">🏖️ 이 기간(${esc(period.label)})은 <b>등교일이 0일</b>이라 급여를 지급하지 않아요. 지급률 <b>0%</b> · 지급액 <b>0원</b></div>` : ''}
+        ${leftDays.length ? `<div class="pay-upto" id="rolePayUpto">
+          ⏳ ${mode === 'week' ? '이번 주' : '이번 달'} 등교일이 <b>${leftDays.length}일</b> 남았어요${leftDays[0] === todayYmdStr() ? ' (오늘 포함)' : ''}. ${upto ? `지금은 <b>${period.totalDays ? birthdayDateLabel(period.upto) : '지난 등교일'}까지</b>만 계산했어요. 남은 날은 이번 ${modeLabel}에 들어가지 않아요.` : '<b>남은 날은 모두 안 한 것으로</b> 계산돼서 적게 나갈 수 있어요.'}
+          <div class="pay-upto-btns" role="group" aria-label="계산 기간 고르기">
+            <button type="button" class="btn btn-sm ${upto ? 'btn-primary' : ''}" data-pay-upto="1" aria-pressed="${upto}">지난 날까지만 계산</button>
+            <button type="button" class="btn btn-sm ${upto ? '' : 'btn-primary'}" data-pay-upto="0" aria-pressed="${!upto}">${mode === 'week' ? '이번 주' : '이번 달'} 전체로 계산</button>
+          </div></div>` : ''}
+        ${noSchool && !fullPeriod.totalDays ? `<div class="role-pay-zero-note" id="rolePayNoSchoolNote" style="border-color:var(--danger); color:var(--danger);">🏖️ 이 기간(${esc(period.label)})은 <b>등교일이 0일</b>이라 급여를 지급하지 않아요. 지급률 <b>0%</b> · 지급액 <b>0원</b></div>` : ''}
         <div class="role-pay-list" id="rolePayList">
           ${rows || '<div class="muted" style="font-size:12px;">등록된 학생이 없어요.</div>'}
         </div>
         <div class="role-pay-actions">
-          <span class="role-pay-paid-note" id="rolePayPaidNote">${rec ? `⚠️ 이 기간은 이미 지급했어요 (${esc(rec.paidAt || '')} · ${Number(rec.paidCount) || 0}명 · ${fmtMoney(Number(rec.totalAmount) || 0)}). 다시 지급하면 두 번 들어가요.` : '아직 이 기간 급여를 지급하지 않았어요.'}</span>
-          <button type="button" class="btn ${noSchool ? '' : (armed ? 'btn-gold' : 'btn-green')}" id="btnPayAllSalaries" ${noSchool ? 'disabled' : ''}>${noSchool ? '🏖️ 등교일 0일 · 지급할 급여가 없어요 (0원)' : (armed ? '⚠️ 이미 지급된 기간 · 한 번 더 누르면 다시 지급' : `💰 1인 1역 급여 일괄 지급 (${modeLabel})`)}</button>
+          <span class="role-pay-paid-note" id="rolePayPaidNote">${rec ? `⚠️ 이 기간은 이미 지급했어요 (${esc(rec.paidAt || '')}${rec.upto ? ` · ${birthdayDateLabel(rec.upto)}까지 계산` : ''} · ${Number(rec.paidCount) || 0}명 · ${fmtMoney(Number(rec.totalAmount) || 0)}). 다시 지급하면 두 번 들어가요.` : '아직 이 기간 급여를 지급하지 않았어요.'}</span>
+          <button type="button" class="btn ${noSchool ? '' : (armed ? 'btn-gold' : 'btn-green')}" id="btnPayAllSalaries" ${noSchool ? 'disabled' : ''}>${noSchool ? (fullPeriod.totalDays ? '아직 지난 등교일이 없어요' : '🏖️ 등교일 0일 · 지급할 급여가 없어요 (0원)') : (armed ? '⚠️ 이미 지급된 기간 · 한 번 더 누르면 다시 지급' : `💰 1인 1역 급여 일괄 지급 (${modeLabel})`)}</button>
         </div>
         <div class="muted" id="rolePayMsg" style="font-size:12px; min-height:15px; margin-top:5px; color:${flashColor};">${esc(rolePayFlash.text || '')}</div>
       </div>
@@ -12726,7 +12834,7 @@
   const UI_ORDER_KEY = 'c21_ui_order';
   const UI_CARD_DEFAULTS = {
     work: ['care', 'notice', 'cal', 'todo', 'memo', 'school', 'dday', 'tt', 'links'],
-    calendar: ['cal', 'off', 'bulk', 'dday', 'list'],
+    calendar: ['cal', 'off', 'dday', 'list'],
   };
   function getUiOrder(scope) {
     const defs = UI_CARD_DEFAULTS[scope] || [];
@@ -12916,12 +13024,26 @@
     const arr = readKey('c21_check_order', []);
     return Array.isArray(arr) ? arr.map(String) : [];
   }
+  // v34.6: 기본은 '급한 순'(기한 빠른 순 → 기한 없는 것). 선생님이 '직접 정하기'를 고르면 ▲▼ 순서를 쓴다.
+  function isCheckOrderManual() { return rawMenuSettings().check_manual_order === true; }
+  function checkDueYmd(it) { const d = parseAnyDateToYmd(it && it.due); return isYmdStr(d) ? d : ''; }
+  function dueLeftText(left) { return left < 0 ? `${-left}일 지남` : left === 0 ? '오늘까지' : left === 1 ? '내일까지' : `${left}일 남음`; }
+  function checkDueHtml(it, todoCount, short) {
+    if (!it.due) return '';
+    const d = checkDueYmd(it);
+    if (!d) return `<span class="due-chip">${esc(it.due)}</span>`;
+    const left = ddayDaysLeft(d);
+    return `<span class="due-chip${!todoCount ? '' : left < 0 ? ' late' : left <= 1 ? ' soon' : ''}">${dueLeftText(left)}</span> <span class="muted" style="font-weight:600; font-size:12px; white-space:nowrap;">${short ? birthdayDateLabel(d).replace("월 ", "/").replace("일(", "(") : birthdayDateLabel(d)}</span>`;
+  }
   function applyCheckOrder(items) {
+    const manual = isCheckOrderManual(), due = it => (manual ? '' : checkDueYmd(it) || '9999');
     const order = getCheckOrderIds();
     const rank = new Map();
     order.forEach((id, i) => { if (!rank.has(id)) rank.set(id, i); });
     return (Array.isArray(items) ? items : []).map((it, i) => ({ it, i }))
       .sort((a, b) => {
+        const da = due(a.it), db = due(b.it);
+        if (da !== db) return da < db ? -1 : 1;
         const ra = rank.has(String(a.it.id)) ? rank.get(String(a.it.id)) : 1e9;
         const rb = rank.has(String(b.it.id)) ? rank.get(String(b.it.id)) : 1e9;
         return (ra - rb) || (a.i - b.i);
@@ -15665,7 +15787,7 @@
         ${url ? `<img src="${esc(url)}" alt="${esc(p.caption || '우리반 사진')}" loading="lazy">` : `<span class="photo-loading-note">🫧 사진 불러오는 중…</span>`}
       </button>
       <div class="photo-body">
-        <div class="photo-cap">${capHtml}</div>
+        <div class="photo-cap">${isNewHere(p) ? '<span class="new-pill">NEW</span> ' : ''}${capHtml}</div>
         ${p.desc ? `<div class="photo-desc">${esc(p.desc)}</div>` : ''}
         ${tags.length ? `<div class="photo-tags">${tags.map(t => `<span class="photo-tag">#${esc(t)}</span>`).join('')}</div>` : ''}
         <div class="photo-meta">
@@ -15711,11 +15833,20 @@
     </section>`;
   }
 
+  // v34.6: 고른 사진·제목은 화면이 다시 그려져도 지워지지 않게 기억해 둔다.
+  const PHOTO_PICK_MAX = 20;
+  let photoPick = [], photoCapDraft = '', photoPickWho = '', photoUpBusy = false, photoUpNote = { html: '', ok: true };
+  function setPhotoNote(html, ok) {
+    photoUpNote = { html, ok };
+    const el = document.getElementById('photoUploadStatus');
+    if (el) { el.innerHTML = html; el.style.color = ok ? 'var(--green)' : 'var(--danger)'; }
+  }
   function renderPhotosTab(container) {
     if (!container) return;
     const admin = isAdmin();
     const me = currentStudent();
     const pset = getPhotoSettings();
+    if (photoPickWho !== tabWho() && !photoUpBusy) { photoPickWho = tabWho(); photoPick = []; photoCapDraft = ''; photoUpNote = { html: '', ok: true }; }
     const photos = getPhotos();
     const canUpload = !!admin || (!!me && pset.allowStudents);
     const webhook = getDriveWebhookUrl();
@@ -15739,12 +15870,12 @@
         </div>
         ${canUpload ? `
           <div class="photo-upload-row">
-            <input type="file" id="photoFileInput" accept="image/*" aria-label="사진 고르기">
-            <input type="text" id="photoCaptionInput" maxlength="80" placeholder="한 줄 캡션 (예: 가을 운동회 한 컷!)" aria-label="사진 캡션">
-            <button type="button" class="btn btn-primary btn-sm" id="btnPhotoUpload">⬆️ 사진 올리기</button>
+            <label class="btn btn-sm photo-pick-btn">🖼️ ${photoPick.length ? `${photoPick.length}장 골랐어요 · 다시 고르기` : '사진 고르기 (여러 장)'}<input type="file" id="photoFileInput" accept="image/*" multiple aria-label="사진 고르기, 여러 장을 고를 수 있어요" ${photoUpBusy ? 'disabled' : ''}></label>
+            <input type="text" id="photoCaptionInput" maxlength="80" value="${esc(photoCapDraft)}" placeholder="제목 한 번만 쓰기 (예: 가을 운동회)" aria-label="사진 제목 — 고른 사진에 모두 붙어요">
+            <button type="button" class="btn btn-primary btn-sm" id="btnPhotoUpload" ${photoUpBusy ? 'disabled' : ''}>⬆️ ${photoPick.length > 1 ? `사진 ${photoPick.length}장 올리기` : '사진 올리기'}</button>
           </div>
           <div class="photo-upload-note">📷 사진은 긴 변 <b>640px JPEG</b>로 자동으로 줄여(약 100KB 이하) 올라가요.${webhook ? ' 🔗 Google 드라이브 연동이 켜져 있어 사진은 드라이브에 저장하고 Firebase에는 가벼운 주소만 남겨요.' : ' ☁️ 드라이브 연동이 없으면 사진 본문은 Firebase 사진 전용 칸에 따로 보관해 5초 동기화에는 가벼운 메타 정보만 오고가요. ⚙️ 학급 설정에서 Google 드라이브 연동 주소를 넣으면 사진을 드라이브에 보관할 수 있어요.'}</div>
-          <div class="muted" id="photoUploadStatus" style="font-size:12px; min-height:17px; margin-top:5px;"></div>
+          <div class="muted" id="photoUploadStatus" role="status" style="font-size:12.5px; min-height:17px; margin-top:5px; color:${photoUpNote.ok ? 'var(--green)' : 'var(--danger)'};">${photoUpNote.html}</div>
         ` : `<div class="muted" style="font-size:12.5px; margin-top:6px;">${pset.allowStudents ? '학생으로 로그인하면 사진과 한 줄 캡션을 올리고 댓글을 달 수 있어요.' : '사진 올리기는 선생님이 해요. 댓글은 학생 로그인 후 달 수 있어요.'}</div>`}
         ${admin ? `<label class="photo-allow-row"><input type="checkbox" id="photoAllowStudents" ${pset.allowStudents ? 'checked' : ''}> 🎒 학생도 사진을 올리게 허용</label>` : ''}
         <div class="photo-body-notice" id="photoBodyNotice">${photoBodyNoticeHtml()}</div>
@@ -15759,6 +15890,14 @@
         : `<section class="card photo-empty" id="photoEmpty">아직 올린 사진이 없어요. 첫 사진으로 우리반의 한 컷을 남겨 보세요! 📷</section>`}
     `;
     // 사진 고르기 → 미리보기 없이 올리기 버튼에서 압축·저장한다.
+    container.querySelector('#photoFileInput')?.addEventListener('change', e => {
+      const all = [...(e.target.files || [])];
+      if (!all.length) return;
+      photoPick = all.slice(0, PHOTO_PICK_MAX);
+      photoUpNote = { html: all.length > PHOTO_PICK_MAX ? `한 번에 ${PHOTO_PICK_MAX}장까지 올릴 수 있어서 앞의 ${PHOTO_PICK_MAX}장만 골랐어요.` : '', ok: true };
+      render();
+    });
+    container.querySelector('#photoCaptionInput')?.addEventListener('input', e => { photoCapDraft = e.target.value; });
     container.querySelector('#btnPhotoUpload')?.addEventListener('click', () => { handlePhotoUploadSubmit(container); });
     container.querySelector('#photoAllowStudents')?.addEventListener('change', e => {
       if (!isAdmin()) return;
@@ -15805,39 +15944,39 @@
     if (needIds.length) ensurePhotoBodies(needIds);
   }
   async function handlePhotoUploadSubmit(container) {
-    const stEl = container.querySelector('#photoUploadStatus');
-    const setSt = (html, ok) => { if (stEl) { stEl.innerHTML = html; stEl.style.color = ok ? 'var(--green)' : 'var(--danger)'; } };
+    if (photoUpBusy) return;
     const who = photoCurrentAuthor();
-    if (!who) { setSt('학생으로 로그인하거나 교사 모드일 때 사진을 올릴 수 있어요.', false); return; }
-    if (!isAdmin() && !getPhotoSettings().allowStudents) { setSt('지금은 선생님만 사진을 올릴 수 있어요.', false); return; }
-    const fileEl = container.querySelector('#photoFileInput');
-    const capEl = container.querySelector('#photoCaptionInput');
-    const file = fileEl && fileEl.files && fileEl.files[0];
-    if (!file) { setSt('올릴 사진을 먼저 골라 주세요.', false); return; }
-    const caption = String((capEl && capEl.value) || '').trim().slice(0, 80);
-    setSt('🫧 사진을 줄이는 중…', true);
-    let compressed;
-    try { compressed = await compressPhotoFile(file); }
-    catch (err) { setSt('⚠️ ' + esc(err && err.message ? err.message : String(err)), false); return; }
-    const webhook = getDriveWebhookUrl();
-    let fields = { caption, by: who.by, byName: who.byName, src: 'data', data: compressed.dataUrl };
-    let note = '';
-    if (webhook) {
-      setSt('☁️ Google 드라이브에 저장하는 중…', true);
-      const up = await uploadPhotoToDrive(compressed.dataUrl, { album: todayYmdStr(), caption, width: compressed.width, height: compressed.height });
-      if (up.ok) {
-        fields = { caption, by: who.by, byName: who.byName, src: 'drive', photoDriveUrl: up.photoDriveUrl, driveFileUrl: up.driveFileUrl };
-        note = ' ☁️ Google 드라이브에 저장했어요.';
-      } else {
-        note = ` (드라이브 저장 실패로 압축 사진으로 저장했어요: ${esc(up.error || '')})`;
+    if (!who) { setPhotoNote('학생으로 로그인하거나 교사 모드일 때 사진을 올릴 수 있어요.', false); return; }
+    if (!isAdmin() && !getPhotoSettings().allowStudents) { setPhotoNote('지금은 선생님만 사진을 올릴 수 있어요.', false); return; }
+    const files = photoPick.slice();
+    if (!files.length) { setPhotoNote('올릴 사진을 먼저 골라 주세요.', false); return; }
+    const caption = String(photoCapDraft || '').trim().slice(0, 80), webhook = getDriveWebhookUrl(), n = files.length;
+    const failed = [], why = [];
+    let done = 0, driveMiss = 0, last = null;
+    photoUpBusy = true;
+    const btn = container.querySelector('#btnPhotoUpload'); if (btn) btn.disabled = true;
+    try {
+      for (let i = 0; i < n; i++) {
+        setPhotoNote(n > 1 ? `🫧 ${n}장 중 ${i + 1}번째 사진을 올리는 중… 이 화면을 닫지 마세요.` : '🫧 사진을 올리는 중…', true);
+        try {
+          const c = await compressPhotoFile(files[i]);
+          let fields = { caption, by: who.by, byName: who.byName, src: 'data', data: c.dataUrl };
+          if (webhook) {
+            const up = await uploadPhotoToDrive(c.dataUrl, { album: todayYmdStr(), caption, width: c.width, height: c.height });
+            if (up.ok) fields = { caption, by: who.by, byName: who.byName, src: 'drive', photoDriveUrl: up.photoDriveUrl, driveFileUrl: up.driveFileUrl };
+            else driveMiss++;
+          }
+          addPhotoItem(fields); done++; last = c;
+        } catch (err) { failed.push(files[i]); why.push(err && err.message ? err.message : String(err)); }
       }
-    }
-    addPhotoItem(fields);
-    photoMonthSel = todayYmdStr().slice(0, 7); albumShelfLeft = 0;   // 방금 올린 사진이 있는 달을 펼친다
+    } finally { photoUpBusy = false; }
+    photoPick = failed;                       // 실패한 사진만 남겨 다시 누를 수 있게 한다
+    if (!failed.length) photoCapDraft = '';
+    if (done) { photoMonthSel = todayYmdStr().slice(0, 7); albumShelfLeft = 0; }   // 방금 올린 사진이 있는 달을 펼친다
     photoDeleteArmId = '';
-    render();
-    const st2 = document.getElementById('photoUploadStatus');
-    if (st2) { st2.innerHTML = `✅ 사진을 올렸어요. (${Math.round(compressed.bytes / 1024)}KB · ${compressed.width}×${compressed.height})${note}`; st2.style.color = 'var(--green)'; }
+    const okTxt = done ? `✅ ${done > 1 ? `사진 ${done}장을` : '사진을'} 올렸어요.${done === 1 && last ? ` (${Math.round(last.bytes / 1024)}KB · ${last.width}×${last.height})` : ''}${webhook ? (driveMiss ? ` (${driveMiss}장은 드라이브 저장이 안 되어 앱에 저장했어요)` : ' ☁️ Google 드라이브에 저장했어요.') : ''}` : '';
+    photoUpNote = { html: `${okTxt}${failed.length ? ` ⚠️ ${failed.length}장은 올리지 못했어요. 한 번 더 누르면 그 사진만 다시 올려요. (${esc(why[0])})` : ''}`, ok: !failed.length };
+    if (activeTab === 'photos') render();
   }
   function openPhotoView(id) {
     photoViewId = String(id || '');
@@ -18028,34 +18167,101 @@
     render();
   });
 
+  // ===== v34.6: 메뉴 숫자 = 전체 개수가 아니라 '내가 확인할 것' =====
+  // 어디까지 봤는지는 이 기기에만(c21l_) 보는 사람마다 적어 둔다. 처음 쓰는 기기는 오늘 0시부터 센다.
+  const TAB_SEEN_KEY = 'c21l_tab_seen', FRESH_TABS = ['calendar', 'class', 'playlist', 'messages', 'photos'];
+  let tabNewFor = '', tabNewBase = 0, msgOnlyNew = false;
+  function tabWho() { return isAdmin() ? 'teacher' : ((currentStudent() || {}).id || ''); }
+  function tabSeenOf(who) {
+    let all = null;
+    try { all = JSON.parse(localStorage.getItem(TAB_SEEN_KEY) || 'null'); } catch (e) {}
+    if (!all || typeof all !== 'object' || Array.isArray(all)) all = {};
+    if (!all[who]) { all[who] = { base: new Date(todayYmdStr() + 'T00:00:00').getTime() }; try { localStorage.setItem(TAB_SEEN_KEY, JSON.stringify(all)); } catch (e) {} }
+    return { all, mine: all[who] };
+  }
+  function tabSeenAt(tab) { const who = tabWho(); if (!who) return Infinity; const m = tabSeenOf(who).mine; return Number(m[tab]) || Number(m.base) || 0; }
+  // 만든 시각: uid 안의 시각 → ts/t/createdAt 순서로 읽는다.
+  function itemMs(x) {
+    if (!x) return 0;
+    const m = String(x.id || '').match(/^[a-z]+_([0-9a-z]{8})_[0-9a-z]{1,4}$/i), v = m ? parseInt(m[1], 36) : 0;
+    if (/_\d{1,2}$/.test(String(x.id || ''))) return 0;   // 앱에 들어 있던 예시 글은 새 글로 세지 않는다
+    const ms = v > 1.6e12 ? v : Number(x.ts) || Number(x.t) || Number(x.createdAt) || (x.text || x.song ? msgTimestamp(x) : 0) || 0;
+    return ms > Date.now() + 3e5 ? 0 : ms;   // 시계가 어긋나 미래로 적힌 글이 '본 시각'을 앞질러 새 글을 가리지 않게
+  }
+  function isMineItem(x) { return isAdmin() ? !!x.isTeacher || x.by === 'teacher' || x.stuId === 'teacher' : [x.stuId, x.by].map(String).includes(String((currentStudent() || {}).id)); }
+  function visibleMessages() {
+    const me = currentStudent(), admin = isAdmin();
+    return (me || admin) ? getList(K.MESSAGES, SAMPLES.messages).filter(it => !isMsgDeletedByStudent(it) && canSeeMessage(it, me ? me.id : '', admin)) : [];
+  }
+  // 새 글 또는 새 답글이 달린 한마디의 id
+  function freshMessageIds(since) {
+    const out = new Set(), vis = new Set();
+    visibleMessages().forEach(it => { vis.add(String(it.id)); if (!isMineItem(it) && itemMs(it) > since) out.add(String(it.id)); });
+    getReplies().forEach(r => { if (vis.has(String(r.msgId)) && !isMineItem(r) && itemMs(r) > since) out.add(String(r.msgId)); });
+    return out;
+  }
+  function tabItems(tab) {
+    const today = todayYmdStr();
+    if (tab === 'calendar') return getClassEvents().filter(e => String(e.date) >= today);
+    if (tab === 'class') return getLessonLinks().filter(l => !l.date || l.date >= today);
+    if (tab === 'playlist') return getList(K.PLAYLIST, SAMPLES.playlist);
+    if (tab === 'photos') return getPhotos();
+    return tab === 'messages' ? [...visibleMessages(), ...getReplies()] : [];
+  }
+  // 지금 연 탭의 새 글을 '본 것'으로 적는다. 방금까지 못 봤던 것은 tabNewBase 로 기억해 NEW 표시를 남긴다.
+  function noteTabSeen() {
+    const who = tabWho(), key = `${who}|${activeTab}`;
+    if (tabNewFor !== key) { tabNewFor = key; tabNewBase = tabSeenAt(activeTab); msgOnlyNew = false; }
+    if (!who || FRESH_TABS.indexOf(activeTab) < 0 || tvModeOn || document.visibilityState === 'hidden') return;
+    const last = tabItems(activeTab).reduce((m, x) => Math.max(m, itemMs(x)), 0), { all, mine } = tabSeenOf(who);
+    if (last <= (Number(mine[activeTab]) || Number(mine.base) || 0)) return;
+    mine[activeTab] = last;
+    try { localStorage.setItem(TAB_SEEN_KEY, JSON.stringify(all)); } catch (e) {}
+  }
+  function isNewHere(x) { return !!tabWho() && !isMineItem(x) && itemMs(x) > tabNewBase; }
+  function openCheckItems() {
+    return [...getList(K.SUBMISSIONS, SAMPLES.submissions).map(x => ({ ...x, _kind: 'sub' })), ...getList(K.TASKS, SAMPLES.tasks).map(x => ({ ...x, _kind: x.kind === 'prog' ? 'prog' : 'tsk' }))].filter(x => !isCheckItemCompleted(x));
+  }
+  function tabBadge(tab) {
+    const admin = isAdmin(), me = currentStudent();
+    if (tab === 'work') return { n: workTodosLeft(), txt: '남은 할 일' };
+    if (!admin && !me) return null;
+    if (tab === 'checkboard') {
+      if (me) return { n: openCheckItems().filter(it => !isItemDoneForStu(it, me.id)).length, txt: '아직 안 한 것' };
+      const today = todayYmdStr(), stus = getStudents();
+      return { n: openCheckItems().filter(it => { const d = checkDueYmd(it); return d && d <= today && stus.some(s => !isItemDoneForStu(it, s.id)); }).length, txt: '기한이 됐는데 안 낸 친구가 있는 항목', hot: true };
+    }
+    if (tab === 'books') {
+      const list = bookLoans(null, me && me.id);
+      return admin ? { n: list.filter(x => x.left < 0).length, txt: '반납일이 지난 책', hot: true } : { n: list.filter(x => x.left !== null && x.left <= BOOK_SOON_DAYS).length, txt: '곧 돌려줄 책', hot: true };
+    }
+    if (tab === 'economy') return admin ? { n: getShopRequests().filter(r => r.status === 'pending').length, txt: '새 신청', hot: true } : null;
+    if (FRESH_TABS.indexOf(tab) < 0) return null;
+    const since = tabSeenAt(tab);
+    if (tab === 'messages') return { n: freshMessageIds(since).size + (admin ? Object.values(newSecretNoteCounts()).reduce((a, b) => a + b, 0) : 0), txt: '새 글', hot: true };
+    return { n: tabItems(tab).filter(x => !isMineItem(x) && itemMs(x) > since).length, txt: '새로 올라온 것', hot: true };
+  }
+
   // ===== 탭 바 (필수 메뉴 + 선생님이 켠 기능 + 교사 전용 업무) =====
   function renderTabs() {
     // v27: 완료한 과제는 제출·과제 메뉴 배지 개수에서 뺀다.
-    const subs = getList(K.SUBMISSIONS, SAMPLES.submissions).filter(x => !isCheckItemCompleted(x));
-    const tasks = getList(K.TASKS, SAMPLES.tasks).filter(x => !isCheckItemCompleted(x));
-    const books = getList(K.BOOKS, SAMPLES.books);
-    const pl = getList(K.PLAYLIST, SAMPLES.playlist);
-    const msgs = getList(K.MESSAGES, SAMPLES.messages).filter(m => !isMsgDeletedByStudent(m));
-    const stocks = getStocks();
-    const evs = getClassEvents();
     const admin = isAdmin();
-    const photos = getPhotos();
 
     let tabs = [
-      { id: 'calendar', ico: '📅', label: '일정', count: evs.length },
-      { id: 'class', ico: '🧑‍🏫', label: '수업', count: getLessonLinks().length },
-      { id: 'checkboard', ico: '📋', label: '제출·과제', count: subs.length + tasks.length },
-      { id: 'books', ico: '📚', label: '책장', count: books.length },
-      { id: 'economy', ico: '🏦', label: '경제', count: stocks.length },
-      { id: 'playlist', ico: '🎵', label: '음악', count: pl.length },
-      { id: 'messages', ico: '💬', label: '한마디', count: msgs.length },
-      { id: 'photos', ico: '📸', label: '사진첩', count: photos.length },
+      { id: 'calendar', ico: '📅', label: '일정' },
+      { id: 'class', ico: '🧑‍🏫', label: '수업' },
+      { id: 'checkboard', ico: '📋', label: '제출·과제' },
+      { id: 'books', ico: '📚', label: '책장' },
+      { id: 'economy', ico: '🏦', label: '경제' },
+      { id: 'playlist', ico: '🎵', label: '음악' },
+      { id: 'messages', ico: '💬', label: '한마디' },
+      { id: 'photos', ico: '📸', label: '사진첩' },
     ];
     // 교사가 끈 기능은 하단 메뉴에서 사라진다(필수 3개는 늘 남는다).
     tabs = tabs.filter(t => isMenuOn(t.id));
     // 💼 업무는 교사만 보는 공간이라 교사 모드일 때만 메뉴에 붙는다.
     // 교사 모드에서는 💼 업무가 맨 처음이다(업무 - 일정 - 수업 - ...).
-    if (admin) tabs.unshift({ id: 'work', ico: '💼', label: '업무', count: workTodosLeft() });
+    if (admin) tabs.unshift({ id: 'work', ico: '💼', label: '업무' });
 
     // 보고 있던 메뉴가 사라졌으면 일정 탭으로 안전하게 돌아온다.
     if (!tabs.some(t => t.id === activeTab)) {
@@ -18063,6 +18269,7 @@
       try { sessionStorage.setItem('c21_tab', activeTab); } catch (e) {}
     }
 
+    noteTabSeen();
     const bar = document.getElementById('tabBar');
     if (!bar) return;
     try { bar.style.setProperty('--nav-cols', String(tabs.length)); bar.setAttribute('data-nav-cols', String(tabs.length)); } catch (e) {}
@@ -18074,9 +18281,10 @@
       const locked = stuLocked && STUDENT_CLASS_TABS.indexOf(t.id) < 0;
       const sep = (idx > 0 && V31_SECOND_GROUP.indexOf(t.id) >= 0 && V31_SECOND_GROUP.indexOf(tabs[idx - 1].id) < 0)
         ? '<span class="bnav-sep" aria-hidden="true"></span>' : '';
+      const c = locked ? null : tabBadge(t.id);
       return `${sep}
       <button class="bnav-btn ${activeTab === t.id ? 'active' : ''}${locked ? ' locked' : ''}" data-tab="${t.id}" data-locked="${locked ? '1' : '0'}"${locked ? ' aria-disabled="true" title="지금은 수업 시간이라 잠겨 있어요"' : ''}>
-        <span class="bnav-badge">${locked ? '🔒' : t.count}</span>
+        ${locked ? '<span class="bnav-badge">🔒</span>' : c && c.n ? `<span class="bnav-badge${c.hot ? ' hot' : ''}" title="${esc(c.txt)} ${c.n}개" aria-label="${esc(c.txt)} ${c.n}개">${c.n > 99 ? '99+' : c.n}</span>` : ''}
         <span class="bnav-ico">${t.ico}</span>
         <span class="bnav-lbl">${t.label}</span>
       </button>`;
@@ -18519,7 +18727,7 @@
   // 막 켠 기기가 옛 설정으로 잘못 띄우지 않게, 동기화할 틈을 조금 두고 확인한다.
   function queueBirthdayParty() {
     if (bdayWait) return;
-    bdayWait = setTimeout(() => { bdayWait = null; try { maybeBirthdayParty(); } catch (e) {} }, 2500);
+    bdayWait = setTimeout(() => { bdayWait = null; try { maybeBookDue(); } catch (e) {} try { maybeBirthdayParty(); } catch (e) {} }, 2500);
   }
   function bindBirthdayParty() {
     const el = document.getElementById('bdayParty');
@@ -18570,6 +18778,68 @@
     return next.indexOf(key) >= 0;
   }
 
+  // ===== v34.6: 날짜를 눌러 바로 일정 넣기 · 여러 개 붙여넣기(팝업) =====
+  function calMsg(id, text, bad) { const el = document.getElementById(id); el.textContent = text; el.classList.toggle('bad', !!bad); }
+  function openCalAdd(ymd) {
+    if (!isAdmin()) return;
+    document.getElementById('calAddText').value = '';
+    document.getElementById('calAddFrom').value = ymd;
+    document.getElementById('calAddTo').value = '';
+    calMsg('calAddMsg', '');
+    renderCalAddList();
+    openModal('calAddModal');
+  }
+  function renderCalAddList() {
+    const ymd = document.getElementById('calAddFrom').value, box = document.getElementById('calAddList');
+    document.getElementById('calAddTitle').textContent = isYmdStr(ymd) ? `📅 ${birthdayDateLabel(ymd)} 일정` : '📅 일정 넣기';
+    if (!isYmdStr(ymd)) { box.innerHTML = ''; return; }
+    const off = getRoleHolidayInfo(ymd), evs = [...getClassEvents(), ...getBirthdayEventsForYear(Number(ymd.slice(0, 4)))].filter(e => e.date === ymd);
+    box.innerHTML = (off ? `<div>🏖️ ${esc(off)}</div>` : '') + evs.map(e => `<div><span style="min-width:0; overflow-wrap:anywhere;">${esc(e.title)}</span>${e.birthday ? '<span class="pill-tag bday-chip">🎂 생일</span>' : `<button type="button" class="btn btn-sm" data-cal-day-del="${esc(e.id)}" aria-label="${esc(e.title)} 지우기">🗑️</button>`}</div>`).join('')
+      || '<span class="muted" style="font-size:13px;">아직 이날 일정이 없어요.</span>';
+  }
+  function saveCalAdd() {
+    if (!isAdmin()) return;
+    const val = id => String(document.getElementById(id).value || '').trim();
+    const title = val('calAddText').slice(0, 200), from = val('calAddFrom'), to = val('calAddTo') || from;
+    if (!title) { calMsg('calAddMsg', '일정 이름을 적어 주세요.', true); document.getElementById('calAddText').focus(); return; }
+    if (!isYmdStr(from) || !isYmdStr(to)) { calMsg('calAddMsg', '날짜를 골라 주세요.', true); return; }
+    if (to < from) { calMsg('calAddMsg', '끝나는 날이 시작하는 날보다 빨라요.', true); return; }
+    if (to > ymdShift(from, 60)) { calMsg('calAddMsg', '두 달이 넘는 기간은 넣을 수 없어요. 방학은 방학·공휴일 설정에 넣어 주세요.', true); return; }
+    const days = [];
+    for (let d = from; d <= to; d = ymdShift(d, 1)) if (from === to || !isWeekendYmd(d)) days.push(d);
+    if (!days.length) { calMsg('calAddMsg', '고른 기간에 월~금이 없어요.', true); return; }
+    saveClassEvents([...getClassEvents(), ...days.map(date => ({ id: uid('ev'), date, title }))]);
+    calYear = Number(from.slice(0, 4)); calMonth = Number(from.slice(5, 7)); calSelectedYmd = '';
+    render();
+    document.getElementById('calAddText').value = '';
+    document.getElementById('calAddTo').value = '';
+    try { v31RefreshDateViews(document); } catch (e) {}
+    renderCalAddList();
+    calMsg('calAddMsg', `✅ 「${title}」 넣었어요.${days.length > 1 ? ` (${days.length}일)` : ''}`);
+  }
+  function saveCalBulk() {
+    if (!isAdmin()) return;
+    const el = document.getElementById('bulkEventInput'), lines = String(el.value || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    if (!lines.length) { calMsg('calBulkMsg', '일정을 붙여넣어 주세요.', true); return; }
+    const got = [], bad = [];
+    lines.forEach(l => { const p = parseBulkScheduleLines(l, calYear).map(e => ({ ...e, title: e.title.slice(0, 200) })); if (p.length) got.push(...p); else bad.push(l); });
+    if (got.length) { saveClassEvents([...getClassEvents(), ...got]); render(); }
+    el.value = bad.join('\n');   // 못 알아본 줄만 남겨 고칠 수 있게 한다
+    calMsg('calBulkMsg', `${got.length ? `✅ 일정 ${got.length}개를 넣었어요.` : ''}${bad.length ? `${got.length ? '\n' : ''}⚠️ ${bad.length}줄은 날짜를 알아보지 못했어요. "12월 18일 음악회"처럼 고쳐서 다시 눌러 주세요.` : ''}`, bad.length > 0);
+  }
+  function bindCalPopups() {
+    document.getElementById('btnCalAddSave').addEventListener('click', saveCalAdd);
+    document.getElementById('calAddText').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); saveCalAdd(); } });
+    document.getElementById('calAddFrom').addEventListener('change', renderCalAddList);
+    document.getElementById('calAddList').addEventListener('click', e => {
+      const b = e.target.closest('[data-cal-day-del]');
+      if (!b || !isAdmin()) return;
+      saveClassEvents(getClassEvents().filter(x => String(x.id) !== b.dataset.calDayDel));
+      render(); renderCalAddList();
+    });
+    document.getElementById('btnAddBulkEvents').addEventListener('click', saveCalBulk);
+  }
+
   function renderCalendar(container) {
     const admin = isAdmin();
     // v18: 우리반 일정(c21_events) + 그 해의 학생 생일(🎂 ○○○ 생일)을 함께 보여 준다. 업무(학교 전체) 일정은 섞지 않는다.
@@ -18606,12 +18876,14 @@
           </div>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             ${calSelectedYmd ? `<button class="btn btn-sm" id="btnCalAllMonth">이번 달 전체 보기</button>` : ''}
+            ${admin ? `<button type="button" class="btn btn-sm btn-green" id="btnCalAdd">＋ 일정 넣기</button>
+            <button type="button" class="btn btn-sm" id="btnCalBulk">📋 여러 개 붙여넣기</button>` : ''}
             <button class="btn btn-sm btn-primary" id="btnCalToday">오늘</button>
             ${admin ? uiCardMoveBarHtml('calendar', 'cal') : ''}
           </div>
         </div>
 
-        <div class="cal-hint muted">📱 휴대폰에서는 날짜 칸에 점만 보여요. 날짜를 누르면 그 날 일정만 아래에 모아 보여 줘요.</div>
+        ${admin ? `<div class="muted" style="font-size:12px; margin:0 0 7px;">날짜를 누르면 그날 일정을 보고, 바로 새 일정을 넣을 수 있어요.</div>` : `<div class="cal-hint muted">📱 휴대폰에서는 날짜 칸에 점만 보여요. 날짜를 누르면 그 날 일정만 아래에 모아 보여 줘요.</div>`}
         <div class="cal-grid">
           ${['일','월','화','수','목','금','토'].map((w, idx) =>
             `<div class="cal-dow" style="color:${idx===0?'var(--danger)':idx===6?'var(--blue)':'var(--muted)'};">${w}</div>`
@@ -18641,23 +18913,6 @@
       </section>
 
       ${admin ? offDaySettingCardHtml() : ''}
-      ${admin ? `
-        <section class="admin-zone cal-card" id="calBulkCard" data-card-id="bulk">
-          <div class="section-head" style="margin-bottom:8px;">
-            <h2 class="section-title font-title">👩‍🏫 일정 일괄 붙여넣기 · 추가</h2>
-            <span style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><span class="pill-tag">교사 모드</span>${uiCardMoveBarHtml('calendar', 'bulk')}</span>
-          </div>
-          <div class="muted" style="font-size:11.5px; margin:-2px 0 8px;">🎂 <b>학생 생일</b>은 <b>학생 대시보드(기본 정보)</b>나 <b>👥 명단·계정</b> 편집에서 넣으면 이 달력에 해마다 <b>🎂 ○○○ 생일</b>로 자동으로 떠요. <b>학교 전체 일정</b>은 <b>💼 업무</b> 탭 달력에서 관리해요.</div>
-          <p class="muted" style="margin:0 0 8px;">
-            아래처럼 날짜나 기간을 줄바꿈으로 붙여넣으면 달력과 일정 목록에 자동으로 들어가요! 기간 일정(<code>12.29(화)~1.6(수)</code>)은 <b>월~금 평일만</b> 들어갑니다.
-          </p>
-          <textarea id="bulkEventInput" placeholder="12월 18일(금) 꿈바라기 음악회&#10;12.29(화)~1.6(수) 4교시 실시, 급식 후 1시 하교"></textarea>
-          <div style="display:flex; gap:6px; justify-content:flex-end; margin-top:8px;">
-            <button class="btn btn-green btn-sm" id="btnAddBulkEvents">📥 일정 일괄 등록</button>
-          </div>
-        </section>
-      ` : ''}
-
       ${admin ? `
         <section class="admin-zone cal-card" id="calDdayCard" data-card-id="dday">
           <div class="section-head" style="margin-bottom:8px;">
@@ -18751,18 +19006,18 @@
     container.querySelectorAll('[data-cal-day]').forEach(el => {
       el.addEventListener('click', () => {
         const ymd = el.dataset.calDay;
+        if (admin) { openCalAdd(ymd); return; }
         calSelectedYmd = calSelectedYmd === ymd ? '' : ymd;
         render();
       });
     });
 
     if (admin) {
-      container.querySelector('#btnAddBulkEvents').addEventListener('click', () => {
-        const raw = container.querySelector('#bulkEventInput').value;
-        const parsed = parseBulkScheduleLines(raw, calYear);
-        if (!parsed.length) return;
-        saveClassEvents([...getClassEvents(), ...parsed]);
-        render();
+      container.querySelector('#btnCalAdd').addEventListener('click', () => openCalAdd(todayYmd.startsWith(ymPrefix) ? todayYmd : `${ymPrefix}-01`));
+      container.querySelector('#btnCalBulk').addEventListener('click', () => {
+        document.getElementById('calBulkMsg').textContent = '';
+        document.getElementById('calBulkYear').textContent = `연도를 안 쓰면 ${calYear}년으로 넣어요.`;
+        openModal('calBulkModal');
       });
       container.querySelector('#bdayAlarmSwitch')?.addEventListener('change', e => { setBirthdayAlarmOn(e.target.checked); render(); document.getElementById('bdayAlarmSwitch')?.focus({ preventScroll: true }); });
       container.querySelector('#btnBdayPreview')?.addEventListener('click', () => openBirthdayParty([], true));
@@ -18869,7 +19124,7 @@
     const students = getStudents();
     const done = getCompletedCheckItems();
     if (!done.length) {
-      body.innerHTML = `<div class="muted" style="padding:20px 0; text-align:center;">아직 완료한 과제가 없어요.<br>제출·과제 카드에서 <b>✅ 완료</b>를 누르면 여기에 월별로 모여요.</div>`;
+      body.innerHTML = `<div class="muted" style="padding:20px 0; text-align:center;">아직 마감한 과제가 없어요.<br>제출·과제에서 <b>📦 마감하기</b>를 누르면 여기에 모여요.</div>`;
       return;
     }
     const byMonth = {};
@@ -19252,10 +19507,14 @@
           <div class="section-head">
             <h2 class="section-title font-title">📋 제출·과제·진척도</h2>
             <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-              ${admin ? `<button type="button" class="btn btn-sm" id="btnOpenDoneChecks" title="완료한 과제를 월별로 보기">📦 완료한 과제 <span class="pill-tag" id="doneChecksBadge" style="font-size:11px;">${doneChecks.length}</span></button>` : ''}
+              ${admin ? `<button type="button" class="btn btn-sm" id="btnOpenDoneChecks" title="마감한 과제를 월별로 보기">📦 마감한 과제 <span class="pill-tag" id="doneChecksBadge" style="font-size:11px;">${doneChecks.length}</span></button>` : ''}
               ${admin ? `<button class="btn btn-primary btn-sm" id="btnShowAddCheck">+ 추가</button>` : ''}
             </div>
           </div>
+          ${admin && items.length > 1 ? `<div class="chk-sort" role="group" aria-label="항목 순서">
+            <button type="button" class="btn btn-sm ${isCheckOrderManual() ? '' : 'btn-primary'}" data-chk-sort="due" aria-pressed="${!isCheckOrderManual()}">⏰ 급한 순</button>
+            <button type="button" class="btn btn-sm ${isCheckOrderManual() ? 'btn-primary' : ''}" data-chk-sort="manual" aria-pressed="${isCheckOrderManual()}">✋ 직접 정하기</button>
+            <span>학생 화면에도 이 순서로 보여요.</span></div>` : ''}
           ${chkCompleteFlash ? `<div class="chk-done-flash" id="chkCompleteFlash">${esc(chkCompleteFlash)}</div>` : ''}
           ${admin ? `
             <div id="addCheckBox" class="hidden" style="margin-bottom:12px; padding:10px; background:var(--surface-2); border-radius:12px; border:1.5px solid var(--border);">
@@ -19288,7 +19547,7 @@
               </div>
             </div>
           ` : ''}
-          <div class="item-list">
+          <div class="item-list${isCheckOrderManual() ? " chk-manual" : ""}">
             <div class="item-row ${activeCheckPick === 'ALL' ? 'active' : ''}" data-pick-id="ALL">
               <div>
                 <div class="item-row-title">📌 전체 (안 한 사람 보기)</div>
@@ -19303,9 +19562,9 @@
                   <div class="item-row-main">
                     <div class="item-row-title"><span class="pill-tag item-row-kind">${badge}</span><span class="item-row-title-text">${esc(it.title)}</span>${normCheckLink(it.link) ? `<a class="chk-link-open" href="${esc(normCheckLink(it.link))}" target="_blank" rel="noopener noreferrer" data-check-link="${esc(it.id)}" title="새 창으로 링크 열기: ${esc(normCheckLink(it.link))}">🔗 링크 열기</a>` : ''}</div>
                     <div class="item-row-sub">
-                      <span class="muted item-row-meta">${it.due ? `기한: ${esc(it.due)} · ` : ''}${cnt}/${students.length}명 완료</span>
+                      <span class="muted item-row-meta">${checkDueHtml(it, students.length - cnt, true)} ${cnt}/${students.length}명 완료</span>
                       <span class="item-row-side">
-                        ${admin ? `<span class="card-move-bar item-move-bar" data-check-move-bar="${esc(it.id)}">
+                        ${admin && isCheckOrderManual() ? `<span class="card-move-bar item-move-bar" data-check-move-bar="${esc(it.id)}">
                           <span class="card-move-btn card-drag-handle" data-check-drag="${esc(it.id)}" title="길게 눌러(0.35초) 끌어서 이 항목의 순서를 옮겨요" aria-label="끌어서 순서 옮기기" role="button" tabindex="0">⠿</span>
                           <button type="button" class="card-move-btn" data-check-move="${esc(it.id)}|-1" title="이 항목을 위로 (학생 화면에도 이 순서로 보여요)" aria-label="위로 옮기기"${itIdx === 0 ? ' disabled' : ''}>▲</button>
                           <button type="button" class="card-move-btn" data-check-move="${esc(it.id)}|1" title="이 항목을 아래로" aria-label="아래로 옮기기"${itIdx === items.length - 1 ? ' disabled' : ''}>▼</button>
@@ -19391,14 +19650,14 @@
                     <div class="chk-block ${open ? 'open' : ''}">
                       <div class="chk-block-top">
                         <button type="button" class="chk-block-head" data-chk-toggle="${esc(it.id)}" aria-expanded="${open ? 'true' : 'false'}">
-                          <span class="chk-title"><span class="pill-tag">${badge}</span> ${esc(it.title)}${it.due ? ` <span class="muted" style="font-weight:600;">(${esc(it.due)})</span>` : ''}</span>
+                          <span class="chk-title"><span class="pill-tag">${badge}</span> ${esc(it.title)} ${checkDueHtml(it, todoStus.length)}</span>
                           <span class="pill-tag" style="${todoStus.length === 0 ? 'background:var(--green-soft); color:var(--green);' : 'background:var(--accent-soft); color:var(--accent);'}">
                             ${todoStus.length === 0 ? '🎉 전원 완료' : `남은 ${todoStus.length}명`}
                           </span>
                           <span class="chk-caret">${doneCntIt}/${students.length} ${open ? '▴' : '▾'}</span>
                         </button>
-                        ${admin ? `<button type="button" class="btn ${allDoneIt ? '' : 'btn-green'} btn-sm chk-all-done-btn" data-all-done-item="${esc(it.id)}|${it._kind}" data-all-done-mode="${allDoneIt ? 'clear' : 'done'}" title="${allDoneIt ? '모든 학생의 완료를 해제' : '모든 학생을 완료로 체크'}">${allDoneIt ? '↩️ 전체 해제' : '✅ 전체 선택(완료)'}</button>` : ''}
-                        ${admin ? `<button type="button" class="btn btn-sm chk-complete-btn" data-complete-item="${esc(it.id)}|${it._kind}" title="완료한 과제로 옮기기 — 진행 중 목록과 TV에서 빠지고 📦 완료한 과제 팝업에 모여요">✅ 완료</button>` : ''}
+                        ${admin ? `<button type="button" class="btn ${allDoneIt ? '' : 'btn-green'} btn-sm chk-all-done-btn" data-all-done-item="${esc(it.id)}|${it._kind}" data-all-done-mode="${allDoneIt ? 'clear' : 'done'}" title="${allDoneIt ? '모든 학생의 완료를 해제' : '모든 학생을 완료로 체크'}">${allDoneIt ? '↩️ 모두 해제' : it._kind === 'sub' ? '✅ 모두 냈어요' : '✅ 모두 했어요'}</button>` : ''}
+                        ${admin ? `<button type="button" class="btn btn-sm chk-complete-btn" data-complete-item="${esc(it.id)}|${it._kind}" title="이 항목을 마감해요 — 진행 중 목록과 TV에서 빠지고 📦 마감한 과제에 모여요">📦 마감하기</button>` : ''}
                       </div>
                       ${open ? `<div class="chk-block-body">
                         ${todoStus.length === 0 ? `<div class="muted" style="font-size:12.5px;">모든 친구가 마쳤어요. 최고예요! 🌟</div>` : `
@@ -19422,14 +19681,14 @@
             <div class="section-head" style="margin-bottom:4px;">
               <div>
                 <h2 class="section-title font-title"><span class="pill-tag" style="margin-right:6px;">${getCheckKindBadge(current)}</span>${esc(current.title)}</h2>
-                <div class="muted">${esc(current.desc || '')}${current.due ? ` · 기한: ${esc(current.due)}` : ''}</div>
+                <div class="muted">${esc(current.desc || '')}${current.due ? `${current.desc ? ' · ' : ''}${checkDueHtml(current, students.length - doneCntCur)}` : ''}</div>
               </div>
               <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                 <span class="pill-tag" style="font-size:13px;">완료 ${doneCntCur} / ${students.length}명 (${pct}%)</span>
                 <button type="button" class="btn btn-sm" data-check-go-list="1">📋 목록</button>
                 ${normCheckLink(current.link) ? `<a class="btn btn-sm chk-link-btn" href="${esc(normCheckLink(current.link))}" target="_blank" rel="noopener noreferrer" data-check-link="${esc(current.id)}" title="새 창으로 링크 열기: ${esc(normCheckLink(current.link))}">🔗 링크 열기</a>` : ''}
                 ${admin ? `<button class="btn btn-sm" id="btnEditCheckTitle">✏️ 수정</button>` : ''}
-                ${admin ? `<button type="button" class="btn btn-sm" data-complete-item="${esc(current.id)}|${current._kind}" title="완료한 과제로 옮기기">✅ 완료</button>` : ''}
+                ${admin ? `<button type="button" class="btn btn-sm" data-complete-item="${esc(current.id)}|${current._kind}" title="이 항목을 마감해요">📦 마감하기</button>` : ''}
               </div>
             </div>
             ${admin ? `
@@ -19779,6 +20038,11 @@
       });
     });
     // v27: 📦 완료한 과제 팝업 열기
+    container.querySelectorAll('[data-chk-sort]').forEach(b => b.addEventListener('click', () => {
+      if (!isAdmin()) return;
+      writeKey(MENU_KEY, { ...rawMenuSettings(), check_manual_order: b.dataset.chkSort === 'manual' });
+      render();
+    }));
     container.querySelector('#btnOpenDoneChecks')?.addEventListener('click', () => { if (admin) openDoneChecksModal(); });
     // v27: ✅ 완료 — completed=true, completedAt=오늘 → 진행 중 목록·TV에서 즉시 빠지고 완료한 과제 팝업으로.
     container.querySelectorAll('[data-complete-item]').forEach(btn => {
@@ -19794,7 +20058,7 @@
           activeCheckPick = 'ALL';
           try { sessionStorage.setItem('c21_check_pick', 'ALL'); } catch (e) {}
         }
-        chkCompleteFlash = `📦 「${target.title}」을(를) 완료한 과제로 옮겼어요. 위쪽 📦 완료한 과제에서 다시 볼 수 있어요.`;
+        chkCompleteFlash = `📦 「${target.title}」 마감했어요. 위쪽 📦 마감한 과제에서 보거나 되돌릴 수 있어요.`;
         render();
       });
     });
@@ -20016,6 +20280,113 @@
     render();
   }
 
+  // ===== v34.6: 책 대여 — 빌린 날(borrowedAt) · 7일 · 반납 알림 =====
+  const BOOK_LOAN_DAYS = 7, BOOK_SOON_DAYS = 3;
+  let loanShowAll = false, bookReturnFlash = null;
+  // 돌려줄 날 = 빌린 날 + 7일. 그날이 쉬는 날(주말·공휴일·방학)이면 다음 등교일.
+  function bookDueYmd(bk) {
+    if (!isYmdStr(bk && bk.borrowedAt)) return '';
+    const due = ymdShift(bk.borrowedAt, BOOK_LOAN_DAYS);
+    for (let i = 0, d = due; i <= 125; i++, d = ymdShift(d, 1)) if (isSchoolDayYmd(d)) return d;
+    return due;
+  }
+  function bookLoanOf(bk) {
+    const stu = bk && bk.borrowerId ? findStudent(bk.borrowerId) : null;
+    if (!stu) return null;
+    const due = bookDueYmd(bk);
+    return { bk, stu, from: due ? bk.borrowedAt : '', due, left: due ? ddayDaysLeft(due) : null };
+  }
+  // 빌려 간 책 — 반납이 급한 순(빌린 날을 모르는 책은 맨 뒤)
+  function bookLoans(books, stuId) {
+    return (books || getList(K.BOOKS, SAMPLES.books)).filter(b => b && b.borrowerId && (!stuId || String(b.borrowerId) === String(stuId)))
+      .map(bookLoanOf).filter(Boolean).sort((a, b) => String(a.due || '9999').localeCompare(String(b.due || '9999')) || (Number(a.stu.num) || 0) - (Number(b.stu.num) || 0));
+  }
+  function patchBook(bookId, fn) { writeKey(K.BOOKS, getList(K.BOOKS, SAMPLES.books).map(b => b.id === bookId ? { ...b, ...fn(b) } : b)); }
+  function lendBook(bookId, stuId) { patchBook(bookId, b => ({ borrowerId: stuId, borrowedAt: todayYmdStr(), borrowCount: (b.borrowCount || 0) + 1 })); }
+  function returnBook(bookId) {
+    const b = getList(K.BOOKS, SAMPLES.books).find(x => x.id === bookId);
+    if (!b || !b.borrowerId) return;
+    bookReturnFlash = { id: bookId, title: b.title, borrowerId: b.borrowerId, borrowedAt: b.borrowedAt || '', at: Date.now(), who: tabWho() };
+    patchBook(bookId, () => ({ borrowerId: '', borrowedAt: '' }));
+  }
+  function loanChip(l) { return l.left === null ? '' : `<span class="due-chip${l.left < 0 ? ' late' : l.left <= BOOK_SOON_DAYS ? ' soon' : ''}">${l.left < 0 ? '반납일 ' : '반납 '}${dueLeftText(l.left)}</span>`; }
+  function loanDatesText(l) { return l.from ? `${birthdayDateLabel(l.from)} 빌림 · ${birthdayDateLabel(l.due)}까지` : '빌린 날 기록 없음'; }
+  function loanCardHtml(books) {
+    const admin = isAdmin(), me = currentStudent();
+    if (!admin && !me) return '';
+    const f = bookReturnFlash && bookReturnFlash.who === tabWho() && Date.now() - bookReturnFlash.at < 60000 ? bookReturnFlash : null;
+    const list = bookLoans(books, me && me.id), late = list.filter(l => l.left < 0).length, noDate = list.filter(l => !l.from).length;
+    if (!list.length && !f) return '';
+    const max = admin && !loanShowAll ? 6 : list.length, shown = list.slice(0, max);
+    return `<section class="card loan-card" id="loanCard">
+      <div class="section-head" style="margin-bottom:8px;">
+        <h2 class="section-title font-title">📖 ${admin ? '빌려 간 책' : '내가 빌린 책'} ${list.length}권${late ? ` <span class="due-chip late">반납일 지난 책 ${late}권</span>` : ''}</h2>
+        <span class="muted" style="font-size:12px;">빌린 날부터 ${BOOK_LOAN_DAYS}일 동안 볼 수 있어요.</span>
+      </div>
+      ${f ? `<div class="loan-flash" role="status"><span>「${esc(f.title)}」 반납했어요.</span><button type="button" class="btn btn-sm" id="btnLoanUndo">↩️ 되돌리기</button></div>` : ''}
+      ${admin && noDate ? `<div class="new-strip" style="background:#fff8e3; color:#5c4300; border-color:#ecc766;"><span>빌린 날 기록이 없는 책이 ${noDate}권 있어요. 오늘 빌린 것으로 하면 ${BOOK_LOAN_DAYS}일 뒤가 반납일이 돼요.</span><button type="button" class="btn btn-sm" id="btnLoanStart">오늘 빌린 것으로 하기</button></div>` : ''}
+      <div class="loan-list">${shown.map(l => `<div class="loan-row${l.left < 0 ? ' late' : ''}">
+        <button type="button" class="loan-main" data-loan-open="${esc(l.bk.id)}"><b>${esc(l.bk.title)}</b><small>${admin ? `${esc(l.stu.num)}번 ${esc(l.stu.name)}${l.from ? ` · ${1 - ddayDaysLeft(l.from)}일째` : ''}<br>` : ''}${loanDatesText(l)}</small>${loanChip(l)}</button>
+        <button type="button" class="btn btn-sm btn-green" data-loan-return="${esc(l.bk.id)}" aria-label="${esc(l.bk.title)} 반납">반납</button></div>`).join('')}</div>
+      ${list.length > shown.length || (admin && loanShowAll && list.length > 6) ? `<div style="text-align:center; margin-top:9px;"><button type="button" class="btn btn-sm" id="btnLoanAll">${loanShowAll ? '접기' : `모두 보기 (${list.length - shown.length}권 더)`}</button></div>` : ''}
+    </section>`;
+  }
+  function bindLoanCard(container) {
+    const card = container.querySelector('#loanCard');
+    if (!card) return;
+    card.querySelectorAll('[data-loan-open]').forEach(b => b.addEventListener('click', () => openBookDetailModal(b.dataset.loanOpen)));
+    card.querySelectorAll('[data-loan-return]').forEach(b => b.addEventListener('click', () => { returnBook(b.dataset.loanReturn); render(); }));
+    card.querySelector('#btnLoanAll')?.addEventListener('click', () => { loanShowAll = !loanShowAll; render(); });
+    card.querySelector('#btnLoanUndo')?.addEventListener('click', () => {
+      const f = bookReturnFlash; bookReturnFlash = null;
+      if (f) patchBook(f.id, b => b.borrowerId ? {} : ({ borrowerId: f.borrowerId, borrowedAt: f.borrowedAt }));   // 그 사이 다른 친구가 빌렸으면 그대로 둔다
+      render();
+    });
+    card.querySelector('#btnLoanStart')?.addEventListener('click', () => {
+      if (!isAdmin()) return;
+      const today = todayYmdStr();
+      writeKey(K.BOOKS, getList(K.BOOKS, SAMPLES.books).map(b => b && b.borrowerId && findStudent(b.borrowerId) && !isYmdStr(b.borrowedAt) ? { ...b, borrowedAt: today } : b));
+      render();
+    });
+  }
+  // --- 학생 로그인 때 반납 안내: 3일 전부터, 지났으면 반납하라고 (로그인할 때마다 한 번) ---
+  const BOOK_DUE_SEEN = 'c21l_book_due_seen';   // sessionStorage — 로그인(세션)마다 새로
+  function bookDueList() {
+    const me = currentStudent();
+    return me && isMenuOn('books') ? bookLoans(null, me.id).filter(l => l.left !== null && l.left <= BOOK_SOON_DAYS) : [];
+  }
+  function renderBookDue() {
+    const list = bookDueList(), late = list.filter(l => l.left < 0);
+    if (!list.length) { closeModal('bookDueModal'); return; }
+    document.getElementById('bookDueTitle').textContent = late.length ? '📚 빌린 책을 반납해 주세요!' : '📚 책을 돌려줄 날이 다가와요';
+    document.getElementById('bookDueBody').innerHTML = list.map(l => `<div class="due-book${l.left < 0 ? ' late' : ''}">
+        ${bookPhotoOf(l.bk) ? `<img class="book-thumb" src="${bookPhotoOf(l.bk)}" alt="">` : bookCoverFallbackHtml(l.bk.title, 'book-thumb', '')}
+        <div style="min-width:0;"><b>${esc(l.bk.title)}</b><small>${loanDatesText(l)}</small>${loanChip(l)}</div></div>`).join('')
+      + `<div style="font-size:14px; line-height:1.55;">${late.length ? '반납일이 지났어요. 책을 책장에 꽂고, 앱에서 <b>반납</b>을 눌러 주세요.' : '다 읽었으면 책을 책장에 꽂고, 앱에서 <b>반납</b>을 눌러 주세요.'}</div>`;
+    document.getElementById('btnBookDueGo').style.display = studentClassLocked() ? 'none' : '';
+  }
+  function maybeBookDue() {
+    const me = currentStudent();
+    if (!me || tvModeOn || document.visibilityState === 'hidden' || anyModalOpen() || birthdayPartyOpen() || isTypingNow() || tvMoodPopOpen()) return;
+    const lock = document.getElementById('entryLockOverlay');
+    if (lock && lock.style.display !== 'none') return;
+    const key = `${me.id}|${todayYmdStr()}`;
+    try { if (sessionStorage.getItem(BOOK_DUE_SEEN) === key) return; } catch (e) {}
+    if (!bookDueList().length) return;
+    try { sessionStorage.setItem(BOOK_DUE_SEEN, key); } catch (e) {}
+    renderBookDue();
+    openModal('bookDueModal');
+  }
+  function bindBookDue() {
+    document.getElementById('btnBookDueGo').addEventListener('click', () => {
+      closeModal('bookDueModal');
+      activeTab = 'books';
+      try { sessionStorage.setItem('c21_tab', activeTab); } catch (e) {}
+      render();
+      document.getElementById('loanCard')?.scrollIntoView({ block: 'center' });
+    });
+  }
+
   function openBookDetailModal(bookId) {
     const books = getList(K.BOOKS, SAMPLES.books);
     const bk = books.find(b => b.id === bookId);
@@ -20052,7 +20423,10 @@
                 대여중 · ${esc(borrower.num)}번 ${esc(borrower.name)}
               </span>
             ` : (bk.noBorrow ? '' : `<span class="borrow-pill free">✅ 대여가능</span>`)}
+            ${borrower ? loanChip(bookLoanOf(bk)) : ''}
           </div>
+          ${borrower ? `<div id="detailLoanDates" style="font-size:13px; margin-top:7px; display:flex; gap:6px 10px; align-items:center; flex-wrap:wrap;"><span>${loanDatesText(bookLoanOf(bk))}</span>
+            ${admin ? `<label class="muted" style="font-size:12px; display:inline-flex; gap:5px; align-items:center;">빌린 날 고치기 <input type="date" id="detailBorrowedAt" value="${isYmdStr(bk.borrowedAt) ? bk.borrowedAt : ''}" max="${todayYmdStr()}" style="width:auto;"></label>` : ''}</div>` : ''}
           <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
             ${bk.noBorrow
               ? `<button class="btn btn-sm" id="btnDetailNoBorrowInfo" style="background:#ffe3e3; color:#b3261e; border-color:#f4a9a3; font-weight:800;" disabled>지금은 대여할 수 없는 책이에요</button>`
@@ -20140,19 +20514,23 @@
       openBookDetailModal(bookId);
     });
 
+    body.querySelector('#detailBorrowedAt')?.addEventListener('change', e => {
+      const v = e.target.value;
+      if (!isAdmin() || !isYmdStr(v) || v > todayYmdStr()) return;
+      patchBook(bookId, () => ({ borrowedAt: v }));
+      render();
+      openBookDetailModal(bookId);
+    });
+
     body.querySelector('#btnDetailReturnBook')?.addEventListener('click', () => {
-      const next = getList(K.BOOKS, SAMPLES.books).map(b => b.id === bookId ? { ...b, borrowerId: '' } : b);
-      writeKey(K.BOOKS, next);
+      returnBook(bookId);
       render();
       openBookDetailModal(bookId);
     });
 
     body.querySelector('#btnDetailBorrowBook')?.addEventListener('click', () => {
       if (me) {
-        const next = getList(K.BOOKS, SAMPLES.books).map(b =>
-          b.id === bookId ? { ...b, borrowerId: me.id, borrowCount: (b.borrowCount || 0) + 1 } : b
-        );
-        writeKey(K.BOOKS, next);
+        lendBook(bookId, me.id);
         render();
         openBookDetailModal(bookId);
         return;
@@ -20170,10 +20548,7 @@
       `).join('');
       listEl.querySelectorAll('[data-pick-borrower]').forEach(sb => {
         sb.addEventListener('click', () => {
-          const next = getList(K.BOOKS, SAMPLES.books).map(b =>
-            b.id === bookId ? { ...b, borrowerId: sb.dataset.pickBorrower, borrowCount: (b.borrowCount || 0) + 1 } : b
-          );
-          writeKey(K.BOOKS, next);
+          lendBook(bookId, sb.dataset.pickBorrower);
           closeModal('borrowModal');
           render();
           openBookDetailModal(bookId);
@@ -20305,6 +20680,7 @@
     };
 
     container.innerHTML = `
+      ${loanCardHtml(books)}
       <div class="books-hero-grid">
         <section class="top5-shelf" style="margin-bottom:0;">
           <div class="section-head" style="margin-bottom:8px;">
@@ -20418,9 +20794,10 @@
       </div>
     `;
 
+    bindLoanCard(container);
     // 2-5) 검색 · 정렬 · 더 보기 (책이 30권을 넘어도 찾을 수 있게)
     const bookTileHtml = bk => {
-      const borrower = bk.borrowerId ? findStudent(bk.borrowerId) : null;
+      const loan = bookLoanOf(bk), borrower = loan && loan.stu;
       const borrowCount = Number(bk.borrowCount) || 0;
       const reviewCount = Array.isArray(bk.reviews) ? bk.reviews.length : 0;
       return `
@@ -20437,6 +20814,7 @@
                 ? `<span class="borrow-pill" style="font-size:11.5px; padding:3px 8px;">대여중 · ${esc(borrower.name)}</span>`
                 : `<span class="borrow-pill free" style="font-size:11.5px; padding:3px 8px;">대여가능</span>`)
             }
+            ${loan && loan.from ? `<div class="book-loan-line${loan.left < 0 ? ' late' : loan.left <= BOOK_SOON_DAYS ? ' soon' : ''}">${Number(loan.from.slice(5, 7))}/${Number(loan.from.slice(8))} 빌림 · ${loan.left < 0 ? dueLeftText(loan.left) : `${Number(loan.due.slice(5, 7))}/${Number(loan.due.slice(8))}까지`}</div>` : ''}
           </div>
           <div class="book-stat-row">
             <span class="book-stat">📚 대여 ${borrowCount}회</span>
@@ -23545,9 +23923,14 @@
           : { text: `✅ 추가 휴일 ${Array.from(new Set(good)).length}일을 저장했어요.`, ok: true };
         render();
       });
+      container.querySelectorAll('[data-pay-upto]').forEach(b => b.addEventListener('click', () => {
+        rolePayWhole = b.dataset.payUpto === '0'; rolePayArmKey = ''; rolePayArmAt = 0; rolePayFlash = { text: '', ok: true };
+        render();
+      }));
       container.querySelector('#btnPayAllSalaries')?.addEventListener('click', () => {
         const settings = getRolePaySettings();
-        const period = getRolePayPeriod(settings.mode);
+        const whole = getRolePayPeriod(settings.mode), upto = rolePayLeftDays(whole).length > 0 && !rolePayWhole;
+        const period = upto ? rolePayUptoPeriod(whole) : whole;
         if (period.totalDays <= 0) {
           // v22: 등교일 0일(방학 주)은 지급률 0% · 0원 → 버튼을 눌러도 입금하지 않는다.
           rolePayFlash = { text: '🏖️ 이 기간은 등교일이 없어(0일) 급여를 지급하지 않아요. (지급률 0% · 0원)', ok: false };
@@ -23565,7 +23948,7 @@
         }
         rolePayArmKey = '';
         rolePayArmAt = 0;
-        const res = payAllRoleSalariesNow();
+        const res = payAllRoleSalariesNow(undefined, upto);
         rolePayFlash = res.noSchoolDays
           ? { text: '🏖️ 이 기간은 등교일이 없어(0일) 지급률 0% · 0원이라 입금하지 않았어요.', ok: false }
           : { text: `✅ ${res.period.label} 급여: ${res.paidCount}명에게 총 ${fmtMoney(res.totalAmount)}을 입금했어요.${res.skippedCount ? ` (역할 금액 0원·미배정 ${res.skippedCount}명은 0원이라 제외)` : ''}`, ok: true };
@@ -24071,18 +24454,25 @@
       visibleItems = items.filter(it => getItemMonthKey(it) === selectedSongMonth);
       if (songSort === 'like') visibleItems = visibleItems.slice().sort((a, b) => likeCount(b) - likeCount(a));
       else visibleItems = visibleItems.slice().sort(compareMsgNewestFirst);
+      visibleItems = [...visibleItems.filter(it => !it.playedAt), ...visibleItems.filter(it => it.playedAt)];   // v34.6: 아직 안 들은 노래가 위로
     }
 
     // 공개 범위 → (교사) 학생 이름 검색 → 20개씩 페이지
     const searchQ = isSong ? '' : String(msgSearch || '').trim().toLowerCase();
-    let feedItems = isSong ? visibleItems : visibleItems.filter(it => canSeeMessage(it, me ? me.id : '', admin));
+    // v34.6: 찾기와 '새 글만'은 고른 달이 아니라 모든 달에서 찾는다.
+    const freshIds = isSong ? new Set() : freshMessageIds(tabNewBase);
+    if (!freshIds.size) msgOnlyNew = false;
+    let feedItems = isSong ? visibleItems : (searchQ || msgOnlyNew ? items.slice().sort(compareMsgNewestFirst) : visibleItems).filter(it => canSeeMessage(it, me ? me.id : '', admin));
+    if (msgOnlyNew) feedItems = feedItems.filter(it => freshIds.has(String(it.id)));
+    const replyText = {};
+    if (searchQ) getReplies().forEach(r => { replyText[r.msgId] = `${replyText[r.msgId] || ''} ${r.text || ''}`; });
     if (searchQ) {
       feedItems = feedItems.filter(it => {
         const senderStu = it.isTeacher ? null : findStudent(it.stuId);
         const hay = [
           it.isTeacher ? '선생님' : (senderStu ? `${senderStu.num}번 ${senderStu.name} ${senderStu.name}` : ''),
           msgTargetLabel(it.targetId),
-          String(it.text || ''),
+          String(it.text || ''), replyText[it.id] || '',
         ].join(' ').toLowerCase();
         return hay.indexOf(searchQ) >= 0;
       });
@@ -24110,6 +24500,7 @@
     })();
 
     container.innerHTML = `
+      ${freshIds.size && !msgOnlyNew ? `<div class="new-strip" id="msgNewStrip"><span>🆕 못 본 글이 <b>${freshIds.size}개</b> 있어요.</span><button type="button" class="btn btn-sm" id="btnMsgNew">새 글 먼저 보기</button></div>` : ''}
       <!-- v24: 🙋 하고 싶은 사람 · 🎁 마니또는 한마디 탭 맨 위에 (음악 탭에는 없음) -->
       ${!isSong ? wantSectionHtml(admin, me) + manittoSectionHtml(admin, me) : ''}
       ${!isSong ? `
@@ -24207,8 +24598,8 @@
         <div class="month-tool-row ${loggedIn ? '' : 'hidden'}">
           ${monthYears.length > 1 ? `<select id="msgYearSel" title="연도">${monthYears.map(y => `<option value="${y}" ${y === msgYear ? 'selected' : ''}>${y}년</option>`).join('')}</select>` : ''}
           ${olderMonths.length ? `<select id="msgOlderSel" title="이전 달"><option value="">이전 달 선택…</option>${olderMonths.map(mk => `<option value="${esc(mk)}" ${mk === selectedMsgMonth ? 'selected' : ''}>${esc(formatMonthLabel(mk))} · ${items.filter(it => getItemMonthKey(it) === mk).length}개</option>`).join('')}</select>` : ''}
-          ${admin ? `<input type="search" id="msgSearchInput" value="${esc(msgSearch)}" placeholder="🔍 학생 이름으로 찾기" autocomplete="off" style="min-width:150px;">` : ''}
-          <span class="muted" style="font-size:12px;">${esc(formatMonthLabel(selectedMsgMonth))} · ${feedTotal}개</span>
+          ${admin ? `<input type="search" id="msgSearchInput" value="${esc(msgSearch)}" placeholder="🔍 이름이나 글 내용으로 찾기" aria-label="이름이나 글 내용으로 찾기" autocomplete="off" style="min-width:min(100%, 265px);">` : ''}
+          <span class="muted" id="msgFeedCount" style="font-size:12px;">${searchQ ? '모든 달에서 찾음' : msgOnlyNew ? '새 글' : esc(formatMonthLabel(selectedMsgMonth))} · ${feedTotal}개</span>
         </div>
         <div class="month-tabs ${loggedIn ? '' : 'hidden'}">
           ${recentMonths.map(mk => {
@@ -24222,7 +24613,7 @@
           <select id="songMonthSel" title="월 선택">${monthKeys.map(mk => `<option value="${esc(mk)}" ${mk === selectedSongMonth ? 'selected' : ''}>${esc(formatMonthLabel(mk))} (${items.filter(it => getItemMonthKey(it) === mk).length})</option>`).join('')}</select>
           <button type="button" class="btn btn-sm ${songSort === 'like' ? 'btn-primary' : ''}" id="btnSongSortLike">👍 좋아요순</button>
           <button type="button" class="btn btn-sm ${songSort === 'recent' ? 'btn-primary' : ''}" id="btnSongSortRecent">🆕 최신순</button>
-          <span class="muted" style="font-size:12px;">${esc(formatMonthLabel(selectedSongMonth))} · ${visibleItems.length}곡</span>
+          <span class="muted" style="font-size:12px;">${esc(formatMonthLabel(selectedSongMonth))} · ${visibleItems.length}곡${visibleItems.length ? ` · 아직 안 들은 노래 ${visibleItems.filter(it => !it.playedAt).length}곡` : ''}</span>
         </div>
         <div class="month-tabs">
           ${monthKeys.slice(0, 6).map(mk => {
@@ -24242,8 +24633,9 @@
           <button type="button" class="btn btn-primary" id="btnSpeechLoginGate">🎒 학생 로그인</button>
         </section>
       ` : `
+      ${msgOnlyNew ? `<div class="new-strip" id="msgNewStrip"><span>🆕 새 글 <b>${feedTotal}개</b>만 보고 있어요.</span><button type="button" class="btn btn-sm" id="btnMsgAll">전체 보기</button></div>` : ''}
       <section class="bubble-feed">
-        ${pageItems.length === 0 ? `<div class="card muted" style="text-align:center;">${isSong ? '이 달에는 아직 남긴 말이 없어요!' : (searchQ ? '그 이름으로 남긴 말을 찾지 못했어요.' : '이 달에는 아직 남긴 말이 없어요!')}</div>` :
+        ${pageItems.length === 0 ? `<div class="card muted" style="text-align:center;">${isSong ? '이 달에는 아직 남긴 말이 없어요!' : (searchQ ? '찾는 말이 들어간 글이 없어요.' : '이 달에는 아직 남긴 말이 없어요!')}</div>` :
           pageItems.map(it => {
             const senderStu = it.isTeacher ? null : findStudent(it.stuId);
             const senderAvatar = it.isTeacher ? teacherAvatar : avatarSrc(senderStu);
@@ -24268,7 +24660,7 @@
             }
 
             return `
-              <div class="speech-row">
+              <div class="speech-row${isSong && it.playedAt ? ' played' : ''}">
                 <div class="speech-actor">
                   ${senderStu
                     ? avatarBustHtml(senderStu, 46, '', true)
@@ -24276,6 +24668,7 @@
                   <div class="speech-name">${senderName}</div>
                 </div>
                 <div class="speech-bubble ${isSong ? 'song' : 'cheer'}">
+                  ${(isSong ? isNewHere(it) : freshIds.has(String(it.id))) ? `<div style="margin-bottom:4px;"><span class="new-pill">${isSong || isNewHere(it) ? 'NEW' : '새 답글'}</span></div>` : ''}
                   ${isSong ? `<div style="font-weight:800; font-size:15.5px; margin-bottom:4px;">🎶 ${esc(it.songTitle ? `${it.songTitle}${it.songArtist ? ` - ${it.songArtist}` : ''}` : it.song)}</div>
                   <a class="btn btn-sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent(String(it.songTitle || it.song || '') + ' ' + String(it.songArtist || ''))}" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:4px; margin-bottom:6px; text-decoration:none;">▶ 유튜브에서 듣기</a>` : ''}
                   ${!isSong && isPrivateTarget(it.targetId) ? `<div style="margin-bottom:5px;"><span class="msg-private-badge">🔒 ${esc(msgTargetLabel(it.targetId))}에게만 보이는 말</span></div>` : ''}
@@ -24306,6 +24699,8 @@
                       ` : ''}
                     </div>
                     <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                      ${isSong && it.playedAt ? `<span class="pill-tag" data-song-played>✅ ${kstClockStamp(it.playedAt).date.slice(5).split('-').map(Number).join('/')}에 들었어요</span>` : ''}
+                      ${isSong && admin ? `<button type="button" class="btn btn-sm ${it.playedAt ? '' : 'btn-green'}" data-song-play="${esc(it.id)}">${it.playedAt ? '↩️ 안 들은 노래로' : '🎧 들었어요'}</button>` : ''}
                       ${isSong ? `<button class="like-btn ${likedByMe ? 'liked' : ''}" data-like-song="${esc(it.id)}">👍 추천 ${likeCount(it)}</button>` : ''}
                       ${admin ? `<button class="btn btn-sm" style="padding:2px 7px;" data-del-speech="${esc(it.id)}">삭제</button>` : ''}
                       ${!isSong && !admin && me && !it.isTeacher && String(it.stuId) === String(me.id) ? `<button type="button" class="btn btn-sm msg-own-del-btn" style="padding:2px 7px;" data-del-own-msg="${esc(it.id)}" title="내가 쓴 한마디 지우기">🗑️ 삭제</button>` : ''}
@@ -24668,6 +25063,17 @@
       render();
     });
 
+    container.querySelectorAll('[data-song-play]').forEach(btn => btn.addEventListener('click', () => {
+      if (!isAdmin()) return;
+      writeKey(K.PLAYLIST, getList(K.PLAYLIST, SAMPLES.playlist).map(it => it.id === btn.dataset.songPlay ? { ...it, playedAt: it.playedAt ? 0 : Date.now() } : it));
+      render();
+    }));
+    container.querySelector('#btnMsgNew')?.addEventListener('click', () => {
+      msgOnlyNew = true; msgSearch = ''; msgPage = 1;
+      render();
+      document.getElementById('msgNewStrip')?.scrollIntoView({ block: 'start' });
+    });
+    container.querySelector('#btnMsgAll')?.addEventListener('click', () => { msgOnlyNew = false; msgPage = 1; render(); });
     container.querySelectorAll('[data-like-song]').forEach(btn => {
       btn.addEventListener('click', () => {
         if (!me) {
@@ -28787,6 +29193,8 @@
       else if (id === 'manittoAdminModal') renderManittoAdminModal();
       else if (id === 'photoViewModal') renderPhotoViewModal();
       else if (id === 'doneTasksModal') renderDoneChecksModal();   // v27
+      else if (id === 'calAddModal') renderCalAddList();   // v34.6
+      else if (id === 'bookDueModal') renderBookDue();
     } catch (e) {}
   }
   function applyDataToScreen() {
@@ -29198,6 +29606,7 @@
   initClassFeatures();
   try { bindTvModeStatic(); } catch (e) {}
   try { bindBirthdayParty(); } catch (e) {}
+  try { bindCalPopups(); bindBookDue(); } catch (e) {}   // v34.6
   try { startHeaderClock(); } catch (e) {}   // v29: 헤더 실시간 디지털 시계
   // v24: 시각이 지나 수업중/쉬는시간이 자동으로 바뀌면 다시 그린다(학생 화면 수업 탭 자동 이동 포함).
   setInterval(() => {
