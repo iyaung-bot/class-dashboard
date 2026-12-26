@@ -4904,6 +4904,73 @@
     #rpPrintRoot .rp-page { break-after: page; }
     #rpPrintRoot .rp-page:last-child { break-after: auto; }
   }
+  /* ===== v34.7: 활동 약속판 · 활동 순서 · 줄어드는 타이머 · 시계 · 수 모형 · 여러 명 뽑기 ===== */
+  #classToolsModal .modal.wide { max-width: 1000px; }
+  body.tv-mode-on #classToolsModal { z-index: 850; }
+  .bb-wrap { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
+  .board-bar { margin: 0 auto 12px; max-width: 1180px; }
+  .bb-sig { --c: #2f6fb0; --b: #e8f1fb; display: flex; align-items: center; gap: 12px; padding: 10px 18px; border-radius: 18px; background: var(--b); color: var(--c); border: 2px solid var(--c); }
+  .bb-sig.s-quiet { --c: #a32a24; --b: #fdeceb; } .bb-sig.s-whisper { --c: #7d5200; --b: #fff3d6; }
+  .bb-sig.s-pair { --c: #1d5fa3; --b: #e6f0fb; } .bb-sig.s-group { --c: #1d6a46; --b: #e4f4ea; }
+  .bb-ico { font-size: 34px; line-height: 1; flex: 0 0 auto; } .bb-tt { display: flex; flex-direction: column; } .bb-tt b { font-size: 20px; line-height: 1.25; } .bb-tt small { font-size: 13px; font-weight: 700; }
+  .bb-steps { list-style: none; margin: 0; padding: 8px 10px; flex: 1 1 300px; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; }
+  .bb-steps li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px 6px 7px; border-radius: 999px; font-size: 15px; font-weight: 700; background: var(--surface-2); color: var(--text); overflow-wrap: anywhere; }
+  .bb-steps li i { font-style: normal; flex: 0 0 auto; display: inline-grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--border); font-size: 13px; font-weight: 800; }
+  .bb-steps li.done { color: var(--muted); } .bb-steps li.done span { text-decoration: line-through; text-decoration-thickness: 2px; }
+  .bb-steps li.now { background: var(--green-soft); color: var(--green); box-shadow: 0 0 0 2px var(--green); font-weight: 800; } .bb-steps li.now i { background: var(--green); color: #fff; border-color: var(--green); }
+  .bb-act { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; } .bb-act .btn { min-height: 42px !important; }
+  .tv-board .bb-ico { font-size: clamp(34px, 3.4vw, 64px); } .tv-board .bb-tt b { font-size: clamp(22px, 2.2vw, 42px); } .tv-board .bb-tt small { font-size: clamp(14px, 1.1vw, 21px); }
+  .tv-board .bb-steps li { font-size: clamp(16px, 1.35vw, 26px); } .tv-board .bb-steps li i { width: 1.6em; height: 1.6em; font-size: .85em; }
+  .bb-big { position: fixed; inset: 0; z-index: 900; background: var(--bg); color: var(--text); padding: clamp(14px, 2.4vw, 40px); display: flex; flex-direction: column; gap: clamp(12px, 1.6vw, 26px); overflow: auto; }
+  .bb-big[hidden], .board-bar[hidden], .tv-board[hidden] { display: none; }
+  .bb-big-top { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; } .bb-big-top .btn { min-height: 46px !important; font-size: 16px; }
+  .bb-big-main { flex: 1; display: flex; gap: clamp(14px, 2.4vw, 40px); align-items: center; justify-content: center; flex-wrap: wrap; }
+  .bb-big .bb-sig { flex: 1 1 320px; flex-direction: column; justify-content: center; text-align: center; padding: clamp(18px, 3.4vw, 54px); border-radius: 34px; border-width: 4px; align-self: stretch; }
+  .bb-big .bb-ico { font-size: clamp(84px, 13vw, 210px); } .bb-big .bb-tt b { font-size: clamp(34px, 5vw, 84px); } .bb-big .bb-tt small { font-size: clamp(18px, 2.1vw, 36px); }
+  .bb-big .bb-steps { flex: 1 1 340px; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: clamp(8px, 1vw, 16px); padding: clamp(12px, 1.6vw, 26px); border-radius: 28px; }
+  .bb-big .bb-steps li { font-size: clamp(20px, 2.5vw, 42px); border-radius: 18px; padding: .35em .7em .35em .4em; } .bb-big .bb-steps li i { width: 1.5em; height: 1.5em; font-size: .8em; }
+  .bb-big .tring { width: clamp(220px, 34vw, 520px); }
+  .bb-big-timer { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .sig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
+  .sig-grid button { cursor: pointer; font-family: inherit; text-align: left; min-height: 78px; border-color: transparent; } .sig-grid button.on { border-color: var(--c); box-shadow: 0 0 0 3px var(--c); }
+  .step-row { display: flex; align-items: center; gap: 6px; padding: 7px 9px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; margin-bottom: 7px; }
+  .step-row .step-t { flex: 1 1 auto; min-width: 0; font-size: 16px; font-weight: 700; overflow-wrap: anywhere; } .step-row.done .step-t { text-decoration: line-through; color: var(--muted); }
+  .step-row .btn { min-width: 42px; min-height: 42px !important; padding: 4px 8px; flex: 0 0 auto; }
+  .step-quick { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0; } .step-quick .btn { min-height: 40px !important; } #stepText { font-size: 16px !important; min-height: 44px; }
+  .tring { position: relative; display: block; margin: 0 auto; width: min(270px, 72vw); aspect-ratio: 1; }
+  .tring svg { width: 100%; height: 100%; display: block; transform: rotate(-90deg); } .tring .tr-bg { fill: none; stroke: var(--border); stroke-width: 15; }
+  .tring .tr-fg { fill: none; stroke: #1f8a5b; stroke-width: 15; } .tring.mid .tr-fg { stroke: #e0a11b; } .tring.low .tr-fg { stroke: #d6403a; }
+  .tring .tr-num { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(38px, 10vw, 62px); font-weight: 800; font-variant-numeric: tabular-nums; } .bb-big .tr-num { font-size: clamp(50px, 8.4vw, 126px); }
+  .tring.sm { width: clamp(46px, 4.2vw, 78px); margin: 0; flex: 0 0 auto; } .timer-stage.done .tr-num, .tring.over .tr-num { color: var(--danger); }
+  .tv-timer-big-btn { min-height: 0; padding: 3px 10px; margin-left: 6px; }
+  .clk-stage { display: flex; flex-direction: column; align-items: center; gap: 8px; background: var(--surface); border: 2px solid var(--border); border-radius: 18px; padding: 12px; }
+  .clk-stage svg { width: min(430px, 82vw, 46vh); height: auto; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .clk-text, .bt-total { font-size: clamp(26px, 5vw, 44px); font-weight: 800; text-align: center; line-height: 1.25; } .clk-text .h { color: #c93a32; } .clk-text .m { color: #2563b8; }
+  .clk-sub, .bt-read { font-size: 17px; font-weight: 700; color: var(--muted); min-height: 1.5em; text-align: center; } .clk-sub.good, .bt-read.good { color: var(--green); } .clk-sub.bad, .bt-read.bad { color: var(--danger); }
+  .kt-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 10px; } .kt-row .btn, .pick-n .sb-count-btn { min-height: 42px !important; min-width: 44px; }
+  .bt-grid { --u: 7px; display: flex; gap: 8px; align-items: stretch; }
+  .bt-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 9px 7px; }
+  .bt-col.p3 { flex-grow: 2.6; } .bt-col.p2 { flex-grow: 2.2; } .bt-col.p1 { flex-grow: 1.5; }
+  .bt-col > b { text-align: center; font-size: 15px; } .bt-col > b em { font-style: normal; display: block; font-size: 28px; line-height: 1.15; }
+  .bt-box { flex: 1; min-height: calc(var(--u) * 22); display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 5px; }
+  .bt { display: block; flex: 0 0 auto; --g: rgba(0,0,0,.30); } .bt.p0 { width: calc(var(--u) * 1.9); height: calc(var(--u) * 1.9); background: #f2b632; box-shadow: inset 0 0 0 1px var(--g); border-radius: 2px; }
+  .bt.p1 { width: calc(var(--u) * 1.4); height: calc(var(--u) * 10); background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--u) - 1px), var(--g) calc(var(--u) - 1px) var(--u)) #5aa5ea; box-shadow: inset 0 0 0 1px var(--g); }
+  .bt.p2 { width: calc(var(--u) * 10); height: calc(var(--u) * 10); background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--u) - 1px), var(--g) calc(var(--u) - 1px) var(--u)), repeating-linear-gradient(to right, transparent 0 calc(var(--u) - 1px), var(--g) calc(var(--u) - 1px) var(--u)) #6cc487; box-shadow: inset 0 0 0 1px var(--g); }
+  .bt.p3 { width: calc(var(--u) * 13); height: calc(var(--u) * 13); }
+  .bt-pm { display: flex; justify-content: center; gap: 6px; } .bt-pm .btn { min-width: 46px; min-height: 44px !important; font-size: 20px; font-weight: 800; } .bt-col > .btn { min-height: 42px !important; font-size: 13px; padding: 4px 6px; white-space: normal; }
+  @media (max-width: 640px) { .bt-grid { --u: 5px; flex-wrap: wrap; } .bt-col, .bt-col.p3, .bt-col.p2, .bt-col.p1 { flex: 1 1 44%; } .bb-act { width: 100%; } }
+  @media (min-width: 1500px) { .bt-grid { --u: 9px; } #classToolsModal .modal.wide { max-width: 1240px; } }
+  .pick-n { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; } .pick-n b { font-size: 14px; } .pick-n input { width: 74px; font-size: 16px; min-height: 42px; text-align: center; }
+  .pick-many { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; } .pick-many > div { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 10px; border-radius: 16px; background: var(--surface-2); min-width: 104px; }
+  .pick-many .picker-avatar { width: 76px; height: 76px; } .pick-many .picker-name { font-size: 18px; }
+  .bb-sig.s-pair .bb-ico, .bb-sig.s-group .bb-ico { font-size: 26px; white-space: nowrap; } .bb-sig.s-group .bb-ico { width: 2.75em; white-space: normal; font-size: 21px; line-height: 1.05; }
+  .tv-board .s-pair .bb-ico { font-size: clamp(28px, 2.6vw, 50px); } .tv-board .s-group .bb-ico { font-size: clamp(20px, 1.8vw, 34px); }
+  .bb-big .s-pair .bb-ico { font-size: clamp(70px, 10vw, 170px); } .bb-big .s-group .bb-ico { font-size: clamp(56px, 7.4vw, 124px); }
+  @media (min-width: 901px) { .tv-mode.board-on:not(.tv-edit-on) .tv-card-badge { display: none; } }
+  #classToolsModal .btn:not(.btn-primary):not(.btn-green):not(.btn-danger), #classToolsModal input[type="text"], #classToolsModal input[type="number"], .bb-act .btn:not(.btn-green), .bb-big-top .btn:not(.btn-green) { background: var(--surface); border: 1.5px solid var(--border); }
+  #classToolsModal .btn:disabled { opacity: .4; }
+  .subj-tool .st-sub { white-space: normal; line-height: 1.25; word-break: keep-all; }
+
   /* ===== v34.1: 업무 탭 색 구분·탭 정리 · 수업 도구 빼기 · 월별 앨범 ===== */
   .wtc-0 { --wt-soft: #dff0e6; --wt-ink: #1d5a3f; --wt-deep: #1e6b4f; }
   .wtc-1 { --wt-soft: #dfeafa; --wt-ink: #1f4a80; --wt-deep: #245a9c; }
@@ -5032,6 +5099,7 @@
 <!-- v32.4 (2026-12-23): 📺 TV 모드 — ① 제출·과제 미제출자 칩을 1인 1역 현황과 1:1 통일(v32.3 압축 덮어쓰기 제거 · 4개 이상 항목은 카드 안쪽 자연 스크롤) ② 우측 묶음 카드를 4개 독립 이동 카드로 분리(우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머 · c21_tv_layout 의 기존 'fun' 자동 펼침 마이그레이션) ③ TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업(같은 MOOD_LIST · c21_moods_items 키 · Firebase 동기화 경로 · 선택 즉시 자동 닫힘) -->
 <!-- v33.0 (2026-12-23): 🔒 Firebase Auth(익명 로그인) 보안 강화 — ⚙️ 학급 설정에 Firebase 웹 API 키(AIza…) 입력란 + Auth 상태 배지(🔓 미설정 / 🔒 Auth 연결됨 / ⚠️ Auth 오류) · 키가 있을 때만 identitytoolkit 익명 signUp → 모든 RTDB(c21_data · c21_photo_blobs) 요청에 ?auth=<idToken> 자동 부착(fbAuthUrl 공통 헬퍼) · 만료 2분 전·HTTP 401 시 securetoken 자동 갱신 후 1회 재시도 · 키가 없으면 v32.4 와 100% 동일(무중단 fallback) · c21l_fb_api_key·c21l_fb_auth 는 이 기기 전용(클라우드·백업 제외) -->
 <!-- v33.1 (2026-12-24): 🔑 Firebase 웹 API 키 기본 내장 — classdash-469dd 웹 앱(classdash) 공식 웹 API 키를 DEFAULT_FB_API_KEY 에 내장(공개 식별자 · 잠금은 Auth+규칙) · 기기 localStorage(c21l_fb_api_key)에 따로 저장한 키가 없으면 자동 사용(기기별 입력 0 · c21l_ 저장 안 함) · 설정에서 다른 키를 직접 넣으면 그 키가 우선, 비우고 저장하면 기본 내장 키로 자동 복귀 · 설정 카드에 키 상태 문구(#fbKeySource: "✅ 기본 내장됨 (변경 필요 시에만 입력)" / 직접 입력 / 미설정) · 배포용은 정책상 DEFAULT_FB_API_KEY='' 유지 -->
+<!-- v34.7 (2026-12-26): 🤫 활동 약속판 · 📝 활동 순서 · ⏳ 줄어드는 타이머 · 🕐 시계 · 🧱 수 모형 · 🎲 여러 명 뽑기 -->
 <!-- v34.6.1 (2026-12-25): 예전 화면에서 빌린 책의 반납일 오류 수정 · 세로 아이패드에서 과제 이름 보이기 · ▲▼ 크게 -->
 <!-- v34.6 (2026-12-25): 메뉴 숫자는 '확인할 것'만 · 제출·과제 급한 순 · 월급 오늘까지로 계산 · 달력에서 바로 일정 넣기 · 책 빌린 날/7일 대여/반납 알림 · 들은 노래 · 새 글 먼저 · 사진 여러 장 -->
 <!-- v34.5 (2026-12-25): 학생 리포트 — 요약 탭 · 챙길 이유 · 학생을 바꿔도 보던 탭 유지(이전/다음 학생) · 새 비밀쪽지 표시와 확인 -->
@@ -5113,6 +5181,9 @@
   <!-- v24: 📚 수업중일 때 학생 화면 위에 뜨는 안내 막대 -->
   <section class="class-phase-bar" id="classPhaseBar" hidden></section>
 
+  <!-- v34.7: 🤫 활동 약속 · 📝 활동 순서 (켰을 때만 보임) -->
+  <section class="board-bar" id="boardBar" aria-live="polite" hidden></section>
+
   <!-- 메인 콘텐츠 -->
   <main id="mainView"></main>
 </div>
@@ -5134,6 +5205,8 @@
   <canvas id="bdayCanvas" aria-hidden="true"></canvas>
 </div>
 
+<div class="bb-big" id="boardBig" role="dialog" aria-label="크게 보기" hidden></div>
+
 <div id="tvModeView" class="tv-mode" hidden>
   <header class="tv-head">
     <div class="tv-head-left">
@@ -5144,6 +5217,7 @@
       <span class="tv-clock" id="tvClock" role="timer" aria-label="지금 시각">오전 00:00:00</span>
     </div>
     <div class="tv-head-right">
+      <button type="button" class="tv-exit" id="btnTvBoard" title="활동 약속과 활동 순서를 띄워요">🤫 약속·순서</button>
       <button type="button" class="tv-exit tv-edit-btn" id="btnTvEdit" aria-pressed="false" title="TV 카드 이동 핸들을 강조하고 배치 초기화 버튼을 보여 줘요">✏️ 편집</button>
       <button type="button" class="tv-exit tv-reset-btn" id="btnTvLayoutReset" hidden title="TV 카드 배치를 기본 순서로 되돌려요">↺ 배치 초기화</button>
       <button type="button" class="tv-exit tv-fullscreen-btn" id="btnTvFullscreen" aria-pressed="false" title="주소창 없는 전체화면으로 전환">🖥️ 전체화면</button>
@@ -5151,6 +5225,7 @@
     </div>
   </header>
   <div class="dday-row" id="tvBdayRow" hidden></div>
+  <div class="tv-board" id="tvBoard" hidden></div>
   <div class="tv-grid" id="tvGrid"></div>
   <div class="tv-toast" id="tvToast" role="status" aria-live="polite" hidden><span id="tvToastMsg"></span><button type="button" class="tv-toast-act" id="tvToastAct" hidden></button></div>
   <div class="tv-undo-pop" id="tvUndoPop" hidden></div>
@@ -5428,6 +5503,10 @@
       <div class="picker-stage" id="pickerStage">
         <div class="picker-placeholder">🎲 버튼을 누르면 친구가 뽑혀요!</div>
       </div>
+      <div class="pick-n"><b>몇 명 뽑을까요?</b>
+        <button type="button" class="sb-count-btn on" data-pick-n="1">1명</button><button type="button" class="sb-count-btn" data-pick-n="2">2명</button><button type="button" class="sb-count-btn" data-pick-n="3">3명</button><button type="button" class="sb-count-btn" data-pick-n="4">4명</button><button type="button" class="sb-count-btn" data-pick-n="5">5명</button>
+        <input type="number" id="pickNInput" min="1" max="99" inputmode="numeric" placeholder="직접" aria-label="뽑을 사람 수 직접 적기"><b>명</b>
+      </div>
       <div class="form-row" style="margin-top:10px; margin-bottom:0;">
         <label class="tool-check"><input type="checkbox" id="pickerExclude" checked> 이미 뽑힌 친구 제외</label>
         <button class="btn btn-primary" id="btnPickRandom">🎲 뽑기!</button>
@@ -5453,7 +5532,7 @@
         <span class="muted">교실 TV에 띄워 두세요</span>
       </div>
       <div class="timer-stage" id="timerStage">
-        <div class="timer-big font-pixel" id="timerBig">00:00</div>
+        <div id="timerRing"></div>
         <div class="timer-badge" id="timerFinishBadge">⏰ 시간 끝! 다 같이 손을 내려 주세요</div>
       </div>
       <div class="form-row" style="margin-top:10px;">
@@ -5470,6 +5549,7 @@
       <div class="form-row" style="margin-bottom:0;">
         <button class="btn btn-primary" id="btnTimerStart">▶️ 시작</button>
         <button class="btn btn-sm" id="btnTimerReset">⏮️ 초기화</button>
+        <button type="button" class="btn btn-sm" data-bb="big" id="btnTimerBig">🔍 크게 보기</button>
       </div>
     </section>
 
@@ -5484,6 +5564,31 @@
         <button type="button" class="sb-count-btn" data-dice-count="2">주사위 2개</button>
         <button type="button" class="btn btn-primary" id="btnDiceRoll" style="margin-left:auto;">🎲 주사위 굴리기</button>
       </div>
+    </section>
+
+    <section class="tool-block hidden" id="toolBlockSignal">
+      <div class="tool-head"><b>🤫 지금 할 약속을 눌러요</b><span class="muted">아이들 화면과 TV에 같이 보여요</span></div>
+      <div class="sig-grid" id="sigGrid"></div>
+      <div class="kt-row"><button type="button" class="btn" data-bb="off">약속판 끄기</button><button type="button" class="btn btn-green" data-bb="big">🔍 크게 보기</button></div>
+    </section>
+
+    <section class="tool-block hidden" id="toolBlockSteps">
+      <div class="tool-head"><b>📝 오늘의 활동 순서</b><span class="muted">아이들 화면과 TV에 같이 보여요 · 8개까지</span></div>
+      <div id="stepList"></div>
+      <div class="form-row" style="margin:0;"><input type="text" id="stepText" maxlength="30" placeholder="예: 책 32쪽 펴기" aria-label="활동 적기"><button type="button" class="btn btn-primary" id="btnStepAdd" style="min-height:44px;">＋ 넣기</button></div>
+      <div class="step-quick" id="stepQuick"></div>
+      <div class="kt-row" id="stepActs"></div>
+    </section>
+
+    <section class="tool-block hidden" id="toolBlockClock">
+      <div class="clk-stage"><div id="clkFace"></div><div class="clk-text" id="clkText" role="status"></div><div class="clk-sub" id="clkSub"></div></div>
+      <div class="kt-row" id="clkBtns"></div>
+    </section>
+
+    <section class="tool-block hidden" id="toolBlockBlocks">
+      <div class="bt-total" id="btTotal" role="status"></div><div class="bt-read" id="btRead"></div>
+      <div class="bt-grid" id="btGrid"></div>
+      <div class="kt-row" id="btBtns"></div>
     </section>
 
     <section class="tool-block" id="toolBlockScoreboard" style="margin-bottom:0;">
@@ -6267,6 +6372,7 @@
   async function etagGet(base, rel) {
     const ekey = base + '|' + rel;
     const cached = readSyncEtags()[ekey] || '';
+    const stamp = _obStamp[decodeURIComponent(rel.slice(rel.indexOf('/') + 1))] || 0;
     const headers = { 'X-Firebase-ETag': 'true' };
     if (cached) headers['if-none-match'] = cached;
     try {
@@ -6284,7 +6390,7 @@
         }
         let data = null;
         try { data = await res.json(); } catch (e) { data = null; }
-        return { data: data };
+        return { data: data, stamp };
       }
       if (res.status === 412 && cached) {
         // ETag가 어긋나면 캐시를 지우고 조건부 없이 한 번 더 받는다.
@@ -6537,6 +6643,16 @@
     return segs.join('/');
   }
   // 이 자료를 통째로 올리는 중(또는 대기 중)인가 → 그동안은 클라우드의 옛 값으로 덮어쓰지 않는다.
+  // v34.7: 받아 오기 시작한 뒤에 이 기기가 같은 자료를 새로 썼으면, 받은 값은 이미 옛 값이다 → 쓰지 않고 곧 다시 받는다.
+  //        (연달아 빠르게 누르면 마지막에 누른 것이 되돌아가던 문제)
+  const _obStamp = {};
+  function obStale(key, g) {
+    if ((_obStamp[key] || 0) === (g.stamp || 0)) return false;
+    forgetSyncEtags([key]);
+    const area = KEY_AREA[key];
+    if (area) setTimeout(() => { fetchAreaFromCloud(area); }, 400);
+    return true;
+  }
   function obHoldsKey(key) { const e = _ob[key]; return !!(e && !e.dn && obIsMine(e)); }
   function obIsMine(e) { const base = getCloudSyncUrl(); return !!(base && e && String(e.u).indexOf(base + '/') === 0); }
   function forgetSyncEtags(keys) {
@@ -6556,6 +6672,7 @@
   }
   function obSettle(id, seq, res) {
     if (_obInflight[id] === seq) delete _obInflight[id];
+    if (_obStamp[id]) _obStamp[id]++;
     const e = _ob[id];
     if (!e || e.s !== seq) return;
     if (!res || res.ok !== false) { delete _ob[id]; obSave(id); obPaint(); return; }
@@ -6589,6 +6706,7 @@
       else if (!prev && baseVal !== undefined && baseVal !== null) e.b = baseVal;
     }
     _ob[id] = e; obSave(id);
+    if (whole) _obStamp[id] = (_obStamp[id] || 0) + 1;
     // 못 보낸 목록이 남아 있으면 그냥 덮어쓰지 않고, 지금 클라우드와 합쳐서 보낸다.
     if (whole && prev && prev.n) { e.n = prev.n; obKick(80); return Promise.resolve(null); }
     _obInflight[id] = e.s;
@@ -7932,7 +8050,7 @@
       const data = {};
       got.forEach(({ k, g }) => {
         if (!g || g.failed || g.notModified) return;
-        if (g.data !== null && g.data !== undefined) data[k] = g.data;
+        if (g.data !== null && g.data !== undefined && !obStale(k, g)) data[k] = g.data;
       });
       if (Object.keys(data).length) changed = applyCloudData(data, { fullSnapshot: false });
       if (changed) { try { healMoodMapFromItems(); } catch (e) {} renderAfterSync(); }
@@ -7979,7 +8097,7 @@
       const got = await Promise.all(liveKeys.map(k => etagGet(base, 'c21_data/' + encodeURIComponent(k)).then(g => ({ k, g }))));
       got.forEach(({ k, g }) => {
         if (!g || g.failed || g.notModified) return;
-        if (g.data !== null && g.data !== undefined) data[k] = g.data;
+        if (g.data !== null && g.data !== undefined && !obStale(k, g)) data[k] = g.data;
       });
       // 4) 라이브 자료 병합(전체 스냅샷 기준)
       if (Object.keys(data).length) {
@@ -8259,7 +8377,7 @@
       const data = {};
       got.forEach(({ k, g }) => {
         if (!g || g.failed || g.notModified) return;
-        if (g.data !== null && g.data !== undefined) data[k] = g.data;
+        if (g.data !== null && g.data !== undefined && !obStale(k, g)) data[k] = g.data;
       });
       if (Object.keys(data).length) {
         if (applyCloudData(data, { fullSnapshot: false })) {
@@ -11383,6 +11501,10 @@
     { id: 'picker', btn: 'btnSubjTools', ico: '🎲', label: '랜덤 발표' },
     { id: 'timer', btn: 'btnSubjTimer', ico: '⏱️', label: '타이머' },
     { id: 'dice', btn: 'btnSubjDice', ico: '🎲', label: '주사위' },
+    { id: 'signal', btn: 'btnSubjSignal', ico: '🤫', label: '활동 약속판', teacher: true },
+    { id: 'steps', btn: 'btnSubjSteps', ico: '📝', label: '활동 순서', teacher: true },
+    { id: 'clock', btn: 'btnSubjClock', ico: '🕐', label: '시계' },
+    { id: 'blocks', btn: 'btnSubjBlocks', ico: '🧱', label: '수 모형' },
     { id: 'scoreboard', btn: 'btnSubjScoreboard', ico: '🏆', label: '점수판' },
     { id: 'seating', btn: 'btnSubjSeating', ico: '🪑', label: '자리 배치' },
     { id: 'polls', btn: 'btnSubjPolls', ico: '🗳️', label: '우리반 투표' },
@@ -11399,7 +11521,7 @@
   }
   function classToolsHtml(admin, subs, pollBadge) {
     const edit = admin && classToolsEdit;
-    const on = CLASS_TOOLS.filter(t => isClassToolOn(t.id));
+    const on = CLASS_TOOLS.filter(t => isClassToolOn(t.id) && (admin || !t.teacher));
     const off = CLASS_TOOLS.filter(t => !isClassToolOn(t.id));
     const inner = t => `<span class="st-ico">${t.ico}</span><span class="st-txt"><b class="st-title">${t.label}</b><span class="st-sub">${subs[t.id]}</span></span>`;
     const grid = on.length ? `<div class="subj-hero-grid">${on.map(t => edit
@@ -11418,7 +11540,7 @@
     if (!isClassToolOn('polls') && isOpen('pollsModal')) closeModal('pollsModal');
     if (isOpen('classToolsModal')) {
       const cur = Object.keys(CLASS_TOOL_META).find(k => { const b = document.getElementById(CLASS_TOOL_META[k].block); return b && !b.classList.contains('hidden'); });
-      if (cur && !isClassToolOn(cur)) closeModal('classToolsModal');
+      if (cur && (!isClassToolOn(cur) || ['signal', 'steps'].includes(cur))) closeModal('classToolsModal');
     }
   }
 
@@ -16932,8 +17054,9 @@
         <div class="tv-chips" id="tvHandChips">${handsHtml}</div>
       </div>
       <div class="tv-fun-sec" id="tvSecTimer" data-tv-sec="timer">
-        <h2 class="tv-card-title">⏱️ 타이머</h2>
+        <h2 class="tv-card-title">⏱️ 타이머${timerState.total > 0 ? '<button type="button" class="tv-timer-btn tv-timer-big-btn" data-bb="big">🔍 크게</button>' : ''}</h2>
         <div class="tv-timer-box" id="tvTimerBox">
+          ${timerState.total > 0 ? timerRingHtml('sm') : ''}
           <span class="tv-timer-big${timerState.done ? ' done' : ''}" id="tvTimerBig">${fmtClock(remainSec)}</span>
           ${presets.map(sec => `<button type="button" class="tv-timer-btn${timerState.total === sec && !timerState.running ? ' on' : ''}" data-tv-timer-preset="${sec}">${sec / 60}분</button>`).join('')}
           <button type="button" class="tv-timer-btn primary" id="btnTvTimerToggle" ${timerState.total <= 0 ? 'disabled' : ''}>${timerState.running ? '⏸️ 일시정지' : (timerState.done ? '🔁 다시 시작' : '▶️ 시작')}</button>
@@ -17764,6 +17887,7 @@
         });
       });
       bindTvModeGrid(grid);
+      try { paintTimerRings(); } catch (e) {}
       try { fitTvBadgeGrid(); } catch (e) {}
       const memo2 = document.getElementById('tvMemoInput');
       if (memo2 && draft && (draft.v !== memo2.value || draft.f)) {
@@ -26430,7 +26554,8 @@
 
   // ---------- 2) 수업 도구함 ----------
   let pickerPicked = [];
-  let pickerShownId = '';
+  let pickerShownIds = [];
+  let pickerCount = 1;      // v34.7: 한 번에 뽑을 사람 수(기본 1명)
   let pickerRolling = false;
   let pickerPoolIds = null; // null이면 전체 학생
   let pickerGroupKey = '';  // ''이면 아직 안 고름 · 'ALL' 전체 · 'G1'·'G2'… 모둠
@@ -26485,6 +26610,11 @@
   // 수업 탭에서 누른 도구 하나만 도구함 창에 보여 준다(랜덤 발표 · 타이머 · 주사위 · 점수판).
   const CLASS_TOOL_META = {
     picker: { title: '🎲 랜덤 발표', sub: '발표자를 뽑아요! 모둠 칩으로 뽑을 친구를 바꿀 수 있어요.', block: 'toolBlockPicker' },
+    signal: { title: '🤫 활동 약속판', sub: '지금 어떻게 활동하는지 모두에게 보여 줘요.', block: 'toolBlockSignal', wide: true },
+    steps: { title: '📝 활동 순서', sub: '할 일을 차례대로 보여 주고, 끝나면 다음으로 넘겨요.', block: 'toolBlockSteps' },
+    board: { title: '🤫 약속 · 📝 순서', sub: '모든 화면에 같이 보여요.', block: 'toolBlockSignal', block2: 'toolBlockSteps', wide: true },
+    clock: { title: '🕐 시계', sub: '빨간 바늘은 시, 파란 바늘은 분이에요. 바늘을 끌어서 돌려 보세요.', block: 'toolBlockClock' },
+    blocks: { title: '🧱 수 모형', sub: '＋를 눌러 모형을 놓고, 10개가 되면 묶어 보세요.', block: 'toolBlockBlocks', wide: true },
     timer: { title: '⏱️ 타이머', sub: '큰 화면 수업 타이머 · 교실 TV에 띄워 두세요.', block: 'toolBlockTimer' },
     dice: { title: '🎲 주사위', sub: '1~6 눈금 · 두 개까지 굴려요.', block: 'toolBlockDice' },
     scoreboard: { title: '🏆 점수판', sub: '최대 5명 · 카드나 +를 누르면 1점, −를 누르면 1점 내려가요.', block: 'toolBlockScoreboard' },
@@ -26492,19 +26622,23 @@
   function showClassTool(tool) {
     const key = CLASS_TOOL_META[tool] ? tool : 'picker';
     const meta = CLASS_TOOL_META[key];
-    ['toolBlockPicker', 'toolBlockTimer', 'toolBlockDice', 'toolBlockScoreboard'].forEach(id => {
+    ['toolBlockPicker', 'toolBlockTimer', 'toolBlockDice', 'toolBlockScoreboard', 'toolBlockSignal', 'toolBlockSteps', 'toolBlockClock', 'toolBlockBlocks'].forEach(id => {
       const block = document.getElementById(id);
-      if (block) block.classList.toggle('hidden', id !== meta.block);
+      if (block) block.classList.toggle('hidden', id !== meta.block && id !== meta.block2);
     });
     const titleEl = document.getElementById('classToolsTitle');
     const subEl = document.getElementById('classToolsSub');
     if (titleEl) titleEl.textContent = meta.title;
     if (subEl) subEl.textContent = meta.sub;
     const modal = document.querySelector('#classToolsModal .modal');
+    if (modal) modal.classList.toggle('wide', !!meta.wide);
     if (modal && modal.scrollTop) modal.scrollTop = 0;
   }
   function openClassToolsModal(focusTool) {
     const key = CLASS_TOOL_META[focusTool] ? focusTool : 'picker';
+    if (['signal', 'steps', 'board'].includes(key) && !isAdmin()) return;
+    pickerCount = 1;   // 늘 1명 뽑기로 시작한다
+    renderClock(); renderBlocks(); paintBoards();
     if (!pickerGroupKey) applyPickerGroup(defaultPickerGroupKey());
     else renderPickerStage();
     renderTimerDisplay();
@@ -26515,6 +26649,243 @@
     openModal('classToolsModal');
   }
 
+  // ===== v34.7: 🤫 활동 약속판 · 📝 활동 순서 =====
+  // 저장은 메뉴 설정(c21_menus)의 board 칸에 함께 둔다 → Firebase 규칙을 바꾸지 않아도 모든 기기가 같은 값을 본다.
+  // 하루가 지나면 저절로 꺼지고, 지난 순서는 '지난 순서 불러오기'로만 다시 쓴다.
+  const BOARD_SIGNALS = [
+    { id: 'quiet', ico: '🤫', t: '조용히 해요', s: '말하지 않고 혼자 해요' },
+    { id: 'whisper', ico: '🤏', t: '속삭여요', s: '옆 친구에게만 들리게' },
+    { id: 'pair', ico: '🧒👧', t: '짝과 함께해요', s: '둘이서 이야기해요' },
+    { id: 'group', ico: '👧🧒👦👧', t: '모둠과 함께해요', s: '우리 모둠에만 들리게' },
+  ];
+  const STEP_QUICK = ['책 펴기', '선생님 이야기 듣기', '혼자 해 보기', '짝과 이야기하기', '모둠 활동', '발표하기', '정리하기'], STEP_MAX = 8;
+  const listOf = v => Array.isArray(v) ? v : v && typeof v === 'object' ? Object.values(v) : [];
+  function getBoard() {
+    const raw = rawMenuSettings().board, b = raw && typeof raw === 'object' ? raw : {};
+    const clean = s => String(s || '').trim().slice(0, 30);
+    const steps = listOf(b.steps).map(x => ({ t: clean(x && x.t), d: !!(x && x.d) })).filter(x => x.t).slice(0, STEP_MAX);
+    const last = listOf(b.last).map(clean).filter(Boolean).slice(0, STEP_MAX);
+    if (b.ymd !== todayYmdStr()) return { sig: '', steps: [], last: steps.length ? steps.map(x => x.t) : last };
+    return { sig: BOARD_SIGNALS.some(s => s.id === b.sig) ? b.sig : '', steps, last };
+  }
+  function saveBoard(patch) {
+    if (!isAdmin()) return;
+    writeKey(MENU_KEY, { ...rawMenuSettings(), board: { ...getBoard(), ...patch, ymd: todayYmdStr() } });
+    paintBoards();
+  }
+  function boardSigHtml(b) {
+    const s = BOARD_SIGNALS.find(x => x.id === b.sig);
+    return s ? `<div class="bb-sig s-${s.id}"><span class="bb-ico" aria-hidden="true">${s.ico}</span><span class="bb-tt"><b>${s.t}</b><small>${s.s}</small></span></div>` : '';
+  }
+  function boardStepsHtml(b) {
+    if (!b.steps.length) return '';
+    const now = b.steps.findIndex(x => !x.d);
+    return `<ol class="bb-steps" aria-label="오늘의 활동 순서">${b.steps.map((x, i) => `<li class="${x.d ? 'done' : i === now ? 'now' : ''}"${i === now ? ' aria-current="step"' : ''}><i>${x.d ? '✓' : i + 1}</i><span>${esc(x.t)}</span></li>`).join('')}${now < 0 ? '<li class="now"><i>🎉</i><span>모두 끝났어요!</span></li>' : ''}</ol>`;
+  }
+  function boardNextBtn(b) { return isAdmin() && b.steps.some(x => !x.d) ? '<button type="button" class="btn btn-green" data-bb="next">다음 ▶</button>' : ''; }
+  let boardBigOn = false;
+  function setHtml(el, html) { if (el && el.__h !== html) { el.innerHTML = html; el.__h = html; } }
+  function paintBoards() {
+    const b = getBoard(), admin = isAdmin(), sigOn = isClassToolOn('signal'), stepsOn = isClassToolOn('steps');
+    if (!sigOn) b.sig = '';      // ✏️ 도구 정리에서 뺀 도구는 어느 화면에도 보이지 않는다
+    if (!stepsOn) b.steps = [];
+    const any = !!(b.sig || b.steps.length), tb = document.getElementById('btnTvBoard');
+    if (tb) tb.hidden = !admin || !(sigOn || stepsOn);
+    const html = any ? `<div class="bb-wrap">${boardSigHtml(b)}${boardStepsHtml(b)}<div class="bb-act">${boardNextBtn(b)}<button type="button" class="btn" data-bb="big">🔍 크게</button>${admin ? '<button type="button" class="btn" data-bb="edit">✏️ 고치기</button>' : ''}</div></div>` : '';
+    ['boardBar', 'tvBoard'].forEach(id => { const el = document.getElementById(id); if (el) { el.hidden = !any; setHtml(el, html); } });
+    // TV에서는 한 화면에 다 들어오도록, 약속판이 켜진 동안 학습자상 배지 카드를 잠시 접어 둔다.
+    const tv = document.getElementById('tvModeView');
+    if (tv && tv.classList.contains('board-on') !== any) { tv.classList.toggle('board-on', any); if (tvModeOn && !any) { try { fitTvBadgeGrid(); } catch (e) {} } }
+    const big = document.getElementById('boardBig');
+    if (big) {
+      const timer = timerState.total > 0;
+      if (boardBigOn && !any && !timer) boardBigOn = false;
+      big.hidden = !boardBigOn;
+      setHtml(big, boardBigOn ? `<div class="bb-big-top">${boardNextBtn(b)}<button type="button" class="btn" data-bb="close">✕ 닫기</button></div>
+        <div class="bb-big-main">${boardSigHtml(b)}${boardStepsHtml(b)}${timer ? `<div class="bb-big-timer">${timerRingHtml('')}<button type="button" class="btn btn-green" data-bb="timer" style="min-height:48px; font-size:17px;"></button></div>` : ''}</div>` : '');
+      if (boardBigOn) paintTimerRings();
+    }
+    setHtml(document.getElementById('sigGrid'), BOARD_SIGNALS.map(s => `<button type="button" class="bb-sig s-${s.id}${b.sig === s.id ? ' on' : ''}" data-bb="sig:${s.id}" aria-pressed="${b.sig === s.id}"><span class="bb-ico" aria-hidden="true">${s.ico}</span><span class="bb-tt"><b>${s.t}</b><small>${s.s}</small></span></button>`).join(''));
+    setHtml(document.getElementById('stepList'), b.steps.length ? b.steps.map((x, i) => `<div class="step-row ${x.d ? 'done' : ''}"><button type="button" class="btn" data-bb="chk:${i}" aria-pressed="${x.d}" aria-label="${esc(x.t)} 끝남 표시">${x.d ? '✅' : i + 1}</button><span class="step-t">${esc(x.t)}</span><button type="button" class="btn" data-bb="up:${i}" aria-label="위로" ${i ? '' : 'disabled'}>▲</button><button type="button" class="btn" data-bb="down:${i}" aria-label="아래로" ${i < b.steps.length - 1 ? '' : 'disabled'}>▼</button><button type="button" class="btn" data-bb="del:${i}" aria-label="${esc(x.t)} 지우기">🗑️</button></div>`).join('') : '<div class="muted" style="padding:4px 2px 10px;">아직 넣은 활동이 없어요. 아래에 적거나 단추를 눌러 넣어 주세요.</div>');
+    setHtml(document.getElementById('stepQuick'), STEP_QUICK.map((t, i) => `<button type="button" class="btn btn-sm" data-bb="quick:${i}" ${b.steps.length >= STEP_MAX ? 'disabled' : ''}>＋ ${t}</button>`).join(''));
+    setHtml(document.getElementById('stepActs'), `${!b.steps.length && b.last.length ? `<button type="button" class="btn btn-green" data-bb="last">📂 지난 순서 불러오기 (${b.last.length}개)</button>` : ''}${b.steps.length ? '<button type="button" class="btn" data-bb="again">↩️ 처음부터 다시</button><button type="button" class="btn" data-bb="clear">🗑️ 모두 지우기</button><button type="button" class="btn btn-green" data-bb="big">🔍 크게 보기</button>' : ''}`);
+  }
+  function addStep(t) {
+    const b = getBoard(), v = String(t || '').trim().slice(0, 30);
+    if (v && b.steps.length < STEP_MAX) saveBoard({ steps: [...b.steps, { t: v, d: false }] });
+  }
+  function boardAct(act) {
+    const [k, v] = String(act).split(':'), i = Number(v), b = getBoard(), st = b.steps;
+    if (k === 'big') { boardBigOn = true; paintBoards(); }
+    else if (k === 'close') { boardBigOn = false; paintBoards(); }
+    else if (k === 'timer') toggleTimer();
+    else if (!isAdmin()) return;
+    else if (k === 'edit') openClassToolsModal(st.length ? 'steps' : 'signal');
+    else if (k === 'sig') saveBoard({ sig: b.sig === v ? '' : v });
+    else if (k === 'off') saveBoard({ sig: '' });
+    else if (k === 'next') { const n = st.findIndex(x => !x.d); if (n >= 0) saveBoard({ steps: st.map((x, j) => j === n ? { ...x, d: true } : x) }); }
+    else if (k === 'chk') saveBoard({ steps: st.map((x, j) => j === i ? { ...x, d: !x.d } : x) });
+    else if (k === 'del') saveBoard({ steps: st.filter((x, j) => j !== i) });
+    else if (k === 'up' || k === 'down') { const j = k === 'up' ? i - 1 : i + 1, a = st.slice(); if (a[i] && a[j]) { [a[i], a[j]] = [a[j], a[i]]; saveBoard({ steps: a }); } }
+    else if (k === 'quick') addStep(STEP_QUICK[i]);
+    else if (k === 'again') saveBoard({ steps: st.map(x => ({ ...x, d: false })) });
+    else if (k === 'clear') saveBoard({ steps: [], last: st.map(x => x.t) });
+    else if (k === 'last') saveBoard({ steps: b.last.map(t => ({ t, d: false })) });
+  }
+
+  // ----- ⏳ 줄어드는 동그라미 타이머 -----
+  const RING_LEN = 2 * Math.PI * 42;
+  function timerRingHtml(cls) { return `<div class="tring ${cls}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="tr-bg" cx="50" cy="50" r="42"/><circle class="tr-fg" cx="50" cy="50" r="42" stroke-dasharray="${RING_LEN}"/></svg>${cls === 'sm' ? '' : '<div class="tr-num" role="timer"></div>'}</div>`; }
+  function paintTimerRings() {
+    const left = Math.max(0, timerState.remain), p = timerState.total > 0 ? Math.min(1, left / timerState.total) : 0;
+    document.querySelectorAll('.tring').forEach(r => {
+      r.classList.toggle('mid', p <= 0.5 && p > 0.2); r.classList.toggle('low', p <= 0.2); r.classList.toggle('over', timerState.done);
+      const fg = r.querySelector('.tr-fg'), num = r.querySelector('.tr-num');
+      fg.style.strokeDashoffset = String(RING_LEN * (1 - p)); fg.style.visibility = p > 0 ? 'visible' : 'hidden';
+      if (num) num.textContent = fmtClock(Math.ceil(left));
+    });
+    document.querySelectorAll('#boardBig [data-bb="timer"]').forEach(x => { x.textContent = timerState.running ? '⏸️ 일시정지' : timerState.done ? '🔁 다시 시작' : '▶️ 시작'; });
+  }
+
+  // ----- 🕐 시계 -----
+  const clk = { min: 180, step: 5, quiz: '', target: 0, msg: '', good: null };
+  const clkWords = m => { const h = Math.floor(m / 60) || 12; return `<span class="h">${h}시</span>${m % 60 ? ` <span class="m">${m % 60}분</span>` : ''}`; };
+  function clkSubText(m) { const mm = m % 60, nx = (Math.floor(m / 60) % 12) + 1; return mm === 30 ? `${Math.floor(m / 60) || 12}시 반이라고도 해요` : mm >= 45 ? `${nx}시 ${60 - mm}분 전이라고도 해요` : ''; }
+  function clkFaceSvg() {
+    const at = (deg, r) => [Math.sin(deg * Math.PI / 180) * r, -Math.cos(deg * Math.PI / 180) * r].map(v => v.toFixed(1));
+    let s = '<circle r="100" fill="#fff" stroke="#3a4640" stroke-width="4"/>';
+    for (let i = 0; i < 60; i++) { const [a, b] = at(i * 6, 96), [c, d] = at(i * 6, i % 5 ? 91 : 87); s += `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#3a4640" stroke-width="${i % 5 ? 1 : 2.6}"/>`; }
+    for (let i = 1; i <= 12; i++) { const [a, b] = at(i * 30, 74), [c, d] = at(i * 30, 111); s += `<text x="${a}" y="${b}" dy=".36em" text-anchor="middle" font-size="18" font-weight="800" fill="#1f2823">${i}</text><text x="${c}" y="${d}" dy=".36em" text-anchor="middle" font-size="10" font-weight="700" fill="#2563b8">${i * 5 % 60}</text>`; }
+    return `<svg viewBox="-120 -120 240 240" id="clkSvg" role="img" aria-label="바늘을 움직일 수 있는 시계">${s}<g id="clkH"><line y1="10" y2="-50" stroke="#c93a32" stroke-width="8" stroke-linecap="round"/></g><g id="clkM"><line y1="13" y2="-82" stroke="#2563b8" stroke-width="5" stroke-linecap="round"/></g><circle r="6" fill="#1f2823"/></svg>`;
+  }
+  function renderClock() {
+    const face = document.getElementById('clkFace');
+    if (!face) return;
+    if (!face.firstChild) { face.innerHTML = clkFaceSvg(); bindClockDrag(face.querySelector('svg')); }
+    document.getElementById('clkH').setAttribute('transform', `rotate(${clk.min / 2})`);
+    document.getElementById('clkM').setAttribute('transform', `rotate(${clk.min % 60 * 6})`);
+    const hide = clk.quiz === 'read' && !clk.good;
+    document.getElementById('clkText').innerHTML = hide ? '❓ 몇 시 몇 분일까요?' : clk.quiz === 'set' ? `🎯 ${clkWords(clk.target)}${clk.good ? '' : '을 만들어 보세요'}` : clkWords(clk.min);
+    const sub = document.getElementById('clkSub');
+    sub.textContent = clk.msg || (clk.quiz ? '' : clkSubText(clk.min)); sub.className = `clk-sub${clk.msg ? clk.good ? ' good' : ' bad' : ''}`;
+    const mv = clk.quiz !== 'read';
+    setHtml(document.getElementById('clkBtns'), `${mv ? [[-60, '－1시간'], [60, '＋1시간'], [-5, '－5분'], [5, '＋5분'], [-1, '－1분'], [1, '＋1분']].map(([n, t]) => `<button type="button" class="btn" data-clk="add:${n}">${t}</button>`).join('') : ''}
+      <button type="button" class="btn" data-clk="step">${clk.step === 5 ? '👆 5분씩 움직임' : '👆 1분씩 움직임'}</button><button type="button" class="btn" data-clk="now">지금 시각</button>
+      <button type="button" class="btn btn-green" data-clk="read">❓ 시계 읽기 문제</button><button type="button" class="btn btn-green" data-clk="set">🎯 시계 만들기 문제</button>
+      ${clk.quiz && !clk.good ? `<button type="button" class="btn btn-primary" data-clk="check">${clk.quiz === 'read' ? '정답 보기' : '맞는지 보기'}</button>` : ''}${clk.quiz ? '<button type="button" class="btn" data-clk="free">문제 그만하기</button>' : ''}`);
+  }
+  function clkMove(min) { clk.min = ((Math.round(min) % 720) + 720) % 720; clk.msg = ''; clk.good = null; renderClock(); }
+  function clockAct(act) {
+    const [k, v] = act.split(':'), rnd = () => { let r = clk.min; while (r === clk.min || r === clk.target) r = Math.floor(Math.random() * (720 / clk.step)) * clk.step; return r; };
+    if (k === 'add') { clkMove(clk.min + Number(v)); return; }
+    if (k === 'step') clk.step = clk.step === 5 ? 1 : 5;
+    else {
+      clk.msg = ''; clk.good = k === 'check' ? clk.good : null;
+      if (k === 'now') { const d = new Date(); clk.quiz = ''; clk.min = d.getHours() % 12 * 60 + d.getMinutes(); }
+      else if (k === 'free') clk.quiz = '';
+      else if (k === 'read') { clk.quiz = 'read'; clk.min = clk.target = rnd(); }
+      else if (k === 'set') { clk.quiz = 'set'; clk.min = 0; clk.target = rnd(); }
+      else if (k === 'check') { clk.good = clk.quiz === 'read' || clk.min === clk.target; clk.msg = clk.quiz === 'read' ? clkSubText(clk.min) || '맞혔나요?' : clk.good ? '⭕ 맞았어요!' : '다시 한번 살펴볼까요?'; }
+    }
+    renderClock();
+  }
+  function bindClockDrag(svg) {
+    let hand = '';
+    const pos = e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 240 - 120, y = (e.clientY - r.top) / r.height * 240 - 120; return { a: (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360, r: Math.hypot(x, y) }; };
+    const gap = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
+    const move = e => {
+      if (!hand) return;
+      const { a } = pos(e), mm = clk.min % 60;
+      if (hand === 'm') { const to = Math.round(a / 6 / clk.step) * clk.step % 60; clkMove(clk.min + ((to - mm + 90) % 60) - 30); }   // 12를 넘기면 시침도 따라간다
+      else clkMove((((Math.round((a - mm / 2) / 30) % 12) + 12) % 12) * 60 + mm);
+    };
+    svg.addEventListener('pointerdown', e => {
+      if (clk.quiz === 'read') return;
+      const { a, r } = pos(e); if (r > 118) return;
+      hand = r <= 66 && gap(a, clk.min / 2) <= gap(a, clk.min % 60 * 6) ? 'h' : 'm';
+      try { svg.setPointerCapture(e.pointerId); } catch (x) {}
+      e.preventDefault(); move(e);
+    });
+    svg.addEventListener('pointermove', move);
+    ['pointerup', 'pointercancel'].forEach(t => svg.addEventListener(t, () => { hand = ''; }));
+  }
+
+  // ----- 🧱 수 모형 -----
+  const bt = { d: 3, n: [3, 2, 1, 0], quiz: '', target: 0, msg: '', good: null };   // n: 일·십·백·천 모형 수
+  const BT_NAME = ['일 모형', '십 모형', '백 모형', '천 모형'];
+  const btSum = () => bt.n.reduce((s, x, i) => s + x * 10 ** i, 0);
+  function koreanNumber(n) {
+    if (!n) return '영';
+    return String(n).split('').map((c, i, a) => { const p = a.length - 1 - i; return c === '0' ? '' : (c === '1' && p ? '' : ' 일이삼사오육칠팔구'[c]) + ['', '십', '백', '천'][p]; }).join('');
+  }
+  function btCube() {
+    let g = ''; for (let i = 1; i < 10; i++) g += `M${i * 10} 30V130M0 ${30 + i * 10}H100M${i * 10} 30l30 -30M100 ${30 + i * 10}l30 -30`;
+    for (let i = 1; i < 4; i++) g += `M${i * 7.5} ${30 - i * 7.5}h100v100`;
+    return `<svg class="bt p3" viewBox="-1 -1 132 132" aria-hidden="true"><path d="M0 30h100v100H0z" fill="#ec8a80"/><path d="M0 30l30-30h100l-30 30z" fill="#f6b3ab"/><path d="M100 30l30-30v100l-30 30z" fill="#d06c62"/><path d="${g}M0 30h100v100H0zM0 30l30-30h100v100l-30 30M100 30l30-30" fill="none" stroke="rgba(0,0,0,.32)" stroke-width="1.2"/></svg>`;
+  }
+  function renderBlocks() {
+    const grid = document.getElementById('btGrid');
+    if (!grid) return;
+    const sum = btSum(), hide = bt.quiz === 'read' && !bt.good, cap = i => i === bt.d - 1 ? 9 : 19, cols = [];
+    for (let i = bt.d - 1; i >= 0; i--) cols.push(`<div class="bt-col p${i}"><b>${BT_NAME[i]}<em>${hide ? '?' : bt.n[i]}</em></b>${bt.quiz === 'read' ? '' : `<div class="bt-pm"><button type="button" class="btn" data-bt="sub:${i}" aria-label="${BT_NAME[i]} 빼기" ${bt.n[i] ? '' : 'disabled'}>－</button><button type="button" class="btn" data-bt="add:${i}" aria-label="${BT_NAME[i]} 더하기" ${bt.n[i] < cap(i) ? '' : 'disabled'}>＋</button></div>`}<div class="bt-box" role="img" aria-label="${BT_NAME[i]}${hide ? '' : ` ${bt.n[i]}개`}">${(i === 3 ? btCube() : `<span class="bt p${i}"></span>`).repeat(bt.n[i])}</div>${bt.quiz === 'read' ? '' : `${i < bt.d - 1 && bt.n[i] >= 10 ? `<button type="button" class="btn btn-green" data-bt="tie:${i}" ${bt.n[i + 1] < cap(i + 1) ? '' : 'disabled'}>10개를 묶기 → ${BT_NAME[i + 1]} 1개</button>` : ''}${i ? `<button type="button" class="btn" data-bt="open:${i}" ${bt.n[i] && bt.n[i - 1] <= 9 ? '' : 'disabled'}>1개를 풀기 → ${BT_NAME[i - 1]} 10개</button>` : ''}`}</div>`);
+    setHtml(grid, cols.join(''));
+    const show = n => n.toLocaleString('ko-KR');
+    document.getElementById('btTotal').textContent = hide ? '❓ 얼마일까요?' : bt.quiz === 'make' ? `🎯 ${show(bt.target)}${bt.good ? '' : ' 만들기'}` : show(sum);
+    const rd = document.getElementById('btRead');
+    rd.textContent = bt.msg || (hide ? '모형을 보고 수를 말해 보세요' : koreanNumber(bt.quiz === 'make' ? bt.target : sum)); rd.className = `bt-read${bt.msg ? bt.good ? ' good' : ' bad' : ''}`;
+    setHtml(document.getElementById('btBtns'), `${[2, 3, 4].map(n => `<button type="button" class="sb-count-btn ${bt.d === n ? 'on' : ''}" data-bt="digit:${n}" style="min-height:42px;">${['', '', '두', '세', '네'][n]} 자리 수</button>`).join('')}<button type="button" class="btn" data-bt="zero">모두 지우기</button>
+      <button type="button" class="btn btn-green" data-bt="read">❓ 수 읽기 문제</button><button type="button" class="btn btn-green" data-bt="make">🎯 수 만들기 문제</button>
+      ${bt.quiz && !bt.good ? `<button type="button" class="btn btn-primary" data-bt="check">${bt.quiz === 'read' ? '정답 보기' : '맞는지 보기'}</button>` : ''}${bt.quiz ? '<button type="button" class="btn" data-bt="free">문제 그만하기</button>' : ''}`);
+  }
+  function blocksAct(act) {
+    const [k, v] = act.split(':'), i = Number(v), n = bt.n, digits = x => [0, 1, 2, 3].map(p => Math.floor(x / 10 ** p) % 10);
+    const rnd = () => { const lo = 10 ** (bt.d - 1); let r; do r = lo + Math.floor(Math.random() * lo * 9); while (r === bt.target); return r; };
+    bt.msg = ''; if (k !== 'check') bt.good = null;
+    if (k === 'add') n[i] = Math.min(i === bt.d - 1 ? 9 : 19, n[i] + 1);
+    else if (k === 'sub') n[i] = Math.max(0, n[i] - 1);
+    else if (k === 'tie' && n[i] >= 10) { n[i] -= 10; n[i + 1]++; }
+    else if (k === 'open' && n[i] > 0) { n[i]--; n[i - 1] += 10; }
+    else if (k === 'digit') { bt.d = i; bt.quiz = ''; bt.n = n.map((x, p) => p >= i ? 0 : p === i - 1 ? Math.min(9, x) : x); }
+    else if (k === 'zero') { bt.n = [0, 0, 0, 0]; if (bt.quiz === 'read') bt.quiz = ''; }
+    else if (k === 'read') { bt.quiz = 'read'; bt.target = rnd(); bt.n = digits(bt.target); }
+    else if (k === 'make') { bt.quiz = 'make'; bt.target = rnd(); bt.n = [0, 0, 0, 0]; }
+    else if (k === 'free') bt.quiz = '';
+    else if (k === 'check') {
+      const tidy = n.every(x => x < 10);
+      bt.good = bt.quiz === 'read' || btSum() === bt.target;
+      bt.msg = bt.quiz === 'read' ? koreanNumber(bt.target) : !bt.good ? '아직 달라요. 모형 수를 세어 볼까요?' : tidy ? '⭕ 맞았어요!' : '⭕ 맞았어요! 10개는 묶어 볼까요?';
+    }
+    renderBlocks();
+  }
+  function bindClassExtras() {
+    document.addEventListener('click', e => {
+      const t = e.target && e.target.closest ? e.target.closest('[data-bb],[data-clk],[data-bt],[data-pick-n]') : null;
+      if (!t || t.disabled) return;
+      if (t.dataset.bb) boardAct(t.dataset.bb);
+      else if (t.dataset.clk) clockAct(t.dataset.clk);
+      else if (t.dataset.bt) blocksAct(t.dataset.bt);
+      else setPickCount(t.dataset.pickN);
+    });
+    const inp = document.getElementById('stepText'), add = () => { addStep(inp.value); if (getBoard().steps.length) inp.value = ''; inp.focus(); };
+    document.getElementById('btnStepAdd')?.addEventListener('click', add);
+    inp?.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); add(); } });
+    document.getElementById('pickNInput')?.addEventListener('change', e => setPickCount(e.target.value));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && boardBigOn) { boardBigOn = false; paintBoards(); } });
+    document.getElementById('btnTvBoard')?.addEventListener('click', () => openClassToolsModal(!isClassToolOn('steps') ? 'signal' : !isClassToolOn('signal') ? 'steps' : 'board'));
+  }
+
+  // ----- 🎲 몇 명 뽑을지 -----
+  function setPickCount(v) {
+    if (pickerRolling) return;
+    pickerCount = Math.min(Math.max(1, Math.round(Number(v)) || 1), Math.max(1, getStudents().length));
+    renderPickerStage();
+  }
+  function renderPickCount() {
+    document.querySelectorAll('[data-pick-n]').forEach(b => { const on = Number(b.dataset.pickN) === pickerCount; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    const inp = document.getElementById('pickNInput'); if (inp && document.activeElement !== inp) inp.value = pickerCount > 5 ? pickerCount : '';
+    const btn = document.getElementById('btnPickRandom'); if (btn) btn.textContent = pickerCount > 1 ? `🎲 ${pickerCount}명 뽑기!` : '🎲 뽑기!';
+  }
+
   function renderPickerStage() {
     const stage = document.getElementById('pickerStage');
     if (!stage) return;
@@ -26522,12 +26893,15 @@
     const selectedStudents = getPickerSelectedStudents();
     const exclude = document.getElementById('pickerExclude')?.checked !== false;
     const pool = exclude ? selectedStudents.filter(s => !pickerPicked.includes(s.id)) : selectedStudents;
-    const shown = students.find(s => s.id === pickerShownId);
+    const shownAll = pickerShownIds.map(id => students.find(s => s.id === id)).filter(Boolean), shown = shownAll[0];
+    renderPickCount();
     const status = document.getElementById('pickerStatus');
     const listBox = document.getElementById('pickerPickedList');
     const memGrid = document.getElementById('pickerMemberGrid');
 
-    if (shown) {
+    if (shownAll.length > 1) {
+      stage.innerHTML = `<div class="picker-tag" style="font-size:15px;">🎉 오늘의 발표자 ${shownAll.length}명!</div><div class="pick-many">${shownAll.map(s => `<div><img class="picker-avatar" src="${avatarSrc(s)}" alt=""><span class="picker-name">${esc(s.num)}번 ${esc(s.name)}</span></div>`).join('')}</div>`;
+    } else if (shown) {
       stage.innerHTML = `
         <img class="picker-avatar" src="${avatarSrc(shown)}" alt="">
         <div class="picker-name">${esc(shown.num)}번 ${esc(shown.name)}</div>
@@ -26587,7 +26961,7 @@
     const pool = exclude ? selectedStudents.filter(s => !pickerPicked.includes(s.id)) : selectedStudents;
     if (!pool.length) { renderPickerStage(); return; }
     pickerRolling = true;
-    pickerShownId = '';
+    pickerShownIds = [];
     const stage = document.getElementById('pickerStage');
     const status = document.getElementById('pickerStatus');
     if (status) status.textContent = '두구두구... 🎲';
@@ -26606,11 +26980,13 @@
       if (tick < totalTicks) {
         setTimeout(spin, 55 + tick * 6);
       } else {
-        const winner = pool[Math.floor(Math.random() * pool.length)];
-        pickerShownId = winner.id;
-        if (exclude && !pickerPicked.includes(winner.id)) pickerPicked.push(winner.id);
+        // 남은 친구 중에서 겹치지 않게 고른 수만큼 뽑는다.
+        const bag = pool.slice(), want = pickerCount;
+        while (pickerShownIds.length < want && bag.length) pickerShownIds.push(bag.splice(Math.floor(Math.random() * bag.length), 1)[0].id);
+        if (exclude) pickerShownIds.forEach(id => { if (!pickerPicked.includes(id)) pickerPicked.push(id); });
         pickerRolling = false;
         renderPickerStage();
+        if (status && pickerShownIds.length < want) status.textContent = `남은 친구가 ${pickerShownIds.length}명이라 ${pickerShownIds.length}명만 뽑았어요.`;
         playChime();
       }
     };
@@ -26622,9 +26998,12 @@
     return `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;
   }
   function renderTimerDisplay() {
-    const big = document.getElementById('timerBig');
-    if (!big) return;
-    big.textContent = fmtClock(Math.ceil(Math.max(0, timerState.remain)));
+    const ring = document.getElementById('timerRing');
+    if (!ring) return;
+    if (!ring.firstChild) ring.innerHTML = timerRingHtml('');
+    paintTimerRings();
+    const bigBtn = document.getElementById('btnTimerBig');
+    if (bigBtn) bigBtn.disabled = timerState.total <= 0;
     const stage = document.getElementById('timerStage');
     const badge = document.getElementById('timerFinishBadge');
     if (stage) stage.classList.toggle('done', timerState.done);
@@ -28578,7 +28957,7 @@
           ${admin ? `<button type="button" class="btn btn-sm" id="btnClassToolsEdit" aria-pressed="${classToolsEdit}" style="margin-left:auto;">${classToolsEdit ? '완료' : '✏️ 도구 정리'}</button>` : ''}
         </div>
         ${classToolsHtml(admin, {
-          picker: '발표자 뽑기', timer: '큰 화면 타이머', dice: '1~6 눈금 주사위', scoreboard: '최대 5명 점수 세기',
+          picker: '1명 · 여러 명 뽑기', timer: '줄어드는 타이머', signal: '조용히 · 짝 · 모둠', steps: '할 일 차례로 보기', clock: '바늘을 돌려요', blocks: '천·백·십·일 모형', dice: '1~6 눈금 주사위', scoreboard: '최대 5명 점수 세기',
           seating: admin ? '바꾸고 저장하기' : '우리반 자리표 보기',
           polls: openPolls.length ? `${openPolls.length}개 진행 중${me ? ` · ${myVoted}/${openPolls.length} 참여` : ''}` : '진행 중인 투표 없음',
         }, pollBadge)}
@@ -28613,6 +28992,7 @@
     container.querySelector('#btnSubjTimer')?.addEventListener('click', () => openClassToolsModal('timer'));
     container.querySelector('#btnSubjDice')?.addEventListener('click', () => openClassToolsModal('dice'));
     container.querySelector('#btnSubjScoreboard')?.addEventListener('click', () => openClassToolsModal('scoreboard'));
+    ['signal', 'steps', 'clock', 'blocks'].forEach(k => container.querySelector(`button[data-tool-focus="${k}"]`)?.addEventListener('click', () => openClassToolsModal(k)));
     container.querySelector('#btnSubjSeating')?.addEventListener('click', openSeatingModal);
     container.querySelector('#btnSubjPolls')?.addEventListener('click', openPollsModal);
     container.querySelector('#btnAddLessonLink')?.addEventListener('click', () => openLessonLinkModal(''));
@@ -29033,7 +29413,7 @@
     document.getElementById('btnPickRandom')?.addEventListener('click', rollPicker);
     document.getElementById('btnPickReset')?.addEventListener('click', () => {
       pickerPicked = [];
-      pickerShownId = '';
+      pickerShownIds = [];
       renderPickerStage();
     });
     document.getElementById('pickerExclude')?.addEventListener('change', renderPickerStage);
@@ -29090,6 +29470,7 @@
     document.getElementById('btnDiceRoll')?.addEventListener('click', rollDice);
     document.getElementById('btnScoreboardReset')?.addEventListener('click', resetScoreboard);
     bindScoreboard();
+    bindClassExtras();
     renderDice();
     renderScoreboard();
     renderDDayBanner();
@@ -29137,6 +29518,7 @@
     try { renderTvMode(); } catch (e) {}
     // v24: 📚 수업중 안내 막대(학생 화면)
     try { renderClassPhaseBar(); } catch (e) {}
+    try { paintBoards(); } catch (e) {}   // v34.7
     // v31.0: 🎨 디자인 다이어트 — 편집 토글 상태 · 날짜 입력칸 한국식 표기 갱신
     try { v31AfterRender(); } catch (e) {}
   }
@@ -29234,6 +29616,7 @@
       // 창이 열려 있어도 뒤쪽의 온도 배너·기분 버튼·D-DAY는 새 자료로 바로 맞춘다.
       try { renderClassTempBanner(); renderPraiseCard(); renderMoodQuick(); renderDDayBanner(); renderHdrSummary(); renderHandBanner(); } catch (e) {}
       try { if (tvModeOn) renderTvMode(); } catch (e) {}
+      try { paintBoards(); } catch (e) {}
       if (!dirty) restoreFormValues(snap);
       pendingSyncRender = true; // 창을 닫을 때 본문도 한 번 맞춘다
       try { renderManittoPopup(); } catch (e) {}
