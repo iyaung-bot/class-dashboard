@@ -4769,6 +4769,7 @@
   .sync-pill { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 9500; max-width: calc(100vw - 24px);
     padding: 9px 16px; border-radius: 999px; border: 1.5px solid #d9a93a; background: #fff6da; color: #5c4300; font: inherit; font-size: 13px; font-weight: 700; line-height: 1.35; box-shadow: 0 6px 20px rgba(0,0,0,.18); cursor: pointer; }
   .sync-pill[hidden] { display: none; }
+  .sync-pill.note-toast { bottom: calc(136px + env(safe-area-inset-bottom, 0px)); cursor: default; }
   .sync-pill[data-mode="deny"] { background: #fde8e4; border-color: #d9705a; color: #7c1f0e; }
   .sync-pill[data-mode="done"] { background: #e6f5ec; border-color: #58a67c; color: #14512f; }
   body.tv-mode-on .sync-pill { bottom: 14px; }
@@ -5106,6 +5107,7 @@
 <!-- v32.4 (2026-12-23): 📺 TV 모드 — ① 제출·과제 미제출자 칩을 1인 1역 현황과 1:1 통일(v32.3 압축 덮어쓰기 제거 · 4개 이상 항목은 카드 안쪽 자연 스크롤) ② 우측 묶음 카드를 4개 독립 이동 카드로 분리(우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머 · c21_tv_layout 의 기존 'fun' 자동 펼침 마이그레이션) ③ TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업(같은 MOOD_LIST · c21_moods_items 키 · Firebase 동기화 경로 · 선택 즉시 자동 닫힘) -->
 <!-- v33.0 (2026-12-23): 🔒 Firebase Auth(익명 로그인) 보안 강화 — ⚙️ 학급 설정에 Firebase 웹 API 키(AIza…) 입력란 + Auth 상태 배지(🔓 미설정 / 🔒 Auth 연결됨 / ⚠️ Auth 오류) · 키가 있을 때만 identitytoolkit 익명 signUp → 모든 RTDB(c21_data · c21_photo_blobs) 요청에 ?auth=<idToken> 자동 부착(fbAuthUrl 공통 헬퍼) · 만료 2분 전·HTTP 401 시 securetoken 자동 갱신 후 1회 재시도 · 키가 없으면 v32.4 와 100% 동일(무중단 fallback) · c21l_fb_api_key·c21l_fb_auth 는 이 기기 전용(클라우드·백업 제외) -->
 <!-- v33.1 (2026-12-24): 🔑 Firebase 웹 API 키 기본 내장 — classdash-469dd 웹 앱(classdash) 공식 웹 API 키를 DEFAULT_FB_API_KEY 에 내장(공개 식별자 · 잠금은 Auth+규칙) · 기기 localStorage(c21l_fb_api_key)에 따로 저장한 키가 없으면 자동 사용(기기별 입력 0 · c21l_ 저장 안 함) · 설정에서 다른 키를 직접 넣으면 그 키가 우선, 비우고 저장하면 기본 내장 키로 자동 복귀 · 설정 카드에 키 상태 문구(#fbKeySource: "✅ 기본 내장됨 (변경 필요 시에만 입력)" / 직접 입력 / 미설정) · 배포용은 정책상 DEFAULT_FB_API_KEY='' 유지 -->
+<!-- v34.7.2 (2026-12-27): 같은 책에 여러 명이 동시에 글을 써도 모두 저장 · 친구 칸을 눌렀을 때 안내 문구 · 자동 주가는 선생님 기기만 저장 · 익명 계정이 쌓이는 원인 수정 -->
 <!-- v34.7.1 (2026-12-26): 열 때 인터넷이 잠깐 끊겨도 몇 초 안에 다시 연결 · 긴 활동 순서도 TV 한 화면에 -->
 <!-- v34.7 (2026-12-26): 🤫 활동 약속판 · 📝 활동 순서 · ⏳ 줄어드는 타이머 · 🕐 시계 · 🧱 수 모형 · 🎲 여러 명 뽑기 -->
 <!-- v34.6.1 (2026-12-25): 예전 화면에서 빌린 책의 반납일 오류 수정 · 세로 아이패드에서 과제 이름 보이기 · ▲▼ 크게 -->
@@ -6198,7 +6200,12 @@
         try {
           const r = await fbAuthRefreshToken(key, a.refreshToken);
           if (r && r.idToken) { _fbAuthStatus = 'on'; _fbAuthError = ''; renderFbAuthBadge(); fbAuthAfterRefresh(); return r.idToken; }
-        } catch (e) { /* refreshToken 만료·폐기 → 아래에서 새 익명 로그인 */ }
+          throw new TypeError('empty token');
+        } catch (e) {
+          // v34.7.2: 인터넷·서버가 잠깐 안 되는 것이면 새 계정을 만들지 않고 잠시 뒤 다시 갱신한다(익명 계정이 쌓이던 원인).
+          if (e instanceof TypeError || /HTTP (5|408|429)|QUOTA|TOO_MANY|UNAVAILABLE|INTERNAL|DEADLINE/i.test(String(e && e.message))) throw e;
+          /* refreshToken 이 만료·삭제된 것이 확실할 때만 → 아래에서 새 익명 로그인 */
+        }
       }
       const n = await fbAuthSignUp(key);
       if (n && n.idToken) { _fbAuthStatus = 'on'; _fbAuthError = ''; renderFbAuthBadge(); fbAuthAfterRefresh(); return n.idToken; }
@@ -6610,7 +6617,7 @@
         if (!prev || bookStampOf(b) >= bookStampOf(prev)) byId.set(id, b);
       });
     });
-    const merged = Array.from(byId.values());
+    const merged = Array.from(byId.values()).map(b => overlayPendingBook(bookIdOf(b), b));
     if (!prependNew) return merged;
     const fresh = merged.filter(b => !mine.has(bookIdOf(b))).sort((a, b) => bookStampOf(b) - bookStampOf(a));
     if (!fresh.length) return merged;
@@ -6711,8 +6718,68 @@
     e.nx = Date.now() + Math.min(60000, 3000 * e.n);
     obSave(id); obKick(); obPaint();
   }
+  // ===== v34.7.2: 책 한 권 = 합쳐서 저장 =====
+  // 예전에는 책 한 권을 통째로 덮어써서, 여럿이 같은 책에 동시에 글을 쓰면 마지막 한 명 글만 남았다.
+  // 이제 지금 클라우드의 책을 읽어 내가 바꾼 것만 합치고, 그 사이 또 바뀌었으면(412) 다시 합친다.
+  const _obChain = {};
+  const _bookSavedAt = {};
+  function isBookCellId(id) { return String(id).indexOf(BOOKS_ITEMS_KEY + '/') === 0; }
+  function mergeBookItem(b, m, c) {
+    if (!c || typeof c !== 'object') return m;
+    const norm = x => ({ ...(x || {}), reviews: (Array.isArray(obAsList((x || {}).reviews)) ? obAsList(x.reviews) : []).filter(Boolean) });
+    const B = norm(b), M = norm(m), C = norm(c);
+    const out = { ...obMerge3(B, M, C) };
+    const byId = l => new Map(l.map(r => [String(r.id), r]));
+    const bm = byId(B.reviews), mm = byId(M.reviews), cm = byId(C.reviews);
+    const at = new Map(C.reviews.map((r, i) => [String(r.id), i]));
+    const pos = r => { const i = at.get(String(r.id)); return i === undefined ? 1e9 : i; };
+    out.reviews = (out.reviews || []).map(r => {
+      const id = String(r.id);
+      if (!mm.has(id) || !cm.has(id)) return r;
+      const l = x => (x && Array.isArray(obAsList(x.likes)) ? obAsList(x.likes) : []).filter(Boolean);
+      const bl = l(bm.get(id)), ml = l(mm.get(id)), cl = l(cm.get(id));
+      return { ...r, likes: ml.filter(x => cl.indexOf(x) >= 0 || bl.indexOf(x) < 0).concat(cl.filter(x => ml.indexOf(x) < 0 && bl.indexOf(x) < 0)) };
+    }).sort((x, y) => pos(x) - pos(y));
+    // 빌림·반납은 네 칸이 한 묶음. 그 사이 다른 기기가 먼저 바꿨으면 먼저 한 쪽을 따른다(한 권을 두 명이 빌릴 수 없다).
+    const loan = x => JSON.stringify([x.borrowerId || '', x.borrowedAt || '', Number(x.borrowCount) || 0]);
+    if (loan(C) !== loan(B) && loan(M) !== loan(B)) {
+      ['borrowerId', 'borrowedAt', 'loanTag', 'borrowCount'].forEach(k => { if (C[k] === undefined) delete out[k]; else out[k] = C[k]; });
+    }
+    out.updatedAt = Math.max(bookStampOf(M), bookStampOf(C) + 1);
+    return out;
+  }
+  // 아직 못 올린 내 글은, 클라우드에서 받은 책 위에 다시 얹어 화면과 다음 저장에서 빠지지 않게 한다.
+  function overlayPendingBook(id, item) {
+    const e = _ob[BOOKS_ITEMS_KEY + '/' + id];
+    return e && e.b && e.m === 'PUT' && obIsMine(e) ? mergeBookItem(e.b, e.v, item) : item;
+  }
+  function setLocalBook(id, item) {
+    const list = readKey(K.BOOKS, []);
+    if (!Array.isArray(list)) return;
+    let hit = false;
+    const next = list.map(b => { if (bookIdOf(b) !== id || bookStampOf(b) > bookStampOf(item)) return b; hit = true; return item; });
+    if (hit) { try { localStorage.setItem(K.BOOKS, JSON.stringify(next)); } catch (e) {} syncLocalBookItemsCopy(); }
+  }
+  async function bookWasDeleted(base, id) {
+    const g = await fetch(`${base}/c21_data/${BOOKS_DELETED_KEY}/${encodeURIComponent(id)}.json`);
+    return !!(g.ok && await g.json());
+  }
+  const obWait = ms => new Promise(r => setTimeout(r, ms));
+  // 짧은 안내(3.5초 뒤 사라짐)
+  let _noteTimer = null;
+  function noteToast(text) {
+    let el = document.getElementById('noteToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'noteToast'; el.className = 'sync-pill note-toast'; el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.textContent = text; el.hidden = false;
+    clearTimeout(_noteTimer); _noteTimer = setTimeout(() => { el.hidden = true; }, 3500);
+  }
+
   // 모든 c21_data 쓰기가 지나는 문. baseVal = 바꾸기 직전 값(목록 통째 저장일 때 합치기에 쓴다).
-  function sendToCloud(url, method, val, baseVal) {
+  function sendToCloud(url, method, val, baseVal, opts) {
     const opt = { method };
     if (method !== 'DELETE') {
       opt.headers = { 'Content-Type': 'application/json' };
@@ -6723,12 +6790,17 @@
     const prev = _ob[id];
     const e = { u: url, m: method, v: method === 'DELETE' ? null : val, t: Date.now(), s: ++_obSeq };
     const whole = id.indexOf('/') < 0;
-    if (whole) {
+    const merge = method === 'PUT' && ((whole && opts && opts.merge) || (isBookCellId(id) && ((prev && prev.b) || baseVal)));
+    if (whole || merge) {
       if (prev && prev.b !== undefined) e.b = prev.b;
       else if (!prev && baseVal !== undefined && baseVal !== null) e.b = baseVal;
     }
     _ob[id] = e; obSave(id);
     if (whole) _obStamp[id] = (_obStamp[id] || 0) + 1;
+    if (merge) {   // 같은 자료는 한 번에 하나씩, 지금 클라우드와 합쳐서 보낸다
+      if (whole) e.g = 1;
+      return (_obChain[id] = (_obChain[id] || Promise.resolve()).then(() => obReplay(id)));
+    }
     // 못 보낸 목록이 남아 있으면 그냥 덮어쓰지 않고, 지금 클라우드와 합쳐서 보낸다.
     if (whole && prev && prev.n) { e.n = prev.n; obKick(80); return Promise.resolve(null); }
     _obInflight[id] = e.s;
@@ -6807,10 +6879,14 @@
     const seq = e.s;
     _obInflight[id] = seq;
     const whole = id.indexOf('/') < 0;
+    const book = isBookCellId(id) && e.m === 'PUT' && !!e.b;
+    const turns = book || e.g ? 14 : 4;
     try {
-      for (let turn = 0; turn < 4; turn++) {
+      for (let turn = 0; turn < turns; turn++) {
+        if (book && _ob[id] && _ob[id].m === 'DELETE') return 'gone';   // 기다리는 사이 이 기기에서 책을 지웠다
         let val = e.v;
         let tag = '';
+        let loose = false;
         if (whole ? (e.m === 'PUT') : true) {
           const g = await fetch(e.u, { headers: { 'X-Firebase-ETag': 'true' } });
           if (!g.ok) { obSettle(id, seq, g); return 'fail'; }
@@ -6818,6 +6894,17 @@
           if (whole) {
             tag = (g.headers && g.headers.get('ETag')) || '';
             val = stripDeletedItems(id, obMerge3(e.b, e.v, cur));
+            if (e.g && obSame(val, cur)) {   // 다른 선생님 기기가 벌써 같은 값으로 저장했다 → 또 올리지 않는다
+              const last = _ob[id] && _ob[id].s === seq;
+              obSettle(id, seq, null);
+              if (last && !obSame(val, e.v)) applyCloudData({ [id]: val }, { fullSnapshot: false });
+              return 'same';
+            }
+          } else if (book) {
+            tag = (g.headers && g.headers.get('ETag')) || '';
+            const bid = id.slice(BOOKS_ITEMS_KEY.length + 1);
+            if (cur === null && await bookWasDeleted(e.u.split('/c21_data/')[0], bid)) { obSettle(id, seq, null); return 'stale'; }
+            val = mergeBookItem(e.b, e.v, cur);
           } else if (obStampOf(cur) && obStampOf(cur) > (obStampOf(e.v) || Number(e.t) || 0)) {
             // 그 사이 다른 기기가 더 새로운 기록을 남겼다 → 내 옛 기록은 버리고 새 기록을 받는다.
             obSettle(id, seq, null);
@@ -6831,15 +6918,33 @@
         let res = null;
         if (tag) {
           try { res = await fetch(e.u, { ...opt, headers: { ...opt.headers, 'if-match': tag } }); }
-          catch (err) { res = null; }        // 조건부 쓰기를 막는 환경이면 아래에서 보통 쓰기로 한 번 더
+          catch (err) { res = null; loose = true; }        // 조건부 쓰기를 막는 환경이면 아래에서 보통 쓰기로 한 번 더
         }
         if (!res) res = await fetch(e.u, opt);
-        if (res.status === 412) continue;   // 읽고 쓰는 사이에 또 바뀜 → 다시 합친다
+        if (res.status === 412) { if (book || e.g) await obWait(30 + Math.random() * Math.min(700, 100 * (turn + 1))); continue; }   // 읽고 쓰는 사이에 또 바뀜 → 다시 합친다
+        if (book && loose && res.ok) {   // 조건부 쓰기를 못 하는 환경: 잠시 뒤 다시 읽어, 내 글이 덮였으면 다시 합친다
+          await obWait(500 + Math.random() * 1500);
+          const now = await (await fetch(e.u)).json();
+          if (now && !obSame(bookBodyOf(mergeBookItem(e.b, e.v, now)), bookBodyOf(now))) continue;
+          if (now) val = now;
+        }
         const latest = _ob[id] && _ob[id].s === seq;
+        if (res.ok && !latest && _ob[id] && _ob[id].b !== undefined && (book || e.g)) { _ob[id].b = e.v; obSave(id); }   // 뒤이어 고친 것은 방금 올린 것을 바탕으로 합친다
         obSettle(id, seq, res);
         if (!res.ok) return 'fail';
         if (whole && latest && e.m === 'PUT' && !obSame(val, e.v)) applyCloudData({ [id]: val }, { fullSnapshot: false });
         if (whole) forgetSyncEtags([id]);
+        if (book) {
+          const bid = id.slice(BOOKS_ITEMS_KEY.length + 1);
+          _bookSavedAt[bid] = Date.now();
+          if (latest) {
+            setLocalBook(bid, val);
+            const lost = e.v.borrowerId && e.v.borrowerId !== (e.b.borrowerId || '') && val.borrowerId !== e.v.borrowerId;
+            if (lost) noteToast('📚 그 사이 다른 친구가 먼저 빌렸어요.');
+            if (!obSame(bookBodyOf(val), bookBodyOf(e.v))) { try { renderAfterSync(); } catch (err) {} }
+            if (lost && !isTypingNow() && document.getElementById('bookDetailModal')?.classList.contains('open')) openBookDetailModal(bid);
+          }
+        }
         return 'ok';
       }
       obFail(id, seq);
@@ -6864,7 +6969,7 @@
       for (let i = 0; i < ids.length; i += 4) {
         const part = ids.slice(i, i + 4);
         const rs = await Promise.all(part.map(obReplay));
-        rs.forEach((r, n) => { if (r === 'ok') areas[areaOfCloudKey(part[n].split('/')[0])] = 1; if (r === 'ok' || r === 'stale') sawData = true; });
+        rs.forEach((r, n) => { if (r === 'ok' && isBookCellId(part[n])) { bumpMetaArea('books', part[n]); sawData = true; return; } if (r === 'ok') areas[areaOfCloudKey(part[n].split('/')[0])] = 1; if (r === 'ok' || r === 'stale') sawData = true; });
         if (rs.indexOf('offline') >= 0) break;
       }
     } finally { _obBusy = false; }
@@ -7525,7 +7630,8 @@
       if (changedKeys.length) {
         // 업로드는 이 책 항목 1건만(PUT) — 다른 책 644권·배열 전체는 건드리지 않고,
         // 항목에 id·표지·제목이 모두 들어 있어 다른 패드 병합과 예전 배열(c21_books) 호환도 안전하다.
-        bookPushes.push(pushJsonNode(`${cloud}/c21_data/${BOOKS_ITEMS_KEY}/${encId}.json`, t.item, 'PUT', false));
+        // v34.7.2: 지금 클라우드의 책과 합쳐서 올린다(같은 책에 동시에 쓴 글이 사라지지 않게).
+        bookPushes.push(sendToCloud(`${cloud}/c21_data/${BOOKS_ITEMS_KEY}/${encId}.json`, 'PUT', t.item, t.prev));
         // 다른 패드에는 '바뀐 필드 경로'만 알린다(books_p) → 그 칸들만 ETag GET(수십~수백 bytes).
         changedKeys.forEach(k => { bookPaths.push(`${BOOKS_ITEMS_KEY}/${id}/${k}`); });
         bookPaths.push(`${BOOKS_ITEMS_KEY}/${id}/updatedAt`);
@@ -7534,7 +7640,7 @@
       touched.forEach(t => {
         const b = t.item;
         const id = bookIdOf(b);
-        if (id) bookPushes.push(pushJsonNode(`${cloud}/c21_data/${BOOKS_ITEMS_KEY}/${encodeURIComponent(id)}.json`, b, 'PUT', false));
+        if (id) bookPushes.push(sendToCloud(`${cloud}/c21_data/${BOOKS_ITEMS_KEY}/${encodeURIComponent(id)}.json`, 'PUT', b, t.prev || undefined));
       });
       // 지운 책은 항목 삭제 + 삭제 표시를 함께 남겨 다른 패드에서도 되살아나지 않게 한다.
       removedIds.forEach(id => {
@@ -8280,6 +8386,7 @@
   async function runBookCellFetch(job) {
     const base = getCloudSyncUrl();
     if (!base || _cloudPaused) return { handled: false, changed: false };
+    const startedAt = Date.now();
     try {
       const got = await Promise.all(job.paths.map(p => etagGet(base, 'c21_data/' + p.split('/').map(encodeURIComponent).join('/')).then(g => ({ p: p, g: g }))));
       const localBooks = readKey(K.BOOKS, []);
@@ -8330,7 +8437,7 @@
           });
           if (!out.updatedAt && job.metaTs) out.updatedAt = Number(job.metaTs) || out.updatedAt;
           dirty = true;
-          return out;
+          return overlayPendingBook(id, out);
         });
         if (dirty) {
           const nextStr = JSON.stringify(next);
@@ -8338,6 +8445,13 @@
         }
       }
       if (changed) syncLocalBookItemsCopy();
+      // 받아 오는 사이 이 기기가 같은 책을 저장했으면 받은 값은 옛 값이다 → 그 책만 다시 받는다.
+      for (const id of updIds.concat(wholeIds)) {
+        if ((_bookSavedAt[id] || 0) < startedAt) continue;
+        const g = await fetch(`${base}/c21_data/${BOOKS_ITEMS_KEY}/${encodeURIComponent(id)}.json`);
+        const item = g.ok ? await g.json() : null;
+        if (item && typeof item === 'object') { setLocalBook(id, overlayPendingBook(id, { ...item, updatedAt: Math.max(bookStampOf(item), bookStampOf(readKey(K.BOOKS, []).find(b => bookIdOf(b) === id))) })); changed = true; }
+      }
       if (needFull) {
         // 지워졌거나 이 기기에 없는 책이면 전체 동기화로 폴백한다.
         await fetchBookItemsIfChanged(getCloudSyncUrl(), { minGapMs: 0, reason: 'book-cell' });
@@ -9236,19 +9350,29 @@
     return seedListOnce(K.STOCKS, SAMPLES.stocks);
   }
   // 현재 지표로 자동 연동 주식을 맞춰 저장한다. 주가가 그대로면 아무것도 쓰지 않는다.
+  // v34.7.2: 자동 주가는 어느 기기에서나 스스로 계산되는 값이라, 클라우드에는 선생님 기기만 저장한다.
+  //          (아이들 기기마다 목록 전체를 올려 서로 덮거나 선생님이 고친 주가를 되돌리던 문제)
   let _autoStocksTimer = null;
+  let _autoStocksBase = null;
   // v26b: 22대가 같은 자동 주가를 동시에 PUT 하던 증폭을 줄인다.
   // 로컬 반영은 즉시, 클라우드 업로드는 0.4~1.3초 무작위 지연 뒤 한 번만(그 사이 다른 패드가 올린 값이 들어와 같으면 생략).
-  function pushAutoStocksLater() {
+  function pushAutoStocksLater(before) {
+    if (!isAdmin()) return;
+    if (!_autoStocksBase) _autoStocksBase = before;
     if (_autoStocksTimer) return;
     try {
       _autoStocksTimer = setTimeout(() => {
         _autoStocksTimer = null;
         try {
-          const res2 = applyAutoStocks(getStocksBase(), getAutoStockMetrics());
-          if (res2.changed) writeKey(K.STOCKS, res2.stocks);
+          const was = _autoStocksBase;
+          _autoStocksBase = null;
+          const cloud = getCloudSyncUrl();
+          if (!cloud || !isAdmin()) return;
+          const next = applyAutoStocks(getStocksBase(), getAutoStockMetrics()).stocks;
+          localStorage.setItem(K.STOCKS, JSON.stringify(next));
+          sendToCloud(`${cloud}/c21_data/${K.STOCKS}.json`, 'PUT', next, was, { merge: true }).then(r => { if (r === 'ok') bumpMetaArea(areaOfCloudKey(K.STOCKS)); });
         } catch (e) {}
-      }, 400 + Math.floor(Math.random() * 900));
+      }, 1500 + Math.floor(Math.random() * 1500));
     } catch (e) { _autoStocksTimer = null; }
   }
   function syncAutoStocks() {
@@ -9256,7 +9380,7 @@
     const res = applyAutoStocks(base, getAutoStockMetrics());
     if (res.changed) {
       try { localStorage.setItem(K.STOCKS, JSON.stringify(res.stocks)); } catch (e) {}
-      pushAutoStocksLater();
+      pushAutoStocksLater(base);
     }
     return res.stocks;
   }
@@ -19355,6 +19479,7 @@
     openModal('doneTasksModal');
   }
   function promptLoginForCheck() {
+    if (currentStudent()) { noteToast('🙂 친구 칸이에요. 내 칸만 누를 수 있어요!'); return; }
     document.getElementById('studentLoginAlert').textContent = '체크하려면 먼저 학생 로그인을 해 주세요! (자기 것만 체크할 수 있어요)';
     document.getElementById('stuLoginId').value = '';
     document.getElementById('stuLoginPw').value = '';
