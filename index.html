@@ -1533,6 +1533,10 @@
   .poll-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; margin-bottom: 9px; flex-wrap: wrap; }
   .poll-q { font-size: 15px; font-weight: 800; }
   .poll-opts { display: flex; flex-direction: column; gap: 6px; }
+  /* v34.7.4: 선택지가 6개 이상이면 두 줄로 나란히(좁은 폰은 한 줄) */
+  .poll-opts.many { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+  .poll-mine { display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--accent); color: #ffffff; font-size: 11px; font-weight: 800; white-space: nowrap; }
+  .poll-tip { font-size: 12.5px; font-weight: 700; margin-top: 8px; color: var(--muted); }
   .poll-opt {
     position: relative;
     display: flex;
@@ -1561,7 +1565,7 @@
   .poll-opt.mine { border-color: var(--accent); }
   .poll-opt.mine .poll-opt-bar { background: var(--accent); opacity: 0.16; }
   .poll-opt-txt, .poll-opt-num { position: relative; z-index: 1; }
-  .poll-opt-txt { flex: 1; min-width: 0; font-size: 13.5px; }
+  .poll-opt-txt { flex: 1; min-width: 0; font-size: 13.5px; overflow-wrap: anywhere; }
   .poll-opt-num { font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; }
   .poll-opt.mine .poll-opt-num { color: var(--accent); }
   .poll-empty { background: var(--surface-2); border: 1.5px dashed var(--border); border-radius: 14px; padding: 18px 12px; text-align: center; color: var(--muted); font-size: 13px; }
@@ -5108,6 +5112,7 @@
 <!-- v32.4 (2026-12-23): 📺 TV 모드 — ① 제출·과제 미제출자 칩을 1인 1역 현황과 1:1 통일(v32.3 압축 덮어쓰기 제거 · 4개 이상 항목은 카드 안쪽 자연 스크롤) ② 우측 묶음 카드를 4개 독립 이동 카드로 분리(우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머 · c21_tv_layout 의 기존 'fun' 자동 펼침 마이그레이션) ③ TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업(같은 MOOD_LIST · c21_moods_items 키 · Firebase 동기화 경로 · 선택 즉시 자동 닫힘) -->
 <!-- v33.0 (2026-12-23): 🔒 Firebase Auth(익명 로그인) 보안 강화 — ⚙️ 학급 설정에 Firebase 웹 API 키(AIza…) 입력란 + Auth 상태 배지(🔓 미설정 / 🔒 Auth 연결됨 / ⚠️ Auth 오류) · 키가 있을 때만 identitytoolkit 익명 signUp → 모든 RTDB(c21_data · c21_photo_blobs) 요청에 ?auth=<idToken> 자동 부착(fbAuthUrl 공통 헬퍼) · 만료 2분 전·HTTP 401 시 securetoken 자동 갱신 후 1회 재시도 · 키가 없으면 v32.4 와 100% 동일(무중단 fallback) · c21l_fb_api_key·c21l_fb_auth 는 이 기기 전용(클라우드·백업 제외) -->
 <!-- v33.1 (2026-12-24): 🔑 Firebase 웹 API 키 기본 내장 — classdash-469dd 웹 앱(classdash) 공식 웹 API 키를 DEFAULT_FB_API_KEY 에 내장(공개 식별자 · 잠금은 Auth+규칙) · 기기 localStorage(c21l_fb_api_key)에 따로 저장한 키가 없으면 자동 사용(기기별 입력 0 · c21l_ 저장 안 함) · 설정에서 다른 키를 직접 넣으면 그 키가 우선, 비우고 저장하면 기본 내장 키로 자동 복귀 · 설정 카드에 키 상태 문구(#fbKeySource: "✅ 기본 내장됨 (변경 필요 시에만 입력)" / 직접 입력 / 미설정) · 배포용은 정책상 DEFAULT_FB_API_KEY='' 유지 -->
+<!-- v34.7.4 (2026-12-30): 투표 선택지 10개까지 · 마감 전 표 바꾸기를 알기 쉽게 · 기기 시계가 달라도 바꾼 표가 남음 -->
 <!-- v34.7.3 (2026-12-29): TV모드에서 동시에 체크한 과제가 몇 명 빠져 보이던 문제 · TV 헤더 🔄 새로고침 -->
 <!-- v34.7.2 (2026-12-27): 같은 책에 여러 명이 동시에 글을 써도 모두 저장 · 친구 칸을 눌렀을 때 안내 문구 · 자동 주가는 선생님 기기만 저장 · 익명 계정이 쌓이는 원인 수정 -->
 <!-- v34.7.1 (2026-12-26): 열 때 인터넷이 잠깐 끊겨도 몇 초 안에 다시 연결 · 긴 활동 순서도 TV 한 화면에 -->
@@ -5651,7 +5656,7 @@
     <div class="section-head">
       <div>
         <h2 class="section-title font-title">🗳️ 우리반 투표</h2>
-        <div class="muted">1인 1표, 다시 누르면 바꿀 수 있어요.</div>
+        <div class="muted">1인 1표예요. 마감 전까지는 다른 칸을 눌러 바꿀 수 있어요.</div>
       </div>
       <button class="btn btn-sm" data-close-modal="pollsModal">닫기</button>
     </div>
@@ -28251,6 +28256,7 @@
   }
 
   // ---------- 6) 우리반 간단 투표 ----------
+  const POLL_MAX_OPTIONS = 10;   // v34.7.4: 5개 → 10개
   let pollCreateErr = '';
   let pollDraftQuestion = '';
   let pollDraftOptions = '';
@@ -28358,8 +28364,9 @@
   function savePollVote(pollId, stuId, optId) {
     if (!pollId || !stuId) return null;
     const ck = cellKey(String(pollId), String(stuId));
-    const cell = { opt: String(optId || ''), t: Date.now() };
     const cells = readCells(POLL_VOTES_KEY);
+    // v34.7.4: 기기 시계가 느려도 '나중에 누른 표'가 남도록 앞 기록보다 항상 뒤 시각을 쓴다.
+    const cell = { opt: String(optId || ''), t: Math.max(Date.now(), Number((cells[ck] && cells[ck].t) || 0) + 1) };
     cells[ck] = cell;
     writeCells(POLL_VOTES_KEY, cells);
     pushCellToCloud(POLL_VOTES_KEY, ck, cell);
@@ -28405,35 +28412,43 @@
   }
   // 마감 직후에는 다른 패드가 아직 '진행 중'으로 알고 있을 수 있다.
   // 그래서 표를 넣기 전에 클라우드의 최신 마감 상태를 한 번 더 확인한다.
-  async function fetchCloudPollItem(pollId) {
+  async function fetchCloudPollItem(pollId, top) {
     const cloud = (typeof getCloudSyncUrl === 'function') ? getCloudSyncUrl() : '';
     if (!cloud || !pollId || typeof fetch !== 'function') return null;
     try {
-      const res = await fetch(`${cloud}/c21_data/${POLL_ITEMS_KEY}/${encodeURIComponent(pollId)}.json`);
+      const res = await fetch(`${cloud}/c21_data/${top || POLL_ITEMS_KEY}/${encodeURIComponent(pollId)}.json`);
       if (!res || !res.ok) return null;
       const val = await res.json();
       return (val && typeof val === 'object') ? val : null;
     } catch (e) { return null; }
   }
   let pollVoteBusy = false;
+  let pollVoteNext = null;   // v34.7.4: 저장하는 동안 다른 칸을 누르면 마지막에 누른 칸으로 이어서 바꾼다
   async function submitPollVote(pollId, optId) {
     const me = currentStudent();
     if (!me || !pollId || !optId) return false;
-    if (pollVoteBusy) return false;
+    if (pollVoteBusy) { pollVoteNext = [pollId, optId]; return null; }
     const known = getPolls().find(p => p.id === pollId);
     if (!known) { pollClosedNotice = '투표를 찾을 수 없어요. 화면을 새로 고쳐 주세요.'; return false; }
     if (known.status !== 'open') { pollClosedNotice = '선생님이 마감한 투표예요. 이제 투표할 수 없어요.'; return false; }
     pollVoteBusy = true;
     try {
-      const fresh = await fetchCloudPollItem(pollId);
+      const ck = cellKey(String(pollId), String(me.id));
+      const [fresh, freshVote] = await Promise.all([fetchCloudPollItem(pollId), fetchCloudPollItem(ck, POLL_VOTES_KEY)]);
+      if (freshVote) mergePollVoteCells({ [ck]: freshVote });   // 다른 기기에서 먼저 낸 표까지 알고 바꾼다
       if (fresh) {
         mergePollItemCells({ [pollId]: fresh });
         const nowPoll = getPolls().find(p => p.id === pollId);
         if (fresh.del || !nowPoll) { pollClosedNotice = '선생님이 지운 투표예요.'; return false; }
         if (nowPoll.status !== 'open') { pollClosedNotice = '선생님이 마감한 투표예요. 이제 투표할 수 없어요.'; return false; }
       }
-      savePollVote(pollId, me.id, optId);
+      const cur = getPolls().find(p => p.id === pollId);
+      if (!cur || !cur.options.some(o => o.id === optId)) { pollClosedNotice = '선생님이 선택지를 바꿨어요. 다시 골라 주세요.'; return false; }
+      const before = cur.votes[me.id];
       pollClosedNotice = '';
+      if (before === optId) return true;
+      savePollVote(pollId, me.id, optId);
+      noteToast(before && cur.options.some(o => o.id === before) ? '🗳️ 투표를 바꿨어요!' : '🗳️ 투표했어요! 마감 전까지 바꿀 수 있어요.');
       return true;
     } finally {
       pollVoteBusy = false;
@@ -28506,7 +28521,7 @@
     const texts = pollEditOptions.map(o => String(o.text || '').trim());
     if (!question) { pollEditErr = '투표 주제를 입력해 주세요.'; renderPollsModal(); return; }
     if (pollEditOptions.length < 2) { pollEditErr = '선택지를 2개 이상 입력해 주세요.'; renderPollsModal(); return; }
-    if (pollEditOptions.length > 5) { pollEditErr = '선택지는 5개까지 만들 수 있어요.'; renderPollsModal(); return; }
+    if (pollEditOptions.length > POLL_MAX_OPTIONS) { pollEditErr = `선택지는 ${POLL_MAX_OPTIONS}개까지 만들 수 있어요.`; renderPollsModal(); return; }
     if (texts.some(t => !t)) { pollEditErr = '비어 있는 선택지가 있어요. 글자를 넣거나 ✕로 빼 주세요.'; renderPollsModal(); return; }
     if (new Set(texts).size !== texts.length) { pollEditErr = '같은 선택지가 두 번 들어 있어요.'; renderPollsModal(); return; }
     const target = getPolls().find(p => p.id === pollEditId);
@@ -28537,7 +28552,7 @@
     const polls = getPolls().slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
 
     body.innerHTML = `
-      ${pollClosedNotice ? `<div style="margin:0 0 10px; padding:9px 12px; border-radius:12px; background:#fff2e8; border:1.5px solid #f3c3a3; color:#9a4a12; font-weight:800; font-size:12.5px;">🔒 ${esc(pollClosedNotice)}</div>` : ''}
+      ${pollClosedNotice ? `<div style="margin:0 0 10px; padding:9px 12px; border-radius:12px; background:#fff2e8; border:1.5px solid #f3c3a3; color:#9a4a12; font-weight:800; font-size:12.5px;">${/마감/.test(pollClosedNotice) ? '🔒' : '📢'} ${esc(pollClosedNotice)}</div>` : ''}
       ${admin ? (pollEditId ? `
         <section class="admin-zone" style="margin-bottom:14px;">
           <div class="section-head" style="margin-bottom:8px;">
@@ -28556,7 +28571,7 @@
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
             <span id="pollEditAlert" class="muted" style="color:var(--danger); font-size:12px;">${esc(pollEditErr)}</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-left:auto;">
-              <button class="btn btn-sm" id="btnPollEditAddOpt" ${pollEditOptions.length >= 5 ? 'disabled' : ''}>➕ 선택지 추가</button>
+              <button class="btn btn-sm" id="btnPollEditAddOpt" ${pollEditOptions.length >= POLL_MAX_OPTIONS ? 'disabled' : ''}>➕ 선택지 추가</button>
               <button class="btn btn-sm" id="btnPollEditCancel">취소</button>
               <button class="btn btn-green btn-sm" id="btnPollEditSave">💾 저장</button>
             </div>
@@ -28569,7 +28584,7 @@
             <span class="pill-tag">교사 모드</span>
           </div>
           <input type="text" id="pollQuestion" value="${esc(pollDraftQuestion)}" placeholder="투표 주제 (예: 이번 체험학습 장소는?)">
-          <textarea id="pollOptions" style="margin-top:8px;" placeholder="선택지를 한 줄에 하나씩 (2~5개)&#10;예) 국립전주박물관&#10;전주동물원&#10;자연휴양림">${esc(pollDraftOptions)}</textarea>
+          <textarea id="pollOptions" rows="5" style="margin-top:8px;" placeholder="선택지를 한 줄에 하나씩 (2~${POLL_MAX_OPTIONS}개)&#10;예) 국립전주박물관&#10;전주동물원&#10;자연휴양림">${esc(pollDraftOptions)}</textarea>
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
             <span id="pollCreateAlert" class="muted" style="color:var(--danger); font-size:12px;">${esc(pollCreateErr)}</span>
             <button class="btn btn-green btn-sm" id="btnCreatePoll">➕ 투표 등록</button>
@@ -28605,7 +28620,7 @@
                 </div>
               ` : ''}
             </div>
-            <div class="poll-opts">
+            <div class="poll-opts ${(p.options || []).length > 5 ? 'many' : ''}">
               ${(p.options || []).map(o => {
                 const cnt = voterIds.filter(id => votes[id] === o.id).length;
                 const pct = voters ? Math.round((cnt / voters) * 100) : 0;
@@ -28614,12 +28629,13 @@
                 return `
                   <button class="poll-opt ${isMine ? 'mine' : ''}" data-vote="${esc(p.id)}|${esc(o.id)}" ${canVote ? '' : 'disabled'}>
                     <span class="poll-opt-bar" style="width:${pct}%"></span>
-                    <span class="poll-opt-txt"><b>${esc(o.text)}</b>${isMine ? ' ✓' : ''}</span>
+                    <span class="poll-opt-txt"><b>${esc(o.text)}</b>${isMine ? ' <span class="poll-mine">✓ 내 선택</span>' : ''}</span>
                     <span class="poll-opt-num">${cnt}표 · ${pct}%</span>
                   </button>
                 `;
               }).join('')}
             </div>
+            ${(me && p.status === 'open') ? `<div class="poll-tip">${mineText ? '🔄 마음이 바뀌면 다른 칸을 누르세요. 마감 전까지 바꿀 수 있어요.' : '👆 하나를 골라 누르세요. 마감 전까지 바꿀 수 있어요.'}</div>` : ''}
             ${admin ? pollAdminStatusHtml(p, students) : ''}
             ${p.status !== 'open' ? `<div class="muted" style="font-size:12px; margin-top:7px; color:var(--danger);">🔒 선생님이 마감한 투표예요. 결과만 볼 수 있어요.</div>` : ''}
             ${(p.status === 'open' && !me && !admin) ? `<div class="muted" style="font-size:12px; margin-top:7px;">학생 로그인을 하면 1인 1표로 투표할 수 있어요.</div>` : ''}
@@ -28632,12 +28648,19 @@
       btn.addEventListener('click', () => {
         if (!me) return;
         const [pollId, optId] = btn.dataset.vote.split('|');
-        submitPollVote(pollId, optId).then(ok => {
+        const again = ok => {
+          if (ok === null || !pollVoteNext) return ok;
+          const n = pollVoteNext; pollVoteNext = null;
+          return submitPollVote(n[0], n[1]).then(again);
+        };
+        submitPollVote(pollId, optId).then(again).then(ok => {
+          if (ok === null) return;
           if (!ok && !pollClosedNotice) pollClosedNotice = '표를 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.';
           renderPollsModal();
           renderClassTempBanner();
           renderMoodQuick();
         }).catch(() => {
+          pollVoteNext = null;
           pollClosedNotice = '표를 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.';
           renderPollsModal();
         });
@@ -28657,7 +28680,7 @@
       });
       if (!question) { pollCreateErr = '투표 주제를 입력해 주세요.'; renderPollsModal(); return; }
       if (texts.length < 2) { pollCreateErr = '선택지를 2개 이상 입력해 주세요.'; renderPollsModal(); return; }
-      if (texts.length > 5) { pollCreateErr = '선택지는 5개까지 만들 수 있어요.'; renderPollsModal(); return; }
+      if (texts.length > POLL_MAX_OPTIONS) { pollCreateErr = `선택지는 ${POLL_MAX_OPTIONS}개까지 만들 수 있어요. (지금 ${texts.length}개)`; renderPollsModal(); return; }
       const next = getPolls();
       const poll = {
         id: uid('poll'),
@@ -28731,7 +28754,7 @@
     });
     body.querySelector('#btnPollEditAddOpt')?.addEventListener('click', () => {
       capturePollEditDraft(body);
-      if (pollEditOptions.length >= 5) return;
+      if (pollEditOptions.length >= POLL_MAX_OPTIONS) return;
       pollEditOptions.push({ id: uid('opt'), text: '' });
       pollEditErr = '';
       renderPollsModal();
