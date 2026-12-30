@@ -5112,6 +5112,7 @@
 <!-- v32.4 (2026-12-23): 📺 TV 모드 — ① 제출·과제 미제출자 칩을 1인 1역 현황과 1:1 통일(v32.3 압축 덮어쓰기 제거 · 4개 이상 항목은 카드 안쪽 자연 스크롤) ② 우측 묶음 카드를 4개 독립 이동 카드로 분리(우리반 마음온도 · 칭찬 스티커 · 학습자상 뱃지 · 손든 친구·타이머 · c21_tv_layout 의 기존 'fun' 자동 펼침 마이그레이션) ③ TV 우리반 마음온도 클릭 → 우리반 캐릭터 기분 체크 팝업(같은 MOOD_LIST · c21_moods_items 키 · Firebase 동기화 경로 · 선택 즉시 자동 닫힘) -->
 <!-- v33.0 (2026-12-23): 🔒 Firebase Auth(익명 로그인) 보안 강화 — ⚙️ 학급 설정에 Firebase 웹 API 키(AIza…) 입력란 + Auth 상태 배지(🔓 미설정 / 🔒 Auth 연결됨 / ⚠️ Auth 오류) · 키가 있을 때만 identitytoolkit 익명 signUp → 모든 RTDB(c21_data · c21_photo_blobs) 요청에 ?auth=<idToken> 자동 부착(fbAuthUrl 공통 헬퍼) · 만료 2분 전·HTTP 401 시 securetoken 자동 갱신 후 1회 재시도 · 키가 없으면 v32.4 와 100% 동일(무중단 fallback) · c21l_fb_api_key·c21l_fb_auth 는 이 기기 전용(클라우드·백업 제외) -->
 <!-- v33.1 (2026-12-24): 🔑 Firebase 웹 API 키 기본 내장 — classdash-469dd 웹 앱(classdash) 공식 웹 API 키를 DEFAULT_FB_API_KEY 에 내장(공개 식별자 · 잠금은 Auth+규칙) · 기기 localStorage(c21l_fb_api_key)에 따로 저장한 키가 없으면 자동 사용(기기별 입력 0 · c21l_ 저장 안 함) · 설정에서 다른 키를 직접 넣으면 그 키가 우선, 비우고 저장하면 기본 내장 키로 자동 복귀 · 설정 카드에 키 상태 문구(#fbKeySource: "✅ 기본 내장됨 (변경 필요 시에만 입력)" / 직접 입력 / 미설정) · 배포용은 정책상 DEFAULT_FB_API_KEY='' 유지 -->
+<!-- v34.7.5 (2026-12-30): TV 카드 배치·백업 복원 때 '저장이 거부됐어요'가 뜨던 문제 수정 · 안내에 어떤 자료인지 표시 -->
 <!-- v34.7.4 (2026-12-30): 투표 선택지 10개까지 · 마감 전 표 바꾸기를 알기 쉽게 · 기기 시계가 달라도 바꾼 표가 남음 -->
 <!-- v34.7.3 (2026-12-29): TV모드에서 동시에 체크한 과제가 몇 명 빠져 보이던 문제 · TV 헤더 🔄 새로고침 -->
 <!-- v34.7.2 (2026-12-27): 같은 책에 여러 명이 동시에 글을 써도 모두 저장 · 친구 칸을 눌렀을 때 안내 문구 · 자동 주가는 선생님 기기만 저장 · 익명 계정이 쌓이는 원인 수정 -->
@@ -6359,6 +6360,33 @@
   };
   const KEY_AREA = {};
   Object.keys(AREA_KEYS).forEach(a => AREA_KEYS[a].forEach(k => { KEY_AREA[k] = a; }));
+  // v34.7.5: Firebase 규칙에 자리가 있는 자료만 클라우드로 보낸다. 그 밖(TV 카드 배치·펼침 상태 등)은 이 기기에만 저장한다.
+  const DEVICE_ONLY_KEYS = ['c21_submissions_v1', 'c21_cleared_local', 'c21_seeded_defaults', 'c21_messages', 'c21_msg_replies', 'c21_books'];
+  const CLOUD_MORE_KEYS = ['c21_personal_books', 'c21_teacher_pin', 'c21_teacher_pw', 'c21_admin_pin', 'c21_admin_password', 'c21_teacher_password', 'c21_pw'];
+  function isCloudKey(k) { return CLOUD_MORE_KEYS.indexOf(k) >= 0 || (!!KEY_AREA[k] && DEVICE_ONLY_KEYS.indexOf(k) < 0); }
+  // 규칙이 정한 글자 수를 넘거나 빠진 칸이 하나라도 있으면 목록 전체가 거부된다 → 보내기 전에 맞춘다.
+  const TEXT_LIMITS = {
+    c21_students: ['name', 40], c21_tasks: ['title', 200], c21_submissions: ['title', 200], c21_roles: ['name', 60],
+    c21_events: ['title', 200], c21_work_events: ['title', 200], c21_work_todos: ['text', 500],
+    c21_praise: ['reward', 80], c21_tv_memo: ['text', 500], c21_work_memo: ['text', 20000],
+    c21_msg_items: ['text', 4000], c21_secret_note_items: ['text', 4000],
+  };
+  function fitToRules(key, val) {
+    const lim = TEXT_LIMITS[key];
+    if (!lim || !val || typeof val !== 'object') return val;
+    const one = o => {
+      if (!o || typeof o !== 'object') return o;
+      const was = o[lim[0]], txt = typeof was === 'string' ? was : String(was === undefined || was === null ? '' : was);
+      const out = txt.length > lim[1] || was !== txt ? { ...o, [lim[0]]: txt.slice(0, lim[1]) } : o;
+      if ((key === K.EVENTS || key === K.WORK_EVENTS) && (typeof out.date !== 'string' || out.date.length > 10)) return { ...out, date: String(out.date || '').slice(0, 10) };
+      return out;
+    };
+    return Array.isArray(val) ? val.filter(x => x && typeof x === 'object').map(one) : one(val);
+  }
+  // 저장 안내에 쓰는 자료 이름
+  const AREA_NAMES = { mood: '기분', role: '1인 1역', want: '함께해요', hand: '손들기', msg: '한마디·쪽지', task: '제출·과제', link: '수업 링크', notice: '공지', class: '학급 설정', poll: '투표', manitto: '마니또', econ: '학급 경제', roster: '학생 명단', photo: '앨범', misc: '설정', books: '책장', legacy: '예전 기록' };
+  const KEY_NAMES = { c21_events: '일정', c21_work_events: '업무 일정', c21_dday: 'D-DAY', c21_timetable: '시간표', c21_tt_supplies: '준비물', c21_morning: '아침 활동', c21_lunch: '점심 장소', c21_seating: '자리표', c21_tv_memo: '오늘의 메모', c21_praise: '칭찬스티커', c21_playlist: '음악', c21_scoreboard: '점수판', c21_work_todos: '업무 할 일', c21_work_memo: '업무 메모', c21_work_links: '업무 즐겨찾기', c21_work_memo_boards: '업무 메모', c21_work_todo_boards: '업무 할 일', c21_work_link_boards: '업무 즐겨찾기', c21_roles: '1인 1역', c21_role_history: '1인 1역', c21_role_pay: '1인 1역', c21_role_pay_log: '1인 1역', c21_badges: '학습자상', c21_personal_books: '독서 기록', c21_menus: '메뉴 설정' };
+  function cloudKeyName(k) { return KEY_NAMES[k] || AREA_NAMES[KEY_AREA[k]] || '설정'; }
   // v26b: 한 칸(자식)만 바뀐 것이 확실할 때 그 칸만 받아도 되는 키들(칸별 병합 함수가 있는 키).
   const CELL_SAFE_TOPS = {
     c21_moods_items: 1, c21_role_items: 1, c21_msg_items: 1, c21_msg_replies_items: 1,
@@ -6653,15 +6681,23 @@
   let _obHadTrouble = false;
   let _obDoneUntil = 0;
   (function loadOutbox() {
+    const gone = [];
     try {
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
         if (!k || k.indexOf(OUTBOX_PREFIX) !== 0) continue;
         try {
           const e = JSON.parse(localStorage.getItem(k));
-          if (e && e.u) { e.nx = 0; _ob[k.slice(OUTBOX_PREFIX.length)] = e; }
+          const top = k.slice(OUTBOX_PREFIX.length).split('/')[0];
+          if (!isCloudKey(top)) { gone.push(k); continue; }   // v34.7.5: 이 기기에만 두는 자료가 대기함에 끼어 있으면 치운다(기기의 값은 그대로)
+          if (e && e.u) {
+            e.nx = 0;
+            if (e.dn) { delete e.dn; e.v = fitToRules(top, e.v); }   // 거부됐던 것은 맞춰서 다시 보내 본다
+            _ob[k.slice(OUTBOX_PREFIX.length)] = e;
+          }
         } catch (err) {}
       }
+      gone.forEach(k => localStorage.removeItem(k));
     } catch (e) {}
   })();
   function obSave(id) {
@@ -6788,6 +6824,9 @@
 
   // 모든 c21_data 쓰기가 지나는 문. baseVal = 바꾸기 직전 값(목록 통째 저장일 때 합치기에 쓴다).
   function sendToCloud(url, method, val, baseVal, opts) {
+    const top = obIdOf(url).split('/')[0];
+    if (top && !isCloudKey(top)) return Promise.resolve({ ok: false, status: 0 });
+    if (val && TEXT_LIMITS[top]) val = fitToRules(top, val);
     const opt = { method };
     if (method !== 'DELETE') {
       opt.headers = { 'Content-Type': 'application/json' };
@@ -6994,6 +7033,7 @@
       const denied = all.filter(e => e.dn);
       const waiting = all.filter(e => !e.dn && (e.n || now - e.t > 4000));
       let el = document.getElementById('syncPill');
+      const deniedNames = Array.from(new Set(Object.keys(_ob).filter(id => _ob[id].dn && obIsMine(_ob[id])).map(id => cloudKeyName(id.split('/')[0])))).slice(0, 3).join(', ');
       const show = waiting.length ? 'wait' : (denied.length ? 'deny' : '');
       if (show) _obHadTrouble = true;
       else if (_obHadTrouble && !all.length) { _obHadTrouble = false; _obDoneUntil = now + 3000; setTimeout(obPaint, 3100); }
@@ -7009,7 +7049,7 @@
       el.hidden = false;
       el.dataset.mode = mode;
       el.textContent = mode === 'wait' ? '📡 저장 대기 중 · 인터넷이 연결되면 자동으로 올려요'
-        : mode === 'deny' ? (isAdmin() ? '⚠️ 저장이 거부됐어요 · Firebase 규칙을 새 파일로 바꿨는지 확인해 주세요' : '⚠️ 아직 저장되지 않았어요 · 선생님께 알려 주세요')
+        : mode === 'deny' ? (isAdmin() ? `⚠️ '${deniedNames}' 저장이 거부됐어요 · 눌러서 다시 보내기` : '⚠️ 아직 저장되지 않았어요 · 선생님께 알려 주세요')
         : '✅ 모두 저장했어요';
     } catch (e) {}
   }
@@ -11821,7 +11861,7 @@
         </div>` : ''}
       ${admin && praiseEditing ? `
         <div class="praise-edit">
-          <input type="text" id="praiseRewardInput" value="${esc(p.reward)}" placeholder="학급보상 (예: 우리반 영화 보는 날)">
+          <input type="text" id="praiseRewardInput" value="${esc(p.reward)}" maxlength="80" placeholder="학급보상 (예: 우리반 영화 보는 날)">
           <input type="number" id="praiseGoalInput" value="${p.goal}" min="1" max="200" step="1" placeholder="목표 개수">
           <span class="muted" style="font-size:11.5px;">목표 스티커 개수</span>
           <button type="button" class="btn btn-sm btn-green" id="btnSavePraise">💾 저장</button>
@@ -24079,7 +24119,7 @@
           </div>
           <div id="addRoleBox" class="hidden" style="margin-bottom:10px; padding:10px; background:var(--surface-2); border-radius:12px; border:1.5px solid var(--border);">
             <div class="form-row">
-              <input type="text" id="newRoleName" placeholder="직업명 (예: 🥛 우유당번)">
+              <input type="text" id="newRoleName" maxlength="60" placeholder="직업명 (예: 🥛 우유당번)">
               <input type="number" id="newRoleSalary" value="500" placeholder="월급" style="flex:0 0 90px;">
               <select id="newRoleStu">
                 <option value="">담당 학생 선택 (선택 안 함)</option>
